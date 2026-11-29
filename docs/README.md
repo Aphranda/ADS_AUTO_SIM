@@ -83,6 +83,7 @@ projects/bfp_6_8g_i7_fr4/
 | 连接器分支 | `../projects/hfss_sma_connector/microstrip_connector/README.md` |
 | 实板分支 | `../projects/sp8t_real_board_hfss/README.md` |
 | 归档入口 | `../archive/README.md` |
+| 文档治理标准（Word 原文） | `standards/STANDARDS_PROJECT_MANAGEMENT_SYSTEM_ARCHITECTURE.docx` |
 | 差分过孔通道 | `../projects/Diff_Via_Sim/README.md` |
 | 过孔参数真源 | `../projects/Diff_Via_Sim/model/diff_via_channel_spec.json` |
 
