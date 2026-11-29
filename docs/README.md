@@ -3,8 +3,8 @@
 Status: Active
 Domain: DOCS
 Canonical: `docs/README.md`
-Related: `docs/arch/ADS版图自动仿真项目框架设计.md`, `docs/arch/ARCH_FRAMEWORK_REVIEW_GAP_ANALYSIS.md`, `docs/arch/ARCH_REFACTOR_TODO.md`, `docs/arch/ARCH_REFACTOR_TASK_PROGRESS.md`, `docs/arch/ARCH_ADS_ASSET_MIGRATION_20260801.md`
-Last updated: 2026-08-08
+Related: `docs/via/README.md`, `docs/DOCS_REGISTRY.md`, `docs/arch/ADS版图自动仿真项目框架设计.md`, `docs/arch/ARCH_FRAMEWORK_REVIEW_GAP_ANALYSIS.md`, `docs/arch/ARCH_REFACTOR_TODO.md`, `docs/arch/ARCH_REFACTOR_TASK_PROGRESS.md`, `docs/arch/ARCH_ADS_ASSET_MIGRATION_20260801.md`
+Last updated: 2026-11-29
 Owner: ADS Automation
 
 本文档是 `E:\OneDrive\4.Code\SIM\docs` 的总入口。当前项目已经从旧 `ADS/` 混合目录迁移到新项目边界：
@@ -52,6 +52,14 @@ projects/bfp_6_8g_i7_fr4/
 | FILTER | `devices/FR4折叠SIR带通滤波器分支.md` | FR4 折叠 SIR 带通滤波器分支方案和参考分析。 |
 | FILTER | `devices/FR4高低阻抗带通滤波器优化TODO.md` | FR4 高低阻抗滤波器优化待办和实验方向。 |
 | FILTER | `devices/二维码像素化带通滤波器设计报告.md` | 二维码式二值像素化带通滤波器文献归纳、FR4 210um 初版参数和自动化生成路径。 |
+| VIA | `via/README.md` | 差分过孔通道域入口：先读什么、证据在哪、边界是什么。 |
+| VIA | `via/VIA_ARCHITECTURE.md` | 60 mm 差分链路（M9 六层 3D Layout）的稳定语义、7 条不变量、跨域契约落点、失败恢复与验证映射。 |
+| VIA | `via/VIA_TODO.md` | 差分过孔域唯一状态事实源：基线、主线、M1–M4 里程碑、T01–T11 任务与当前阻塞。 |
+| VIA | `via/VIA_TASK_PROGRESS.md` | 只追加的验证与证据日志，保留失败原始错误与回退路径。 |
+| VIA | `via/VIA_GEOMETRY_ANALYSIS.md` | 层叠、线区截面、反焊盘口径、A/B 挖空方案与已知偏差。 |
+| VIA | `via/VIA_PORT_ANALYSIS.md` | 4 个 GCPW 端口的建法、三条路径的取舍与 S 参数审查结论（当前不通过）。 |
+| VIA | `via/VIA_LICENSE_PLAYBOOK.md` | AEDT 许可证占用/自启动的处置手册。 |
+| DOCS | `DOCS_REGISTRY.md` | 跨域契约登记表（ID / 正文位置 / 代码锚点 / 检查 / 状态）。 |
 
 ## 项目资产入口
 
@@ -75,6 +83,8 @@ projects/bfp_6_8g_i7_fr4/
 | 连接器分支 | `../projects/hfss_sma_connector/microstrip_connector/README.md` |
 | 实板分支 | `../projects/sp8t_real_board_hfss/README.md` |
 | 归档入口 | `../archive/README.md` |
+| 差分过孔通道 | `../projects/Diff_Via_Sim/README.md` |
+| 过孔参数真源 | `../projects/Diff_Via_Sim/model/diff_via_channel_spec.json` |
 
 ## Docs 目标分层
 

@@ -1,3 +1,5 @@
+> 归档（只读）：本文档已被 `docs/via/` 下的受治文档取代，仅作历史证据；不作为事实源。
+
 # 端口审查报告（cmp_B，GCPW）
 
 日期：2026-11-26 · 工程 `projects/Diff_Via_Sim/pcb/cmp_B/diff_via_pcb_b.aedt`

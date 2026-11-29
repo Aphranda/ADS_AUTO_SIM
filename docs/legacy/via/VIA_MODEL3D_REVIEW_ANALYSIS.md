@@ -1,3 +1,5 @@
+> 归档（只读）：本文档已被 `docs/via/` 下的受治文档取代，仅作历史证据；不作为事实源。
+
 # 差分过孔参数化建模 — 建模说明与正确性审查
 
 - 模型工程：`projects/Diff_Via_Sim/model/diff_via_channel.aedt`（HFSS 2026.1，Terminal 求解）
