@@ -1,0 +1,258 @@
+{
+  "status": "pass",
+  "checks": 40,
+  "failed": [],
+  "warnings": [],
+  "findings": [
+    {
+      "check": "A1_layer_count",
+      "ok": true,
+      "severity": "error",
+      "detail": "6 copper + 5 dielectric layers"
+    },
+    {
+      "check": "A2_total_thickness",
+      "ok": true,
+      "severity": "error",
+      "detail": "sum = 1.6000 mm vs declared 1.6 mm"
+    },
+    {
+      "check": "A3_bottom_top_order",
+      "ok": true,
+      "severity": "error",
+      "detail": "bottom=ETCH_BOTTOM, top=ETCH_TOP"
+    },
+    {
+      "check": "A4_signal_to_ref_height",
+      "ok": true,
+      "severity": "error",
+      "detail": "L1 -> INNER1 dielectric = 0.1050 mm"
+    },
+    {
+      "check": "B1_shapes_inside_outline",
+      "ok": true,
+      "severity": "error",
+      "detail": "outline 60.0 x 6.0 mm; outside: []"
+    },
+    {
+      "check": "B2_outline_size",
+      "ok": true,
+      "severity": "error",
+      "detail": "outline 60.000 x 6.000 mm (expected 60.0 x 6.0)"
+    },
+    {
+      "check": "C1_trace_count",
+      "ok": true,
+      "severity": "error",
+      "detail": "traces: ['trace_bottom_a', 'trace_bottom_b', 'trace_top_a', 'trace_top_b']"
+    },
+    {
+      "check": "C2_trace_top_a_ends",
+      "ok": true,
+      "severity": "error",
+      "detail": "x 0.000..30.026 mm (expected 0..30.0)"
+    },
+    {
+      "check": "C2_trace_top_b_ends",
+      "ok": true,
+      "severity": "error",
+      "detail": "x 0.000..30.026 mm (expected 0..30.0)"
+    },
+    {
+      "check": "C3_trace_bottom_a_ends",
+      "ok": true,
+      "severity": "error",
+      "detail": "x 29.974..60.000 mm (expected 30.0..60.0)"
+    },
+    {
+      "check": "C3_trace_bottom_b_ends",
+      "ok": true,
+      "severity": "error",
+      "detail": "x 29.974..60.000 mm (expected 30.0..60.0)"
+    },
+    {
+      "check": "C4_pitch_from_centres",
+      "ok": true,
+      "severity": "error",
+      "detail": "line pitch at port = 0.4272 mm (w 0.2272 + gap)"
+    },
+    {
+      "check": "C5_gap_matches_spec",
+      "ok": true,
+      "severity": "error",
+      "detail": "line gap = 0.2000 mm"
+    },
+    {
+      "check": "D1_antipad_outline_matches_ppt",
+      "ok": true,
+      "severity": "error",
+      "detail": "max deviation from stadium outline = 0.000 um at (29.3981, -0.7806)"
+    },
+    {
+      "check": "D2_antipad_waist",
+      "ok": true,
+      "severity": "error",
+      "detail": "waist edges at x = via_x +- 0.7239 mm (57 mil)"
+    },
+    {
+      "check": "D3_no_copper_inside_antipad",
+      "ok": true,
+      "severity": "error",
+      "detail": "violations: []"
+    },
+    {
+      "check": "E1_signal_via_count",
+      "ok": true,
+      "severity": "error",
+      "detail": "signal vias: ['via_sig_a', 'via_sig_b']"
+    },
+    {
+      "check": "E2_via_sig_a_drill",
+      "ok": true,
+      "severity": "error",
+      "detail": "drill radius 5.00 mil"
+    },
+    {
+      "check": "E3_via_sig_a_pad",
+      "ok": true,
+      "severity": "error",
+      "detail": "pad radius 9.00 mil"
+    },
+    {
+      "check": "E2_via_sig_b_drill",
+      "ok": true,
+      "severity": "error",
+      "detail": "drill radius 5.00 mil"
+    },
+    {
+      "check": "E3_via_sig_b_pad",
+      "ok": true,
+      "severity": "error",
+      "detail": "pad radius 9.00 mil"
+    },
+    {
+      "check": "E4_via_on_trace_end",
+      "ok": true,
+      "severity": "error",
+      "detail": "vias at x = 30.0 mm, traces end there"
+    },
+    {
+      "check": "E5_via_y_equals_pitch",
+      "ok": true,
+      "severity": "error",
+      "detail": "via y = +-0.3785 mm"
+    },
+    {
+      "check": "F1_no_same_layer_overlap",
+      "ok": true,
+      "severity": "error",
+      "detail": "overlaps: []"
+    },
+    {
+      "check": "F2_shapes_on_copper_layers",
+      "ok": true,
+      "severity": "error",
+      "detail": "unexpected layers: []"
+    },
+    {
+      "check": "J1_return_via_count",
+      "ok": true,
+      "severity": "error",
+      "detail": "4 return vias"
+    },
+    {
+      "check": "J2_return_via_antipad_clearance",
+      "ok": true,
+      "severity": "error",
+      "detail": "min barrel-to-anti-pad = 0.570 mm (>= 0.05)"
+    },
+    {
+      "check": "J3_stitch_pitch",
+      "ok": true,
+      "severity": "error",
+      "detail": "58 stitching vias, max pitch = 2.000 mm"
+    },
+    {
+      "check": "J4_stitch_clears_trace",
+      "ok": true,
+      "severity": "error",
+      "detail": "min stitch-to-trace edge = 0.396 mm"
+    },
+    {
+      "check": "I1_ETCH_TOP_coplanar_ground",
+      "ok": true,
+      "severity": "error",
+      "detail": "3 coplanar ground polygons on ETCH_TOP"
+    },
+    {
+      "check": "I2_ETCH_TOP_coplanar_gap",
+      "ok": true,
+      "severity": "error",
+      "detail": "ground inner edge 0.5272 mm vs trace edge 0.3272 + gap 0.2000"
+    },
+    {
+      "check": "I3_ETCH_TOP_ground_clears_via_pads",
+      "ok": true,
+      "severity": "error",
+      "detail": "minimum clearance from ground vertex to signal via pad = 0.2000 mm"
+    },
+    {
+      "check": "I1_ETCH_BOTTOM_coplanar_ground",
+      "ok": true,
+      "severity": "error",
+      "detail": "3 coplanar ground polygons on ETCH_BOTTOM"
+    },
+    {
+      "check": "I2_ETCH_BOTTOM_coplanar_gap",
+      "ok": true,
+      "severity": "error",
+      "detail": "ground inner edge 0.5272 mm vs trace edge 0.3272 + gap 0.2000"
+    },
+    {
+      "check": "I3_ETCH_BOTTOM_ground_clears_via_pads",
+      "ok": true,
+      "severity": "error",
+      "detail": "minimum clearance from ground vertex to signal via pad = 0.2000 mm"
+    },
+    {
+      "check": "G1_single_ended_50",
+      "ok": true,
+      "severity": "warning",
+      "detail": "Z0 = 54.18 ohm (w=0.2272 mm, h=0.1050 mm, Dk=3.1)"
+    },
+    {
+      "check": "G2_diff_100",
+      "ok": true,
+      "severity": "warning",
+      "detail": "Zdiff = 100.00 ohm vs target 100 ohm (analytic, needs TDR)"
+    },
+    {
+      "check": "H1_four_ends",
+      "ok": true,
+      "severity": "error",
+      "detail": "port points: [(0.0, -0.214), (0.0, 0.214), (60.0, -0.214), (60.0, 0.214)]"
+    },
+    {
+      "check": "H2_ports_on_trace",
+      "ok": true,
+      "severity": "error",
+      "detail": "all four port points sit on the trace centrelines"
+    },
+    {
+      "check": "K1_via_pad_clearance",
+      "ok": true,
+      "severity": "error",
+      "detail": "min pad-to-pad clearance = 0.300 mm between ('via_sig_a', 'via_sig_b')"
+    }
+  ],
+  "summary": {
+    "layers_total_mm": 1.6,
+    "trace_w_mm": 0.22721,
+    "gap_mm": 0.52971,
+    "pitch_mm": 0.75692,
+    "h_mm": 0.105,
+    "z0_ohm": 54.18,
+    "zdiff_ohm": 100.0,
+    "antipad_outline_dev_um": 200.0
+  }
+}

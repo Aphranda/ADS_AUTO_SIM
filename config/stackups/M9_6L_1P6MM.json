@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1.0",
+  "stackup_id": "M9_6L_1P6MM",
+  "name": "M9 six-layer 1.6 mm conventional stackup",
+  "vendor": "Panasonic",
+  "board_code": "MEGTRON9",
+  "finished_thickness_mm": 1.6,
+  "naming": {"token": "m9_6l_1p6mm", "replace_tokens": []},
+  "source": "Diff_Via_Sim 60 mm differential via channel; conventional 6-layer 1.6 mm build-up",
+  "notes": "Conventional 6-layer build-up: 1 oz outer, H oz inner, 0.105 mm prepreg top/bottom, 0.21 mm prepreg in the middle, two 0.52 mm cores. M9 dielectric values are typical published figures and must be replaced by the vendor datasheet before release.",
+  "materials": {
+    "COPPER": {"kind": "conductor", "hfss_material": "copper"},
+    "M9_PP": {"kind": "dielectric", "display_name": "M9 prepreg", "er": 3.1, "loss_tangent": 0.002},
+    "M9_CORE": {"kind": "dielectric", "display_name": "M9 core", "er": 3.1, "loss_tangent": 0.002}
+  },
+  "layers_bottom_to_top": [
+    {"name": "ETCH_BOTTOM", "role": "bottom_copper", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.035, "thickness_mil": 1.378, "ads_layer_id": 1005},
+    {"name": "DIEL_PP_BOTTOM_M9", "role": "bottom_prepreg", "kind": "dielectric", "material": "M9_PP", "thickness_mm": 0.105, "thickness_mil": 4.134},
+    {"name": "INNER4", "role": "reference_ground", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.0175, "thickness_mil": 0.689, "ads_layer_id": 1004},
+    {"name": "DIEL_CORE_BOTTOM_M9", "role": "core", "kind": "dielectric", "material": "M9_CORE", "thickness_mm": 0.52, "thickness_mil": 20.472},
+    {"name": "INNER3", "role": "inner_copper", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.0175, "thickness_mil": 0.689, "ads_layer_id": 1003},
+    {"name": "DIEL_PP_MIDDLE_M9", "role": "prepreg", "kind": "dielectric", "material": "M9_PP", "thickness_mm": 0.21, "thickness_mil": 8.268},
+    {"name": "INNER2", "role": "inner_copper", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.0175, "thickness_mil": 0.689, "ads_layer_id": 1002},
+    {"name": "DIEL_CORE_TOP_M9", "role": "core", "kind": "dielectric", "material": "M9_CORE", "thickness_mm": 0.52, "thickness_mil": 20.472},
+    {"name": "INNER1", "role": "reference_ground", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.0175, "thickness_mil": 0.689, "ads_layer_id": 1001},
+    {"name": "DIEL_PP_TOP_M9", "role": "top_prepreg", "kind": "dielectric", "material": "M9_PP", "thickness_mm": 0.105, "thickness_mil": 4.134},
+    {"name": "ETCH_TOP", "role": "signal", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.035, "thickness_mil": 1.378, "ads_layer_id": 1000}
+  ],
+  "geometry": {
+    "signal_layer": "ETCH_TOP",
+    "reference_ground_layer": "INNER1",
+    "ground_layers": ["INNER1", "INNER2", "INNER3", "INNER4"],
+    "via_top_layer": "ETCH_TOP",
+    "via_bottom_layer": "ETCH_BOTTOM",
+    "ground_plane_name": "hfss_ground_plane"
+  },
+  "ads": {
+    "expected_substrate_name": "M9_6L_1P6MM",
+    "imported_layers": {"ETCH_TOP": 1000, "INNER1": 1001, "INNER2": 1002, "INNER3": 1003, "INNER4": 1004, "ETCH_BOTTOM": 1005},
+    "drill_layer": "DRILL_TOP_BOTTOM",
+    "drill_layer_id": 1010,
+    "via_layers": [
+      {
+        "name": "DRILL_TOP_BOTTOM",
+        "layer_id": 1010,
+        "process_role": "CONDUCTOR_VIA",
+        "layer_binding": "ETCH_TOP ETCH_BOTTOM",
+        "substrate_top_layer": "ETCH_TOP",
+        "substrate_bottom_layer": "ETCH_BOTTOM"
+      }
+    ],
+    "boundary_layer": "EM_BOUNDARY",
+    "boundary_layer_id": 1006
+  }
+}

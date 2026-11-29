@@ -313,3 +313,51 @@ archive/**/results/**/run*.json
 !projects/RFSOC_RF/layouts/tx_band1_mcfil/tx_band1_mcfil_r0_layout.json
 !projects/RFSOC_RF/layouts/tx_band1_mcfil/tx_band1_mcfil_r0_review.svg
 archive/**/results/**/replace*.json
+
+# ---- Diff_Via_Sim / AEDT artifacts (added 2026-11-29) ----
+# source material (course deck) is kept out of git
+*.pptx
+
+# AEDT project solve database and results
+*.aedb/
+*.aedb.bak
+*.aedtresults/
+*.aedt.lock
+*.aedt.temp
+*.aedt.auto
+*.pyaedt
+*.asol
+*.asol_priv
+*.semaphore
+*.evtrs*
+*.ngmesh
+*.adp
+*.g3derr
+*.sf_*
+*.imp
+*.msh
+*.dat
+*.input
+*.profile
+*.stats
+*.tvm
+*.tvc
+*.tvz
+*.x_b
+*.sd
+*.su
+*.def
+*.def+
+*.nvc
+*.info
+*.idmap
+*.EMConvData
+*.log
+
+# regenerable results
+*.s4p
+
+# intermediate layout iterations and scratch dirs
+projects/Diff_Via_Sim/pcb/results/
+projects/Diff_Via_Sim/pcb/v[0-9]*/
+.tmp_via_pptx/

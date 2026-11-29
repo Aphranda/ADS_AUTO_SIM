@@ -1,0 +1,63 @@
+{
+  "status": "failed",
+  "ports": [
+    {
+      "name": "P1a",
+      "ok": true,
+      "terminal_point_mm": [
+        0.0,
+        -0.213605
+      ],
+      "reference_point_mm": [
+        0.0,
+        -0.5272
+      ]
+    },
+    {
+      "name": "P1b",
+      "ok": true,
+      "terminal_point_mm": [
+        0.0,
+        0.213605
+      ],
+      "reference_point_mm": [
+        0.0,
+        0.5272
+      ]
+    },
+    {
+      "name": "P2a",
+      "ok": true,
+      "terminal_point_mm": [
+        60.0,
+        -0.213605
+      ],
+      "reference_point_mm": [
+        60.0,
+        -0.5272
+      ]
+    },
+    {
+      "name": "P2b",
+      "ok": true,
+      "terminal_point_mm": [
+        60.0,
+        0.213605
+      ],
+      "reference_point_mm": [
+        60.0,
+        0.5272
+      ]
+    }
+  ],
+  "primitive_count": 82,
+  "edb_ports": [
+    "P1a",
+    "P1b",
+    "P2a",
+    "P2b"
+  ],
+  "aedt_ports": [],
+  "error": "InvalidArgumentException: Failed to save database",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\Work\\SIM\\ADS_AUTO_SIM\\tools\\hfss\\create_gcpw_ports_edb.py\", line 129, in main\n    report[\"saved_edb\"] = bool(edb.save())\n                               ~~~~~~~~^^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\pyedb\\grpc\\edb_init.py\", line 260, in save\n    self._db.save()\n    ~~~~~~~~~~~~~^^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\ansys\\edb\\core\\database.py\", line 120, in save\n    self.__stub.Save(self.msg)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\grpc\\_interceptor.py\", line 276, in __call__\n    response, ignored_call = self._with_call(\n                             ~~~~~~~~~~~~~~~^\n        request,\n        ^^^^^^^^\n    ...<4 lines>...\n        compression=compression,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\grpc\\_interceptor.py\", line 331, in _with_call\n    return call.result(), call\n           ~~~~~~~~~~~^^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\grpc\\_interceptor.py\", line 170, in result\n    raise self._exception\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\grpc\\_interceptor.py\", line 314, in continuation\n    response, call = self._thunk(new_method).with_call(\n                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        request,\n        ^^^^^^^^\n    ...<4 lines>...\n        compression=new_compression,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\grpc\\_interceptor.py\", line 342, in with_call\n    return self._with_call(\n           ~~~~~~~~~~~~~~~^\n        request,\n        ^^^^^^^^\n    ...<4 lines>...\n        compression=compression,\n        ^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\grpc\\_interceptor.py\", line 328, in _with_call\n    call = self._interceptor.intercept_unary_unary(\n        continuation, client_call_details, request\n    )\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\ansys\\edb\\core\\inner\\interceptors.py\", line 45, in intercept_unary_unary\n    self._post_process(response)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\ansys\\edb\\core\\inner\\interceptors.py\", line 104, in _post_process\n    raise exception\nansys.edb.core.inner.exceptions.InvalidArgumentException: Failed to save database\n"
+}

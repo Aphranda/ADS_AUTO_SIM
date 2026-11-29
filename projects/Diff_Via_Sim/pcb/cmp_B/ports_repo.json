@@ -1,0 +1,66 @@
+{
+  "status": "ok",
+  "aedb": "D:\\Work\\SIM\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\pcb\\cmp_B\\diff_via_pcb_b.aedb",
+  "ports": [
+    {
+      "name": "P1a",
+      "created": true,
+      "ok": true,
+      "patched": true,
+      "hfss": "HFSS('HFSS Type'='Gap', Orientation='Vertical', 'Layer Alignment'='Upper', 'Horizontal Extent Factor'='5', 'Vertical Extent Factor'='3', 'Radial Extent Factor'='0', 'PEC Launch Width'='0.04mm', ReferenceName='')",
+      "post_processing": {
+        "do_renormalize": true,
+        "do_deembed": true,
+        "renormalization_impedance": 50.0,
+        "voltage_magnitude": 1.0
+      }
+    },
+    {
+      "name": "P1b",
+      "created": true,
+      "ok": true,
+      "patched": true,
+      "hfss": "HFSS('HFSS Type'='Gap', Orientation='Vertical', 'Layer Alignment'='Upper', 'Horizontal Extent Factor'='5', 'Vertical Extent Factor'='3', 'Radial Extent Factor'='0', 'PEC Launch Width'='0.04mm', ReferenceName='')",
+      "post_processing": {
+        "do_renormalize": true,
+        "do_deembed": true,
+        "renormalization_impedance": 50.0,
+        "voltage_magnitude": 1.0
+      }
+    },
+    {
+      "name": "P2a",
+      "created": true,
+      "ok": true,
+      "patched": true,
+      "hfss": "HFSS('HFSS Type'='Gap', Orientation='Vertical', 'Layer Alignment'='Lower', 'Horizontal Extent Factor'='5', 'Vertical Extent Factor'='3', 'Radial Extent Factor'='0', 'PEC Launch Width'='0.04mm', ReferenceName='')",
+      "post_processing": {
+        "do_renormalize": true,
+        "do_deembed": true,
+        "renormalization_impedance": 50.0,
+        "voltage_magnitude": 1.0
+      }
+    },
+    {
+      "name": "P2b",
+      "created": true,
+      "ok": true,
+      "patched": true,
+      "hfss": "HFSS('HFSS Type'='Gap', Orientation='Vertical', 'Layer Alignment'='Lower', 'Horizontal Extent Factor'='5', 'Vertical Extent Factor'='3', 'Radial Extent Factor'='0', 'PEC Launch Width'='0.04mm', ReferenceName='')",
+      "post_processing": {
+        "do_renormalize": true,
+        "do_deembed": true,
+        "renormalization_impedance": 50.0,
+        "voltage_magnitude": 1.0
+      }
+    }
+  ],
+  "edb_ports": [
+    "P1a",
+    "P1b",
+    "P2a",
+    "P2b"
+  ],
+  "saved": true,
+  "ports_after": []
+}

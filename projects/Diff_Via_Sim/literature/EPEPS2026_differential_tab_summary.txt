@@ -1,0 +1,30 @@
+TITLE: NVIDIA信号设计团队新发现：过孔SI性能优化方案不止有反焊盘和NFP
+ACCOUNT: 光研驿站
+AUTHOR: 光研驿站
+DATE: 
+META: ['']
+
+======================================================================
+[P] 随着 224 Gb/s PAM4 信号推进，PCB 互连通道带宽需求已突破 50 GHz。传统镀通孔（PTH）过孔过渡成为信号完整性瓶颈：过孔的感性行为与寄生电容共同产生阻抗不连续，导致回波损耗增大并激发谐振。反焊盘、NFP、接地过孔等常规手段在 60 GHz 以上改善有限。
+[P] 一、创新方案：差分Tab结构
+[P] NVIDIA 研究团队提出全新设计参数——在差分过孔出线处对称添加矩形 Tab（贴片）。Tab 为过渡区增加局部电容，精确补偿感性不连续、改善高频阻抗匹配。由于结构完全对称，差分场保持平衡，模式转换不受影响，且与标准 PCB 工艺兼容。其关键参数为：Tab 宽度 Wtab、长度 Ltab、到中心距离 Ltab-v。
+[P] 二、仿真验证：可用带宽拓展50%
+[P] 研究基于 36 层、4.37 mm 厚高速 PCB（85Ω 差分阻抗），采用 Ansys HFSS 全波仿真。添加 Tab 后，Sdd11 低于 -20 dB 的频段从 60 GHz 拓展至约 90 GHz，可用带宽提升 50%；20–60 GHz 回波损耗改善约 3–5 dB，插入损耗同步降低。
+[P] 三、串扰性能同步提升
+[P] 串扰评估采用三对差分线（中心受害者 + 两侧攻击者）。Tab 结构在 40–100 GHz 内使 PSNEXT 降低约 4 dB，机理是添加电容将差分对电磁场更局域化，在不增加邻近耦合的前提下改善串扰。
+[P] 四、设计优化要点
+[P] 参数扫描显示：Wtab（50 μm 最优）与 Ltab-v（150 μm 最优）是影响高频匹配的最主要因素，Ltab 则在低频与高频间提供权衡。三参数联合优化才能获得最佳 SI 性能。
+[P] 五、工程意义
+[P] 差分 Tab 结构为 200G+ PCB 互连提供低成本、易实施的新设计维度，不增加工艺复杂度，可与反焊盘、NFP、背钻等手段组合，特别适合下一代高速 SerDes 链路对 100 GHz 频段的 SI 需求。
+[P] 参考文献:Y. Yeh, A. K. Oladeinde, J. A. Hejase, “A Differential Tab Structure Design for Optimizing 200G+ PCB Via Transitions,” IEEE EPEPS 2026.
+
+======================================================================
+IMAGES (8):
+1. https://mmbiz.qpic.cn/sz_mmbiz_png/joBoPGLc2DOF7aMLthTTRcCrs7nKlSh6gYlsqTLenHPSlbHnT0JUjQ9spfloYcGTdDjs7tSOfsHIuELLRS9WyQA0KHXFdmCFjLROyIVT83w/640?wx_fmt=png&from=appmsg
+2. https://mmbiz.qpic.cn/mmbiz_png/joBoPGLc2DMtwzH3hEGNibQl8Jvb3h0mlFhKeI8ALXc7k2hbWGQEbHICmPY7jw70icyUTicXWcXJ797hGs7xJNxHelLq7Fz2ae1ibSke7gIg0Ns/640?wx_fmt=png&from=appmsg
+3. https://mmbiz.qpic.cn/sz_mmbiz_png/joBoPGLc2DOHIvrRBJRNTwT4TCzEtn29e6cD5KSBvNibiabKaFkxoNn8ibGZCQQEPkefkdicliaajj3lAyydWxwxficepbABu9YzRthI2dJaM3cLE/640?wx_fmt=png&from=appmsg
+4. https://mmbiz.qpic.cn/mmbiz_png/joBoPGLc2DPNAvEjy0dAHYsWcs8NAcrsQicLlf17nvtWibnSBsCia0I5EBTShYSSDsMZXNE8hG2xKCS7aCbzJJYuLevC7AUsoltUiamJViaZbg0g/640?wx_fmt=png&from=appmsg
+5. https://mmbiz.qpic.cn/mmbiz_png/joBoPGLc2DPY9BSD5nAlAwMkvlgMp876icwfqMc6RwkscUgkjU5SUeurhtHfShKAaEVkCtVpAh1f1vFeHonggDFn1CGHqOUBUqnia75T5BoBs/640?wx_fmt=png&from=appmsg
+6. https://mmbiz.qpic.cn/sz_mmbiz_png/joBoPGLc2DNOxkBDr8xdnkrubZibxbRAmDmaUlbFujyK73VHgWPfEV7Znj588gibiadBQSYbrxjxViciamLgTrlHaVIREB61W5mIEjXAibXedS1J4/640?wx_fmt=png&from=appmsg
+7. https://mmbiz.qpic.cn/sz_mmbiz_png/joBoPGLc2DOzSNrqy3k7IO3BsmeVGOialTqnB1IWnZGy5YCazPOlfOOKicDUE6DodzQ9QC8dFg7LDgO9SKqTo23u81F4blwMrciaRNn1UW0In4/640?wx_fmt=png&from=appmsg
+8. https://mmbiz.qpic.cn/mmbiz_png/joBoPGLc2DM0eibLa9pajBymdbG7QdX5nZLicQzGn7vUB3OMzwbXeZ3y9fYbWh2OfbYibBhjUq0GtfECp16NPOib1FW3ia5ib81tLwGCHxE9Oj0xc/640?wx_fmt=png&from=appmsg

@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "ports": [
+    {
+      "name": "P1a",
+      "trace": "trace_top_a",
+      "trace_edge": 5,
+      "reference": "cpw_gnd_etch_top_dn",
+      "reference_edge": 0,
+      "port_object": "Port1",
+      "reference_ok": true,
+      "renamed": false,
+      "ok": true
+    },
+    {
+      "name": "P1b",
+      "trace": "trace_top_b",
+      "trace_edge": 5,
+      "reference": "cpw_gnd_etch_top_up",
+      "reference_edge": 0,
+      "port_object": "Port2",
+      "reference_ok": true,
+      "renamed": false,
+      "ok": true
+    },
+    {
+      "name": "P2a",
+      "trace": "trace_bottom_a",
+      "trace_edge": 2,
+      "reference": "cpw_gnd_etch_bottom_dn",
+      "reference_edge": 2,
+      "port_object": "Port3",
+      "reference_ok": true,
+      "renamed": false,
+      "ok": true
+    },
+    {
+      "name": "P2b",
+      "trace": "trace_bottom_b",
+      "trace_edge": 2,
+      "reference": "cpw_gnd_etch_bottom_up",
+      "reference_edge": 2,
+      "port_object": "Port4",
+      "reference_ok": true,
+      "renamed": false,
+      "ok": true
+    }
+  ],
+  "ports_after": [
+    "Port1",
+    "Port2",
+    "Port3",
+    "Port4"
+  ],
+  "saved": true,
+  "solve_ok": true,
+  "solve_seconds": 1017.9,
+  "touchstone": "projects\\Diff_Via_Sim\\pcb\\cmp_B\\ports_edges.s4p"
+}

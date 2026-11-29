@@ -1,0 +1,201 @@
+{
+  "status": "ok",
+  "project": "D:\\Work\\SIM\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\pcb\\cmp_B\\diff_via_pcb_b.aedt",
+  "stackup": "M9_6L_1P6MM",
+  "trace_w_mm": 0.22721,
+  "shapes": 83,
+  "z_diff_estimate_ohm": 100.0,
+  "build": {
+    "project": "D:\\Work\\SIM\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\pcb\\cmp_B\\diff_via_pcb_b.aedt",
+    "design": "DiffViaPCB",
+    "geometry_count": 146,
+    "gnd_boundary": {
+      "kind": "boundary",
+      "layer": "EM_BOUNDARY",
+      "name": "board_outline",
+      "x": 0.0,
+      "y": -3.0,
+      "w": 60.0,
+      "h": 6.0
+    },
+    "ports": [],
+    "port_edges": {},
+    "design_options": {
+      "EnableDesignIntersectionCheck": false,
+      "applied": true,
+      "result": null
+    },
+    "extents_configured": true,
+    "stackup_config": {
+      "stackup_id": "M9_6L_1P6MM",
+      "name": "M9 six-layer 1.6 mm conventional stackup",
+      "vendor": "Panasonic",
+      "board_code": "MEGTRON9",
+      "finished_thickness_mm": 1.6,
+      "total_thickness_mm": 1.6,
+      "signal_to_reference_height_mm": 0.105,
+      "source": "Diff_Via_Sim 60 mm differential via channel; conventional 6-layer 1.6 mm build-up",
+      "notes": "Conventional 6-layer build-up: 1 oz outer, H oz inner, 0.105 mm prepreg top/bottom, 0.21 mm prepreg in the middle, two 0.52 mm cores. M9 dielectric values are typical published figures and must be replaced by the vendor datasheet before release.",
+      "materials": {
+        "COPPER": {
+          "name": "COPPER",
+          "kind": "conductor",
+          "hfss_material": "copper",
+          "er": null,
+          "loss_tangent": null,
+          "display_name": null
+        },
+        "M9_PP": {
+          "name": "M9_PP",
+          "kind": "dielectric",
+          "hfss_material": null,
+          "er": 3.1,
+          "loss_tangent": 0.002,
+          "display_name": "M9 prepreg"
+        },
+        "M9_CORE": {
+          "name": "M9_CORE",
+          "kind": "dielectric",
+          "hfss_material": null,
+          "er": 3.1,
+          "loss_tangent": 0.002,
+          "display_name": "M9 core"
+        }
+      },
+      "layers_bottom_to_top": [
+        {
+          "name": "ETCH_BOTTOM",
+          "kind": "conductor",
+          "material": "COPPER",
+          "thickness_mm": 0.035,
+          "role": "bottom_copper",
+          "thickness_mil": 1.378,
+          "ads_layer_id": 1005
+        },
+        {
+          "name": "DIEL_PP_BOTTOM_M9",
+          "kind": "dielectric",
+          "material": "M9_PP",
+          "thickness_mm": 0.105,
+          "role": "bottom_prepreg",
+          "thickness_mil": 4.134,
+          "ads_layer_id": null
+        },
+        {
+          "name": "INNER4",
+          "kind": "conductor",
+          "material": "COPPER",
+          "thickness_mm": 0.0175,
+          "role": "reference_ground",
+          "thickness_mil": 0.689,
+          "ads_layer_id": 1004
+        },
+        {
+          "name": "DIEL_CORE_BOTTOM_M9",
+          "kind": "dielectric",
+          "material": "M9_CORE",
+          "thickness_mm": 0.52,
+          "role": "core",
+          "thickness_mil": 20.472,
+          "ads_layer_id": null
+        },
+        {
+          "name": "INNER3",
+          "kind": "conductor",
+          "material": "COPPER",
+          "thickness_mm": 0.0175,
+          "role": "inner_copper",
+          "thickness_mil": 0.689,
+          "ads_layer_id": 1003
+        },
+        {
+          "name": "DIEL_PP_MIDDLE_M9",
+          "kind": "dielectric",
+          "material": "M9_PP",
+          "thickness_mm": 0.21,
+          "role": "prepreg",
+          "thickness_mil": 8.268,
+          "ads_layer_id": null
+        },
+        {
+          "name": "INNER2",
+          "kind": "conductor",
+          "material": "COPPER",
+          "thickness_mm": 0.0175,
+          "role": "inner_copper",
+          "thickness_mil": 0.689,
+          "ads_layer_id": 1002
+        },
+        {
+          "name": "DIEL_CORE_TOP_M9",
+          "kind": "dielectric",
+          "material": "M9_CORE",
+          "thickness_mm": 0.52,
+          "role": "core",
+          "thickness_mil": 20.472,
+          "ads_layer_id": null
+        },
+        {
+          "name": "INNER1",
+          "kind": "conductor",
+          "material": "COPPER",
+          "thickness_mm": 0.0175,
+          "role": "reference_ground",
+          "thickness_mil": 0.689,
+          "ads_layer_id": 1001
+        },
+        {
+          "name": "DIEL_PP_TOP_M9",
+          "kind": "dielectric",
+          "material": "M9_PP",
+          "thickness_mm": 0.105,
+          "role": "top_prepreg",
+          "thickness_mil": 4.134,
+          "ads_layer_id": null
+        },
+        {
+          "name": "ETCH_TOP",
+          "kind": "conductor",
+          "material": "COPPER",
+          "thickness_mm": 0.035,
+          "role": "signal",
+          "thickness_mil": 1.378,
+          "ads_layer_id": 1000
+        }
+      ],
+      "geometry": {
+        "signal_layer": "ETCH_TOP",
+        "reference_ground_layer": "INNER1",
+        "via_top_layer": "ETCH_TOP",
+        "via_bottom_layer": "ETCH_BOTTOM",
+        "ground_layers": [
+          "INNER1",
+          "INNER2",
+          "INNER3",
+          "INNER4"
+        ],
+        "ground_plane_name": "hfss_ground_plane"
+      }
+    },
+    "setup": "Setup_0to38G",
+    "sweep": "Sweep_0to38G_401pt",
+    "build_only": true,
+    "saved": true
+  },
+  "layers": [
+    "ETCH_BOTTOM",
+    "DIEL_PP_BOTTOM_M9",
+    "INNER4",
+    "DIEL_CORE_BOTTOM_M9",
+    "INNER3",
+    "DIEL_PP_MIDDLE_M9",
+    "INNER2",
+    "DIEL_CORE_TOP_M9",
+    "INNER1",
+    "DIEL_PP_TOP_M9",
+    "ETCH_TOP"
+  ],
+  "stackup_thickness_mm": 1.6,
+  "validation_check": true,
+  "lifecycle_status": "ok"
+}

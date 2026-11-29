@@ -1,0 +1,338 @@
+{
+  "spec": "Diff_Via_Sim_60mm",
+  "board": {
+    "thickness_mm": 1.63576,
+    "width_mm": 6.0,
+    "length_mm": 60.0,
+    "layers": [
+      {
+        "label": "L1",
+        "kind": "copper",
+        "z_top_mm": 0.0,
+        "z_bottom_mm": -0.03556,
+        "thickness_mm": 0.03556
+      },
+      {
+        "label": "D1",
+        "kind": "dielectric",
+        "z_top_mm": -0.03556,
+        "z_bottom_mm": -0.32004,
+        "thickness_mm": 0.28448
+      },
+      {
+        "label": "L2",
+        "kind": "copper",
+        "z_top_mm": -0.32004,
+        "z_bottom_mm": -0.3556,
+        "thickness_mm": 0.03556
+      },
+      {
+        "label": "D2",
+        "kind": "dielectric",
+        "z_top_mm": -0.3556,
+        "z_bottom_mm": -0.64008,
+        "thickness_mm": 0.28448
+      },
+      {
+        "label": "L3",
+        "kind": "copper",
+        "z_top_mm": -0.64008,
+        "z_bottom_mm": -0.67564,
+        "thickness_mm": 0.03556
+      },
+      {
+        "label": "D3",
+        "kind": "dielectric",
+        "z_top_mm": -0.67564,
+        "z_bottom_mm": -0.96012,
+        "thickness_mm": 0.28448
+      },
+      {
+        "label": "L4",
+        "kind": "copper",
+        "z_top_mm": -0.96012,
+        "z_bottom_mm": -0.99568,
+        "thickness_mm": 0.03556
+      },
+      {
+        "label": "D4",
+        "kind": "dielectric",
+        "z_top_mm": -0.99568,
+        "z_bottom_mm": -1.28016,
+        "thickness_mm": 0.28448
+      },
+      {
+        "label": "L5",
+        "kind": "copper",
+        "z_top_mm": -1.28016,
+        "z_bottom_mm": -1.31572,
+        "thickness_mm": 0.03556
+      },
+      {
+        "label": "D5",
+        "kind": "dielectric",
+        "z_top_mm": -1.31572,
+        "z_bottom_mm": -1.6002,
+        "thickness_mm": 0.28448
+      },
+      {
+        "label": "L6",
+        "kind": "copper",
+        "z_top_mm": -1.6002,
+        "z_bottom_mm": -1.63576,
+        "thickness_mm": 0.03556
+      }
+    ]
+  },
+  "line": {
+    "target_diff_ohm": 100.0,
+    "trace_w_mm": 0.46293,
+    "trace_gap_mm": 0.29399,
+    "pitch_mm": 0.75692,
+    "z_diff_estimate_ohm": 100.0
+  },
+  "via": {
+    "drill_r_mm": 0.127,
+    "pad_r_mm": 0.2286,
+    "anti_r_mm": 0.7239,
+    "pitch_mm": 0.75692
+  },
+  "ports": [
+    {
+      "name": "port1",
+      "x_mm": 0.0,
+      "x_expr": "0mm",
+      "y_mm": [
+        -1.6099231032941324,
+        1.6099231032941324
+      ],
+      "z_mm": [
+        -0.3555999999999999,
+        0.6799600000000001
+      ],
+      "z_expr": "z3",
+      "height_expr": "Port_h",
+      "terminals": [
+        "trace_L1_a",
+        "trace_L1_b"
+      ],
+      "references": [
+        "plane_L2"
+      ]
+    },
+    {
+      "name": "port2",
+      "x_mm": 60.0,
+      "x_expr": "L_total",
+      "y_mm": [
+        -1.6099231032941324,
+        1.6099231032941324
+      ],
+      "z_mm": [
+        -2.6357600000000003,
+        -1.28016
+      ],
+      "z_expr": "z11-Air_h",
+      "height_expr": "Die_h+2*Cu_t+Air_h",
+      "terminals": [
+        "trace_L6_a",
+        "trace_L6_b"
+      ],
+      "references": [
+        "plane_L5"
+      ]
+    }
+  ],
+  "counts": {
+    "primitives": 49,
+    "booleans": 9,
+    "copper": 34,
+    "dielectric": 5,
+    "drill": 6,
+    "antipad": 3
+  },
+  "findings": [
+    {
+      "check": "S1_board_thickness",
+      "ok": true,
+      "severity": "error",
+      "detail": "sum(layers)=1.635760 mm, spec=1.635760 mm, delta=+0.00e+00 mm"
+    },
+    {
+      "check": "S2_layers_contiguous",
+      "ok": true,
+      "severity": "error",
+      "detail": "adjacent layers share a z plane"
+    },
+    {
+      "check": "S3_signal_layers",
+      "ok": true,
+      "severity": "error",
+      "detail": "L1 top z=0, L6 bottom z=-1.635760 mm"
+    },
+    {
+      "check": "V1_radius_order",
+      "ok": true,
+      "severity": "error",
+      "detail": "drill=0.1270 < pad=0.2286 < anti=0.7239 mm"
+    },
+    {
+      "check": "V2_annular_ring",
+      "ok": true,
+      "severity": "error",
+      "detail": "pad-drill annular ring=0.1016 mm (min 0.05), i.e. 4.00 mil"
+    },
+    {
+      "check": "V3_antipad_clearance",
+      "ok": true,
+      "severity": "error",
+      "detail": "anti-pad - pad = 0.4953 mm (19.50 mil)"
+    },
+    {
+      "check": "V4_pad_to_pad",
+      "ok": true,
+      "severity": "error",
+      "detail": "pitch=0.7569 mm, 2*pad=0.4572 mm, clearance=0.2997 mm"
+    },
+    {
+      "check": "V5_antipad_needs_stadium",
+      "ok": true,
+      "severity": "error",
+      "detail": "pitch=0.7569 < 2*anti_r=1.4478 mm -> the two anti-pads overlap, so a single stadium cut-out is required (matches the deck's cylinder+box union)"
+    },
+    {
+      "check": "V6_stadium_span",
+      "ok": true,
+      "severity": "error",
+      "detail": "slot box spans y=0.7569 mm between the two via centres (pitch 0.7569 mm)"
+    },
+    {
+      "check": "V7_stadium_outer",
+      "ok": true,
+      "severity": "error",
+      "detail": "anti-pad outer edge y=±1.1024 mm vs board half width 3.0000 mm"
+    },
+    {
+      "check": "V8_barrel_span",
+      "ok": true,
+      "severity": "error",
+      "detail": "barrel z=-1.635760..0.000000 mm, board thickness 1.635760 mm"
+    },
+    {
+      "check": "V9_no_stub",
+      "ok": true,
+      "severity": "info",
+      "detail": "L6 is the last copper layer, so the L1->L6 through via terminates at the far pad: stub length 0 mm"
+    },
+    {
+      "check": "L1_gap_positive",
+      "ok": true,
+      "severity": "error",
+      "detail": "w=0.4629 mm, gap=0.2940 mm, pitch=0.7569 mm"
+    },
+    {
+      "check": "L2_diff_impedance_estimate",
+      "ok": true,
+      "severity": "warning",
+      "detail": "analytic Zdiff=100.00 ohm vs target 100.0±10% (estimate only, needs TDR/HFSS confirmation)"
+    },
+    {
+      "check": "L3_line_length",
+      "ok": true,
+      "severity": "error",
+      "detail": "L1=30.000 mm + L6=30.000 mm = 60.000 mm"
+    },
+    {
+      "check": "L4_trace_reaches_pad",
+      "ok": true,
+      "severity": "error",
+      "detail": "L1 trace ends at x=30.0000 mm, via pad spans x=29.7714..30.2286 mm"
+    },
+    {
+      "check": "P1_port_height[port1]",
+      "ok": true,
+      "severity": "warning",
+      "detail": "port height 1.0356 mm = 3.64 x substrate height 0.2845 mm"
+    },
+    {
+      "check": "P2_port_covers_traces[port1]",
+      "ok": true,
+      "severity": "error",
+      "detail": "port half width 1.6099 mm vs outer trace edge 0.6099 mm"
+    },
+    {
+      "check": "P3_port_span[port1]",
+      "ok": true,
+      "severity": "error",
+      "detail": "z=-0.355600..0.679960 mm; L1 copper -0.035560..0.000000; L2 reference -0.355600..-0.320040 mm"
+    },
+    {
+      "check": "P1_port_height[port2]",
+      "ok": true,
+      "severity": "warning",
+      "detail": "port height 1.3556 mm = 4.77 x substrate height 0.2845 mm"
+    },
+    {
+      "check": "P2_port_covers_traces[port2]",
+      "ok": true,
+      "severity": "error",
+      "detail": "port half width 1.6099 mm vs outer trace edge 0.6099 mm"
+    },
+    {
+      "check": "P3_port_span[port2]",
+      "ok": true,
+      "severity": "error",
+      "detail": "z=-2.635760..-1.280160 mm; L6 copper -1.635760..-1.600200; L5 reference -1.315720..-1.280160 mm"
+    },
+    {
+      "check": "P4_ports_on_boundary",
+      "ok": true,
+      "severity": "info",
+      "detail": "port sheets sit on the x=0 / x=60 mm air-box faces, i.e. on the radiation boundary"
+    },
+    {
+      "check": "G1_gnd_via_clearance",
+      "ok": true,
+      "severity": "error",
+      "detail": "min ground-via barrel to anti-pad edge = 1.3580 mm (min 0.25 mm)"
+    },
+    {
+      "check": "G2_gnd_via_inside_board",
+      "ok": true,
+      "severity": "error",
+      "detail": "outermost ground via edge y=2.1270 mm vs half width 3.0000 mm"
+    },
+    {
+      "check": "G3_gnd_via_reference_layers",
+      "ok": true,
+      "severity": "error",
+      "detail": "ground vias are padded on layers [2, 3, 4, 5], tying all four reference planes together"
+    },
+    {
+      "check": "B1_board_containment",
+      "ok": true,
+      "severity": "error",
+      "detail": "every copper/dielectric solid is inside the board envelope"
+    },
+    {
+      "check": "A1_air_box_contains_board",
+      "ok": true,
+      "severity": "error",
+      "detail": "air box x[0.0,60.0] y[-13.0,13.0] z[-11.6,10.0] mm"
+    },
+    {
+      "check": "E1_no_unintended_copper_in_dielectric",
+      "ok": true,
+      "severity": "error",
+      "detail": "no signal-layer copper overlaps a dielectric solid"
+    },
+    {
+      "check": "Z_solid_count",
+      "ok": true,
+      "severity": "info",
+      "detail": "49 primitives, 9 boolean operations, 2 ports"
+    }
+  ],
+  "failed_checks": [],
+  "status": "pass"
+}

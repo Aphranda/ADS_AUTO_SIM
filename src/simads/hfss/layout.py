@@ -64,6 +64,19 @@ def _mm(value: Any) -> str:
     return f"{float(value):.12g}mm"
 
 
+def _resolve_layer(layer: Any, geometry: GeometryBuildOptions) -> str:
+    """Map the layout JSON layer onto a stackup layer name.
+
+    ``cond`` and the configured signal layer both mean "the signal layer";
+    any other explicit layer name is used verbatim so multi-layer boards
+    (top and bottom signal layers, inner planes) can be drawn from one JSON.
+    """
+    name = str(layer or "")
+    if name in ("", "cond", geometry.signal_layer):
+        return geometry.signal_layer
+    return name
+
+
 def _create_reference_ground_plane(app: Any, shape: dict[str, Any], geometry: GeometryBuildOptions) -> Any:
     layer = _target_ground_layer(shape, geometry)
     name = shape.get("name")
@@ -100,6 +113,7 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
     metadata = layout.get("metadata", {})
     suppress_default_ground = bool(isinstance(metadata, dict) and metadata.get("suppress_default_reference_ground_plane"))
     boundary = None if suppress_default_ground else resolve_gnd_boundary(layout, geometry)
+    failed: list[str] = []
     gnd = None
     ground_by_layer: dict[str, Any] = {}
     if boundary and not _has_explicit_reference_ground_plane(layout, geometry):
@@ -130,9 +144,9 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
                 ground_by_layer[_target_ground_layer(shape, geometry)] = obj
             continue
         name = shape.get("name")
-        if kind == "rect" and layer in signal_layers:
+        if kind == "rect" and layer:
             obj = app.modeler.create_rectangle(
-                geometry.signal_layer,
+                _resolve_layer(layer, geometry),
                 [_mm(shape["x"]), _mm(shape["y"])],
                 [_mm(shape["w"]), _mm(shape["h"])],
                 name=name,
@@ -140,9 +154,11 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
             )
             if obj:
                 names.append(obj.name)
-        elif kind == "polygon" and layer in signal_layers:
+            else:
+                failed.append(f"{name}@{layer}")
+        elif kind == "polygon" and layer:
             obj = app.modeler.create_polygon(
-                geometry.signal_layer,
+                _resolve_layer(layer, geometry),
                 [[float(x), float(y)] for x, y in shape["points"]],
                 units="mm",
                 name=name,
@@ -150,6 +166,8 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
             )
             if obj:
                 names.append(obj.name)
+            else:
+                failed.append(f"{name}@{layer}")
         elif kind == "via":
             pad_d = float(shape.get("pad_diameter") or shape.get("diameter"))
             via_d = float(shape.get("diameter") or pad_d)
@@ -159,7 +177,7 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
                 _mm(shape["y"]),
                 _mm(pad_d / 2.0),
                 name=f"{name}_pad",
-                net="GND",
+                net=_shape_net(shape, name),
             )
             via = app.modeler.create_via(
                 x=_mm(shape["x"]),
@@ -168,12 +186,14 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
                 top_layer=geometry.via_top_layer,
                 bot_layer=geometry.via_bottom_layer,
                 name=name,
-                net="GND",
+                net=_shape_net(shape, name),
             )
             if pad:
                 names.append(pad.name)
             if via:
                 names.append(via.name)
+    if isinstance(layout, dict):
+        layout["_create_geometry_failures"] = failed
     return names
 
 

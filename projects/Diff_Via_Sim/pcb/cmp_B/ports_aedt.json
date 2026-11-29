@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "attempts": [
+    {
+      "port": "P1a",
+      "edge": 0,
+      "bbox_mm": null,
+      "keep": false
+    }
+  ],
+  "ports_before": [],
+  "error": "GrpcApiError: Failed to execute gRPC AEDT command: GetAllPortsList",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\ansys\\aedt\\core\\internal\\grpc_plugin_dll_class.py\", line 121, in __Invoke__\n    ret = _retry_ntimes(\n        settings.number_of_grpc_api_retries,\n    ...<3 lines>...\n        argv,\n    )  # Call C function\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\ansys\\aedt\\core\\generic\\general_methods.py\", line 687, in _retry_ntimes\n    raise AttributeError(f\"Error in Executing Method {function.__name__}.\")\nAttributeError: Error in Executing Method InvokeAedtObjMethod.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"D:\\Work\\SIM\\ADS_AUTO_SIM\\tools\\hfss\\create_gcpw_ports_aedt.py\", line 75, in main\n    before = set(app.port_list)\n                 ^^^^^^^^^^^^^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\ansys\\aedt\\core\\application\\analysis_3d_layout.py\", line 346, in port_list\n    return self.oexcitation.GetAllPortsList()\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\ansys\\aedt\\core\\internal\\grpc_plugin_dll_class.py\", line 143, in DynamicFunc\n    return self.__Invoke__(funcName, args)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"D:\\Microsoft\\uv-venvs\\ads-automation\\Lib\\site-packages\\ansys\\aedt\\core\\internal\\grpc_plugin_dll_class.py\", line 134, in __Invoke__\n    raise GrpcApiError(f\"Failed to execute gRPC AEDT command: {funcName}\")\nansys.aedt.core.internal.errors.GrpcApiError: Failed to execute gRPC AEDT command: GetAllPortsList\n"
+}
