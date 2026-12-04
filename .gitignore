@@ -1,4 +1,4 @@
-# OS / editor noise
+# OS and editor noise
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -9,15 +9,13 @@ desktop.ini
 *.bak
 *.tmp
 *.temp
-.simads/
 
 # Local editor state
 .vscode/
 .idea/
 *.code-workspace
-D:\Work\SIM\ADS_AUTO_SIM\projects\RFSOC_RF\TX_Fillter.aedb
-D:\Work\SIM\ADS_AUTO_SIM\projects\RFSOC_RF\TX_Fillter.aedtresults
-# Python / uv
+
+# Python and package tooling
 __pycache__/
 *.py[cod]
 *$py.class
@@ -33,41 +31,31 @@ htmlcov/
 /.venv/
 /venv/
 /env/
-/ENV/
 /build/
 /dist/
 *.egg-info/
-projects/TX_band1_RO4350/hfss/
 
-# RFSOC_RF local HFSS/AEDT working project and heavy simulation outputs.
-# Keep parameterized layout models under projects/RFSOC_RF/layouts/ as source artifacts.
-/projects/RFSOC_RF/TX_Fillter.aedt
-/projects/RFSOC_RF/TX_Fillter.aedt.lock
-/projects/RFSOC_RF/TX_Fillter.aedb/
-/projects/RFSOC_RF/TX_Fillter.aedtresults/
-
-# Local env / secrets
+# Local environment and secrets
 .env
 .env.*
 !.env.example
 *.local
 *.secret
 
-# Project scratch space
+# Repository scratch and local runtime state
+.simads/
 .tmp/
 .codex_tmp/
 tmp/
 temp/
 .cache/
+projects/*/ads_ws/
 projects/hfss_sma_connector/backups/
-.simads/aedt_smoke/
-.simads/aedt_reaper/create_hfss3dlayout_smoke_project_*
-.simads/aedt_user/Documents/Ansoft/Project*/
-.simads/gates/
-.simads/pytest_tmp/
-.simads/pytest_cache/
+projects/*/runs/**
+projects/*/runs/**/tmp/
+projects/*/runs/**/.tmp/
 
-# ADS local machine/session files
+# ADS local machine and session files
 hpeesofsim.cfg
 de_sim.cfg
 *.lck
@@ -79,8 +67,12 @@ de_sim.cfg
 *.ses
 *.aedt.auto
 *.bak_*
+*_run_log.json
+*_dry_run_log.json
+*_execute_log.json
+*_operation_log.json
 
-# ADS / RFPro generated datasets and solver caches
+# ADS and RFPro generated datasets and solver caches
 *.dds
 *.ds
 *.dataset
@@ -102,69 +94,91 @@ ADS/**/*.dds
 ADS/**/*.ds
 ADS/**/*.log
 
-# Generated layout transfer artifacts
-# Keep source plans, params JSON, docs, reports, references, and summaries tracked by default.
+# HFSS/AEDT generated projects and solve artifacts
+*.aedb/
+*.aedb.bak
+*.aedtresults/
+*.aedt.lock
+*.aedt.temp
+*.pyaedt
+*.asol
+*.asol_priv
+*.semaphore
+*.evtrs*
+*.ngmesh
+*.adp
+*.g3derr
+*.sf_*
+*.imp
+*.msh
+*.dat
+*.input
+*.profile
+*.stats
+*.tvm
+*.tvc
+*.tvz
+*.x_b
+*.sd
+*.su
+*.def
+*.def+
+*.nvc
+*.info
+*.idmap
+*.EMConvData
+
+# Known local HFSS/AEDT project directories
+/projects/RFSOC_RF/TX_Fillter.aedt
+/projects/RFSOC_RF/TX_Fillter.aedt.lock
+/projects/RFSOC_RF/TX_Fillter.aedb/
+/projects/RFSOC_RF/TX_Fillter.aedtresults/
+/projects/TX_band1_RO4350/hfss/
+/projects/Diff_Via_Sim/pcb/results/
+/projects/Diff_Via_Sim/pcb/v[0-9]*/
+
+# ADS and AEDT scratch directories
+.simads/aedt_smoke/
+.simads/aedt_reaper/create_hfss3dlayout_smoke_project_*
+.simads/aedt_user/Documents/Ansoft/Project*/
+.simads/gates/
+.simads/pytest_tmp/
+.simads/pytest_cache/
+.tmp_via_pptx/
+
+# Generated layout transfer files
 projects/*/layouts/**/*.dxf
-projects/*/layouts/**/*_ads_mil_coords.dxf
-projects/*/layouts/**/*_mm_coords.dxf
 projects/*/layouts/**/*.gds
 projects/*/layouts/**/*.oas
+projects/*/layouts/**/*_ads_mil_coords.dxf
+projects/*/layouts/**/*_mm_coords.dxf
 projects/*/layouts/**/*_dimension_check.txt
 projects/*/layouts/**/*_drc.txt
 projects/*/layouts/**/*_ads_vars.txt
-
-# Batch simulation scratch logs
-projects/*/results/**/*_flow.log
-projects/*/results/**/*.log
-projects/*/runs/**/*.log
-projects/*/runs/**/tmp/
-projects/*/runs/**/.tmp/
-
-# Report/export scratch files
-**/filter_report_tmp.pdf
-**/print_tmp/
-**/pdf_tmp/
-**/playwright-report/
-**/test-results/
-
-# Large archive formats generated during handoff/export
-*.zip
-*.7z
-*.rar
-*.tar
-*.tar.gz
-# SIM project generated artifacts
-# Source of truth should be code/config/docs/stackups/curated plans/sweep summaries/baselines/reports.
-# Large candidate pools and regenerated layout/result sidecars stay local unless explicitly force-added.
-projects/*/plans/*_pool.csv
-projects/*/plans/*_smoke_pool.csv
-
-# Generated layout sidecars from plan + generator. Keep selected release/baseline inputs by force-add
-# or by copying them under projects/*/baselines/.
 projects/*/layouts/**/*.svg
 projects/*/layouts/**/*_layout.json
 projects/*/layouts/**/*_params.json
 projects/*/layouts/**/*_tuning_table.csv
 projects/*/layouts/**/*_candidate_plan.csv
 projects/*/layouts/**/*_cnn_report.json
-# projects/*/layouts/**/*_dxf_summary.json
 projects/*/layouts/**/*_section_cnn.pt
 
-# Curated API-extracted layout snapshots that are referenced by manifests.
+# Curated layout snapshots and release candidates
 !projects/*/layouts/extracted/
 !projects/*/layouts/**/*_api_layout_full.json
 !projects/*/layouts/**/*_api_layout_all_layers_full.json
 !projects/*/layouts/extracted/**/*_api_layout_full.json
 !projects/*/layouts/extracted/**/*_api_layout_all_layers_full.json
-
-# Curated BFP HFSS element-level candidates are design inputs for API write-back.
 !projects/bfp_real_board_hfss/layouts/candidates/
 !projects/bfp_real_board_hfss/layouts/candidates/core_y_offset_*/
 !projects/bfp_real_board_hfss/layouts/candidates/core_y_offset_*/*_layout.json
 !projects/bfp_real_board_hfss/layouts/candidates/core_y_offset_*/*_layout.svg
+!projects/RFSOC_RF/layouts/tx_band1_mcfil/tx_band1_mcfil_r0_layout.json
+!projects/RFSOC_RF/layouts/tx_band1_mcfil/tx_band1_mcfil_r0_review.svg
 
-# Raw simulator exports and per-candidate post-processing outputs.
-# Keep compact sweep_summary.csv and baseline summaries tracked.
+# Project plans, simulation results, and run reports
+projects/*/plans/*_pool.csv
+projects/*/plans/*_smoke_pool.csv
 projects/*/results/**/*_rfpro.csv
 projects/*/results/**/*_score.csv
 projects/*/results/**/*_trace.csv
@@ -172,40 +186,56 @@ projects/*/results/**/*.s2p
 projects/*/results/**/svg/
 projects/*/results/**/*_s_curves.svg
 projects/*/results/**/*_overlay.svg
-
-# NN datasets, checkpoints and derived ranking/prediction reports.
 projects/*/results/**/*.pt
 projects/*/results/**/*.npz
 projects/*/results/**/*_dataset*.manifest.csv
-projects/*/results/**/*_ranking.csv
+projects/*/results/**/*_ranking*.csv
 projects/*/results/**/*_predictions.csv
-
-# Runtime execution state is local by default; freeze important evidence under baselines/.
-projects/*/runs/**
-!projects/*/baselines/**
-projects/*/reports/
-# SIM artifact ignore refinements
+projects/*/results/**/*.events.jsonl
+projects/*/results/**/*_events.jsonl
+projects/*/results/**/runs/
 projects/*/results/**/runs/**
 projects/*/results/**/filter_features.csv
 projects/*/results/**/missing_candidates.csv
 projects/*/results/**/parallel_run_report.csv
 projects/*/results/**/*_time_cost_report.csv
 projects/*/results/**/*.pid
-projects/*/results/**/*_ranking*.csv
 projects/*/results/**/*.predictions.csv
-projects/*/baselines/**/*.lock
-projects/*/reports/**/filter_report_tmp.pdf
+projects/*/results/**/export_report.json
+projects/*/results/**/validate_connectivity.json
+projects/*/results/**/*dry_run*.json
+projects/*/results/**/*execute*.json
+projects/*/results/**/*_run_log.json
+projects/*/results/**/*_dry_run_log.json
+projects/*/results/**/*_execute_log.json
+projects/*/results/**/*_operation_log.json
+projects/*/results/**/*_diagnostic.json
+projects/*/results/**/*_inspect.json
+projects/*/results/**/inspect_*.json
+projects/*/results/**/*_probe.json
+projects/*/results/**/*probe*.json
+projects/*/results/**/*diag*.json
+projects/*/results/**/*nosave*.json
+projects/*/results/**/*_hints.json
+projects/*/results/**/*_api_extract_raw.json
+projects/*/results/**/extract_layout.json
+projects/*/results/**/extract_layout_distilled.json
+projects/*/results/**/duplicate_*.json
+projects/*/results/**/extract_*.json
+projects/*/results/**/run_existing*.json
+projects/*/results/**/export_only*.json
+projects/*/results/**/*_owner.json
+projects/*/**/results/**/run*.json
+projects/*/**/results/**/replace*.json
+projects/*/**/layouts/**/replace*.json
 
-# Final runtime-log guardrails. These override broad report/baseline unignore
-# rules above; curated evidence should be saved as summaries, metrics, reports,
-# manifests, or explicitly reviewed candidate layout JSON.
-*.events.jsonl
-*_events.jsonl
-*.log
-*_run_log.json
-*_dry_run_log.json
-*_execute_log.json
-*_operation_log.json
+# Curated baselines remain trackable; lock files stay local
+!projects/*/baselines/**
+projects/*/baselines/**/*.lock
+
+# Reports are local by default; retain reviewed summary artifacts
+projects/*/reports/**
+!projects/*/reports/**/
 projects/*/reports/**/*.events.jsonl
 projects/*/reports/**/*_events.jsonl
 projects/*/reports/**/*.log
@@ -263,37 +293,10 @@ projects/*/reports/**/small_solder_*.json
 !projects/*/reports/**/*_manifest_????????.json
 !projects/*/reports/**/*_comparison_????????.json
 !projects/*/reports/**/*_score_summary_????????.json
-projects/*/results/**/*.events.jsonl
-projects/*/results/**/*_events.jsonl
+
+# Archived project runtime artifacts
 archive/**/results/**/*.events.jsonl
 archive/**/results/**/*_events.jsonl
-projects/*/results/**/export_report.json
-projects/*/results/**/validate_connectivity.json
-projects/*/results/**/*dry_run*.json
-projects/*/results/**/*execute*.json
-projects/*/results/**/*_run_log.json
-projects/*/results/**/*_dry_run_log.json
-projects/*/results/**/*_execute_log.json
-projects/*/results/**/*_operation_log.json
-projects/*/results/**/*_diagnostic.json
-projects/*/results/**/*_inspect.json
-projects/*/results/**/inspect_*.json
-projects/*/results/**/*_probe.json
-projects/*/results/**/*probe*.json
-projects/*/results/**/*diag*.json
-projects/*/results/**/*nosave*.json
-projects/*/results/**/*_hints.json
-projects/*/results/**/*_api_extract_raw.json
-projects/*/results/**/extract_layout.json
-projects/*/results/**/extract_layout_distilled.json
-projects/*/results/**/duplicate_*.json
-projects/*/results/**/extract_*.json
-projects/*/results/**/run_existing*.json
-projects/*/results/**/export_only*.json
-projects/*/results/**/*_owner.json
-projects/*/**/results/**/run*.json
-projects/*/**/results/**/replace*.json
-projects/*/**/layouts/**/replace*.json
 archive/**/results/**/*_run_log.json
 archive/**/results/**/*_diagnostic.json
 archive/**/results/**/*_inspect.json
@@ -307,57 +310,22 @@ archive/**/results/**/extract_*.json
 archive/**/results/**/run_existing*.json
 archive/**/results/**/export_only*.json
 archive/**/results/**/run*.json
-
-# TX_BAND1 MCFIL reproducible seed model sidecars.
-# The tracked r0 params/DXF plus these two sidecars are enough to derive candidates.
-!projects/RFSOC_RF/layouts/tx_band1_mcfil/tx_band1_mcfil_r0_layout.json
-!projects/RFSOC_RF/layouts/tx_band1_mcfil/tx_band1_mcfil_r0_review.svg
 archive/**/results/**/replace*.json
 
-# ---- Diff_Via_Sim / AEDT artifacts (added 2026-11-29) ----
-# source material (course deck) is kept out of git
+# Temporary report and export files
+**/filter_report_tmp.pdf
+**/print_tmp/
+**/pdf_tmp/
+**/playwright-report/
+**/test-results/
+
+# Large handoff and source archive files
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
 *.pptx
 
-# AEDT project solve database and results
-*.aedb/
-*.aedb.bak
-*.aedtresults/
-*.aedt.lock
-*.aedt.temp
-*.aedt.auto
-*.pyaedt
-*.asol
-*.asol_priv
-*.semaphore
-*.evtrs*
-*.ngmesh
-*.adp
-*.g3derr
-*.sf_*
-*.imp
-*.msh
-*.dat
-*.input
-*.profile
-*.stats
-*.tvm
-*.tvc
-*.tvz
-*.x_b
-*.sd
-*.su
-*.def
-*.def+
-*.nvc
-*.info
-*.idmap
-*.EMConvData
-*.log
-
-# regenerable results
+# Diff_Via_Sim intermediate and regenerable outputs
 *.s4p
-
-# intermediate layout iterations and scratch dirs
-projects/Diff_Via_Sim/pcb/results/
-projects/Diff_Via_Sim/pcb/v[0-9]*/
-.tmp_via_pptx/
