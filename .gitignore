@@ -35,6 +35,9 @@ htmlcov/
 /dist/
 *.egg-info/
 
+# Local pip --target vendor dir, used via PYTHONPATH=./.deps (~150 MB)
+/.deps/
+
 # Local environment and secrets
 .env
 .env.*

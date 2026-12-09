@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SP8T开关连接器设计优化报告</title>
+<!-- 2026-12-08 样式修订（无 logo 重印版）：按需求移除页眉 GTS logo 及对应 CSS 规则，正文内容与数据未改动。 -->
 <style>
   * { box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body { font-family:"Microsoft YaHei","SimSun","DengXian",Arial,sans-serif; background:#d7d9df; color:#1f2328; padding:18px; line-height:1.42; }
@@ -11,7 +12,6 @@
   .page { width:210mm; height:297mm; margin:0 auto 18px; background:#fff; box-shadow:0 3px 14px rgba(0,0,0,.16); display:flex; flex-direction:column; overflow:hidden; break-after:page; page-break-after:always; }
   .page:last-child { break-after:auto; page-break-after:auto; }
   .page-header { padding:10mm 16mm 5mm; border-bottom:5px solid #d9e1ef; display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
-  .page-header .logo { height:28px; width:auto; display:block; flex:0 0 auto; margin-left:auto; }
   .doc-meta { text-align:right; font-size:10.5px; color:#687381; white-space:nowrap; }
   .doc-meta strong { display:block; color:#1f3864; font-size:13px; margin-bottom:3px; }
   .main { flex:1; padding:6mm 16mm 6mm; }
@@ -105,7 +105,6 @@
       <h1>SP8T开关连接器设计优化报告</h1>
       <div class="subtitle">SMA 单连接器发射端 · HFSS 3D Layout 0.5-10 GHz 自动化验证闭环</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>统一维护版（实测判定口径修订）</strong>
       日期：2026-08-08 · 实测补页 2026-08-21<br>
@@ -163,7 +162,6 @@
       <h1>版图与关键参数</h1>
       <div class="subtitle">连接器处大 gap + GND 锥形过渡 + L2 矩形开窗 + L3 完整参考地</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>当前版图</strong>
       Design：SINGLE_END_SMA_CPW_30MM<br>
@@ -211,7 +209,6 @@
       <h1>HFSS 曲线图 1 / 4</h1>
       <div class="subtitle">不带连接器参考、当前最优候选 S 参数与 Smith 圆图</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta"><strong>附图</strong>Setup：Setup_0p5to10G<br>Sweep：Sweep_0p5to10G_96pt<br>数据类型：trace CSV / S2P</div>
   </header>
   <main class="main">
@@ -260,7 +257,6 @@
       <h1>HFSS 曲线图 2</h1>
       <div class="subtitle">不带连接器基线 vs 当前最优候选 S21 叠加对比</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta"><strong>补回对比页</strong>Baseline：no_connector_30mm<br>Best：l40w17<br>纵轴：0 到 -3 dB</div>
   </header>
   <main class="main">
@@ -292,7 +288,6 @@
       <h1>HFSS 曲线图 3</h1>
       <div class="subtitle">未优化、优化不达标与当前最优候选的全频段对比</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta"><strong>补回对比页</strong>未优化：small_pad_same_anchor_a<br>未达标：small_pad_l2_l3_cutout_l4_gnd_same_anchor_a<br>当前最优：l40w17</div>
   </header>
   <main class="main">
@@ -324,7 +319,6 @@
       <h1>本轮仿真结果</h1>
       <div class="subtitle">连接器 gap、GND via、L2 矩形开窗尺寸扫描组合对比</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta"><strong>数据口径</strong>HFSS 3D Layout<br>目标 profile：sma_launch_fullband_0p5_10g_v2<br>输出：统一 score CSV</div>
   </header>
   <main class="main">
@@ -354,7 +348,6 @@
       <h1>RF_IN 四端口板端仿真</h1>
       <div class="subtitle">RF-PPA-SP10T-4F4H-ENIG-V1.0_cutout · RF_IN 输入到芯片通路 · Port1->Port2 与 Port3->Port4</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta"><strong>RF_IN 短线</strong>工程：RF-PPA-SP10T-4F4H-ENIG-V1.0.aedt<br>Setup/Sweep：Setup1 / Sweep1<br>口径：板端仿真独立评价，无固定基线</div>
   </header>
   <main class="main">
@@ -398,7 +391,6 @@
       <h1>RF_OUT 四端口板端仿真</h1>
       <div class="subtitle">RF-PPA-SP10T-4F4H-ENIG-V1.0_RF_OUT · Port1/Port3 输出，Port2/Port4 芯片</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta"><strong>RF_OUT 长线</strong>工程：RF-PPA-SP10T-4F4H-ENIG-V1.0.aedt<br>Setup/Sweep：Setup1 / Sweep1<br>口径：板端仿真独立评价，无固定基线</div>
   </header>
   <main class="main">
@@ -441,7 +433,6 @@
       <h1>0201 芯片连接两端口测试</h1>
       <div class="subtitle">rf-ppa-sp10t-4f4h-enig-v1.01_cutout · 0201 0R 芯片连接版本 · Port1->Port2</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta"><strong>芯片间仿真</strong>工程：RF-PPA-SP10T-4F4H-ENIG-V1.0.aedt<br>Setup/Sweep：Setup1 / Sweep1<br>口径：0201/0402 A/B 对比</div>
   </header>
   <main class="main">
@@ -496,7 +487,6 @@
       <h1>0402 芯片连接两端口测试</h1>
       <div class="subtitle">RF-PPA-SP10T-4F4H-ENIG-V1.0_Core1 · 0402 0R 芯片连接版本 · Port1->Port2</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta"><strong>芯片间对位</strong>工程：RF-PPA-SP10T-4F4H-ENIG-V1.0.aedt<br>Setup/Sweep：Setup1 / Sweep1<br>口径：0201/0402 A/B 对比</div>
   </header>
   <main class="main">
@@ -550,7 +540,6 @@
       <h1>SP10T 开关实测总览</h1>
       <div class="subtitle">HMC7992 SP4T × 3 · VNA 实测 · 0.1-10 GHz</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>实测补页</strong>
       数据：docs/test/SP10T_S2P（1.s2p~10.s2p）<br>
@@ -609,7 +598,6 @@
       <h1>SP10T 组网与开关状态</h1>
       <div class="subtitle">3×SP4T 树形两级 · 文件编号 = RF 端口</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>状态映射</strong>
       器件：HMC7992（非反射 SP4T，0.1-6 GHz）<br>
@@ -665,7 +653,6 @@
       <h1>0.5-6 GHz 通路评估</h1>
       <div class="subtitle">器件额定频段内 · 整板通路与裸件手册分口径</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>第一段评估</strong>
       器件手册：docs/test/SP10T_S2P/HMC7992.pdf（Rev. A）<br>
@@ -742,7 +729,6 @@
       <h1>7-8 GHz 评估</h1>
       <div class="subtitle">超额定频段 · 8 GHz 实测边界</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>第二段评估</strong>
       频段：7-8 GHz（超规格 1-2 GHz）<br>
@@ -815,7 +801,6 @@
       <h1>典型端口隔离度实测</h1>
       <div class="subtitle">二级 / 一级开关典型端口对 · 双向保守值 · 0.5-10 GHz</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>隔离度补测</strong>
       数据：78.s2p、910.s2p<br>
@@ -862,7 +847,6 @@
       <h1>SP10T 实测 S 参数曲线</h1>
       <div class="subtitle">10 状态 S21 叠加 · 分组回损与平均</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>附图</strong>
       数据：docs/test/SP10T_S2P<br>
@@ -900,7 +884,6 @@
       <h1>SP10T 实测 Smith 圆图</h1>
       <div class="subtitle">三组代表 S11/S22 · 0.5-8 GHz</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>附图</strong>
       代表状态：RF9（组C 直出）、RF2（组B）、RF1（组A）<br>
@@ -943,7 +926,6 @@
       <h1>评估结论与建议</h1>
       <div class="subtitle">分频段判定：0.5-6 GHz / 7-8 GHz</div>
     </div>
-    <img class="logo" src="assets/gts-logo-cropped.svg" alt="GTS">
     <div class="doc-meta">
       <strong>结论页</strong>
       器件：HMC7992 SP4T × 3 = SP10T<br>

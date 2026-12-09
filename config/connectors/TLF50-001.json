@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "connector_id": "TLF50-001",
+  "description": "2.40 mm Top Launch, 50 GHz, vertical (top) launch",
+  "source": {
+    "outline_pdf": "TLF50-001/TLF50-001_Outline.pdf",
+    "spec_pdf": "TLF50-001/TLF50-001/Layout_800-050-10509 TLF50-001 Series Specification RevA.pdf",
+    "sim_model": "TLF50-001/TLF50-001/TLF50-001 Simulation Model/TLF50-001 Simulation Model.stp",
+    "dwg_no": "TLF50-001",
+    "rev": "BR 04/23/23"
+  },
+  "interface": {
+    "standard": "2.40 mm female, per IEEE-287",
+    "f_max_ghz": 50.0,
+    "thread": "M7 x 0.75-6g"
+  },
+  "dimensions_mm": {
+    "body_od": {"inch": 0.390, "mm": 9.91, "note": "housing outside diameter, sets the launch pitch"},
+    "body_length": {"inch": 0.377, "mm": 9.59},
+    "overall_length": {"inch": 0.498, "mm": 12.64},
+    "neck_od": {"inch": 0.223, "mm": 5.66},
+    "probe_height": {"inch": 0.027, "mm": 0.68},
+    "grounding_ring_od": {"inch": 0.171, "mm": 4.34},
+    "grounding_ring_id": {"inch": 0.049, "mm": 1.25},
+    "grounding_ring_height": {"inch": 0.014, "mm": 0.34},
+    "mounting_screw": {"thread": "2X #0-80 UNF", "major_d_mm": 1.52, "positions": "per DETAIL A, not yet transcribed"}
+  },
+  "board_side_assumptions": {
+    "pad_d_mm": 1.20,
+    "l2_antipad_d_mm": 2.00,
+    "ground_landing_od_mm": 4.34,
+    "ground_via_ring_r_mm": 3.20,
+    "screw_clearance_d_mm": 1.80,
+    "min_pitch_for_1mm_clearance_mm": 10.91,
+    "assumed_nut_envelope_mm": 11.5,
+    "selected_pitch_mm": 16.0
+  },
+  "interference_check": [
+    {"pitch_mm": 8.0, "body_gap_mm": -1.91, "verdict": "interference"},
+    {"pitch_mm": 10.0, "body_gap_mm": 0.09, "verdict": "touching"},
+    {"pitch_mm": 11.0, "body_gap_mm": 1.09, "verdict": "minimum acceptable"},
+    {"pitch_mm": 12.0, "body_gap_mm": 2.09, "verdict": "adopted"}
+  ],
+  "open_items": [
+    "centre contact (pin) diameter",
+    "exact 2X #0-80 screw coordinates from DETAIL A",
+    "recommended PCB land pattern from the specification sheet"
+  ]
+}

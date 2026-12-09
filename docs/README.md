@@ -52,6 +52,10 @@ projects/bfp_6_8g_i7_fr4/
 | FILTER | `devices/FR4折叠SIR带通滤波器分支.md` | FR4 折叠 SIR 带通滤波器分支方案和参考分析。 |
 | FILTER | `devices/FR4高低阻抗带通滤波器优化TODO.md` | FR4 高低阻抗滤波器优化待办和实验方向。 |
 | FILTER | `devices/二维码像素化带通滤波器设计报告.md` | 二维码式二值像素化带通滤波器文献归纳、FR4 210um 初版参数和自动化生成路径。 |
+| DIFF_CPWG | `diff_cpwg/00_DESIGN_PROPOSAL.md` | 100 Ω 差分 CPWG → 2×50 Ω 单端 → TLF50-001 立式 launch 的例程方案 |
+| DIFF_CPWG | `diff_cpwg/01_STACKUP_GEOMETRY_SIMSETUP.md` | 叠层、几何、端口、扫频与网格（可照此建模） |
+| DIFF_CPWG | `diff_cpwg/02_CONTRACTS_AND_GATES.md` | 契约、五工件、G0–G6 门禁 |
+| DIFF_CPWG | `diff_cpwg/03_M1_ENV_GATE.md` | M1 环境门的固化流程与现场演示脚本 |
 | VIA | `via/README.md` | 差分过孔通道域入口：先读什么、证据在哪、边界是什么。 |
 | VIA | `via/VIA_ARCHITECTURE.md` | 60 mm 差分链路（M9 六层 3D Layout）的稳定语义、7 条不变量、跨域契约落点、失败恢复与验证映射。 |
 | VIA | `via/VIA_TODO.md` | 差分过孔域唯一状态事实源：基线、主线、M1–M4 里程碑、T01–T11 任务与当前阻塞。 |

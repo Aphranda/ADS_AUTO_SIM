@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1.0",
+  "stackup_id": "RO4003C_8MIL_2L",
+  "name": "RO4003C 8 mil, L1/L2 modelled only (CPWG over ground)",
+  "vendor": "Rogers",
+  "board_code": "RO4003C",
+  "finished_thickness_mm": 1.6,
+  "naming": {"token": "ro4003c_8mil_2l", "replace_tokens": []},
+  "source": "diff_cpwg_tlf50 design input 2026-12-08",
+  "notes": "Four-layer board physically; only L1 (CPWG) and L2 (solid ground) are modelled. Modelled thickness 0.273 mm = 35 um Cu + 0.203 mm RO4003C + 35 um Cu.",
+  "materials": {
+    "COPPER": {"kind": "conductor", "hfss_material": "copper"},
+    "RO4003C": {"kind": "dielectric", "display_name": "RO4003C_DK3p55_DF0p0027",
+                 "er": 3.55, "loss_tangent": 0.0027}
+  },
+  "layers_bottom_to_top": [
+    {"name": "GND_L2", "role": "reference_ground", "kind": "conductor", "material": "COPPER",
+     "thickness_mm": 0.035, "thickness_mil": 1.378},
+    {"name": "RO4003C_CORE", "role": "dielectric", "kind": "dielectric", "material": "RO4003C",
+     "thickness_mm": 0.203, "thickness_mil": 8.0},
+    {"name": "TOP_SIG", "role": "signal", "kind": "conductor", "material": "COPPER",
+     "thickness_mm": 0.035, "thickness_mil": 1.378}
+  ],
+  "geometry": {
+    "signal_layer": "TOP_SIG",
+    "reference_ground_layer": "GND_L2",
+    "ground_layers": ["GND_L2"],
+    "via_top_layer": "TOP_SIG",
+    "via_bottom_layer": "GND_L2",
+    "ground_plane_name": "hfss_ground_plane"
+  }
+}

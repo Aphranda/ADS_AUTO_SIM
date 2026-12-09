@@ -1,0 +1,150 @@
+{
+  "schema_version": "0.1.0",
+  "stackup": {
+    "h_mm": 0.203,
+    "er": 3.55,
+    "t_um": 35,
+    "method": "2D quasi-static FD, zero copper thickness",
+    "dx_mm": 0.0125,
+    "accuracy_note": "microstrip vs Hammerstad within +2 %; treat outputs as +-5 % starting values"
+  },
+  "rows": [
+    {
+      "kind": "validation_microstrip",
+      "w_mm": 0.9,
+      "fd_z0": 31.59,
+      "hammerstad_z0": 31.32,
+      "err_pct": 0.86,
+      "fd_eeff": 2.9065
+    },
+    {
+      "kind": "validation_microstrip",
+      "w_mm": 1.1,
+      "fd_z0": 27.21,
+      "hammerstad_z0": 26.9,
+      "err_pct": 1.15,
+      "fd_eeff": 2.9588
+    },
+    {
+      "kind": "validation_microstrip",
+      "w_mm": 1.3,
+      "fd_z0": 23.93,
+      "hammerstad_z0": 23.6,
+      "err_pct": 1.4,
+      "fd_eeff": 3.0027
+    },
+    {
+      "kind": "cpwg_50r",
+      "g_mm": 0.15,
+      "w_mm": 0.437,
+      "z0": 50.06,
+      "eeff": 2.6687
+    },
+    {
+      "kind": "cpwg_50r",
+      "g_mm": 0.2,
+      "w_mm": 0.437,
+      "z0": 51.34,
+      "eeff": 2.7019
+    },
+    {
+      "kind": "cpwg_50r",
+      "g_mm": 0.25,
+      "w_mm": 0.463,
+      "z0": 48.65,
+      "eeff": 2.7526
+    },
+    {
+      "kind": "cpwg_50r",
+      "g_mm": 0.3,
+      "w_mm": 0.463,
+      "z0": 49.05,
+      "eeff": 2.7744
+    },
+    {
+      "kind": "diff_cpwg_100r",
+      "g_mm": 0.2,
+      "s_mm": 0.15,
+      "w_mm": 0.342,
+      "zdiff": 100.19,
+      "eeff": 2.5003
+    },
+    {
+      "kind": "diff_cpwg_100r",
+      "g_mm": 0.2,
+      "s_mm": 0.2,
+      "w_mm": 0.368,
+      "zdiff": 100.59,
+      "eeff": 2.5264
+    },
+    {
+      "kind": "diff_cpwg_100r",
+      "g_mm": 0.2,
+      "s_mm": 0.25,
+      "w_mm": 0.38,
+      "zdiff": 101.54,
+      "eeff": 2.5479
+    },
+    {
+      "kind": "diff_cpwg_100r",
+      "g_mm": 0.2,
+      "s_mm": 0.3,
+      "w_mm": 0.394,
+      "zdiff": 99.86,
+      "eeff": 2.5746
+    },
+    {
+      "kind": "diff_cpwg_100r",
+      "g_mm": 0.25,
+      "s_mm": 0.15,
+      "w_mm": 0.342,
+      "zdiff": 100.78,
+      "eeff": 2.5071
+    },
+    {
+      "kind": "diff_cpwg_100r",
+      "g_mm": 0.25,
+      "s_mm": 0.2,
+      "w_mm": 0.368,
+      "zdiff": 101.19,
+      "eeff": 2.534
+    },
+    {
+      "kind": "diff_cpwg_100r",
+      "g_mm": 0.25,
+      "s_mm": 0.25,
+      "w_mm": 0.394,
+      "zdiff": 98.53,
+      "eeff": 2.5674
+    },
+    {
+      "kind": "diff_cpwg_100r",
+      "g_mm": 0.25,
+      "s_mm": 0.3,
+      "w_mm": 0.406,
+      "zdiff": 100.49,
+      "eeff": 2.5835
+    },
+    {
+      "kind": "w50_in_pair",
+      "w_mm": 0.9,
+      "s_mm": 0.2,
+      "g_mm": 0.25,
+      "zdiff": 57.78
+    },
+    {
+      "kind": "w50_in_pair",
+      "w_mm": 0.9,
+      "s_mm": 0.3,
+      "g_mm": 0.25,
+      "zdiff": 59.58
+    },
+    {
+      "kind": "far_pair_check",
+      "zdiff_far": 63.54,
+      "z0_se": 31.59,
+      "ratio_to_2z0": 1.006
+    }
+  ],
+  "elapsed_s": 217.8
+}

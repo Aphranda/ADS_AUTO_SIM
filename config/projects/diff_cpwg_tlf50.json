@@ -1,0 +1,76 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "diff_cpwg_tlf50",
+  "name": "100 ohm differential CPWG to two 50 ohm single-ended CPWG into TLF50-001 top launches",
+  "device_family": "board_launch",
+  "primary_device_type": "board.diff_cpwg_dual_top_launch",
+  "default_profile": "home",
+  "project_root": "projects/diff_cpwg_tlf50",
+  "plans_dir": "projects/diff_cpwg_tlf50/plans",
+  "layouts_dir": "projects/diff_cpwg_tlf50/layout",
+  "results_dir": "projects/diff_cpwg_tlf50/results",
+  "runs_dir": "projects/diff_cpwg_tlf50/runs",
+  "reports_dir": "projects/diff_cpwg_tlf50/reports",
+  "stackup_config": "config/stackups/RO4003C_8MIL_2L.json",
+  "connector_config": "config/connectors/TLF50-001.json",
+  "frequency": {
+    "start_ghz": 0.1,
+    "stop_ghz": 40.0,
+    "analysis_band": "band_0p1_40g",
+    "tdr_rise_ps": 8.0
+  },
+  "scoring": {
+    "score_version": "diff_cpwg_launch_v1",
+    "score_profile_id": "diff_cpwg_launch_v1",
+    "config": "config/scoring/diff_cpwg/diff_cpwg_launch_v1.json"
+  },
+  "layout": {
+    "generator": "tools/layout/generate_diff_cpwg_layout.py",
+    "default_variant": "taper",
+    "params": {
+      "w_diff": 0.357, "s_diff": 0.200, "g_diff": 0.150,
+      "w50": 0.437, "g50": 0.150,
+      "l_diff": 20.0, "r_fan": 4.0, "pitch": 16.0,
+      "board_l": 42.0, "board_w": 28.0,
+      "pad_d": 1.20, "land_od": 4.34, "land_id": 1.50,
+      "via_d": 0.25, "via_pitch": 0.30, "band_w": 3.0
+    }
+  },
+  "hfss": {
+    "profile": "home",
+    "solver": "Hfss3dLayout",
+    "build_script": "tools/hfss/build_diff_cpwg_hfss_layout.py",
+    "aedt_project": "projects/diff_cpwg_tlf50/baseline/DiffCpwgTlf50.aedt",
+    "setup": "Setup_0p1to40G",
+    "sweep": "Sweep_0p1to40G_400pt",
+    "port_type": "aedt-edge",
+    "gnd_boundary_mode": "port-edges",
+    "setup_args": {
+      "mesh_size_factor": 8,
+      "adaptive_frequency_ghz": 40.0,
+      "start_ghz": 0.1,
+      "stop_ghz": 40.0,
+      "points": 400,
+      "sweep_type": "Interpolating",
+      "interpolation_tol_percent": 0.5,
+      "interpolation_max_solutions": 250
+    }
+  },
+  "ports": {
+    "P1_T1": {"type": "edge", "x": 0.0, "y_offset": "+", "note": "differential pair P1, terminal 1"},
+    "P1_T2": {"type": "edge", "x": 0.0, "y_offset": "-", "note": "differential pair P1, terminal 2"},
+    "P2": {"type": "edge", "at": "J1 pad", "note": "launch surrogate; TLF50-001 3D component in M2"},
+    "P3": {"type": "edge", "at": "J2 pad", "note": "launch surrogate; TLF50-001 3D component in M2"}
+  },
+  "gates": {
+    "G0": {"ab_2l_4l_max_ds11_db": 1.0, "ab_2l_4l_max_ds21_db": 0.2},
+    "G1": {"audit_max_errors": 0},
+    "G2": {"max_delta_s": 0.02, "port_z0_tolerance_pct": 2.0,
+           "interp_vs_discrete_ds11_db": 0.2, "interp_vs_discrete_ds21_db": 0.1},
+    "G3": {"zdiff_nominal_ohm": 100.0, "zdiff_tolerance_pct": 10.0,
+           "launch_zdiff_min_ohm": 85.0, "se_z0_nominal_ohm": 50.0, "se_z0_tolerance_pct": 10.0},
+    "G4": {"sdd11_max_db": -12.0, "sdd21_min_db": -3.0, "se_s11_max_db": -12.0},
+    "G5": {"scd21_max_db": -22.0, "skew_max_ps": 1.0},
+    "G6": {"required_artifacts": ["candidate.json", "run.json", "state.json", "score.json", "receipt.json"]}
+  }
+}
