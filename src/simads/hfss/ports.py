@@ -536,7 +536,115 @@ def resolve_port_edges(
     }
 
 
+def resolve_layout_port_plan(layout: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:
+    """Resolve solver attachments explicitly declared by the layout producer."""
+    if layout.get("units", "mm") != "mm":
+        raise ValueError("HFSS layout coordinates must be in mm")
+    ports = layout.get("ports", [])
+    if not ports:
+        raise ValueError("Layout-driven ports require a nonempty ports list")
+    names: set[str] = set()
+    numbers: set[int] = set()
+    plan = []
+    skipped = set(getattr(args, "skip_port_number", []))
+    for port in ports:
+        name = str(port["name"])
+        number = int(port["number"])
+        if name in names or number in numbers:
+            raise ValueError(f"Duplicate layout port name or number: {name}, {number}")
+        names.add(name)
+        numbers.add(number)
+        attachment = dict(port.get("metadata", {}).get("hfss", {}))
+        kind = attachment.get("type")
+        if kind not in {"edge-gap", "pin-gap", "wave"}:
+            raise ValueError(f"Port {name} requires metadata.hfss.type (edge-gap, pin-gap or wave)")
+        if kind != "pin-gap":
+            shape = find_shape(layout, attachment["primitive"])
+            points = shape.get("points")
+            edge = int(attachment["edge"])
+            count = len(points) if shape.get("kind") == "polygon" and points else 0
+            if shape.get("kind") == "rect":
+                count = 4
+            if not 0 <= edge < count:
+                raise ValueError(f"Invalid edge {edge} on {shape['name']} for {name}")
+            attachment["edge"] = edge
+        plan.append({
+            **attachment,
+            "name": name,
+            "number": number,
+            "x": float(port["x"]),
+            "y": float(port["y"]),
+            "rotation": float(port.get("orientation_deg", 0.0)),
+            "reference_layer": str(attachment.get("reference_layer") or reference_ground_layer(args)),
+            "signal_layer": str(attachment.get("signal_layer") or signal_layer(args)),
+            "skipped": number in skipped,
+        })
+    pairs = layout.get("metadata", {}).get("hfss", {}).get("differential_pairs", [])
+    for pair in pairs:
+        if pair["positive"] not in names or pair["negative"] not in names or pair["positive"] == pair["negative"]:
+            raise ValueError(f"Invalid differential pair: {pair}")
+    return {"ports": plan, "differential_pairs": pairs}
+
+
+def create_layout_ports(app: Any, layout: dict[str, Any], args: argparse.Namespace) -> tuple[list[str], dict[str, Any]]:
+    plan = resolve_layout_port_plan(layout, args)
+    created = []
+    for port in plan["ports"]:
+        if port["skipped"]:
+            continue
+        if port["type"] == "pin-gap":
+            boundary = app.create_pin_port(
+                name=port["name"], x=port["x"], y=port["y"], rotation=port["rotation"],
+                top_layer=port["signal_layer"], bottom_layer=port["reference_layer"],
+            )
+        else:
+            boundary = app.create_edge_port(
+                port["primitive"], port["edge"],
+                is_circuit_port=False, is_wave_port=port["type"] == "wave",
+            )
+        if not boundary:
+            raise RuntimeError(f"Failed to create layout port {port['name']}")
+        actual_name = getattr(boundary, "name", port["name"])
+        if actual_name != port["name"]:
+            boundary.name = port["name"]
+        if port["type"] == "edge-gap":
+            apply_aedt_edge_gap_port_template(app, port["name"], args)
+        editor = app.modeler.oeditor
+        server = f"Excitations:{port['name']}"
+        available = set(editor.GetProperties("EM Design", server))
+        port["readback"] = {
+            key: editor.GetPropertyValue("EM Design", server, key)
+            for key in ("HFSS Type", "Reference", "Orientation", "Pad Port Layer", "Port")
+            if key in available
+        }
+        expected_type = "Wave" if port["type"] == "wave" else "Gap"
+        if port["readback"].get("HFSS Type") != expected_type:
+            raise RuntimeError(f"Port {port['name']} did not read back as {expected_type}: {port['readback']}")
+        if expected_type == "Gap":
+            reference = str(port["readback"].get("Reference", ""))
+            if not reference.startswith(f"{port['reference_layer']}:"):
+                raise RuntimeError(f"Port {port['name']} reference mismatch: {port['readback']}")
+        created.append(port["name"])
+    actual_ports = set(app.port_list)
+    if not set(created).issubset(actual_ports):
+        raise RuntimeError(f"Port readback mismatch: expected {created}, got {sorted(actual_ports)}")
+    for pair in plan["differential_pairs"]:
+        if pair["positive"] in created and pair["negative"] in created:
+            if not app.set_differential_pair(
+                pair["positive"], pair["negative"],
+                differential_mode=pair.get("name"),
+                common_mode=pair.get("common_name"),
+                differential_reference=float(pair.get("differential_reference_ohm", 100.0)),
+                common_reference=float(pair.get("common_reference_ohm", 25.0)),
+            ):
+                raise RuntimeError(f"Failed to set differential pair {pair}")
+    plan["created_port_numbers"] = [port["number"] for port in plan["ports"] if not port["skipped"]]
+    return created, plan
+
+
 def create_ports(app: Any, layout: dict[str, Any], args: argparse.Namespace) -> tuple[list[str], dict[str, Any]]:
+    if args.port_type == "layout":
+        return create_layout_ports(app, layout, args)
     created: list[str] = []
     edges = resolve_port_edges(layout, args.p1_edge, args.p2_edge, args.p1_ref_edge, args.p2_ref_edge)
     skip_port_numbers = {int(item) for item in getattr(args, "skip_port_number", [])}
@@ -655,6 +763,7 @@ __all__ = [
     "reference_ground_layer",
     "reference_point_on_gnd_boundary",
     "resolve_gnd_boundary",
+    "resolve_layout_port_plan",
     "resolve_port_edges",
     "schematic_iport_names",
     "shape_bounds",

@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from simads.config import StackupConfig, get_hfss_profile, hfss_profile_names, load_project
+from simads.config import StackupConfig, get_hfss_profile, hfss_profile_names, load_project_data
 from simads.runtime import (
     SimulationRunContext,
 )
@@ -49,6 +49,7 @@ from simads.hfss.ports import (
     port_reference_name,
     project_edb_path,
     resolve_gnd_boundary,
+    resolve_layout_port_plan,
     resolve_port_edges,
 )
 from simads.hfss.solve import solve_and_export_hfss
@@ -84,8 +85,14 @@ def hfss_dry_run_payload(
     run_id: str,
     run_dir: Path,
 ) -> dict[str, Any]:
-    port_edges = resolve_port_edges(layout, args.p1_edge, args.p2_edge, args.p1_ref_edge, args.p2_ref_edge)
-    pin_ports = infer_pin_ports(layout)
+    if args.skip_ports:
+        port_edges, pin_ports = {}, {}
+    elif args.port_type == "layout":
+        port_edges = resolve_layout_port_plan(layout, args)
+        pin_ports = [port for port in port_edges["ports"] if port["type"] == "pin-gap"]
+    else:
+        port_edges = resolve_port_edges(layout, args.p1_edge, args.p2_edge, args.p1_ref_edge, args.p2_ref_edge)
+        pin_ports = infer_pin_ports(layout)
     connector = connector_fixture_metadata(args, layout)
     project_plan = resolve_hfss_project_plan(args, layout)
     payload: dict[str, Any] = {
@@ -161,6 +168,8 @@ def _run_hfss_with_runtime(args: argparse.Namespace, runtime: HfssWorkflowRuntim
     apply_hfss_route_defaults(args)
     layout = load_layout(args.layout)
     stackup_config = stackup_config_from_args(args)
+    if args.port_type == "layout" and not args.skip_ports:
+        resolve_layout_port_plan(layout, args)
     project_plan = resolve_hfss_project_plan(args, layout)
     project = project_plan.project_path
     project_plan.ensure_directories(args.out_dir)
@@ -251,7 +260,7 @@ def _run_hfss_with_runtime(args: argparse.Namespace, runtime: HfssWorkflowRuntim
                             result["post_patch_reopened_for_solve"] = True
                         else:
                             result["saved_after_edb_patch"] = bool(app.save_project(str(project), overwrite=True))
-            if not args.build_only:
+            if not args.build_only and (result.get("validation") or {}).get("passed", True):
                 result.update(solve_and_export_hfss(app, layout, args).to_dict())
             return result
         finally:
@@ -302,6 +311,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--keep-open", action="store_true")
     parser.add_argument("--build-only", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--validate-design", action="store_true", help="Run AEDT design validation without solving.")
     parser.add_argument(
         "--route",
         choices=["custom", "reliable", RELIABLE_HFSS_ROUTE],
@@ -316,19 +326,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--gnd-boundary-mode",
         choices=["em-boundary", "port-edges"],
-        default="em-boundary",
+        default=None,
         help="HFSS GND plane extent. port-edges aligns left/right GND edges to P1/P2 port cross sections.",
     )
     parser.add_argument("--start-ghz", type=float, default=None)
     parser.add_argument("--stop-ghz", type=float, default=None)
-    parser.add_argument("--points", type=int, default=40)
-    parser.add_argument("--adaptive-frequency-ghz", type=float, default=7.0)
-    parser.add_argument("--setup", default="Setup_4to10G")
-    parser.add_argument("--sweep", default="Sweep_4to10G_40pt")
-    parser.add_argument("--sweep-type", choices=["Interpolating", "Discrete", "Fast"], default="Interpolating")
-    parser.add_argument("--interpolation-tol-percent", type=float, default=0.5)
-    parser.add_argument("--interpolation-max-solutions", type=int, default=120)
-    parser.add_argument("--mesh-size-factor", type=float, default=2.0)
+    parser.add_argument("--points", type=int, default=None)
+    parser.add_argument("--adaptive-frequency-ghz", type=float, default=None)
+    parser.add_argument("--setup", default=None)
+    parser.add_argument("--sweep", default=None)
+    parser.add_argument("--sweep-type", choices=["Interpolating", "Discrete", "Fast"], default=None)
+    parser.add_argument("--interpolation-tol-percent", type=float, default=None)
+    parser.add_argument("--interpolation-max-solutions", type=int, default=None)
+    parser.add_argument("--mesh-size-factor", type=float, default=None)
     parser.add_argument(
         "--enable-design-intersection-check",
         action=argparse.BooleanOptionalAction,
@@ -338,7 +348,7 @@ def parse_args() -> argparse.Namespace:
             "Use --no-enable-design-intersection-check for connector fixtures with intentional 3D component contact."
         ),
     )
-    parser.add_argument("--port-type", choices=["aedt-edge", "edge-gap", "pin-gap", "circuit", "wave"], default="aedt-edge")
+    parser.add_argument("--port-type", choices=["layout", "aedt-edge", "edge-gap", "pin-gap", "circuit", "wave"], default=None)
     parser.add_argument("--port-reference-name", default=None)
     parser.add_argument("--port-pec-launch-width", default="0.04mm")
     parser.add_argument("--port-horizontal-extent-factor", type=float, default=5.0)
@@ -346,7 +356,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--port-radial-extent-factor", type=float, default=0.0)
     parser.add_argument("--patch-edb-port-properties", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--skip-ports", action="store_true", help="Build layout, stackup, GND plane, and vias without creating ports.")
-    parser.add_argument("--skip-port-number", type=int, action="append", default=[], choices=[1, 2], help="Skip creating one layout edge/pin port while keeping the other port.")
+    parser.add_argument("--skip-port-number", type=int, action="append", default=[], help="Skip a layout port by its declared number.")
     parser.add_argument("--reference-ground-ports", dest="reference_ground_ports", action="store_true")
     parser.add_argument("--no-reference-ground-ports", dest="reference_ground_ports", action="store_false")
     parser.set_defaults(reference_ground_ports=False)
@@ -373,6 +383,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--open-region-frequency-ghz", type=float, default=5.0)
     parser.add_argument("--radiation-factor", type=float, default=0.0)
     parser.add_argument("--s2p", type=Path, default=None)
+    parser.add_argument("--skip-postprocess", action="store_true", help="Export Touchstone without device-specific scoring or plotting.")
     parser.add_argument("--score-out", type=Path, default=None)
     parser.add_argument("--connector-params-json", type=Path, default=None, help="Connector launch params JSON for connector fixture manifests.")
     parser.add_argument("--connector-hfss-model-path", type=Path, default=None, help="Optional connector HFSS model path for Route C manifests.")
@@ -384,7 +395,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pipeline-id", default=None, help="Pipeline id for run manifests.")
     parser.add_argument("--round-id", default=None, help="Round id for run manifests. Default is inferred from paths.")
     parser.add_argument("--candidate-id", default=None, help="Candidate id for run manifests. Default uses layout_id.")
-    parser.add_argument("--device-id", default="filter.interdigital", help="Device id for run manifests.")
+    parser.add_argument("--device-id", default=None, help="Device id for run manifests.")
     parser.add_argument("--profile-id", default="hfss3dlayout", help="Profile/backend id for run manifests.")
     parser.add_argument("--run-id", default=None, help="Explicit run id. Default is timestamped.")
     parser.add_argument("--run-dir", type=Path, default=None, help="Directory for manifest files.")
@@ -394,20 +405,40 @@ def parse_args() -> argparse.Namespace:
     args.profile_id = args.profile_id if args.profile_id != "hfss3dlayout" else profile.name
     args.workspace_dir = args.workspace_dir or profile.workspace_dir or Path(r"D:\Work\ADS\SIMADS_EM_PAR\HFSS_VERDICT")
     args.version = args.version or profile.version or AEDT_VERSION
-    args.route = args.route or profile.route or "custom"
-    args.stackup_config = args.stackup_config or profile.stackup_config
     args.non_graphical = profile.non_graphical if args.non_graphical is None else args.non_graphical
     if args.hidden_graphical:
         os.environ["SIMADS_AEDT_HIDDEN_GRAPHICAL"] = "1"
         os.environ["ANSYS_DISABLE_DISPLAY"] = "1"
     try:
-        project_config = load_project(args.project_id, root=REPO_ROOT)
+        project = load_project_data(args.project_id, root=REPO_ROOT)
     except FileNotFoundError:
-        project_config = None
-    if args.start_ghz is None:
-        args.start_ghz = (project_config.frequency.start_ghz if project_config else None) or 4.0
-    if args.stop_ghz is None:
-        args.stop_ghz = (project_config.frequency.stop_ghz if project_config else None) or 10.0
+        project = {}
+    args.device_id = args.device_id or project.get("primary_device_type") or "filter.interdigital"
+    hfss = project.get("hfss", {})
+    setup_args = hfss.get("setup_args", {})
+    frequency = project.get("frequency", {})
+    port_type = args.port_type or hfss.get("port_type") or "aedt-edge"
+    args.route = args.route or ("custom" if port_type == "layout" else hfss.get("route") or profile.route or "custom")
+    project_stackup = hfss.get("stackup_config") or project.get("stackup_config")
+    args.stackup_config = args.stackup_config or (REPO_ROOT / project_stackup if project_stackup else profile.stackup_config)
+    defaults = {
+        "port_type": port_type,
+        "gnd_boundary_mode": hfss.get("gnd_boundary_mode") or "em-boundary",
+        "enable_design_intersection_check": hfss.get("enable_design_intersection_check"),
+        "setup": hfss.get("setup") or "Setup_4to10G",
+        "sweep": hfss.get("sweep") or "Sweep_4to10G_40pt",
+        "start_ghz": setup_args.get("start_ghz", frequency.get("start_ghz") or 4.0),
+        "stop_ghz": setup_args.get("stop_ghz", frequency.get("stop_ghz") or 10.0),
+        "points": setup_args.get("points", 40),
+        "adaptive_frequency_ghz": setup_args.get("adaptive_frequency_ghz", 7.0),
+        "sweep_type": setup_args.get("sweep_type", "Interpolating"),
+        "interpolation_tol_percent": setup_args.get("interpolation_tol_percent", 0.5),
+        "interpolation_max_solutions": setup_args.get("interpolation_max_solutions", 120),
+        "mesh_size_factor": setup_args.get("mesh_size_factor", 2.0),
+    }
+    for key, value in defaults.items():
+        if getattr(args, key) is None:
+            setattr(args, key, value)
     args._hfss_profile = profile
     apply_hfss_route_defaults(args)
     return args
@@ -475,14 +506,15 @@ def main() -> None:
                 error=exc,
             )
         raise
+    valid = (result.get("validation") or {}).get("passed", True)
     if args.write_manifest:
         manifest_paths = write_hfss_manifests(
             args,
             layout,
             run_id=run_id,
             run_dir=run_dir,
-            status="completed",
-            stage=completed_hfss_stage(args, result),
+            status="completed" if valid else "failed",
+            stage=completed_hfss_stage(args, result) if valid else "failed",
             elapsed_s=time.monotonic() - started,
             result=result,
         )
@@ -490,6 +522,8 @@ def main() -> None:
         result["run_dir"] = str(run_dir)
         result["manifest_paths"] = {key: str(path) for key, path in manifest_paths.items()}
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    if not valid:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

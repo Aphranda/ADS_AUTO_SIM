@@ -1,0 +1,116 @@
+{
+  "schema_version": "0.1.0",
+  "comparison_id": "diff_cpwg_tlf50_v007",
+  "project_id": "diff_cpwg_tlf50",
+  "intended_use": "electromagnetic_simulation",
+  "status": "hfss_setup_ready",
+  "fixed_parameters": {
+    "launch": {
+      "connector_id": "TLF50-001",
+      "connector_config": "config/connectors/TLF50-001.json",
+      "outline_pdf": "TLF50-001/TLF50-001_Outline.pdf",
+      "pin_diameter_mm": 0.34,
+      "connector_ground_ring_inner_diameter_mm": 1.25,
+      "connector_ground_ring_outer_diameter_mm": 4.34,
+      "pad_diameter_mm": 0.55,
+      "connector_ground_contact_ring_diameter_mm": 4.34,
+      "pcb_land_opening_diameter_mm": 1.5,
+      "ground_clearance_mm": 0.15
+    },
+    "ground_via_fence": {
+      "row_count": 2,
+      "row_spacing_mm": 0.8,
+      "parallel_feed_stagger_fraction": 0.5,
+      "drill_diameter_mm": 0.3,
+      "pad_diameter_mm": 0.55,
+      "pitch_mm": 0.75,
+      "minimum_center_spacing_mm": 0.75,
+      "minimum_pad_edge_gap_mm": 0.15,
+      "minimum_signal_edge_gap_mm": 0.05,
+      "maximum_path_step_mm": 0.8999999999999999,
+      "launch_wrap_centerline_radius_mm": 1.075,
+      "launch_wrap_row2_centerline_radius_mm": 1.875,
+      "connector_ground_ring_od_mm": 4.34,
+      "layout_note": "Track the CPWG signal clearance and wrap the launch land, leaving the feed opening clear."
+    }
+  },
+  "shared_via_centers": {
+    "status": "identical",
+    "count": 241,
+    "symmetric_difference_count": 0
+  },
+  "variants": {
+    "straight": {
+      "layout_json": "diff_cpwg_tlf50_v007_straight_layout.json",
+      "layout_svg": "diff_cpwg_tlf50_v007_straight_layout.svg",
+      "width_strategy": "hold_w_diff",
+      "geometry_validation": {
+        "status": "passed",
+        "simple_polygon_count": 7,
+        "signal_ground_min_gap_mm": 0.1529,
+        "signal_pair_min_gap_mm": 0.2,
+        "ground_via_count": 241,
+        "ground_via_min_center_spacing_mm": 0.75,
+        "ground_via_pad_min_gap_mm": 0.2,
+        "ground_via_signal_pad_min_gap_mm": 0.2,
+        "ground_via_max_fence_step_mm": 0.8717,
+        "ground_via_count_by_path": {
+          "outer_p": 41,
+          "inner_p": 14,
+          "launch_p": 7,
+          "outer_n": 41,
+          "inner_n": 14,
+          "launch_n": 7,
+          "outer_p_row2": 39,
+          "inner_p_row2": 11,
+          "launch_p_row2": 12,
+          "outer_n_row2": 39,
+          "inner_n_row2": 11,
+          "launch_n_row2": 12,
+          "inner_bridge_row2": 3,
+          "inner_fork_fill": 3,
+          "inner_fork_link": 2
+        }
+      },
+      "aedt_project": "../../runs/v007/hfss/DiffCpwgTlf50_straight.aedt",
+      "design_validation": "passed"
+    },
+    "taper": {
+      "layout_json": "diff_cpwg_tlf50_v007_taper_layout.json",
+      "layout_svg": "diff_cpwg_tlf50_v007_taper_layout.svg",
+      "width_strategy": "linear_taper_to_w50",
+      "geometry_validation": {
+        "status": "passed",
+        "simple_polygon_count": 7,
+        "signal_ground_min_gap_mm": 0.1529,
+        "signal_pair_min_gap_mm": 0.2,
+        "ground_via_count": 241,
+        "ground_via_min_center_spacing_mm": 0.75,
+        "ground_via_pad_min_gap_mm": 0.2,
+        "ground_via_signal_pad_min_gap_mm": 0.1999,
+        "ground_via_max_fence_step_mm": 0.8717,
+        "ground_via_count_by_path": {
+          "outer_p": 41,
+          "inner_p": 14,
+          "launch_p": 7,
+          "outer_n": 41,
+          "inner_n": 14,
+          "launch_n": 7,
+          "outer_p_row2": 39,
+          "inner_p_row2": 11,
+          "launch_p_row2": 12,
+          "outer_n_row2": 39,
+          "inner_n_row2": 11,
+          "launch_n_row2": 12,
+          "inner_bridge_row2": 3,
+          "inner_fork_fill": 3,
+          "inner_fork_link": 2
+        }
+      },
+      "aedt_project": "../../runs/v007/hfss/DiffCpwgTlf50_taper.aedt",
+      "design_validation": "passed"
+    }
+  },
+  "launch_port_model": "PCB signal pad outer edge gap port with L2 reference",
+  "rf_solve": "pending"
+}

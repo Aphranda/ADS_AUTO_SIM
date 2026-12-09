@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import copy
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -34,6 +35,7 @@ class HfssLayoutBuildResult:
     sweep: str
     build_only: bool
     saved: bool
+    validation: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -86,9 +88,22 @@ def build_hfss_layout_project(
     else:
         ensure_stackup_materials(app, stackup_config)
         reset_stackup_from_config(app, stackup_config)
+        args = copy(args)
+        if not getattr(args, "signal_layer", None):
+            args.signal_layer = stackup_config.geometry.signal_layer
+        if not getattr(args, "reference_ground_layer", None):
+            args.reference_ground_layer = stackup_config.geometry.reference_ground_layer
+        if not getattr(args, "via_top_layer", None):
+            args.via_top_layer = stackup_config.geometry.via_top_layer
+        if not getattr(args, "via_bottom_layer", None):
+            args.via_bottom_layer = stackup_config.geometry.via_bottom_layer
+        if not getattr(args, "ground_plane_name", None):
+            args.ground_plane_name = stackup_config.geometry.ground_plane_name
 
     gnd_boundary = resolve_gnd_boundary(layout, args)
     geometry = create_geometry(app, layout, GeometryBuildOptions.from_args(args))
+    if layout.get("_create_geometry_failures"):
+        raise RuntimeError(f"Failed to import geometry: {layout['_create_geometry_failures']}")
     extents_configured = configure_hfss_extents(app, args)
     if args.skip_ports:
         ports: list[str] = []
@@ -104,8 +119,11 @@ def build_hfss_layout_project(
     setup = app.create_setup(
         name=args.setup,
         MeshSizeFactor=args.mesh_size_factor,
-        SingleFrequencyDataList__AdaptiveFrequency=f"{args.adaptive_frequency_ghz}GHz",
+        Frequency=f"{args.adaptive_frequency_ghz:g}GHz",
+        SingleFrequencyDataList__AdaptiveFrequencyData__AdaptiveFrequency=f"{args.adaptive_frequency_ghz:g}GHz",
     )
+    if not setup:
+        raise RuntimeError(f"Failed to create HFSS setup {args.setup}")
     sweep = app.create_linear_count_sweep(
         setup=args.setup,
         unit="GHz",
@@ -118,7 +136,22 @@ def build_hfss_layout_project(
         interpolation_tol_percent=args.interpolation_tol_percent,
         interpolation_max_solutions=args.interpolation_max_solutions,
     )
+    if not sweep:
+        raise RuntimeError(f"Failed to create HFSS sweep {args.sweep}")
     saved = app.save_project(str(project_path), overwrite=True)
+    if not saved:
+        raise RuntimeError(f"Failed to save HFSS project {project_path}")
+    validation = None
+    if getattr(args, "validate_design", False):
+        status = app.odesign.ValidateCircuit()
+        messages = list(app.odesktop.GetMessages(app.project_name, app.design_name, 0) or [])
+        actual_ports = list(app.port_list)
+        validation = {
+            "passed": bool(status) and set(actual_ports) == set(ports),
+            "aedt_status": status,
+            "ports": actual_ports,
+            "messages": messages,
+        }
 
     return HfssLayoutBuildResult(
         project=str(project_path),
@@ -134,6 +167,7 @@ def build_hfss_layout_project(
         sweep=getattr(sweep, "name", args.sweep),
         build_only=args.build_only,
         saved=bool(saved),
+        validation=validation,
     )
 
 

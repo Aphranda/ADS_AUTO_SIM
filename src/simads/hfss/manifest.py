@@ -20,7 +20,7 @@ from simads.runtime import (
 from simads.hfss.artifacts import expected_hfss_outputs
 from simads.hfss.connector_contract import connector_fixture_metadata, is_connector_fixture
 from simads.hfss.layout_io import collect_layout_summary, configured_layout_id
-from simads.hfss.ports import BOTTOM_LAYER, TOP_LAYER, resolve_gnd_boundary, resolve_port_edges
+from simads.hfss.ports import BOTTOM_LAYER, TOP_LAYER, resolve_gnd_boundary, resolve_layout_port_plan, resolve_port_edges
 from simads.hfss.stackup import DIELECTRIC_LAYER, FR4_MATERIAL
 
 
@@ -140,6 +140,12 @@ def build_hfss_manifest_payload(
         svg=outputs["svg"],
         summary_csv=outputs["summary_csv"],
     )
+    if args.skip_ports:
+        port_edges = {}
+    elif args.port_type == "layout":
+        port_edges = (result or {}).get("port_edges") or resolve_layout_port_plan(layout, args)
+    else:
+        port_edges = resolve_port_edges(layout, args.p1_edge, args.p2_edge, args.p1_ref_edge, args.p2_ref_edge)
     return SimulationManifestPayload(
         context=SimulationRunContext(
             project_id=args.project_id,
@@ -196,7 +202,8 @@ def build_hfss_manifest_payload(
         extra={
             **connector,
             "layout_summary": collect_layout_summary(layout),
-            "port_edges": resolve_port_edges(layout, args.p1_edge, args.p2_edge, args.p1_ref_edge, args.p2_ref_edge),
+            "port_edges": port_edges,
+            "design_validation": (result or {}).get("validation"),
             "gnd_boundary": resolve_gnd_boundary(layout, args),
             "error": exception_summary(error) if error is not None else None,
         },

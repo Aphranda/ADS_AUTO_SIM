@@ -49,7 +49,7 @@ def solve_and_export_hfss(app: Any, layout: dict[str, Any], args: argparse.Names
     score_csv = outputs["score_csv"]
     trace_csv = outputs["trace_csv"]
     post_processed = False
-    if exported or s2p_path.exists():
+    if (exported or s2p_path.exists()) and not getattr(args, "skip_postprocess", False):
         fixture_type = layout.get("metadata", {}).get("fixture_type") if isinstance(layout.get("metadata"), dict) else None
         profile = (
             "connector"

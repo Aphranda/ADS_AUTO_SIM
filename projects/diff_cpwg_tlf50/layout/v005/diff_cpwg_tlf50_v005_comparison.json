@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1.0",
+  "comparison_id": "diff_cpwg_tlf50_v005_width_strategy",
+  "project_id": "diff_cpwg_tlf50",
+  "fixed_parameters": {
+    "source_layout": "projects/diff_cpwg_tlf50/layout/v003/diff_cpwg_tlf50_v003_layout.json",
+    "w_diff_mm": 0.357,
+    "w50_mm": 0.437,
+    "pitch_mm": 16.0,
+    "r_fan_mm": 4.0,
+    "connector_id": "TLF50-001",
+    "connector_pin_diameter_mm": 0.34,
+    "connector_ground_ring_od_mm": 4.34,
+    "via_ring_radius_mm": 2.5,
+    "via_ring_edge_clearance_mm": 0.205,
+    "via_radius_basis": "connector grounding ring outer radius + via pad radius + 0.205 mm edge clearance"
+  },
+  "variants": {
+    "straight_width": {
+      "layout_json": "diff_cpwg_tlf50_v005_straight_layout.json",
+      "layout_svg": "diff_cpwg_tlf50_v005_straight_layout.svg",
+      "comparison_role": "??????????????",
+      "geometry_validation": {
+        "status": "passed",
+        "simple_polygon_count": 7,
+        "signal_ground_min_gap_mm": 0.1529,
+        "signal_pair_min_gap_mm": 0.2,
+        "ground_via_count": 349,
+        "ground_via_min_center_spacing_mm": 0.3016,
+        "ground_via_max_fence_step_mm": 0.3047,
+        "ground_via_count_by_path": {
+          "outer_p": 98,
+          "inner_p": 30,
+          "launch_p": 49,
+          "outer_n": 98,
+          "inner_n": 30,
+          "launch_n": 49
+        }
+      }
+    },
+    "taper": {
+      "layout_json": "diff_cpwg_tlf50_v005_taper_layout.json",
+      "layout_svg": "diff_cpwg_tlf50_v005_taper_layout.svg",
+      "comparison_role": "?????????????",
+      "geometry_validation": {
+        "status": "passed",
+        "simple_polygon_count": 7,
+        "signal_ground_min_gap_mm": 0.1529,
+        "signal_pair_min_gap_mm": 0.2,
+        "ground_via_count": 347,
+        "ground_via_min_center_spacing_mm": 0.302,
+        "ground_via_max_fence_step_mm": 0.3118,
+        "ground_via_count_by_path": {
+          "outer_p": 98,
+          "inner_p": 29,
+          "launch_p": 49,
+          "outer_n": 98,
+          "inner_n": 29,
+          "launch_n": 49
+        }
+      }
+    }
+  },
+  "comparison_instruction": "?????????????????????????????????????????????",
+  "revision_note": "v005 reduces the connector-area via-arc radius from 3.20 mm to 2.50 mm so the arc follows the connector grounding ring more closely."
+}

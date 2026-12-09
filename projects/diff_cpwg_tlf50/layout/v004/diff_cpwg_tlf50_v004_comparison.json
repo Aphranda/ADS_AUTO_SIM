@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1.0",
+  "comparison_id": "diff_cpwg_tlf50_v004_width_strategy",
+  "project_id": "diff_cpwg_tlf50",
+  "topology": "differential_cpwg_to_dual_single_ended_launch",
+  "fixed_parameters": {
+    "source_layout": "projects/diff_cpwg_tlf50/layout/v003/diff_cpwg_tlf50_v003_layout.json",
+    "w_diff_mm": 0.357,
+    "w50_mm": 0.437,
+    "s_diff_mm": 0.2,
+    "g_diff_mm": 0.15,
+    "g50_mm": 0.15,
+    "pitch_mm": 16.0,
+    "r_fan_mm": 4.0,
+    "connector_id": "TLF50-001",
+    "connector_pin_diameter_mm": 0.34,
+    "pcb_signal_pad_diameter_mm": 1.2
+  },
+  "variants": {
+    "straight_width": {
+      "layout_json": "diff_cpwg_tlf50_v004_straight_layout.json",
+      "layout_svg": "diff_cpwg_tlf50_v004_straight_layout.svg",
+      "variant": "straight_width",
+      "comparison_role": "??????????????",
+      "geometry_validation": {
+        "status": "passed",
+        "simple_polygon_count": 7,
+        "signal_ground_min_gap_mm": 0.1529,
+        "signal_pair_min_gap_mm": 0.2,
+        "ground_via_count": 369,
+        "ground_via_min_center_spacing_mm": 0.3017,
+        "ground_via_max_fence_step_mm": 0.3094,
+        "ground_via_count_by_path": {
+          "outer_p": 96,
+          "inner_p": 27,
+          "launch_p": 64,
+          "outer_n": 96,
+          "inner_n": 27,
+          "launch_n": 64
+        }
+      },
+      "x_pad_mm": 29.3784,
+      "x_arc_end_mm": 22.8284
+    },
+    "taper": {
+      "layout_json": "diff_cpwg_tlf50_v004_taper_layout.json",
+      "layout_svg": "diff_cpwg_tlf50_v004_taper_layout.svg",
+      "variant": "taper",
+      "comparison_role": "?????????????",
+      "geometry_validation": {
+        "status": "passed",
+        "simple_polygon_count": 7,
+        "signal_ground_min_gap_mm": 0.1529,
+        "signal_pair_min_gap_mm": 0.2,
+        "ground_via_count": 367,
+        "ground_via_min_center_spacing_mm": 0.3017,
+        "ground_via_max_fence_step_mm": 0.3082,
+        "ground_via_count_by_path": {
+          "outer_p": 96,
+          "inner_p": 27,
+          "launch_p": 63,
+          "outer_n": 96,
+          "inner_n": 27,
+          "launch_n": 63
+        }
+      },
+      "x_pad_mm": 29.3784,
+      "x_arc_end_mm": 22.8284
+    }
+  },
+  "comparison_instruction": "????????????????????????????????????????????????? CPWG ??????????"
+}

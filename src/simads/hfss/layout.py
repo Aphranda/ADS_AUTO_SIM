@@ -127,6 +127,8 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
         if gnd:
             names.append(gnd.name)
             ground_by_layer[geometry.reference_ground_layer] = gnd
+        else:
+            failed.append(f"{geometry.ground_plane_name}@{geometry.reference_ground_layer}")
     for shape in layout.get("shapes", []):
         kind = shape.get("kind")
         layer = shape.get("layer")
@@ -142,6 +144,8 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
             if obj:
                 names.append(obj.name)
                 ground_by_layer[_target_ground_layer(shape, geometry)] = obj
+            else:
+                failed.append(f"{shape.get('name')}@{_target_ground_layer(shape, geometry)}")
             continue
         name = shape.get("name")
         if kind == "rect" and layer:
@@ -190,8 +194,12 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
             )
             if pad:
                 names.append(pad.name)
+            else:
+                failed.append(f"{name}_pad@{geometry.signal_layer}")
             if via:
                 names.append(via.name)
+            else:
+                failed.append(f"{name}@{geometry.via_top_layer}:{geometry.via_bottom_layer}")
     if isinstance(layout, dict):
         layout["_create_geometry_failures"] = failed
     return names
