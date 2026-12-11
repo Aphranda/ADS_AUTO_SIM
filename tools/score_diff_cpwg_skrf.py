@@ -37,6 +37,9 @@ def main() -> int:
     ap.add_argument("--out", default=None)
     ap.add_argument("--zref", type=float, default=100.0)
     ap.add_argument("--length-mm", type=float, default=50.0, help="trace length; sets the TDR window")
+    ap.add_argument("--w-mm", type=float, default=0.254, help="trace width for the loss budget")
+    ap.add_argument("--df", type=float, default=0.003, help="dielectric loss tangent for the loss budget")
+    ap.add_argument("--er", type=float, default=3.07, help="Dk for the loss budget")
     args = ap.parse_args()
 
     import skrf as rf
@@ -86,6 +89,28 @@ def main() -> int:
     z_win = z[win] if np.any(win) else z
 
     power_sum = np.abs(band_sdd11) ** 2 + np.abs(band_sdd21) ** 2
+    # G7: measured loss must agree with the analytical budget (0.8-1.4x).
+    # Two rounds of conclusions went wrong by trusting remembered loss numbers.
+    ratio = None
+    ref_ghz = 10.0 if lo2 <= 10.0 <= hi2 else round((lo2 + hi2) / 2, 3)
+    try:
+        import importlib.util as _ilu
+
+        _spec = _ilu.spec_from_file_location("loss_budget", ROOT / "tools/loss_budget.py")
+        _mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        _budget = _mod.budget
+
+        rows = _budget([ref_ghz], args.length_mm, args.w_mm, args.er, args.df)
+        analytic = rows[0]["total_db"] if rows else 0.0
+        k = int(np.argmin(abs(band_f / 1e9 - ref_ghz)))
+        measured = -20 * np.log10(max(abs(band_sdd21[k]), 1e-12))
+        if analytic > 0:
+            ratio = round(float(measured / analytic), 3)
+    except Exception as exc:  # noqa: BLE001 - surfaced for debugging
+        print(f"G7 error: {type(exc).__name__}: {exc}")
+        ratio = None
+
     metrics = {
         "power_sum_max": round(float(np.max(power_sum)), 3),
         "zdiff_mean_ohm": round(float(np.median(z_win)), 2),
@@ -95,11 +120,13 @@ def main() -> int:
         "se_s11_worst_db": round(float(np.max(se_s11)), 2),
         "scd21_worst_db": round(float(np.max(db(band_scd21))), 2),
         "skew_ps": None,
+        "loss_ratio": ratio,
+        "loss_ref_ghz": ref_ghz,
         "tdr_window_ns": [round(0.25*t_line_ns, 3), round(0.75*t_line_ns, 3)],
     }
 
     limits = {m["id"]: m for m in scoring["metrics"]}
-    gates = {"G3": True, "G4": True, "G5": True, "G6": True}
+    gates = {"G3": True, "G4": True, "G5": True, "G6": True, "G7": True}
     tol = limits["zdiff_mean_ohm"]["tol_pct"] / 100.0
     gates["G3"] &= abs(metrics["zdiff_mean_ohm"] - 100.0) <= 100.0 * tol
     gates["G3"] &= metrics["zdiff_min_ohm"] >= limits["zdiff_min_ohm"]["min"]
@@ -107,6 +134,8 @@ def main() -> int:
     gates["G4"] &= metrics["sdd21_min_db"] >= limits["sdd21_min_db"]["min"]
     gates["G4"] &= metrics["se_s11_worst_db"] <= limits["se_s11_worst_db"]["max"]
     gates["G5"] &= metrics["scd21_worst_db"] <= limits["scd21_worst_db"]["max"]
+    # G7 fails closed: no ratio means no evidence that loss is consistent
+    gates["G7"] &= metrics.get("loss_ratio") is not None and 0.8 <= float(metrics["loss_ratio"]) <= 1.4
 
     out = {
         "schema_version": "0.1.0",

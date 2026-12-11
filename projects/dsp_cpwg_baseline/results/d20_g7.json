@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1.0",
+  "score_profile_id": "diff_cpwg_launch_v1",
+  "candidate_id": "d20",
+  "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\d20_015352.s4p",
+  "engine": "scikit-rf 2.3.0",
+  "band_ghz": [
+    0.1,
+    10.0
+  ],
+  "metrics": {
+    "power_sum_max": 0.97,
+    "zdiff_mean_ohm": 96.03,
+    "zdiff_min_ohm": 95.44,
+    "sdd11_worst_db": -17.81,
+    "sdd21_min_db": -0.46,
+    "se_s11_worst_db": -25.98,
+    "scd21_worst_db": -54.9,
+    "skew_ps": null,
+    "loss_ratio": 0.899,
+    "loss_ref_ghz": 10.0,
+    "tdr_window_ns": [
+      0.033,
+      0.1
+    ]
+  },
+  "gates": {
+    "G3": "pass",
+    "G4": "pass",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "pass"
+  },
+  "verdict": "PASS",
+  "generated_at": "2026-12-12T02:03:07+0800"
+}
