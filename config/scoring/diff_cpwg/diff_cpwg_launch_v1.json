@@ -2,26 +2,100 @@
   "schema_version": "0.1.0",
   "score_profile_id": "diff_cpwg_launch_v1",
   "applies_to": "board.diff_cpwg_dual_vertical_launch",
-  "band_ghz": {"min": 0.1, "max": 40.0},
-  "tdr": {"rise_ps": 8.0, "diff_window_mm": [-10.0, 10.0],
-          "launch_window_mm": [-1.0, 1.0]},
+  "band_ghz": {
+    "min": 0.1,
+    "max": 40.0
+  },
+  "tdr": {
+    "rise_ps": 8.0,
+    "diff_window_mm": [
+      -10.0,
+      10.0
+    ],
+    "launch_window_mm": [
+      -1.0,
+      1.0
+    ]
+  },
   "metrics": [
-    {"id": "zdiff_mean_ohm", "label": "差分段 TDR 均值", "unit": "ohm",
-     "target": 100.0, "tol_pct": 10.0, "gate": "G3", "aggregate": "mean"},
-    {"id": "zdiff_min_ohm", "label": "launch 处 TDR 最小值", "unit": "ohm",
-     "target": null, "min": 85.0, "gate": "G3", "aggregate": "min"},
-    {"id": "se_z0_mean_ohm", "label": "单端段 TDR 均值", "unit": "ohm",
-     "target": 50.0, "tol_pct": 10.0, "gate": "G3", "aggregate": "mean"},
-    {"id": "sdd11_worst_db", "label": "差模回损最差", "unit": "dB",
-     "max": -12.0, "gate": "G4", "aggregate": "worst"},
-    {"id": "sdd21_min_db", "label": "差模插损最差", "unit": "dB",
-     "min": -3.0, "gate": "G4", "aggregate": "min"},
-    {"id": "se_s11_worst_db", "label": "单端回损最差", "unit": "dB",
-     "max": -12.0, "gate": "G4", "aggregate": "worst"},
-    {"id": "scd21_worst_db", "label": "模式转换 SCD21 最差", "unit": "dB",
-     "max": -22.0, "gate": "G5", "aggregate": "worst"},
-    {"id": "skew_ps", "label": "对内偏斜", "unit": "ps",
-     "max": 1.0, "gate": "G5", "aggregate": "mean_over_band"}
+    {
+      "id": "zdiff_mean_ohm",
+      "label": "差分段 TDR 均值",
+      "unit": "ohm",
+      "target": 100.0,
+      "tol_pct": 10.0,
+      "gate": "G3",
+      "aggregate": "mean"
+    },
+    {
+      "id": "zdiff_min_ohm",
+      "label": "launch 处 TDR 最小值",
+      "unit": "ohm",
+      "target": null,
+      "min": 85.0,
+      "gate": "G3",
+      "aggregate": "min"
+    },
+    {
+      "id": "se_z0_mean_ohm",
+      "label": "单端段 TDR 均值",
+      "unit": "ohm",
+      "target": 50.0,
+      "tol_pct": 10.0,
+      "gate": "G3",
+      "aggregate": "mean"
+    },
+    {
+      "id": "sdd11_worst_db",
+      "label": "差模回损最差",
+      "unit": "dB",
+      "max": -12.0,
+      "gate": "G4",
+      "aggregate": "worst"
+    },
+    {
+      "id": "sdd21_min_db",
+      "label": "差模插损最差",
+      "unit": "dB",
+      "min": -3.0,
+      "gate": "G4",
+      "aggregate": "min"
+    },
+    {
+      "id": "se_s11_worst_db",
+      "label": "单端回损最差",
+      "unit": "dB",
+      "max": -12.0,
+      "gate": "G4",
+      "aggregate": "worst"
+    },
+    {
+      "id": "scd21_worst_db",
+      "label": "模式转换 SCD21 最差",
+      "unit": "dB",
+      "max": -22.0,
+      "gate": "G5",
+      "aggregate": "worst"
+    },
+    {
+      "id": "skew_ps",
+      "label": "对内偏斜",
+      "unit": "ps",
+      "max": 1.0,
+      "gate": "G5",
+      "aggregate": "mean_over_band"
+    },
+    {
+      "id": "power_sum_max",
+      "max": 1.02,
+      "note": "无源自洽：|Sdd11|^2+|Sdd21|^2，G6"
+    },
+    {
+      "id": "loss_ratio",
+      "min": 0.8,
+      "max": 1.4,
+      "note": "实测/解析损耗一致性（10 GHz），G7"
+    }
   ],
   "verdict_rules": {
     "PASS": "all gate metrics within limits and G2 passed",

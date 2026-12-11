@@ -92,6 +92,27 @@ def main(argv=None) -> int:
             check("evidence", f"{rp.stem}: {fname} unchanged", actual == digest,
                   "sha256 match" if actual == digest else "sha256 MISMATCH")
 
+    # 4b. scorer self-test: a known-good s4p must pass G7 (guards against a
+    # silently broken scorer, not just a broken model).
+    ref = sorted((REPO / "projects/dsp_cpwg_baseline/results").glob("d50iso_*.s4p"))
+    if ref:
+        import subprocess as _sp
+
+        out_json = REPO / "projects/dsp_cpwg_baseline/runs/scorer_selftest.json"
+        proc = _sp.run([__import__("sys").executable, str(REPO / "tools/score_diff_cpwg_skrf.py"),
+                        "--s4p", str(ref[-1]), "--candidate", "selftest",
+                        "--length-mm", "50", "--w-mm", "0.254", "--out", str(out_json)],
+                       capture_output=True, text=True, timeout=300)
+        ok = False
+        detail = proc.stderr[-200:]
+        if out_json.exists():
+            score = json.loads(out_json.read_text(encoding="utf-8"))
+            ok = (score.get("gates") or {}).get("G7") == "pass"
+            detail = f"G7={(score.get('gates') or {}).get('G7')} ratio={(score.get('metrics') or {}).get('loss_ratio')}"
+        check("evidence", "scorer G7 self-test", ok, detail)
+    else:
+        check("evidence", "scorer G7 self-test", False, "no reference s4p", warn_only=True)
+
     # 5. reports: every ROUND_*_REPORT has the six-section skeleton
     reports = sorted((REPO / "docs/dsp_sim").glob("ROUND_*_REPORT.md"))
     check("docs", "round reports", len(reports) >= 1, f"{len(reports)} reports")
