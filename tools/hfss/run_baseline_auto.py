@@ -82,23 +82,22 @@ def main(argv=None) -> int:
         m.create_rectangle("TOP", ["0mm", f"{-y_out - band}mm"], [f"{args.length}mm", f"{band}mm"],
                            name="coplanar_n", net="GND")
 
-        # ports: one at each end of each trace
-        before = set(app.port_list)
+        # ports: pin ports (TOP -> L2) at both ends of every trace. Edge ports were
+        # unreliable for the mirrored second trace (only 3 of 4 could be created).
         made = []
-        for trace in (("trace",) if args.mode == "se" else ("trace_p", "trace_n")):
-            count = 0
-            for edge in (1, 2, 3, 4, 5, 6):
-                if count >= 2:
-                    break
+        ys = [0.0] if args.mode == "se" else [yc, -yc]
+        for name, x in (("P1", 0.0), ("P2", args.length)):
+            for i, y in enumerate(ys):
+                tag = f"{name}_{i+1}"
                 prev = set(app.port_list)
                 try:
-                    app.create_edge_port(assignment=trace, edge_number=edge, is_wave_port=True)
-                except Exception:
+                    app.create_pin_port(name=tag, x=x, y=y, rotation=0,
+                                        top_layer="TOP", bottom_layer="L2_GND")
+                except Exception as exc:
+                    made.append({"port": tag, "error": f"{type(exc).__name__}: {exc}"})
                     continue
-                new = sorted(set(app.port_list) - prev)
-                if new:
-                    count += len(new)
-                    made.append({"trace": trace, "edge": edge, "ports": new})
+                made.append({"port": tag, "x": x, "y": round(y, 4),
+                             "created": sorted(set(app.port_list) - prev)})
         payload["ports"] = made
         payload["port_list"] = list(app.port_list)
 
