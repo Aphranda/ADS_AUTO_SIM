@@ -46,3 +46,14 @@ Scd21 = 0.5*(S31 + S32 - S41 - S42)
 | 10.0 | 98.1 Ω | −19.6 dB | −1.37 dB |
 
 证据：`projects/dsp_cpwg_baseline/candidates/comparison.json`
+## 收敛阈值会影响 SCD21（实测）
+
+同一 50 mm 模型，只改 `MaxDeltaS`：
+
+| MaxDeltaS | Zdiff | SDD11 | SCD21 |
+|---|---|---|---|
+| 0.02 | 98.1 Ω | −19.6 dB | **−33.4 dB** |
+| 0.005 | 99.1 Ω | −19.0 dB | **−41.2 dB** |
+
+结论：**SCD21 对收敛阈值敏感（8 dB）**，Zdiff/SDD11 基本不敏感。
+做共模转换结论时必须用 `--delta-s 0.005`（或更严），否则会把数值误差当成物理不对称。

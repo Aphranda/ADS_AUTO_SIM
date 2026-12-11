@@ -43,6 +43,7 @@ def main(argv=None) -> int:
     ap.add_argument("--band-mm", type=float, default=2.0)
     ap.add_argument("--fmax", type=float, default=20.0)
     ap.add_argument("--points", type=int, default=41)
+    ap.add_argument("--delta-s", type=float, default=0.02, help="convergence MaxDeltaS")
     ap.add_argument("--version", default="2026.1")
     ap.add_argument("--stackup", type=Path, default=REPO / "config/stackups/TU933P_2L_TOP.json")
     ap.add_argument("--skip-solve", action="store_true")
@@ -90,7 +91,7 @@ def main(argv=None) -> int:
             payload["status"] = "ports"
             flush(args.out, payload)
 
-            layout_ops.add_setup_sweep(app, "S20", args.fmax, args.points)
+            layout_ops.add_setup_sweep(app, "S20", args.fmax, args.points, delta_s=args.delta_s)
             app.save_project()
             payload["status"] = "built"
             payload["sweeps"] = list(app.existing_analysis_sweeps)

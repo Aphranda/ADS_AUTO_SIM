@@ -133,7 +133,8 @@ def add_pin_ports(app, sites: Iterable[tuple[str, float, float]], top: str, bott
 # --------------------------------------------------------------------------- #
 # setup / solve / export
 # --------------------------------------------------------------------------- #
-def add_setup_sweep(app, name: str, fmax_ghz: float, points: int, start_ghz: float = 0.05):
+def add_setup_sweep(app, name: str, fmax_ghz: float, points: int, start_ghz: float = 0.05,
+                    delta_s: float = 0.02, max_passes: int | None = None):
     setup = app.create_setup(name)
     setup.props["Frequency"] = f"{fmax_ghz}GHz"
     setup.props["MaxDeltaS"] = 0.02
