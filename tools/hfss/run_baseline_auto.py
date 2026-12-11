@@ -28,6 +28,10 @@ sys.path.insert(0, str(REPO / "src"))
 MIL = 0.0254
 
 
+class _BuildOnly(Exception):
+    """Raised to leave the AEDT session before the isolated solve starts."""
+
+
 def flush(path: Path, payload: dict) -> None:
     """Write evidence after every stage so a hang never loses the context."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -51,6 +55,8 @@ def main(argv=None) -> int:
     ap.add_argument("--solve-timeout-s", type=int, default=None,
                     help="hard wall-clock limit for analyze (default: env or 900)")
     ap.add_argument("--preclean", action="store_true", help="kill AEDT and clear stale locks first")
+    ap.add_argument("--isolated-solve", action="store_true",
+                    help="solve+export in a child process (hard wall-clock timeout)")
     ap.add_argument("--skip-solve", action="store_true")
     ap.add_argument("--s4p", type=Path, default=REPO / "projects/dsp_cpwg_baseline/results/base.s4p")
     ap.add_argument("--out", type=Path, default=REPO / "projects/dsp_cpwg_baseline/runs/auto_baseline.json")
@@ -127,6 +133,10 @@ def main(argv=None) -> int:
             flush(args.out, payload)
 
             need = 2 if args.mode == "se" else 4
+            if args.isolated_solve and not args.skip_solve and len(app.port_list) >= need:
+                payload["status"] = "built_isolated"
+                flush(args.out, payload)
+                raise _BuildOnly()
             if not args.skip_solve and len(app.port_list) >= need:
                 payload["solve_timeout_s"] = args.solve_timeout_s or int(os.environ.get("SIMADS_SOLVE_TIMEOUT_S", "900"))
                 result = layout_ops.solve(app, "S20", timeout_s=args.solve_timeout_s)
@@ -156,9 +166,23 @@ def main(argv=None) -> int:
                 payload["s4p"] = str(args.s4p) if args.s4p.exists() else None
                 payload["status"] = "solved" if payload["s4p"] else "export_failed"
                 flush(args.out, payload)
+    except _BuildOnly:
+        pass
     except BaseException as exc:
         payload.update({"status": "failed", "error_type": type(exc).__name__,
                         "error": str(exc), "traceback": traceback.format_exc()})
+        flush(args.out, payload)
+
+    if args.isolated_solve and payload.get("status") == "built_isolated":
+        limit = args.solve_timeout_s or int(os.environ.get("SIMADS_SOLVE_TIMEOUT_S", "900"))
+        payload["solve_timeout_s"] = limit
+        iso = layout_ops.solve_isolated(Path(payload["project"]), "BL", "S20", "SwS20",
+                                        args.s4p, args.out.with_suffix(".solve.json"),
+                                        timeout_s=limit)
+        payload["isolated"] = iso
+        payload["solve_s"] = iso.get("solve_s")
+        payload["s4p"] = iso.get("s4p")
+        payload["status"] = iso.get("status", "solve_failed")
         flush(args.out, payload)
 
     flush(args.out, payload)

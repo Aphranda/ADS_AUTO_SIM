@@ -285,6 +285,44 @@ def solve(app, setup: str, attempts: int = 2, timeout_s: int | None = None) -> d
             "suspect_short": not solved, "timeout": False}
 
 
+def solve_isolated(project: Path, design: str, setup: str, sweep: str, s4p: Path,
+                   out: Path, timeout_s: int = 900, version: str = "2026.1") -> dict:
+    """Solve + export in a child process so a wall-clock timeout can kill it.
+
+    The parent must have released its own AEDT session first (project lock).
+    """
+    import subprocess as _sp
+
+    project, s4p, out = Path(project), Path(s4p), Path(out)
+    s4p.parent.mkdir(parents=True, exist_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    env = {**__import__("os").environ}
+    src = str(Path(__file__).resolve().parents[3] / "src")
+    env["PYTHONPATH"] = src + ((__import__("os").pathsep + env["PYTHONPATH"]) if env.get("PYTHONPATH") else "")
+    cmd = [__import__("sys").executable, "-m", "simads.hfss.solve_once",
+           "--project", str(project), "--design", design, "--setup", setup,
+           "--sweep", sweep, "--s4p", str(s4p), "--out", str(out), "--version", version]
+    t0 = time.time()
+    try:
+        proc = _sp.run(cmd, env=env, capture_output=True, text=True, timeout=timeout_s)
+        elapsed = round(time.time() - t0, 1)
+        payload = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        payload.update({"child_returncode": proc.returncode, "wall_s": elapsed,
+                        "child_stdout_tail": (proc.stdout or "")[-800:],
+                        "child_stderr_tail": (proc.stderr or "")[-800:], "timeout": False})
+        return payload
+    except _sp.TimeoutExpired:
+        elapsed = round(time.time() - t0, 1)
+        # kill only the child tree: /IM python.exe would also kill this process
+        try:
+            _sp.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True, timeout=30)
+        except Exception:
+            pass
+        _sp.run(["taskkill", "/F", "/IM", "ansysedt.exe"], capture_output=True, timeout=30)
+        return {"status": "solve_timeout", "timeout": True, "wall_s": elapsed,
+                "limit_s": timeout_s, "s4p": None}
+
+
 def export(app, setup: str, sweep: str, out: Path, attempts: int = 3) -> dict:
     # gRPC ExportNetworkData is flaky; the repo wrapper retries and verifies.
     from simads.hfss.aedt_startup import stable_export_touchstone
