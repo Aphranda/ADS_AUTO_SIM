@@ -103,9 +103,21 @@ def main(argv=None) -> int:
             payload["bbox"] = {"x": [min(xs), max(xs)], "y": [min(ys), max(ys)]}
 
             x, y = 0.0, 0.0
+            off_main = s / 2 + w / 2
             for idx, (length, heading) in enumerate(segments):
-                for tag, off in (("p", s / 2 + w / 2), ("n", -(s / 2 + w / 2))):
-                    origin, size = rect_for_segment(x, y, length, heading, off, w)
+                # Extend interior segment ends by the offset so the two traces
+                # actually meet through a 90-degree corner (without this the
+                # corner is an open circuit: se_s11 = 0 dB, R29).
+                ext_start = off_main + w / 2 if idx > 0 else 0.0
+                ext_end = off_main + w / 2 if idx < len(segments) - 1 else 0.0
+                import math as _m
+
+                rad = _m.radians(heading)
+                sx = x - _m.cos(rad) * ext_start
+                sy = y - _m.sin(rad) * ext_start
+                seg_len = length + ext_start + ext_end
+                for tag, off in (("p", off_main), ("n", -off_main)):
+                    origin, size = rect_for_segment(sx, sy, seg_len, heading, off, w)
                     app.modeler.create_rectangle("TOP", origin, size,
                                                  name=f"t{idx}_{tag}", net=f"SIG_{tag.upper()}")
                 import math
