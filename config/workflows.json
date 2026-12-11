@@ -1,20 +1,41 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "note": "工作流清单：入口脚本 + 输入 + 产物 + 机读门禁（checks 由 run_workflow.py 求值，不满足即 FAIL）。",
   "env": {
-    "PYTHONPATH_PREPEND": [".deps", "src"],
+    "PYTHONPATH_PREPEND": [
+      ".deps",
+      "src"
+    ],
     "ANSYSEM_ROOT261_FROM": "env"
   },
   "workflows": {
     "w0_contracts": {
       "title": "输入契约检查（不需要 AEDT）",
       "entry": "tools/contracts/check_contracts.py",
-      "args": ["--all"],
-      "inputs": ["config/stackups/*.json", "config/projects/*.json", "config/scoring/**/*.json"],
-      "artifacts": ["projects/dsp_cpwg_baseline/runs/contracts.json"],
+      "args": [
+        "--all"
+      ],
+      "inputs": [
+        "config/stackups/*.json",
+        "config/projects/*.json",
+        "config/scoring/**/*.json"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/contracts.json"
+      ],
       "checks": [
-        {"file": "projects/dsp_cpwg_baseline/runs/contracts.json", "path": "verdict", "op": "eq", "value": "PASS"},
-        {"file": "projects/dsp_cpwg_baseline/runs/contracts.json", "path": "failed", "op": "eq", "value": 0}
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/contracts.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        },
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/contracts.json",
+          "path": "failed",
+          "op": "eq",
+          "value": 0
+        }
       ],
       "timeout_s": 120
     },
@@ -22,41 +43,195 @@
       "title": "工具门：HFSS 3D Layout 冒烟（五步全绿才算过）",
       "entry": "tools/hfss/smoke_hfss3dlayout.py",
       "args": [],
-      "inputs": ["config/stackups/TU933P_2L_TOP.json"],
-      "artifacts": ["projects/dsp_cpwg_baseline/runs/smoke.json"],
+      "inputs": [
+        "config/stackups/TU933P_2L_TOP.json"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/smoke.json"
+      ],
       "checks": [
-        {"file": "projects/dsp_cpwg_baseline/runs/smoke.json", "path": "verdict", "op": "eq", "value": "PASS"},
-        {"file": "projects/dsp_cpwg_baseline/runs/smoke.json", "path": "blocking_failures", "op": "len_eq", "value": 0}
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/smoke.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        },
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/smoke.json",
+          "path": "blocking_failures",
+          "op": "len_eq",
+          "value": 0
+        }
       ],
       "timeout_s": 900
     },
     "w2_build_solve_export": {
       "title": "建模 + 求解 + 导出（单端或差分）",
       "entry": "tools/hfss/run_baseline_auto.py",
-      "args": ["--mode", "{mode}", "--length", "{length}", "--w-mil", "{w}", "--s-mil", "{s}",
-               "--g-mil", "{g}", "--fmax", "{fmax}", "--points", "{points}",
-               "--s4p", "{s4p}", "--out", "{run_json}"],
-      "inputs": ["config/stackups/TU933P_2L_TOP.json", "config/projects/dsp_cpwg_baseline.json"],
-      "artifacts": ["{s4p}", "{run_json}"],
+      "args": [
+        "--mode",
+        "{mode}",
+        "--length",
+        "{length}",
+        "--w-mil",
+        "{w}",
+        "--s-mil",
+        "{s}",
+        "--g-mil",
+        "{g}",
+        "--fmax",
+        "{fmax}",
+        "--points",
+        "{points}",
+        "--s4p",
+        "{s4p}",
+        "--out",
+        "{run_json}"
+      ],
+      "inputs": [
+        "config/stackups/TU933P_2L_TOP.json",
+        "config/projects/dsp_cpwg_baseline.json"
+      ],
+      "artifacts": [
+        "{s4p}",
+        "{run_json}"
+      ],
       "checks": [
-        {"file": "{run_json}", "path": "status", "op": "in", "value": ["built", "solved"]},
-        {"file": "{run_json}", "path": "port_list", "op": "len_eq", "value": "{ports}"},
-        {"file": "{run_json}", "path": "solve_s", "op": "ge", "value": 30},
-        {"file": "{s4p}", "op": "size_gt", "value": 1000}
+        {
+          "file": "{run_json}",
+          "path": "status",
+          "op": "in",
+          "value": [
+            "built",
+            "solved"
+          ]
+        },
+        {
+          "file": "{run_json}",
+          "path": "port_list",
+          "op": "len_eq",
+          "value": "{ports}"
+        },
+        {
+          "file": "{run_json}",
+          "path": "solve_s",
+          "op": "ge",
+          "value": 30
+        },
+        {
+          "file": "{s4p}",
+          "op": "size_gt",
+          "value": 1000
+        }
       ],
       "timeout_s": 2400
     },
     "w3_score": {
       "title": "评分：混合模 + TDR + 门禁",
       "entry": "tools/score_diff_cpwg_skrf.py",
-      "args": ["--s4p", "{s4p}", "--candidate", "{candidate}", "--out", "{score_json}"],
-      "inputs": ["config/scoring/diff_cpwg/diff_cpwg_launch_v1.json", "{s4p}"],
-      "artifacts": ["{score_json}"],
+      "args": [
+        "--s4p",
+        "{s4p}",
+        "--candidate",
+        "{candidate}",
+        "--out",
+        "{score_json}"
+      ],
+      "inputs": [
+        "config/scoring/diff_cpwg/diff_cpwg_launch_v1.json",
+        "{s4p}"
+      ],
+      "artifacts": [
+        "{score_json}"
+      ],
       "checks": [
-        {"file": "{score_json}", "path": "verdict", "op": "in", "value": ["PASS", "FAIL"]},
-        {"file": "{score_json}", "path": "metrics.zdiff_mean_ohm", "op": "gt", "value": 1}
+        {
+          "file": "{score_json}",
+          "path": "verdict",
+          "op": "in",
+          "value": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        {
+          "file": "{score_json}",
+          "path": "metrics.zdiff_mean_ohm",
+          "op": "gt",
+          "value": 1
+        }
       ],
       "timeout_s": 300
+    },
+    "w4_candidates": {
+      "title": "候选扫描：对每个候选跑 W2+W3 并汇总",
+      "entry": "tools/workflows/run_candidates.py",
+      "args": [
+        "--mode",
+        "{mode}",
+        "--length",
+        "{length}",
+        "--w-mil",
+        "{widths}",
+        "--s-mil",
+        "{s}",
+        "--g-mil",
+        "{g}",
+        "--fmax",
+        "{fmax}",
+        "--points",
+        "{points}"
+      ],
+      "inputs": [
+        "config/stackups/TU933P_2L_TOP.json"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/candidates/comparison.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/candidates/comparison.json",
+          "path": "candidates",
+          "op": "len_ge",
+          "value": 1
+        }
+      ],
+      "timeout_s": 5400
     }
+  },
+  "w4_candidates": {
+    "title": "候选扫描：对每个候选跑 W2+W3 并汇总",
+    "entry": "tools/workflows/run_candidates.py",
+    "args": [
+      "--mode",
+      "{mode}",
+      "--length",
+      "{length}",
+      "--w-mil",
+      "{widths}",
+      "--s-mil",
+      "{s}",
+      "--g-mil",
+      "{g}",
+      "--fmax",
+      "{fmax}",
+      "--points",
+      "{points}"
+    ],
+    "inputs": [
+      "config/stackups/TU933P_2L_TOP.json"
+    ],
+    "artifacts": [
+      "projects/dsp_cpwg_baseline/candidates/comparison.json"
+    ],
+    "checks": [
+      {
+        "file": "projects/dsp_cpwg_baseline/candidates/comparison.json",
+        "path": "candidates",
+        "op": "len_ge",
+        "value": 1
+      }
+    ],
+    "timeout_s": 5400
   }
 }

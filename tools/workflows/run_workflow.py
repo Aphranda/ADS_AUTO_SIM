@@ -78,6 +78,8 @@ def evaluate(check: dict, values: dict) -> tuple[bool, str]:
         return float(actual) > float(expected), f"{check['path']}={actual} > {expected}"
     if op == "len_eq":
         return len(actual) == int(expected), f"len({check['path']})={len(actual)} == {expected}"
+    if op == "len_ge":
+        return len(actual) >= int(expected), f"len({check['path']})={len(actual)} >= {expected}"
     return False, f"unknown op {op}"
 
 
@@ -120,6 +122,7 @@ def main(argv=None) -> int:
     values.setdefault("g", "10")
     values.setdefault("fmax", "20")
     values.setdefault("points", "21")
+    values.setdefault("widths", "8.5,9.0,10.0")
     values.setdefault("ports", "2" if values["mode"] == "se" else "4")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     values.setdefault("s4p", str(RUNS.parent / "results" / f"{args.workflow}_{stamp}.s4p"))
