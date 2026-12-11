@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "note": "工作流清单：入口脚本 + 输入 + 产物 + 机读门禁（checks 由 run_workflow.py 求值，不满足即 FAIL）。",
   "env": {
     "PYTHONPATH_PREPEND": [
@@ -203,6 +203,39 @@
         }
       ],
       "timeout_s": 5400
+    },
+    "w6_receipt": {
+      "title": "收口：从证据生成 receipt（run+s4p+score+复核人）",
+      "entry": "tools/workflows/make_receipt.py",
+      "args": [
+        "--candidate",
+        "{candidate}",
+        "--run",
+        "{run_json}",
+        "--s4p",
+        "{s4p}",
+        "--score",
+        "{score_json}",
+        "--reviewer",
+        "{reviewer}"
+      ],
+      "inputs": [
+        "{run_json}",
+        "{s4p}",
+        "{score_json}"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/receipts/{candidate}.receipt.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/receipts/{candidate}.receipt.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 120
     }
   },
   "w4_candidates": {
