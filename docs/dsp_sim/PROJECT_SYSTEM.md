@@ -55,11 +55,12 @@ Owner: 仿真 owner（工具/工作流）+ 需求方（判据）+ 独立复核�
 
 ## 4. 技能（怎么做的操作说明）
 
-| Skill（待建） | 内容 | 状态 |
+| Skill | 内容 | 位置 |
 |---|---|---|
-| `hfss-3dlayout-baseline` | 建两层 CPWG、加 edge port、setup/sweep、求解、导出 | 由 smoke + run_baseline_auto 固化 |
-| `touchstone-mixed-mode` | 4 端口 → Sdd/Scd，TDR，判据 | `tools/score_diff_cpwg_skrf.py` |
-| `brd-to-edb` | Extracta/PATH、警告处理、宽度测量 | `docs/diff_cpwg/03` F1 |
+| `hfss-3dlayout-baseline` | 建 CPWG、pin port、setup/sweep、求解、导出、每步 flush | `docs/skills/hfss-3dlayout-baseline.md` |
+| `touchstone-mixed-mode` | 4 端口顺序判定、显式混合模公式、DC 外推、TDR 窗口 | `docs/skills/touchstone-mixed-mode.md` |
+| `brd-to-edb` | Extracta PATH、叠层占位、导入验证 | `docs/skills/brd-to-edb.md` |
+| `roi-next-step` | U/C/R/B 打分选下一步 | `docs/skills/roi-next-step.md` |
 
 ## 5. 工作流（步骤、状态、停止条件）
 
