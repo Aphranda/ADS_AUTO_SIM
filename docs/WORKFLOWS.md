@@ -9,6 +9,25 @@ Last updated: 2026-12-11
 > 每个工作流 = **输入 → 步骤 → 状态机 → 产物 → 门禁 → 失败处置**。
 > 脚本只是工作流的实现；工作流定义才是契约。改脚本不改定义，等于没改。
 
+## 0. 每轮收口命令
+
+`powershell
+="D:\Work\ADS_AUTO_SIM\.deps;D:\Work\ADS_AUTO_SIM\src"
+python tools/workflows/check_all.py            # W0 契约 + W1 冒烟 + W7 自检，约 75 s
+python tools/workflows/check_all.py --no-smoke # 快速版（不启 AEDT），约 2 s
+`
+
+失败即停，并写出 projects/dsp_cpwg_baseline/runs/check_all.json（含每关 verdict 与耗时）。
+每轮汇报的 §4 质量门直接引用这份结果。
+
+## 0b. 新项目接入（五步）
+
+1. config/stackups/<id>.json：层叠与材料（layers_bottom_to_top + materials）；
+2. config/projects/<id>.json：stackup_config、requency、layout.defaults；
+3. config/scoring/<family>/<id>.json：指标与门限（含 loss_ratio、power_sum_max）；
+4. W2 跑一次基线 → W3 评分 → W6 出 receipt；
+5. python tools/workflows/build_evidence_index.py 更新证据索引，check_all.py 收口。
+
 ## 0. 共同约定
 
 | 项 | 约定 |
