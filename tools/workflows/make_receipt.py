@@ -95,7 +95,8 @@ def main(argv=None) -> int:
         "geometry": run.get("geometry_mil"),
         "solve_s": run.get("solve_s"),
         "delta_s": run.get("delta_s"),
-        "sha256": {p.name: sha256(p) for p in (args.run, args.s4p, args.score) if p.exists()},
+        "sha256": {str(p.resolve().relative_to(REPO.resolve())): sha256(p)
+                   for p in (args.run, args.s4p, args.score) if p.exists()},
     }
     out = args.out or (OUT_DIR / f"{args.candidate}.receipt.json")
     out.parent.mkdir(parents=True, exist_ok=True)

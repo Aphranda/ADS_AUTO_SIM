@@ -4,12 +4,12 @@
   "candidate": "diff_67g_w8p5",
   "verdict": "PASS",
   "reviewer": "cross-check:agent-2",
-  "generated_at": "2026-12-12T00:31:39+0800",
+  "generated_at": "2026-12-12T00:32:19+0800",
   "checks": [
     {
       "check": "run exists",
       "ok": true,
-      "detail": "projects\\dsp_cpwg_baseline\\runs\\diff_67g_w8p5.json"
+      "detail": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\diff_67g_w8p5.json"
     },
     {
       "check": "run solved",
@@ -39,7 +39,7 @@
     {
       "check": "s4p exists",
       "ok": true,
-      "detail": "projects\\dsp_cpwg_baseline\\results\\diff_67g_w8p5.s4p"
+      "detail": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\diff_67g_w8p5.s4p"
     },
     {
       "check": "s4p non-trivial",
@@ -49,7 +49,7 @@
     {
       "check": "score exists",
       "ok": true,
-      "detail": "projects\\dsp_cpwg_baseline\\results\\diff_67g_w8p5_score.json"
+      "detail": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\diff_67g_w8p5_score.json"
     },
     {
       "check": "score verdict present",
@@ -100,8 +100,8 @@
   "solve_s": 540.0,
   "delta_s": 0.005,
   "sha256": {
-    "diff_67g_w8p5.json": "52fd3956d651e9f1e1b1a8f5b2cfa42970aff76120c051b61b436cb7ec0aa233",
-    "diff_67g_w8p5.s4p": "32f8bc23757cb97c2844478542091e2811cc499e931903eee64fa6be0b397064",
-    "diff_67g_w8p5_score.json": "5ef11d44d4867a57918c892876310f896844376ba7de21f7d76af7ab57f3055e"
+    "projects\\dsp_cpwg_baseline\\runs\\diff_67g_w8p5.json": "52fd3956d651e9f1e1b1a8f5b2cfa42970aff76120c051b61b436cb7ec0aa233",
+    "projects\\dsp_cpwg_baseline\\results\\diff_67g_w8p5.s4p": "32f8bc23757cb97c2844478542091e2811cc499e931903eee64fa6be0b397064",
+    "projects\\dsp_cpwg_baseline\\results\\diff_67g_w8p5_score.json": "5ef11d44d4867a57918c892876310f896844376ba7de21f7d76af7ab57f3055e"
   }
 }

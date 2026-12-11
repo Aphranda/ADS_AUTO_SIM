@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Audit the six-system skeleton (docs / contracts / tools / skills / workflows / evidence).
+
+This is the self-check for the repository itself, not for a simulation: it fails
+when a document referenced by the system index is missing, when a workflow points
+at a script that no longer exists, when a receipt no longer matches its evidence,
+or when a round has no report.
+
+Usage:
+    python tools/workflows/audit_system.py [--strict]
+Exit: 0 all checks pass, 4 at least one failed.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+
+REQUIRED_DOCS = [
+    "docs/REPORT_TEMPLATE.md",
+    "docs/WORKFLOWS.md",
+    "docs/TOOL_REGISTRY.md",
+    "docs/REFACTOR_PLAN.md",
+    "docs/dsp_sim/PROJECT_SYSTEM.md",
+    "docs/dsp_sim/PARAM_EXTRACTION.md",
+]
+REQUIRED_SKILLS = [
+    "docs/skills/roi-next-step.md",
+    "docs/skills/hfss-3dlayout-baseline.md",
+    "docs/skills/touchstone-mixed-mode.md",
+    "docs/skills/brd-to-edb.md",
+]
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--strict", action="store_true", help="treat warnings as failures")
+    ap.add_argument("--out", type=Path, default=REPO / "projects/dsp_cpwg_baseline/runs/system_audit.json")
+    args = ap.parse_args(argv)
+
+    checks: list[dict] = []
+
+    def check(system: str, name: str, ok: bool, detail: str = "", warn_only: bool = False) -> None:
+        checks.append({"system": system, "check": name, "ok": bool(ok),
+                       "warn_only": bool(warn_only), "detail": str(detail)[:300]})
+
+    # 1. documents
+    for rel in REQUIRED_DOCS:
+        check("docs", rel, (REPO / rel).exists(), rel)
+
+    # 2. skills
+    for rel in REQUIRED_SKILLS:
+        check("skills", rel, (REPO / rel).exists(), rel)
+
+    # 3. workflows: entry script exists, checks declared
+    manifest_path = REPO / "config/workflows.json"
+    check("workflows", "manifest", manifest_path.exists(), str(manifest_path))
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for wid, wf in manifest.get("workflows", {}).items():
+            entry = REPO / wf.get("entry", "")
+            check("workflows", f"{wid}: entry exists", entry.exists(), wf.get("entry", ""))
+            check("workflows", f"{wid}: has machine checks", bool(wf.get("checks")),
+                  f"{len(wf.get('checks', []))} checks")
+
+    # 4. evidence: receipts match their evidence hashes
+    receipts = sorted((REPO / "projects/dsp_cpwg_baseline/receipts").glob("*.receipt.json"))
+    check("evidence", "at least one receipt", bool(receipts), f"{len(receipts)} receipts")
+    for rp in receipts:
+        rec = json.loads(rp.read_text(encoding="utf-8"))
+        check("evidence", f"{rp.stem}: verdict", rec.get("verdict") == "PASS", rec.get("verdict"))
+        for fname, digest in (rec.get("sha256") or {}).items():
+            direct = REPO / fname
+            candidates = [direct] if direct.exists() else list(
+                REPO.glob(f"projects/dsp_cpwg_baseline/**/{Path(fname).name}"))
+            if not candidates:
+                check("evidence", f"{rp.stem}: {fname} present", False, "file not found")
+                continue
+            actual = sha256(candidates[0])
+            check("evidence", f"{rp.stem}: {fname} unchanged", actual == digest,
+                  "sha256 match" if actual == digest else "sha256 MISMATCH")
+
+    # 5. reports: every ROUND_*_REPORT has the six-section skeleton
+    reports = sorted((REPO / "docs/dsp_sim").glob("ROUND_*_REPORT.md"))
+    check("docs", "round reports", len(reports) >= 1, f"{len(reports)} reports")
+    for rp in reports:
+        text = rp.read_text(encoding="utf-8")
+        missing = [s for s in ("## 0. 上轮", "## 1.", "## 4. 质量门", "## 7. 下一步", "## 8. 收口清单")
+                   if s not in text]
+        check("docs", f"{rp.name}: template sections", not missing, f"missing={missing}")
+
+    failed = [c for c in checks if not c["ok"] and not (c["warn_only"] and not args.strict)]
+    payload = {"schema_version": "0.1.0", "kind": "system_audit",
+               "checked": len(checks), "failed": len(failed),
+               "sections": sorted({c["system"] for c in checks}),
+               "verdict": "PASS" if not failed else "FAIL",
+               "results": checks}
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    by_system: dict[str, list] = {}
+    for c in checks:
+        by_system.setdefault(c["system"], []).append(c)
+    for system, items in sorted(by_system.items()):
+        ok = sum(1 for i in items if i["ok"])
+        print(f"{system:10} {ok}/{len(items)} ok")
+        for i in items:
+            if not i["ok"]:
+                print(f"      FAIL {i['check']}: {i['detail']}")
+    print(f"verdict: {payload['verdict']}  ({len(failed)}/{len(checks)} failed) -> {args.out}")
+    return 0 if not failed else 4
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

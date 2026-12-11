@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.5.0",
   "note": "工作流清单：入口脚本 + 输入 + 产物 + 机读门禁（checks 由 run_workflow.py 求值，不满足即 FAIL）。",
   "env": {
     "PYTHONPATH_PREPEND": [
@@ -236,6 +236,34 @@
         }
       ],
       "timeout_s": 120
+    },
+    "w7_system_audit": {
+      "title": "体系自检：六体系文件/工作流/凭证一致性",
+      "entry": "tools/workflows/audit_system.py",
+      "args": [],
+      "inputs": [
+        "docs/**",
+        "config/workflows.json",
+        "projects/dsp_cpwg_baseline/receipts/*.json"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/system_audit.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/system_audit.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        },
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/system_audit.json",
+          "path": "failed",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "timeout_s": 300
     }
   },
   "w4_candidates": {

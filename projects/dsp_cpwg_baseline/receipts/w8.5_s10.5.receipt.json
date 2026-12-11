@@ -1,0 +1,107 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "receipt",
+  "candidate": "w8.5_s10.5",
+  "verdict": "PASS",
+  "reviewer": "self:round-16",
+  "generated_at": "2026-12-12T00:32:19+0800",
+  "checks": [
+    {
+      "check": "run exists",
+      "ok": true,
+      "detail": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\run.json"
+    },
+    {
+      "check": "run solved",
+      "ok": true,
+      "detail": "solved"
+    },
+    {
+      "check": "solve long enough",
+      "ok": true,
+      "detail": "160.0 s"
+    },
+    {
+      "check": "convergence set",
+      "ok": true,
+      "detail": "delta_s=0.005"
+    },
+    {
+      "check": "convergence <= 0.005",
+      "ok": true,
+      "detail": "delta_s=0.005"
+    },
+    {
+      "check": "port count",
+      "ok": true,
+      "detail": "4 ports (expect 4)"
+    },
+    {
+      "check": "s4p exists",
+      "ok": true,
+      "detail": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\sparams.s4p"
+    },
+    {
+      "check": "s4p non-trivial",
+      "ok": true,
+      "detail": "3949 B"
+    },
+    {
+      "check": "score exists",
+      "ok": true,
+      "detail": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\score.json"
+    },
+    {
+      "check": "score verdict present",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "check": "zdiff measured",
+      "ok": true,
+      "detail": "100.63"
+    },
+    {
+      "check": "score matches s4p",
+      "ok": true,
+      "detail": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\sparams.s4p"
+    },
+    {
+      "check": "reviewer named",
+      "ok": true,
+      "detail": "self:round-16"
+    }
+  ],
+  "failed": [],
+  "metrics": {
+    "zdiff_mean_ohm": 100.63,
+    "zdiff_min_ohm": 99.85,
+    "sdd11_worst_db": -27.92,
+    "sdd21_min_db": -1.28,
+    "se_s11_worst_db": -18.84,
+    "scd21_worst_db": -36.22,
+    "skew_ps": null,
+    "tdr_window_ns": [
+      0.083,
+      0.25
+    ]
+  },
+  "gates": {
+    "G3": "pass",
+    "G4": "pass",
+    "G5": "pass"
+  },
+  "score_verdict": "PASS",
+  "geometry": {
+    "w": 8.5,
+    "s": 10.5,
+    "g": 10.0
+  },
+  "solve_s": 160.0,
+  "delta_s": 0.005,
+  "sha256": {
+    "projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\run.json": "985e9c580a8e55f0e41a8d06520309b5f325c9e51d2af408bbb7e5167b9eb065",
+    "projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\sparams.s4p": "bb358ddfdb2f94589e042adb7bc0169c7a1d4466b674614a8395c0ae2fabaaa3",
+    "projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\score.json": "97ac365ac0cfa4fb940944ff4586439a513ba8900cc6bd8ba1a6cffd8270e60e"
+  }
+}
