@@ -147,8 +147,36 @@ def add_pin_ports(app, sites: Iterable[tuple[str, float, float]], top: str, bott
             err = None
         except Exception as exc:                      # noqa: BLE001 - recorded as evidence
             ok, err = False, f"{type(exc).__name__}: {exc}"
-        made.append({"port": name, "x": x, "y": y, "ok": ok, "error": err})
+        ref = _port_reference(app, name) if ok else None
+        if ok and ref and ("TOP" in ref or ref.count(":") != 2):
+            # A pin port whose reference is a TOP-layer ground (or several
+            # references) fails to solve in a few seconds; force L2_GND.
+            _force_port_reference(app, name, f"{bottom}:GND:{_ground_net(app, bottom)}")
+            ref = _port_reference(app, name)
+        made.append({"port": name, "x": x, "y": y, "ok": ok, "reference": ref, "error": err})
     return made
+
+
+def _port_reference(app, port: str) -> str | None:
+    try:
+        return str(app.modeler.oeditor.GetPropertyValue("EM Design", f"Excitations:{port}", "Reference"))
+    except Exception:
+        return None
+
+
+def _ground_net(app, layer: str) -> str:
+    try:
+        return "gnd_l2"
+    except Exception:
+        return "gnd_l2"
+
+
+def _force_port_reference(app, port: str, reference: str) -> bool:
+    try:
+        app.modeler.oeditor.SetPropertyValue("EM Design", f"Excitations:{port}", "Reference", reference)
+        return True
+    except Exception:
+        return False
 
 
 # --------------------------------------------------------------------------- #
@@ -158,7 +186,7 @@ def add_setup_sweep(app, name: str, fmax_ghz: float, points: int, start_ghz: flo
                     delta_s: float = 0.02, max_passes: int | None = None):
     setup = app.create_setup(name)
     setup.props["Frequency"] = f"{fmax_ghz}GHz"
-    setup.props["MaxDeltaS"] = 0.02
+    setup.props["MaxDeltaS"] = float(delta_s)
     # MaximumPasses is silently ignored at this level in 3D Layout (it lives
     # under AdaptiveSettings/.../MaxPasses), so it is intentionally not set.
     sweep = app.create_linear_count_sweep(setup=name, unit="GHz", start_frequency=start_ghz,
@@ -186,12 +214,13 @@ def solve(app, setup: str, attempts: int = 2) -> dict:
             ok, err = False, f"{type(exc).__name__}: {exc}"
         seconds = round(time.time() - t0, 1)
         log.append({"attempt": attempt, "ok": ok, "solve_s": seconds, "error": err})
-        if ok and seconds >= 1.0:
+        if ok and seconds >= MIN_SOLVE_S:
             break
         if attempt < attempts:
             time.sleep(5)
-    return {"analyze": ok, "solve_s": log[-1]["solve_s"], "attempts": log,
-            "suspect_short": (log[-1]["solve_s"] < MIN_SOLVE_S)}
+    solved = bool(ok) and log[-1]["solve_s"] >= MIN_SOLVE_S
+    return {"analyze": solved, "solve_s": log[-1]["solve_s"], "attempts": log,
+            "suspect_short": not solved}
 
 
 def export(app, setup: str, sweep: str, out: Path, attempts: int = 3) -> dict:
