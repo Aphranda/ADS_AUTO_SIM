@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Build -> port -> solve -> export for the 50 mm CPWG baseline, fully non-graphical.
+
+Ports: Hfss3dLayout.create_edge_port returns None even on success, so success is
+detected by diffing app.port_list. Each trace gets one port at each end.
+
+Usage:
+    python tools/hfss/run_baseline_auto.py --length 50 --w-mil 10 --s-mil 10.5 --g-mil 10 \
+        --fmax 20 --points 41 --s4p projects/dsp_cpwg_baseline/results/base.s4p
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "src"))
+MIL = 0.0254
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--length", type=float, default=50.0)
+    ap.add_argument("--w-mil", type=float, default=10.0)
+    ap.add_argument("--s-mil", type=float, default=10.5)
+    ap.add_argument("--g-mil", type=float, default=10.0)
+    ap.add_argument("--band-mm", type=float, default=2.0)
+    ap.add_argument("--fmax", type=float, default=20.0)
+    ap.add_argument("--points", type=int, default=41)
+    ap.add_argument("--version", default="2026.1")
+    ap.add_argument("--skip-solve", action="store_true")
+    ap.add_argument("--s4p", type=Path, default=REPO / "projects/dsp_cpwg_baseline/results/base.s4p")
+    ap.add_argument("--out", type=Path, default=REPO / "projects/dsp_cpwg_baseline/runs/auto_baseline.json")
+    args = ap.parse_args(argv)
+
+    from ansys.aedt.core import Hfss3dLayout
+
+    w, s, g = args.w_mil * MIL, args.s_mil * MIL, args.g_mil * MIL
+    Y = s / 2 + w / 2 + g + args.band_mm
+    payload = {"status": "starting", "geometry_mil": {"w": args.w_mil, "s": args.s_mil, "g": args.g_mil}}
+
+    app = None
+    try:
+        proj = REPO / "projects/dsp_cpwg_baseline/baseline" / f"BL_{int(time.time())}.aedt"
+        app = Hfss3dLayout(project=str(proj), design="BL", version=args.version,
+                           non_graphical=True, new_desktop=True, close_on_exit=False)
+
+        # stackup via the repo helper that is known to work with this install
+        from simads.config.stackups import load_stackup_config
+        from simads.hfss.stackup import ensure_stackup_materials, reset_stackup_from_config
+        stackup = load_stackup_config(REPO / "config/stackups/TU933P_2L_TOP.json")
+        ensure_stackup_materials(app, stackup)
+        reset_stackup_from_config(app, stackup)
+        payload["stackup"] = stackup.stackup_id
+
+        m = app.modeler
+        yc = s / 2 + w / 2
+        m.create_rectangle("TOP", ["0mm", f"{-Y}mm"], [f"{args.length}mm", f"{2*Y}mm"],
+                           name="gnd_plane", net="GND")
+        m.create_rectangle("TOP", ["0mm", f"{yc - w/2}mm"], [f"{args.length}mm", f"{w}mm"],
+                           name="trace_p", net="SIG_P")
+        m.create_rectangle("TOP", ["0mm", f"{-yc - w/2}mm"], [f"{args.length}mm", f"{w}mm"],
+                           name="trace_n", net="SIG_N")
+
+        # ports: one at each end of each trace
+        before = set(app.port_list)
+        made = []
+        for trace in ("trace_p", "trace_n"):
+            count = 0
+            for edge in (1, 2, 3, 4, 5, 6):
+                if count >= 2:
+                    break
+                prev = set(app.port_list)
+                try:
+                    app.create_edge_port(assignment=trace, edge_number=edge, is_wave_port=True)
+                except Exception:
+                    continue
+                new = sorted(set(app.port_list) - prev)
+                if new:
+                    count += len(new)
+                    made.append({"trace": trace, "edge": edge, "ports": new})
+        payload["ports"] = made
+        payload["port_list"] = list(app.port_list)
+
+        setup = app.create_setup("S20")
+        setup.props["Frequency"] = f"{args.fmax}GHz"
+        setup.props["MaxDeltaS"] = 0.02
+        setup.props["MaximumPasses"] = 8
+        app.create_linear_count_sweep(setup="S20", unit="GHz", start_frequency=0.05,
+                                      stop_frequency=args.fmax, num_of_freq_points=args.points,
+                                      name="Sw20", sweep_type="Interpolating")
+        app.save_project()
+        payload["project"] = str(proj)
+        payload["status"] = "built"
+
+        if not args.skip_solve and len(app.port_list) >= 4:
+            t0 = time.time()
+            app.analyze("S20")
+            payload["solve_s"] = round(time.time() - t0, 1)
+            args.s4p.parent.mkdir(parents=True, exist_ok=True)
+            files = app.export_results(export_folder=str(args.s4p.parent),
+                                       matrix_type="S", touchstone_format="RI") or []
+            payload["exported"] = files
+            for f in files:
+                if str(f).lower().endswith((".s4p", ".s2p", ".snp")):
+                    src = Path(f)
+                    if src.resolve() != args.s4p.resolve():
+                        src.replace(args.s4p)
+                    payload["s4p"] = str(args.s4p)
+                    break
+            payload["status"] = "solved"
+    except BaseException as exc:
+        payload.update({"status": "failed", "error_type": type(exc).__name__, "error": str(exc),
+                        "traceback": traceback.format_exc()})
+    finally:
+        if app is not None:
+            try:
+                app.release_desktop(True, True)
+            except Exception:
+                pass
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+        print(json.dumps({k: payload.get(k) for k in
+                          ("status", "port_list", "ports", "s4p", "solve_s", "error")},
+                         ensure_ascii=False, indent=2, default=str)[:1500])
+    return 0 if payload["status"] in ("built", "solved") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
