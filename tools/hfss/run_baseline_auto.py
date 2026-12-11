@@ -46,6 +46,7 @@ def main(argv=None) -> int:
     ap.add_argument("--delta-s", type=float, default=0.02, help="convergence MaxDeltaS")
     ap.add_argument("--version", default="2026.1")
     ap.add_argument("--stackup", type=Path, default=REPO / "config/stackups/TU933P_2L_TOP.json")
+    ap.add_argument("--port-type", choices=["pin", "edge"], default="pin")
     ap.add_argument("--skip-solve", action="store_true")
     ap.add_argument("--s4p", type=Path, default=REPO / "projects/dsp_cpwg_baseline/results/base.s4p")
     ap.add_argument("--out", type=Path, default=REPO / "projects/dsp_cpwg_baseline/runs/auto_baseline.json")
@@ -57,7 +58,8 @@ def main(argv=None) -> int:
     yc = s / 2 + w / 2
     payload = {"status": "starting",
                "geometry_mil": {"w": args.w_mil, "s": args.s_mil, "g": args.g_mil},
-               "mode": args.mode, "length_mm": args.length, "delta_s": args.delta_s}
+               "mode": args.mode, "length_mm": args.length, "delta_s": args.delta_s,
+               "port_type": args.port_type}
 
     proj = REPO / "projects/dsp_cpwg_baseline/baseline" / f"BL_{int(time.time())}.aedt"
     try:
@@ -83,9 +85,19 @@ def main(argv=None) -> int:
             flush(args.out, payload)
 
             ys = [0.0] if args.mode == "se" else [yc, -yc]
-            sites = [(f"P{ix}_{iy+1}", x, y)
-                     for ix, x in enumerate((0.0, args.length)) for iy, y in enumerate(ys)]
-            made = layout_ops.add_pin_ports(app, sites, top="TOP", bottom="L2_GND")
+            if args.port_type == "pin":
+                sites = [(f"P{ix}_{iy+1}", x, y)
+                         for ix, x in enumerate((0.0, args.length)) for iy, y in enumerate(ys)]
+                made = layout_ops.add_pin_ports(app, sites, top="TOP", bottom="L2_GND")
+            else:
+                traces = ("trace",) if args.mode == "se" else ("trace_p", "trace_n")
+                sites = []
+                for ix, _x in enumerate((0.0, args.length)):
+                    for iy, trace in enumerate(traces):
+                        ref = "coplanar_p" if iy == 0 else "coplanar_n"
+                        # edge 1 and 3 are the two end faces of the drawn rectangle
+                        sites.append((f"P{ix}_{trace}", trace, 1 if ix == 0 else 3, ref, 1))
+                made = layout_ops.add_edge_ports(app, sites)
             payload["ports"] = made
             payload["port_list"] = list(app.port_list)
             payload["status"] = "ports"

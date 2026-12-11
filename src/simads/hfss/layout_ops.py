@@ -114,6 +114,27 @@ def draw_ground(app, name: str, net: str, layer: str, y0_mm: float, y1_mm: float
 # --------------------------------------------------------------------------- #
 # ports
 # --------------------------------------------------------------------------- #
+def add_edge_ports(app, sites) -> list[dict]:
+    """sites: (name, primitive, edge_number, reference_primitive, reference_edge).
+
+    Edge ports are the wave-port equivalent in 3D Layout; the mirrored trace of a
+    differential pair only accepts them when the reference ground edge is given.
+    """
+    made = []
+    for name, prim, edge, ref, ref_edge in sites:
+        before = set(app.port_list)
+        try:
+            app.create_edge_port(assignment=prim, edge_number=edge, is_wave_port=True,
+                                 reference_primitive=ref, reference_edge_number=ref_edge)
+            ok = bool(set(app.port_list) - before)
+            err = None
+        except Exception as exc:                      # noqa: BLE001 - recorded as evidence
+            ok, err = False, f"{type(exc).__name__}: {exc}"
+        made.append({"port": name, "primitive": prim, "edge": edge,
+                     "ref": ref, "ok": ok, "error": err})
+    return made
+
+
 def add_pin_ports(app, sites: Iterable[tuple[str, float, float]], top: str, bottom: str) -> list[dict]:
     """sites: (name, x_mm, y_mm). Returns one record per site."""
     made = []

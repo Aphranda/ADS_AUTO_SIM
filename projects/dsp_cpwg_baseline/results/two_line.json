@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "two_line",
+  "short_mm": 2.0,
+  "long_mm": 50.0,
+  "short_s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\launch_2mm.s4p",
+  "long_s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\candidates\\w10_s10.5\\sparams.s4p",
+  "rows": [
+    {
+      "freq_ghz": 0.05,
+      "s21_short_db": -0.001,
+      "s21_long_db": -0.031,
+      "atten_db_per_mm": 0.00061,
+      "launch_db_per_port": 0.0,
+      "line_50mm_db": 0.031
+    },
+    {
+      "freq_ghz": 2.5375,
+      "s21_short_db": -0.013,
+      "s21_long_db": -0.36,
+      "atten_db_per_mm": 0.00722,
+      "launch_db_per_port": -0.001,
+      "line_50mm_db": 0.361
+    },
+    {
+      "freq_ghz": 5.025,
+      "s21_short_db": -0.025,
+      "s21_long_db": -1.044,
+      "atten_db_per_mm": 0.02124,
+      "launch_db_per_port": -0.018,
+      "line_50mm_db": 1.062
+    },
+    {
+      "freq_ghz": 7.5125,
+      "s21_short_db": -0.038,
+      "s21_long_db": -0.826,
+      "atten_db_per_mm": 0.01642,
+      "launch_db_per_port": 0.005,
+      "line_50mm_db": 0.821
+    },
+    {
+      "freq_ghz": 10.0,
+      "s21_short_db": -0.052,
+      "s21_long_db": -1.314,
+      "atten_db_per_mm": 0.02628,
+      "launch_db_per_port": -0.0,
+      "line_50mm_db": 1.314
+    }
+  ]
+}
