@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1.0",
+  "stackup_id": "TU933P_2L_TOP",
+  "name": "TU-933+ L1/L2 only (CPWG on TOP, L2 reference)",
+  "vendor": "TUC",
+  "board_code": "TU-933+",
+  "finished_thickness_mm": 0.18,
+  "modelled_thickness_mm": 0.18,
+  "naming": {"token": "tu933p_2l_top", "replace_tokens": []},
+  "source": "DSP_SIM/TU-933+材料-叠层和阻抗表(三种阻抗方案)1208.xlsx, L1-L2 pair only",
+  "notes": "Two-layer EM model: 0.5 oz foil on TOP, 0.127 mm PP 2116 (Dk 3.07), L2 copper as the reference plane. L3..L8 are dropped: L2 is solid under the trace, so their effect is second order (residual risk: L2 voids/antipads).",
+  "materials": {
+    "COPPER": {"kind": "conductor", "hfss_material": "copper"},
+    "PP_2116": {"kind": "dielectric", "display_name": "TU933P_PP", "er": 3.07, "loss_tangent": 0.003}
+  },
+  "layers_bottom_to_top": [
+    {"name": "L2_GND", "role": "reference_ground", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.035},
+    {"name": "PP_L1_L2", "role": "dielectric", "kind": "dielectric", "material": "PP_2116", "thickness_mm": 0.127},
+    {"name": "TOP", "role": "signal", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.018}
+  ],
+  "geometry": {
+    "signal_layer": "TOP",
+    "reference_ground_layer": "L2_GND",
+    "ground_layers": ["L2_GND"],
+    "via_top_layer": "TOP",
+    "via_bottom_layer": "L2_GND",
+    "ground_plane_name": "hfss_ground_plane"
+  }
+}

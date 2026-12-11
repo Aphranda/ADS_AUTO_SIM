@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1.0",
+  "stackup_id": "TU933P_8L",
+  "name": "TU-933+ eight-layer 800G board (DSP_SIM 87803)",
+  "vendor": "TUC",
+  "board_code": "TU-933+",
+  "finished_thickness_mm": 1.6,
+  "modelled_thickness_mm": 1.562,
+  "naming": {"token": "tu933p_8l", "replace_tokens": []},
+  "source": "DSP_SIM/TU-933+材料-叠层和阻抗表(三种阻抗方案)1208.xlsx",
+  "notes": "Pressed thickness 1.562 +/- 0.08 mm, finished 1.6 +/- 0.16 mm. Dk from the sheet: PP 3.07, core 3.24. Df not given and must come from the laminate datasheet.",
+  "materials": {
+    "COPPER": {"kind": "conductor", "hfss_material": "copper"},
+    "PP_2116": {"kind": "dielectric", "display_name": "TU933P_PP", "er": 3.07, "loss_tangent": 0.003},
+    "PP_1078": {"kind": "dielectric", "display_name": "TU933P_PP", "er": 3.07, "loss_tangent": 0.003},
+    "CORE_020": {"kind": "dielectric", "display_name": "TU933P_CORE", "er": 3.24, "loss_tangent": 0.003},
+    "SOLDERMASK": {"kind": "dielectric", "display_name": "SOLDERMASK", "er": 3.5, "loss_tangent": 0.02}
+  },
+  "layers_bottom_to_top": [
+    {"name": "L8_BOTTOM", "role": "signal", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.018},
+    {"name": "PP_BOT_2116", "role": "dielectric", "kind": "dielectric", "material": "PP_2116", "thickness_mm": 0.127},
+    {"name": "L7_GND", "role": "reference_ground", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.035},
+    {"name": "CORE_BOT", "role": "dielectric", "kind": "dielectric", "material": "CORE_020", "thickness_mm": 0.2},
+    {"name": "L6_SIG", "role": "signal", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.035},
+    {"name": "PP_MID_2116", "role": "dielectric", "kind": "dielectric", "material": "PP_2116", "thickness_mm": 0.127},
+    {"name": "L5_GND", "role": "reference_ground", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.035},
+    {"name": "PP_THICK_1078", "role": "dielectric", "kind": "dielectric", "material": "PP_1078", "thickness_mm": 0.408},
+    {"name": "L4_ART", "role": "signal", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.035},
+    {"name": "PP_TOP_2116", "role": "dielectric", "kind": "dielectric", "material": "PP_2116", "thickness_mm": 0.127},
+    {"name": "L3_GND", "role": "reference_ground", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.035},
+    {"name": "CORE_TOP", "role": "dielectric", "kind": "dielectric", "material": "CORE_020", "thickness_mm": 0.2},
+    {"name": "L2_GND", "role": "reference_ground", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.035},
+    {"name": "PP_L1_L2", "role": "dielectric", "kind": "dielectric", "material": "PP_2116", "thickness_mm": 0.127},
+    {"name": "TOP", "role": "signal", "kind": "conductor", "material": "COPPER", "thickness_mm": 0.018}
+  ],
+  "geometry": {
+    "signal_layer": "TOP",
+    "reference_ground_layer": "L2_GND",
+    "ground_layers": ["L2_GND", "L3_GND", "L5_GND", "L7_GND"],
+    "via_top_layer": "TOP",
+    "via_bottom_layer": "L8_BOTTOM",
+    "ground_plane_name": "hfss_ground_plane"
+  }
+}

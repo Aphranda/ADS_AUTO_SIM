@@ -62,6 +62,20 @@ def build_args(design: str, skip_ports: bool, cfg: dict[str, Any]) -> Namespace:
         via_bottom_layer=None,
         ground_plane_name=None,
         enable_design_intersection_check=False,
+        # HFSS extents (consumed by simads.hfss.stackup.configure_hfss_extents)
+        configure_extents=False,
+        diel_extent_type="Absolute",
+        diel_horizontal_padding=0.0,
+        diel_honor_primitives=True,
+        include_3d_subdesigns=False,
+        airbox_extent_type="Absolute",
+        truncate_airbox_at_ground=True,
+        airbox_horizontal_padding=0.0,
+        airbox_vertical_positive_padding=0.0,
+        airbox_vertical_negative_padding=0.0,
+        airbox_vertical_sync=False,
+        open_region_type="Radiation",
+        use_radiation_boundary=True,
     )
 
 

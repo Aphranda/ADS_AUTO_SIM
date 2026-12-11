@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1.0",
+  "project_id": "dsp_cpwg_baseline",
+  "name": "100 mm CPWG baseline on TU-933+ L1 to verify the 800G differential impedance table",
+  "device_family": "board_trace",
+  "primary_device_type": "board.cpwg_straight_baseline",
+  "default_profile": "home",
+  "project_root": "projects/dsp_cpwg_baseline",
+  "layouts_dir": "projects/dsp_cpwg_baseline/baseline",
+  "results_dir": "projects/dsp_cpwg_baseline/results",
+  "runs_dir": "projects/dsp_cpwg_baseline/runs",
+  "stackup_config": "config/stackups/TU933P_2L_TOP.json",
+  "frequency": {"start_ghz": 0.05, "stop_ghz": 40.0, "tdr_rise_ps": 8.0, "second_pass_stop_ghz": 67.0},
+  "scoring": {"score_profile_id": "diff_cpwg_launch_v1",
+              "config": "config/scoring/diff_cpwg/diff_cpwg_launch_v1.json"},
+  "layout": {
+    "generator": "tools/layout/generate_cpwg_baseline_layout.py",
+    "defaults": {"mode": "diff", "w_mil": 8.5, "s_mil": 10.5, "g_mil": 10.0, "length_mm": 50.0}
+  },
+  "hfss": {
+    "profile": "home",
+    "solver": "Hfss3dLayout",
+    "build_script": "tools/hfss/build_diff_cpwg_hfss_layout.py",
+    "aedt_project": "projects/dsp_cpwg_baseline/baseline/DspCpwgBaseline.aedt",
+    "setup": "Setup_0p1to40G",
+    "sweep": "Sweep_0p1to40G_201pt",
+    "port_type": "aedt-edge",
+    "gnd_boundary_mode": "em-boundary",
+    "setup_args": {
+      "mesh_size_factor": 6,
+      "adaptive_frequency_ghz": 40.0,
+      "start_ghz": 0.1,
+      "stop_ghz": 40.0,
+      "points": 201,
+      "sweep_type": "Interpolating",
+      "interpolation_tol_percent": 0.5,
+      "interpolation_max_solutions": 250
+    }
+  },
+  "vendor_reference": {
+    "source": "DSP_SIM/800G_V21_差分阻抗匹配表.xlsx + TU-933+材料-叠层和阻抗表(三种阻抗方案)1208.xlsx",
+    "schemes": [
+      {"name": "95", "layer": "L1", "w_mil": 9.30, "s_mil": 9.70, "g_mil": 10.0, "target_ohm": 95.0},
+      {"name": "100", "layer": "L1", "w_mil": 8.50, "s_mil": 10.50, "g_mil": 10.0, "target_ohm": 100.0},
+      {"name": "93", "layer": "L1", "w_mil": 9.72, "s_mil": 9.28, "g_mil": 10.0, "target_ohm": 93.0}
+    ]
+  },
+  "gates": {
+    "G1": {"audit_max_errors": 0},
+    "G2": {"max_delta_s": 0.02, "port_z0_tolerance_pct": 2.0},
+    "G3": {"zdiff_nominal_ohm": 100.0, "zdiff_tolerance_pct": 10.0}
+  }
+}

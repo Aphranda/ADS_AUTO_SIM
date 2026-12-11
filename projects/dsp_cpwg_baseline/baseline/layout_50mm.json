@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "layout_id": "cpwg_baseline_diff_50mm",
+    "stackup_id": "TU933P_2L_TOP",
+    "generator": "tools/layout/generate_cpwg_baseline_layout.py",
+    "mode": "diff",
+    "geometry_mil": {
+      "w": 8.5,
+      "s": 10.5,
+      "g": 10.0,
+      "length": 50.0,
+      "band": 78.74015748031496
+    },
+    "geometry_mm": {
+      "w": 0.2159,
+      "s": 0.2667,
+      "g": 0.254,
+      "length": 50.0
+    },
+    "suppress_default_reference_ground_plane": true,
+    "note": "straight line, coplanar ground as two bands; L2 is the reference plane"
+  },
+  "shapes": [
+    {
+      "kind": "boundary",
+      "layer": "EM_BOUNDARY",
+      "name": "board_outline",
+      "x": -5.0,
+      "y": -7.60325,
+      "w": 60.0,
+      "h": 15.2065
+    },
+    {
+      "kind": "reference_ground_plane",
+      "layer": "L2_GND",
+      "name": "gnd_l2",
+      "x": -5.0,
+      "y": -7.60325,
+      "w": 60.0,
+      "h": 15.2065,
+      "metadata": {
+        "net": "GND"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "trace_p",
+      "x": 0.0,
+      "y": 0.1333,
+      "w": 50.0,
+      "h": 0.2159,
+      "metadata": {
+        "net": "SIG_P"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "trace_n",
+      "x": 0.0,
+      "y": -0.3492,
+      "w": 50.0,
+      "h": 0.2159,
+      "metadata": {
+        "net": "SIG_N"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "gnd_p",
+      "x": 0.0,
+      "y": 0.6032,
+      "w": 50.0,
+      "h": 2.0,
+      "metadata": {
+        "net": "GND"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "gnd_n",
+      "x": 0.0,
+      "y": -2.6033,
+      "w": 50.0,
+      "h": 2.0,
+      "metadata": {
+        "net": "GND"
+      }
+    }
+  ],
+  "ports": [
+    {
+      "name": "P1",
+      "number": 1,
+      "x": 0.0,
+      "y": 0.2413,
+      "width": 0.21589999999999998,
+      "layer": "cond",
+      "orientation_deg": 180.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "pair": "DIFF_IN"
+      }
+    },
+    {
+      "name": "P2",
+      "number": 2,
+      "x": 0.0,
+      "y": -0.2413,
+      "width": 0.21589999999999998,
+      "layer": "cond",
+      "orientation_deg": 180.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "pair": "DIFF_IN"
+      }
+    },
+    {
+      "name": "P3",
+      "number": 3,
+      "x": 50.0,
+      "y": 0.2413,
+      "width": 0.21589999999999998,
+      "layer": "cond",
+      "orientation_deg": 0.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "pair": "DIFF_OUT"
+      }
+    },
+    {
+      "name": "P4",
+      "number": 4,
+      "x": 50.0,
+      "y": -0.2413,
+      "width": 0.21589999999999998,
+      "layer": "cond",
+      "orientation_deg": 0.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "pair": "DIFF_OUT"
+      }
+    }
+  ]
+}

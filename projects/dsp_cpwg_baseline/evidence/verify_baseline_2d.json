@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1.0",
+  "gate": "G3-baseline",
+  "project": "dsp_cpwg_baseline",
+  "generated_at": "2026-12-11T2210+0800",
+  "method": "2D quasi-static FD (tools/hfss/cpwg_synth.py), dx = 0.005 mm (~25 cells per 0.127 mm layer), zero copper thickness, no solder mask",
+  "stackup": {
+    "layer": "L1",
+    "dielectric": "PP 2116, 0.127 mm",
+    "dk": 3.07,
+    "reference": "L2_GND"
+  },
+  "vendor_table": [
+    {"name": "95", "w_mil": 9.30, "s_mil": 9.70, "g_mil": 10.0, "target_ohm": 95.0},
+    {"name": "100", "w_mil": 8.50, "s_mil": 10.50, "g_mil": 10.0, "target_ohm": 100.0},
+    {"name": "93", "w_mil": 9.72, "s_mil": 9.28, "g_mil": 10.0, "target_ohm": 93.0}
+  ],
+  "verification": [
+    {"name": "95", "w_mil": 9.30, "s_mil": 9.70, "z_diff_ohm": 113.2, "delta_pct": 19.2},
+    {"name": "100", "w_mil": 8.50, "s_mil": 10.50, "z_diff_ohm": 119.8, "delta_pct": 19.8},
+    {"name": "93", "w_mil": 9.72, "s_mil": 9.28, "z_diff_ohm": 110.1, "delta_pct": 18.4}
+  ],
+  "implied_dk": {
+    "note": "Dk needed for the vendor 8.5/10.5 mil geometry to read 100 ohm on this stack",
+    "values": [{"dk": 3.07, "z": 119.8}, {"dk": 3.5, "z": 113.4}, {"dk": 4.0, "z": 107.0},
+               {"dk": 4.3, "z": 103.7}, {"dk": 4.6, "z": 100.6}]
+  },
+  "corrected_widths": [
+    {"target_ohm": 100.0, "s_mil": 10.5, "w_mil": 11.55, "z_diff_ohm": 100.4},
+    {"target_ohm": 95.0, "s_mil": 9.7, "w_mil": 12.35, "z_diff_ohm": 95.8},
+    {"target_ohm": 93.0, "s_mil": 9.28, "w_mil": 12.80, "z_diff_ohm": 92.7}
+  ],
+  "single_ended_check": {"w_mil": 10.5, "g_mil": 10.0, "z0_ohm": 55.3, "vendor_ohm": 50.0},
+  "verdict": "FAIL_VENDOR_TABLE",
+  "next": "run the full-wave model in projects/dsp_cpwg_baseline/baseline/layout.json (100 mm, w 8.5 / s 10.5 / g 10) to confirm; then re-tune w on the real Dk"
+}
