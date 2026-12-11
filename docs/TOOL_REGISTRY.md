@@ -53,3 +53,18 @@ $env:ANSYSEM_ROOT261 = "D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 2. **不允许裸 `Hfss3dLayout(...)`**：统一走 `simads.hfss.session.open_hfss3dlayout_session`（含锁、reaper、超时）。
 3. 任何新版本组合的验证结果**追加**到 §2/§3，不覆盖历史行。
 4. 本表与 `projects/*/runs/*.json` 里的 `tool` 字段必须一致。
+## 5. 工作副本与网络（2026-12-11）
+
+| 项 | 值 | 说明 |
+|---|---|---|
+| 工作副本 | `D:\Work\ADS_AUTO_SIM` | 从 E 盘（移动硬盘，易掉盘）迁出后的主工作目录 |
+| 依赖 | `D:\Work\ADS_AUTO_SIM\.deps` | pyaedt 1.10.0 / scikit-rf 2.3.0 / numpy 1.26.4；`PYTHONPATH` 指向此处 |
+| 源副本 | `E:\14.OVLWork\OVLINK_REVIEW\ADS_AUTO_SIM` | 只读备份；E 盘掉盘会导致 `FileNotFoundError: 'E:\\'` |
+| GitHub 访问 | 需要走本机代理 `http://127.0.0.1:7890` | 直连会 `Recv failure: Connection was reset`；用法见下 |
+
+```powershell
+# 推送（Windows 用户代理已启用 127.0.0.1:7890，但 git 不会自动继承）
+git -c http.proxy=http://127.0.0.1:7890 push origin main
+# 或一次性固定
+git config --global http.proxy http://127.0.0.1:7890
+```
