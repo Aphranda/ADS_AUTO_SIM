@@ -48,6 +48,9 @@ def main(argv=None) -> int:
     ap.add_argument("--version", default="2026.1")
     ap.add_argument("--stackup", type=Path, default=REPO / "config/stackups/TU933P_2L_TOP.json")
     ap.add_argument("--port-type", choices=["pin", "edge"], default="pin")
+    ap.add_argument("--solve-timeout-s", type=int, default=None,
+                    help="hard wall-clock limit for analyze (default: env or 900)")
+    ap.add_argument("--preclean", action="store_true", help="kill AEDT and clear stale locks first")
     ap.add_argument("--skip-solve", action="store_true")
     ap.add_argument("--s4p", type=Path, default=REPO / "projects/dsp_cpwg_baseline/results/base.s4p")
     ap.add_argument("--out", type=Path, default=REPO / "projects/dsp_cpwg_baseline/runs/auto_baseline.json")
@@ -55,12 +58,15 @@ def main(argv=None) -> int:
 
     from simads.hfss import layout_ops
 
+
     w, s, g = args.w_mil * MIL, args.s_mil * MIL, args.g_mil * MIL
     yc = s / 2 + w / 2
     payload = {"status": "starting",
                "geometry_mil": {"w": args.w_mil, "s": args.s_mil, "g": args.g_mil},
                "mode": args.mode, "length_mm": args.length, "delta_s": args.delta_s,
                "port_type": args.port_type, "fmax_ghz": args.fmax, "points": args.points}
+    if args.preclean:
+        payload["preclean"] = layout_ops.clean_environment()
 
     proj = REPO / "projects/dsp_cpwg_baseline/baseline" / f"BL_{int(time.time())}.aedt"
     try:
@@ -122,7 +128,8 @@ def main(argv=None) -> int:
 
             need = 2 if args.mode == "se" else 4
             if not args.skip_solve and len(app.port_list) >= need:
-                result = layout_ops.solve(app, "S20")
+                payload["solve_timeout_s"] = args.solve_timeout_s or int(os.environ.get("SIMADS_SOLVE_TIMEOUT_S", "900"))
+                result = layout_ops.solve(app, "S20", timeout_s=args.solve_timeout_s)
                 payload.update(result)
                 if result.get("timeout"):
                     # AEDT was killed; the worker thread is still blocked inside

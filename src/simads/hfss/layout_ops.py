@@ -51,6 +51,36 @@ def clear_stale_locks(root: Path) -> int:
     return removed
 
 
+def clean_environment(project_root: Path | None = None) -> dict:
+    """Kill AEDT and drop stale locks before a run (R26/R27 hygiene)."""
+    import subprocess as _sp
+
+    killed = []
+    try:
+        out = _sp.run(["tasklist", "/FI", "IMAGENAME eq ansysedt.exe"],
+                      capture_output=True, text=True, timeout=20).stdout
+        if "ansysedt.exe" in out.lower():
+            _sp.run(["taskkill", "/F", "/IM", "ansysedt.exe"], capture_output=True, timeout=30)
+            killed.append("ansysedt")
+    except Exception:
+        pass
+    time.sleep(3)
+    removed = 0
+    roots = [project_root] if project_root else []
+    roots.append(Path.cwd() / ".simads")
+    for root in roots:
+        if not root or not root.exists():
+            continue
+        for lock in root.rglob("*.lock"):
+            try:
+                lock.unlink()
+                removed += 1
+            except OSError:
+                pass
+    strays = aedt_running()
+    return {"killed": killed, "locks_removed": removed, "aedt_still_running": strays}
+
+
 @contextmanager
 def open_layout(project: Path, design: str, version: str = "2026.1", lifecycle=None):
     """Open a 3D Layout project through the repo session wrapper (lock + reaper).
