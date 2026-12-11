@@ -86,7 +86,9 @@
         "--s4p",
         "{s4p}",
         "--out",
-        "{run_json}"
+        "{run_json}",
+        "--delta-s",
+        "{delta_s}"
       ],
       "inputs": [
         "config/stackups/TU933P_2L_TOP.json",
@@ -128,6 +130,15 @@
           "path": "delta_s",
           "op": "le",
           "value": 0.005
+        },
+        {
+          "file": "{run_json}",
+          "op": "policy_port_freq",
+          "limit_ghz": 30,
+          "high_freq_port_types": [
+            "edge",
+            "wave"
+          ]
         }
       ],
       "timeout_s": 2400

@@ -59,7 +59,7 @@ def main(argv=None) -> int:
     payload = {"status": "starting",
                "geometry_mil": {"w": args.w_mil, "s": args.s_mil, "g": args.g_mil},
                "mode": args.mode, "length_mm": args.length, "delta_s": args.delta_s,
-               "port_type": args.port_type}
+               "port_type": args.port_type, "fmax_ghz": args.fmax, "points": args.points}
 
     proj = REPO / "projects/dsp_cpwg_baseline/baseline" / f"BL_{int(time.time())}.aedt"
     try:
@@ -106,7 +106,13 @@ def main(argv=None) -> int:
             layout_ops.add_setup_sweep(app, "S20", args.fmax, args.points, delta_s=args.delta_s)
             app.save_project()
             payload["status"] = "built"
-            payload["sweeps"] = list(app.existing_analysis_sweeps)
+            try:
+                try:
+                    payload["sweeps"] = list(app.existing_analysis_sweeps)
+                except Exception as exc:
+                    payload["sweeps_error"] = f"{type(exc).__name__}: {exc}"
+            except Exception as exc:
+                payload["sweeps_error"] = f"{type(exc).__name__}: {exc}"
             flush(args.out, payload)
 
             need = 2 if args.mode == "se" else 4
@@ -119,7 +125,10 @@ def main(argv=None) -> int:
                     app.save_project()
                 except Exception as exc:
                     payload["save_after_solve_error"] = f"{type(exc).__name__}: {exc}"
-                payload["sweeps"] = list(app.existing_analysis_sweeps)
+                try:
+                    payload["sweeps"] = list(app.existing_analysis_sweeps)
+                except Exception as exc:
+                    payload["sweeps_error"] = f"{type(exc).__name__}: {exc}"
                 flush(args.out, payload)
 
                 exported = layout_ops.export(app, "S20", "SwS20", args.s4p)

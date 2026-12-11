@@ -59,6 +59,14 @@ def evaluate(check: dict, values: dict) -> tuple[bool, str]:
         data = json.loads(path.read_text(encoding="utf-8"))
     except Exception as exc:  # noqa: BLE001
         return False, f"{target} unreadable: {type(exc).__name__}"
+    if op == "policy_port_freq":
+        # A pin port is only trustworthy below the limit (see R19/R20): above it
+        # the port itself absorbs power, so the run must not pass silently.
+        limit = float(check.get("limit_ghz", 30.0))
+        port = str(dig(data, check.get("port_path", "port_type")))
+        fmax = float(dig(data, check.get("freq_path", "fmax_ghz")))
+        ok = (fmax <= limit) or (port in check.get("high_freq_port_types", ["edge", "wave"]))
+        return ok, f"fmax={fmax:g} GHz, port={port} (limit {limit:g} GHz)"
     try:
         actual = dig(data, check["path"])
     except KeyError:
@@ -126,6 +134,7 @@ def main(argv=None) -> int:
     values.setdefault("points", "21")
     values.setdefault("widths", "8.5,9.0,10.0")
     values.setdefault("reviewer", "unassigned")
+    values.setdefault("delta_s", "0.005")
     values.setdefault("ports", "2" if values["mode"] == "se" else "4")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     values.setdefault("s4p", str(RUNS.parent / "results" / f"{args.workflow}_{stamp}.s4p"))
