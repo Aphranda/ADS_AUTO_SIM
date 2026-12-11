@@ -122,6 +122,12 @@
           "file": "{s4p}",
           "op": "size_gt",
           "value": 1000
+        },
+        {
+          "file": "{run_json}",
+          "path": "delta_s",
+          "op": "le",
+          "value": 0.005
         }
       ],
       "timeout_s": 2400

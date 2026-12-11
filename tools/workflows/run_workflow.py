@@ -72,6 +72,8 @@ def evaluate(check: dict, values: dict) -> tuple[bool, str]:
         return actual == expected, f"{check['path']}={actual!r} == {expected!r}"
     if op == "in":
         return actual in expected, f"{check['path']}={actual!r} in {expected!r}"
+    if op == "le":
+        return float(actual) <= float(expected), f"{check['path']}={actual} <= {expected}"
     if op == "ge":
         return float(actual) >= float(expected), f"{check['path']}={actual} >= {expected}"
     if op == "gt":
