@@ -51,7 +51,7 @@ tools/
 | 批次 | 范围 | 状态 |
 |---|---|---|
 | B1 | 新增 `layout_ops`，`run_baseline_auto` / `smoke` 改为调用它 | ✅ 完成（提交 `8a7cf38` 之后；两脚本分别 133/136 行，`layout_ops` 调用点 14/11） |
-| B2 | `build_cpwg_baseline_3d.py` 等 3D Modeler 脚本归 attic（pyaedt gRPC 已证明不稳定） | 下一轮 |
+
 | B3 | `probe_*` / `try_*` / `inspect_*` 共 30+ 个移到 attic | 下一轮 |
 | B4 | `run_existing_hfss3dlayout_verdict.py` 与 `run_baseline_auto` 合并（同职责） | 待评估 |
 
@@ -69,3 +69,11 @@ tools/
 | 两脚本内 `create_setup`/`export_touchstone`/`reset_stackup_from_config` 调用 | 各 ≥1，且互相重复 | **0**（全部经 `layout_ops`） |
 | 冒烟回归 | PASS | **PASS**（solve 58.8 s，export 2310 B） |
 | 其余历史脚本的裸 `Hfss3dLayout(` | 33 | 32（B2/B3 处理） |
+## 7. B3 完成后的实测（2026-12-12）
+
+| 指标 | B3 前 | B3 后 |
+|---|---|---|
+| `tools/hfss/` 顶层脚本数 | 73 | **53** |
+| `tools/hfss/attic/` | 不存在 | **20 个脚本 + README** |
+| 工作流引用 attic 脚本 | 0 | 0（`run_workflow --list` 与 `config/workflows.json` 均不含） |
+| 冒烟/契约门 | PASS | PASS（未受影响） |
