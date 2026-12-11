@@ -204,7 +204,7 @@ SIM ADS 自动仿真平台
 | `../projects/bfp_6_8g_i7_fr4/reports/legacy/6-8G_7O滤波器设计优化报告.html` | 6-8 GHz 7 阶滤波器设计优化 HTML 报告。 |
 | `../projects/bfp_6_8g_i7_fr4/reports/legacy/6-8G_7O滤波器设计优化报告.pdf` | 6-8 GHz 7 阶滤波器设计优化 PDF 报告。 |
 | `../projects/bfp_6_8g_i7_fr4/references/6g_bpf_report/6G宽带带通滤波器文章分析报告.html` | 6G 宽带带通滤波器文章分析报告。 |
-| `../SIM-83_plus_滤波器优化验证报告.html` | SIM-83+ 滤波器优化验证报告，暂未纳入 ADS 项目目录。 |
+| `reports/sim83_plus/SIM-83_plus_滤波器优化验证报告.html` | SIM-83+ 滤波器优化验证报告，暂未纳入 ADS 项目目录。 |
 
 ## 进度记录路由
 
