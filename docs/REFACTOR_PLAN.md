@@ -50,7 +50,7 @@ tools/
 
 | 批次 | 范围 | 状态 |
 |---|---|---|
-| B1 | 新增 `layout_ops`，`run_baseline_auto` / `smoke` 改为调用它 | 本轮 |
+| B1 | 新增 `layout_ops`，`run_baseline_auto` / `smoke` 改为调用它 | ✅ 完成（提交 `8a7cf38` 之后；两脚本分别 133/136 行，`layout_ops` 调用点 14/11） |
 | B2 | `build_cpwg_baseline_3d.py` 等 3D Modeler 脚本归 attic（pyaedt gRPC 已证明不稳定） | 下一轮 |
 | B3 | `probe_*` / `try_*` / `inspect_*` 共 30+ 个移到 attic | 下一轮 |
 | B4 | `run_existing_hfss3dlayout_verdict.py` 与 `run_baseline_auto` 合并（同职责） | 待评估 |
@@ -59,4 +59,13 @@ tools/
 
 - `python tools/workflows/run_workflow.py w0_contracts` PASS
 - `python tools/workflows/run_workflow.py w1_smoke` PASS（重构后回归）
-- `tools/hfss/` 顶层只剩薄 CLI + attic/，`Select-String` 上述 6 个重复调用在 `tools/hfss/*.py` 顶层计数为 0
+- `tools/hfss/` 顶层只剩薄 CLI + attic/；两个正式脚本内的重复调用已为 0（其余计数来自尚未 attic 化的历史脚本，属 B2/B3）
+## 6. B1 完成后的实测（2026-12-12）
+
+| 指标 | B1 前 | B1 后 |
+|---|---|---|
+| `run_baseline_auto.py` 行数 | 176 | **133** |
+| `smoke_hfss3dlayout.py` 行数 | 183 | **136** |
+| 两脚本内 `create_setup`/`export_touchstone`/`reset_stackup_from_config` 调用 | 各 ≥1，且互相重复 | **0**（全部经 `layout_ops`） |
+| 冒烟回归 | PASS | **PASS**（solve 58.8 s，export 2310 B） |
+| 其余历史脚本的裸 `Hfss3dLayout(` | 33 | 32（B2/B3 处理） |

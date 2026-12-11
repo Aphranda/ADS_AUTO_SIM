@@ -137,26 +137,37 @@ def add_setup_sweep(app, name: str, fmax_ghz: float, points: int, start_ghz: flo
     setup = app.create_setup(name)
     setup.props["Frequency"] = f"{fmax_ghz}GHz"
     setup.props["MaxDeltaS"] = 0.02
-    setup.props["MaximumPasses"] = 8
+    # MaximumPasses is silently ignored at this level in 3D Layout (it lives
+    # under AdaptiveSettings/.../MaxPasses), so it is intentionally not set.
     sweep = app.create_linear_count_sweep(setup=name, unit="GHz", start_frequency=start_ghz,
                                           stop_frequency=fmax_ghz, num_of_freq_points=points,
                                           name=f"Sw{name}", sweep_type="Interpolating")
     return setup, sweep
 
 
+MIN_SOLVE_S = 30.0
+
+
 def solve(app, setup: str) -> dict:
+    # analyze() returning True is not evidence on its own (pyaedt also returns
+    # True when the setup name does not match), so flag short wall times.
     t0 = time.time()
     ok = bool(app.analyze(setup))
     seconds = round(time.time() - t0, 1)
-    return {"analyze": ok, "solve_s": seconds, "suspect_short": seconds < 30}
+    return {"analyze": ok, "solve_s": seconds, "suspect_short": seconds < MIN_SOLVE_S}
 
 
-def export(app, setup: str, sweep: str, out: Path) -> dict:
+def export(app, setup: str, sweep: str, out: Path, attempts: int = 3) -> dict:
+    # gRPC ExportNetworkData is flaky; the repo wrapper retries and verifies.
+    from simads.hfss.aedt_startup import stable_export_touchstone
+
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    exported = app.export_touchstone(setup=setup, sweep=sweep, output_file=str(out))
-    return {"exported": str(exported) if exported else None, "exists": out.exists(),
-            "path": str(out), "size": out.stat().st_size if out.exists() else 0}
+    exported, attempt_log = stable_export_touchstone(app, setup=setup, sweep=sweep,
+                                                     output_file=str(out), attempts=attempts)
+    return {"exported": str(exported) if exported else None,
+            "attempts": len(attempt_log), "exists": out.exists(), "path": str(out),
+            "size": out.stat().st_size if out.exists() else 0}
 
 
 # --------------------------------------------------------------------------- #
