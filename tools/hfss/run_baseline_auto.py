@@ -55,6 +55,8 @@ def main(argv=None) -> int:
     ap.add_argument("--solve-timeout-s", type=int, default=None,
                     help="hard wall-clock limit for analyze (default: env or 900)")
     ap.add_argument("--preclean", action="store_true", help="kill AEDT and clear stale locks first")
+    ap.add_argument("--no-coplanar", action="store_true",
+                    help="skip the coplanar ground strips (test for parallel-plate loss)")
     ap.add_argument("--isolated-solve", action="store_true",
                     help="solve+export in a child process (hard wall-clock timeout)")
     ap.add_argument("--skip-solve", action="store_true")
@@ -89,7 +91,7 @@ def main(argv=None) -> int:
             else:
                 layout_ops.draw_trace(app, "trace_p", "SIG_P", "TOP", yc, w, args.length)
                 layout_ops.draw_trace(app, "trace_n", "SIG_N", "TOP", -yc, w, args.length)
-            if args.mode == "diff":
+            if args.mode == "diff" and not args.no_coplanar:
                 # Coplanar strips are only drawn for the pair: on a single-ended
                 # model they make AEDT pick 'TOP:GND:coplanar_n' with three
                 # ZReferences, which fails to solve in ~4 s (audit R1).
