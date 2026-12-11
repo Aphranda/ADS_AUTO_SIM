@@ -25,6 +25,7 @@ MIL = 0.0254
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["diff", "se"], default="diff")
     ap.add_argument("--length", type=float, default=50.0)
     ap.add_argument("--w-mil", type=float, default=10.0)
     ap.add_argument("--s-mil", type=float, default=10.5)
@@ -64,10 +65,14 @@ def main(argv=None) -> int:
         # overlaps them and degenerates the port solution - see ROUND_01 R1)
         m.create_rectangle("L2_GND", ["0mm", f"{-Y}mm"], [f"{args.length}mm", f"{2*Y}mm"],
                            name="gnd_l2", net="GND")
-        m.create_rectangle("TOP", ["0mm", f"{yc - w/2}mm"], [f"{args.length}mm", f"{w}mm"],
-                           name="trace_p", net="SIG_P")
-        m.create_rectangle("TOP", ["0mm", f"{-yc - w/2}mm"], [f"{args.length}mm", f"{w}mm"],
-                           name="trace_n", net="SIG_N")
+        if args.mode == "se":
+            m.create_rectangle("TOP", ["0mm", f"{-w/2}mm"], [f"{args.length}mm", f"{w}mm"],
+                               name="trace", net="SIG")
+        else:
+            m.create_rectangle("TOP", ["0mm", f"{yc - w/2}mm"], [f"{args.length}mm", f"{w}mm"],
+                               name="trace_p", net="SIG_P")
+            m.create_rectangle("TOP", ["0mm", f"{-yc - w/2}mm"], [f"{args.length}mm", f"{w}mm"],
+                               name="trace_n", net="SIG_N")
         # coplanar ground strips on TOP, outside the pair only (no middle strip:
         # s < 2g leaves no room between the traces)
         band = args.band_mm
@@ -80,7 +85,7 @@ def main(argv=None) -> int:
         # ports: one at each end of each trace
         before = set(app.port_list)
         made = []
-        for trace in ("trace_p", "trace_n"):
+        for trace in (("trace",) if args.mode == "se" else ("trace_p", "trace_n")):
             count = 0
             for edge in (1, 2, 3, 4, 5, 6):
                 if count >= 2:
@@ -108,7 +113,8 @@ def main(argv=None) -> int:
         payload["project"] = str(proj)
         payload["status"] = "built"
 
-        if not args.skip_solve and len(app.port_list) >= 4:
+        need = 2 if args.mode == "se" else 4
+        if not args.skip_solve and len(app.port_list) >= need:
             t0 = time.time()
             app.analyze("S20")
             payload["solve_s"] = round(time.time() - t0, 1)

@@ -36,6 +36,7 @@ Owner: 仿真 owner（工具/工作流）+ 需求方（判据）+ 独立复核�
 | `docs/skills/roi-next-step.md` | 按 ROI 选下一步 | 新建 |
 | `docs/dsp_sim/ROUND_01_REPORT.md` | 第 1 轮汇报（模板实例） | 新建 |
 | `docs/dsp_sim/ROUND_02_REPORT.md` | 第 2 轮汇报（含 gRPC 不稳定的证据与绕行决策） | 新建 |
+| `docs/dsp_sim/ROUND_03_REPORT.md` | 第 3 轮汇报（首个全波结论：Z0 50.4 Ω，二维偏高 9%） | 新建 |
 
 ## 2. 契约（跨边界、可验证）
 
@@ -89,7 +90,7 @@ Owner: 仿真 owner（工具/工作流）+ 需求方（判据）+ 独立复核�
 | M0 方案 | ✅ | `docs/diff_cpwg/00`、`config/*` |
 | M1 环境门 | ✅ | `runs/smoke.json`（五步全绿） |
 | M2 基线建模 | ✅ | 工程 `BL_*.aedt`（2 层、梯形、4 端口） |
-| M3 求解 | ⚠️ 2 端口冒烟可导出；4 端口模型 solve 退化且导出失败（R1/R2/R6） | `runs/auto_solve.json`、`runs/smoke.json`、`ROUND_02_REPORT.md` |
+| M3 求解 | ⚠️ 单端 50 mm 已出全波结果（Z0 50.4 Ω）；4 端口差分仍退化（R1/R6） | `results/se_10mil.s2p`、`ROUND_03_REPORT.md` |
 | M4 评分 | ✅ 工具就绪（skrf），待有效 s4p | `tools/score_diff_cpwg_skrf.py` |
 | M5 候选扫描 | ⬜ | — |
 | M6 收口 | ⬜ | — |
