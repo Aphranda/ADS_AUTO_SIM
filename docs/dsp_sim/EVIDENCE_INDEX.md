@@ -22,11 +22,6 @@
 | d20_score.json | d20 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | d35_score.json | d35 | 100.56 | -18.37 | -1.18 | 1.335 | PASS |
 | d50iso_score.json | d50iso | 99.11 | -19.04 | -1.31 | 1.039 | PASS |
-| diff_10mil_score.json | diff_10mil_w10_s10p5 | 99.22 | -12.25 | -2.99 | None | FAIL (旧口径，无 G7) |
-| diff_67g_w8p5_score.json | diff_67g_w8p5 | 100.62 | -13.49 | -7.4 | None | FAIL (旧口径，无 G7) |
-| diff_ds005_score.json | diff_ds005 | 99.11 | -19.04 | -1.31 | None | PASS (旧口径，无 G7) |
-| diff_e2e_score.json | diff_e2e_w10 | 98.11 | -19.63 | -1.37 | None | PASS (旧口径，无 G7) |
-| launch_2mm_score.json | launch_2mm | 97.9 | -26.33 | -0.05 | None | PASS (旧口径，无 G7) |
 | ppL2_score.json | ppL2 | 18.35 | -0.27 | -93.86 | 31.522 | FAIL |
 | ppL_score.json | ppL | 1087.67 | -1.26 | -28.66 | 17.812 | FAIL |
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
@@ -57,6 +52,16 @@
 | w10_s10.5.receipt.json | PASS | self:round-16 |
 | w8.5_s10.5.receipt.json | PASS | self:round-16 |
 | w9_s10.5.receipt.json | PASS | self:round-16 |
+
+## 4b. 历史评分（results/legacy/，不作为当前结论）
+
+| 文件 | 说明 |
+|---|---|
+| diff_10mil_score.json | G7 之前的口径；保留作追溯 |
+| diff_67g_w8p5_score.json | G7 之前的口径；保留作追溯 |
+| diff_ds005_score.json | G7 之前的口径；保留作追溯 |
+| diff_e2e_score.json | G7 之前的口径；保留作追溯 |
+| launch_2mm_score.json | G7 之前的口径；保留作追溯 |
 
 ## 5. 不再引用的数据
 

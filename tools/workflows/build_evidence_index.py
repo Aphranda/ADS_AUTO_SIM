@@ -33,6 +33,7 @@ CONCLUSIONS = [
 
 def main() -> int:
     scores = sorted(RESULTS.glob("*score*.json"))
+    legacy_scores = sorted((RESULTS / "legacy").glob("*score*.json"))
     rows = []
     for sp in scores:
         try:
@@ -91,6 +92,11 @@ def main() -> int:
         except Exception:
             continue
         lines.append(f"| {rp.name} | {d.get('verdict')} | {d.get('reviewer')} |")
+    if legacy_scores:
+        lines += ["", "## 4b. 历史评分（results/legacy/，不作为当前结论）", "",
+                  "| 文件 | 说明 |", "|---|---|"]
+        for lp in legacy_scores:
+            lines.append(f"| {lp.name} | G7 之前的口径；保留作追溯 |")
     lines += ["", "## 5. 不再引用的数据", "",
               "- 67 GHz 的 SDD21/SCD21（>30 GHz 受端口模型限制，见 ROUND_17 更正）",
               "- 早期 SE 结果中的损耗数字（当时端口参考错误，见 ROUND_21）",
