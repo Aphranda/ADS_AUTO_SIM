@@ -88,7 +88,10 @@
         "--out",
         "{run_json}",
         "--delta-s",
-        "{delta_s}"
+        "{delta_s}",
+        "--isolated-solve",
+        "--solve-timeout-s",
+        "{solve_timeout_s}"
       ],
       "inputs": [
         "config/stackups/TU933P_2L_TOP.json",

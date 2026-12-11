@@ -135,6 +135,7 @@ def main(argv=None) -> int:
     values.setdefault("widths", "8.5,9.0,10.0")
     values.setdefault("reviewer", "unassigned")
     values.setdefault("delta_s", "0.005")
+    values.setdefault("solve_timeout_s", "600")
     values.setdefault("ports", "2" if values["mode"] == "se" else "4")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     values.setdefault("s4p", str(RUNS.parent / "results" / f"{args.workflow}_{stamp}.s4p"))
