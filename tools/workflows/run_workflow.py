@@ -63,13 +63,16 @@ def evaluate(check: dict, values: dict) -> tuple[bool, str]:
         # A pin port is only trustworthy below the limit (see R19/R20): above it
         # the port itself absorbs power, so the run must not pass silently.
         limit = float(check.get("limit_ghz", 30.0))
-        port = str(dig(data, check.get("port_path", "port_type")))
-        fmax = float(dig(data, check.get("freq_path", "fmax_ghz")))
+        try:
+            port = str(dig(data, check.get("port_path", "port_type")))
+            fmax = float(dig(data, check.get("freq_path", "fmax_ghz")))
+        except (KeyError, TypeError, ValueError):
+            return False, "port_type/fmax_ghz missing in evidence"
         ok = (fmax <= limit) or (port in check.get("high_freq_port_types", ["edge", "wave"]))
         return ok, f"fmax={fmax:g} GHz, port={port} (limit {limit:g} GHz)"
     try:
         actual = dig(data, check["path"])
-    except KeyError:
+    except (KeyError, TypeError):
         return False, f"{target}:{check['path']} missing"
     expected = check.get("value")
     if isinstance(expected, str) and expected.startswith("{"):
