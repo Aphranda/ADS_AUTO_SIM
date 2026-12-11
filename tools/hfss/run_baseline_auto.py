@@ -60,12 +60,22 @@ def main(argv=None) -> int:
 
         m = app.modeler
         yc = s / 2 + w / 2
-        m.create_rectangle("TOP", ["0mm", f"{-Y}mm"], [f"{args.length}mm", f"{2*Y}mm"],
-                           name="gnd_plane", net="GND")
+        # reference plane on L2 (never on TOP: a TOP rectangle under the traces
+        # overlaps them and degenerates the port solution - see ROUND_01 R1)
+        m.create_rectangle("L2_GND", ["0mm", f"{-Y}mm"], [f"{args.length}mm", f"{2*Y}mm"],
+                           name="gnd_l2", net="GND")
         m.create_rectangle("TOP", ["0mm", f"{yc - w/2}mm"], [f"{args.length}mm", f"{w}mm"],
                            name="trace_p", net="SIG_P")
         m.create_rectangle("TOP", ["0mm", f"{-yc - w/2}mm"], [f"{args.length}mm", f"{w}mm"],
                            name="trace_n", net="SIG_N")
+        # coplanar ground strips on TOP, outside the pair only (no middle strip:
+        # s < 2g leaves no room between the traces)
+        band = args.band_mm
+        y_out = yc + w / 2 + g
+        m.create_rectangle("TOP", ["0mm", f"{y_out}mm"], [f"{args.length}mm", f"{band}mm"],
+                           name="coplanar_p", net="GND")
+        m.create_rectangle("TOP", ["0mm", f"{-y_out - band}mm"], [f"{args.length}mm", f"{band}mm"],
+                           name="coplanar_n", net="GND")
 
         # ports: one at each end of each trace
         before = set(app.port_list)
@@ -102,6 +112,8 @@ def main(argv=None) -> int:
             t0 = time.time()
             app.analyze("S20")
             payload["solve_s"] = round(time.time() - t0, 1)
+            if payload["solve_s"] < 30:
+                payload["solve_suspect_short"] = True
             args.s4p.parent.mkdir(parents=True, exist_ok=True)
             exported = app.export_touchstone(setup="S20", sweep="Sw20", output_file=str(args.s4p))
             payload["exported"] = str(exported)

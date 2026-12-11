@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import time
 import sys
 from pathlib import Path
 
@@ -33,6 +34,7 @@ MIL = 0.0254
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--length", type=float, default=50.0)
+    ap.add_argument("--mode", choices=["diff", "se"], default="diff")
     ap.add_argument("--w-mil", type=float, default=10.0)
     ap.add_argument("--s-mil", type=float, default=10.5)
     ap.add_argument("--g-mil", type=float, default=10.0)
@@ -46,6 +48,10 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path,
                     default=REPO / "projects/dsp_cpwg_baseline/runs/build_3d.json")
     args = ap.parse_args(argv)
+
+    sys.path.insert(0, str(REPO / "src"))
+    from simads.hfss.aedt_startup import apply_grpc_startup_compat
+    apply_grpc_startup_compat()
 
     from ansys.aedt.core import Hfss
 
@@ -66,7 +72,7 @@ def main(argv=None) -> int:
                                                   "s_mm": s, "roughness_um": args.roughness_um}}
     hfss = None
     try:
-        hfss = Hfss(project=str(args.project), design=args.design, solution_type="Modal",
+        hfss = Hfss(project=str(args.project), design=args.design, solution_type="DrivenModal",
                     version=args.version, non_graphical=True, new_desktop=True, close_on_exit=False)
         m = hfss.modeler
         m.model_units = "mm"
@@ -89,6 +95,9 @@ def main(argv=None) -> int:
         payload["geometry"].update({"skin_depth_um": round(delta, 3),
                                     "roughness_factor": round(factor, 4),
                                     "sigma_eff_S_m": round(sigma_eff, 3)})
+
+        # gRPC needs a moment after material edits before geometry calls
+        time.sleep(1.5)
 
         # ---- substrate + L2 ground ----------------------------------------
         m.create_box([-1, -Y, -t_gnd], [L + 2, 2 * Y, t_gnd],
@@ -127,12 +136,16 @@ def main(argv=None) -> int:
                     pass
             return made
 
-        yc = s / 2 + w_b / 2
-        trapezoid(+yc, "trace_p")
-        trapezoid(-yc, "trace_n")
+        if args.mode == "se":
+            yc = 0.0
+            trapezoid(0.0, "trace")
+        else:
+            yc = s / 2 + w_b / 2
+            trapezoid(+yc, "trace_p")
+            trapezoid(-yc, "trace_n")
 
         # coplanar grounds (also trapezoidal, wide bands)
-        y_out = yc + w_b / 2 + g
+        y_out = (yc if args.mode == "se" else yc) + w_b / 2 + g
         for name, y0 in (("gnd_p", y_out), ("gnd_n", -y_out - band)):
             trapezoid(y0 + band / 2, name, wb=band, wt=band - 2 * t_cu * tan_a)
 
