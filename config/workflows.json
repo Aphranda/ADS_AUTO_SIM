@@ -1,9 +1,9 @@
 {
-  "schema_version": "0.1.0",
-  "note": "工作流清单：每个工作流 = 入口脚本 + 输入 + 产物 + 门禁。由 tools/workflows/run_workflow.py 执行。",
+  "schema_version": "0.2.0",
+  "note": "工作流清单：入口脚本 + 输入 + 产物 + 机读门禁（checks 由 run_workflow.py 求值，不满足即 FAIL）。",
   "env": {
-    "PYTHONPATH": ".deps",
-    "ANSYSEM_ROOT261": "D:\\Hardware\\ANSYS\\ANSYS Inc\\v261\\AnsysEM"
+    "PYTHONPATH_PREPEND": [".deps", "src"],
+    "ANSYSEM_ROOT261_FROM": "env"
   },
   "workflows": {
     "w0_contracts": {
@@ -12,25 +12,22 @@
       "args": ["--all"],
       "inputs": ["config/stackups/*.json", "config/projects/*.json", "config/scoring/**/*.json"],
       "artifacts": ["projects/dsp_cpwg_baseline/runs/contracts.json"],
-      "gates": ["层集合与 spec 一致", "带宽 min<max", "线宽/间距为正", "打分 profile 指标齐全"],
+      "checks": [
+        {"file": "projects/dsp_cpwg_baseline/runs/contracts.json", "path": "verdict", "op": "eq", "value": "PASS"},
+        {"file": "projects/dsp_cpwg_baseline/runs/contracts.json", "path": "failed", "op": "eq", "value": 0}
+      ],
       "timeout_s": 120
     },
-    "w5_board_intake": {
-      "title": "板卡导入与测量（Extracta + EDB）",
-      "entry": "tools/analyze_diff_cpwg_baselines.py",
-      "args": ["--help"],
-      "inputs": ["*.brd"],
-      "artifacts": ["projects/dsp_cpwg_baseline/evidence/board_widths.json", "projects/dsp_cpwg_baseline/evidence/highspeed_nets.json"],
-      "gates": ["转换 0 error", "覆盖全部高速网络"],
-      "timeout_s": 1800
-    },
     "w1_smoke": {
-      "title": "工具门：HFSS 3D Layout 冒烟",
+      "title": "工具门：HFSS 3D Layout 冒烟（五步全绿才算过）",
       "entry": "tools/hfss/smoke_hfss3dlayout.py",
       "args": [],
       "inputs": ["config/stackups/TU933P_2L_TOP.json"],
       "artifacts": ["projects/dsp_cpwg_baseline/runs/smoke.json"],
-      "gates": ["叠层/几何/端口/求解/导出五步 PASS"],
+      "checks": [
+        {"file": "projects/dsp_cpwg_baseline/runs/smoke.json", "path": "verdict", "op": "eq", "value": "PASS"},
+        {"file": "projects/dsp_cpwg_baseline/runs/smoke.json", "path": "blocking_failures", "op": "len_eq", "value": 0}
+      ],
       "timeout_s": 900
     },
     "w2_build_solve_export": {
@@ -41,7 +38,12 @@
                "--s4p", "{s4p}", "--out", "{run_json}"],
       "inputs": ["config/stackups/TU933P_2L_TOP.json", "config/projects/dsp_cpwg_baseline.json"],
       "artifacts": ["{s4p}", "{run_json}"],
-      "gates": ["端口数 = 2(se)/4(diff)", "solve_s >= 30", "sNp 存在"],
+      "checks": [
+        {"file": "{run_json}", "path": "status", "op": "in", "value": ["built", "solved"]},
+        {"file": "{run_json}", "path": "port_list", "op": "len_eq", "value": "{ports}"},
+        {"file": "{run_json}", "path": "solve_s", "op": "ge", "value": 30},
+        {"file": "{s4p}", "op": "size_gt", "value": 1000}
+      ],
       "timeout_s": 2400
     },
     "w3_score": {
@@ -50,7 +52,10 @@
       "args": ["--s4p", "{s4p}", "--candidate", "{candidate}", "--out", "{score_json}"],
       "inputs": ["config/scoring/diff_cpwg/diff_cpwg_launch_v1.json", "{s4p}"],
       "artifacts": ["{score_json}"],
-      "gates": ["Zdiff / SDD11 / SDD21 / SCD21 按 profile"],
+      "checks": [
+        {"file": "{score_json}", "path": "verdict", "op": "in", "value": ["PASS", "FAIL"]},
+        {"file": "{score_json}", "path": "metrics.zdiff_mean_ohm", "op": "gt", "value": 1}
+      ],
       "timeout_s": 300
     }
   }

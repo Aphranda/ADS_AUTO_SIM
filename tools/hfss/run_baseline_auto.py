@@ -138,7 +138,12 @@ def main(argv=None) -> int:
         print(json.dumps({k: payload.get(k) for k in
                           ("status", "port_list", "ports", "s4p", "solve_s", "error")},
                          ensure_ascii=False, indent=2, default=str)[:1500])
-    return 0 if payload["status"] in ("built", "solved") else 1
+    ok = payload["status"] in ("built", "solved")
+    if ok and payload.get("solve_suspect_short"):
+        ok = False
+    if ok and payload["status"] == "solved" and not payload.get("s4p"):
+        ok = False
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

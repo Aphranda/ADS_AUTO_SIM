@@ -67,8 +67,13 @@ def check_project(path: Path) -> list[str]:
                               path.name).lower()
     if not any(fam in ident for fam in ACTIVE_FAMILIES):
         return ["SKIP"]
-    if not any(k in data for k in ("stackup_config", "stackup", "stackup_id", "pcb")):
-        errs.append(f"{path.name}: no stackup reference")
+    if "stackup_config" not in data:
+        errs.append(f"{path.name}: missing stackup_config")
+    else:
+        ref = Path(str(data["stackup_config"]))
+        ref_path = ref if ref.is_absolute() else (REPO / ref)
+        if not ref_path.exists():
+            errs.append(f"{path.name}: stackup_config not found ({ref_path})")
     freq = data.get("frequency") or {}
     lo, hi = freq.get("start_ghz"), freq.get("stop_ghz")
     if lo is None or hi is None:
@@ -92,8 +97,14 @@ def check_project(path: Path) -> list[str]:
                     if hit is not None:
                         return hit
             return None
-        length = find(data, "length_mm")
-    if length is not None and float(length) <= 0:
+        length = None
+        for key in ("length_mm", "l_diff", "trace_length_mm"):
+            length = find(data, key)
+            if length is not None:
+                break
+    if length is None:
+        errs.append(f"{path.name}: missing length_mm")
+    elif float(length) <= 0:
         errs.append(f"{path.name}: length_mm <= 0")
     for key in ("w_mil", "s_mil", "g_mil"):
         if key in defaults and float(defaults[key]) <= 0:
@@ -126,29 +137,41 @@ def check_scoring(path: Path) -> list[str]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="check every config found")
+    ap.add_argument("--strict", action="store_true",
+                    help="treat skipped (legacy/unknown schema) items as failures")
     args = ap.parse_args(argv)
 
     checks = []
     for pattern, fn in (("config/stackups/*.json", check_stackup),
                         ("config/projects/*.json", check_project),
                         ("config/scoring/**/*.json", check_scoring)):
-        for path in sorted(REPO.glob(pattern)):
+        matched = sorted(REPO.glob(pattern))
+        if not matched:
+            checks.append({"file": pattern, "ok": False, "skipped": False,
+                           "errors": [f"no files matched {pattern}"]})
+            continue
+        for path in matched:
             errs = fn(path)
             skipped = errs == ["SKIP"]
-            checks.append({"file": str(path.relative_to(REPO)), "ok": not errs or skipped,
+            ok = (not errs) or (skipped and not args.strict)
+            checks.append({"file": str(path.relative_to(REPO)), "ok": ok,
                            "skipped": skipped, "errors": [] if skipped else errs})
 
     failed = [c for c in checks if not c["ok"]]
-    payload = {"schema_version": "0.1.0", "kind": "contracts", "checked": len(checks),
-               "failed": len(failed), "results": checks,
+    skipped = [c for c in checks if c["skipped"]]
+    payload = {"schema_version": "0.2.0", "kind": "contracts", "checked": len(checks),
+               "failed": len(failed), "skipped": len(skipped), "strict": bool(args.strict),
+               "results": checks,
                "verdict": "PASS" if not failed else "FAIL"}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     for c in checks:
-        print(f"{'OK  ' if c['ok'] else 'FAIL'}  {c['file']}")
+        flag = "SKIP" if c["skipped"] else ("OK  " if c["ok"] else "FAIL")
+        print(f"{flag}  {c['file']}")
         for e in c["errors"]:
             print(f"      - {e}")
-    print(f"verdict: {payload['verdict']}  ({len(failed)}/{len(checks)} failed) -> {OUT}")
+    print(f"verdict: {payload['verdict']}  "
+          f"({len(failed)} failed, {len(skipped)} skipped / {len(checks)} checked) -> {OUT}")
     return 0 if not failed else 4
 
 

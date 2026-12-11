@@ -139,9 +139,9 @@ def main(argv=None) -> int:
                 s2p.parent.mkdir(parents=True, exist_ok=True)
                 exported = app.export_touchstone(setup="SMOKE", sweep="SwSmoke", output_file=str(s2p))
                 ok = bool(exported) and s2p.exists()
-                step("export touchstone", ok, str(exported), known_fail=True)
+                step("export touchstone", ok, str(exported))
             except Exception as exc:
-                step("export touchstone", False, f"{type(exc).__name__}: {exc}", known_fail=True)
+                step("export touchstone", False, f"{type(exc).__name__}: {exc}")
 
             try:
                 app.save_project()

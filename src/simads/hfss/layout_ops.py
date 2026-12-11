@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+from contextlib import contextmanager
 import time
 from pathlib import Path
 from typing import Iterable, Sequence
@@ -50,16 +51,35 @@ def clear_stale_locks(root: Path) -> int:
     return removed
 
 
-def open_layout(project: Path, design: str, version: str = "2026.1", wait_s: int = 5):
-    from ansys.aedt.core import Hfss3dLayout
+@contextmanager
+def open_layout(project: Path, design: str, version: str = "2026.1", lifecycle=None):
+    """Open a 3D Layout project through the repo session wrapper (lock + reaper).
+
+    Direct ``Hfss3dLayout(...)`` is forbidden by docs/TOOL_REGISTRY.md §4; the
+    wrapper applies the gRPC startup compatibility patches and the ready probe.
+
+    Usage::
+
+        with open_layout(proj, "BL") as app:
+            ...
+    """
+    from simads.hfss.aedt_startup import OperationLifecycle
+    from simads.hfss.session import Hfss3dLayoutSessionConfig, open_hfss3dlayout_session
 
     project = Path(project)
-    clear_stale_locks(project.parent)
-    if wait_s:
-        time.sleep(wait_s)
     project.parent.mkdir(parents=True, exist_ok=True)
-    return Hfss3dLayout(project=str(project), design=design, version=version,
-                        non_graphical=True, new_desktop=True, close_on_exit=False)
+    lc = lifecycle or OperationLifecycle(f"layout_ops:{project.stem}")
+    cfg = Hfss3dLayoutSessionConfig(label=f"layout_ops:{project.stem}", project=project,
+                                    design=design, version=version, non_graphical=True,
+                                    new_desktop=True, close_on_exit=False, wait_ready=False)
+    with open_hfss3dlayout_session(cfg, lc) as session:
+        try:
+            yield session.app
+        finally:
+            try:
+                lc.finish(status="ok")
+            except Exception:
+                pass
 
 
 # --------------------------------------------------------------------------- #
