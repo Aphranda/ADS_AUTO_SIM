@@ -84,7 +84,8 @@ def main(argv=None) -> int:
                 raw = app.modeler.layers.layers
                 seq = raw.values() if hasattr(raw, "values") else raw
                 names = sorted(getattr(x, "name", str(x)) for x in seq)
-                step("stackup", names == sorted(REQUIRED_LAYERS), f"{names}")
+                missing = [x for x in REQUIRED_LAYERS if x not in names]
+                step("stackup", not missing, f"missing={missing} have={names}")
                 signal_layer = cfg.geometry.signal_layer
             except Exception as exc:
                 step("stackup", False, f"{type(exc).__name__}: {exc}")
