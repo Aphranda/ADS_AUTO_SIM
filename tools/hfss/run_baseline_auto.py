@@ -57,7 +57,7 @@ def main(argv=None) -> int:
     yc = s / 2 + w / 2
     payload = {"status": "starting",
                "geometry_mil": {"w": args.w_mil, "s": args.s_mil, "g": args.g_mil},
-               "mode": args.mode, "length_mm": args.length}
+               "mode": args.mode, "length_mm": args.length, "delta_s": args.delta_s}
 
     proj = REPO / "projects/dsp_cpwg_baseline/baseline" / f"BL_{int(time.time())}.aedt"
     try:

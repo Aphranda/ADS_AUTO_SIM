@@ -9,12 +9,12 @@
     10.0
   ],
   "metrics": {
-    "zdiff_mean_ohm": 98.11,
-    "zdiff_min_ohm": 91.9,
-    "sdd11_worst_db": -19.63,
-    "sdd21_min_db": -1.37,
-    "se_s11_worst_db": -19.92,
-    "scd21_worst_db": -33.41,
+    "zdiff_mean_ohm": 99.11,
+    "zdiff_min_ohm": 92.54,
+    "sdd11_worst_db": -19.04,
+    "sdd21_min_db": -1.31,
+    "se_s11_worst_db": -22.27,
+    "scd21_worst_db": -41.16,
     "skew_ps": null,
     "tdr_window_ns": [
       0.083,
@@ -27,5 +27,5 @@
     "G5": "pass"
   },
   "verdict": "PASS",
-  "generated_at": "2026-12-12T00:01:59+0800"
+  "generated_at": "2026-12-12T00:21:00+0800"
 }

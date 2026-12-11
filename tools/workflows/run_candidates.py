@@ -39,6 +39,7 @@ def main(argv=None) -> int:
     ap.add_argument("--g-mil", type=float, default=10.0)
     ap.add_argument("--fmax", type=float, default=10.0)
     ap.add_argument("--points", type=int, default=5)
+    ap.add_argument("--delta-s", type=float, default=0.005, help="convergence MaxDeltaS")
     ap.add_argument("--out", type=Path, default=ROOT / "comparison.json")
     args = ap.parse_args(argv)
 
@@ -59,6 +60,7 @@ def main(argv=None) -> int:
         rc, out = run([PY, str(RUNNER), "--mode", args.mode, "--length", str(args.length),
                        "--w-mil", str(w), "--s-mil", str(args.s_mil), "--g-mil", str(args.g_mil),
                        "--fmax", str(args.fmax), "--points", str(args.points),
+                       "--delta-s", str(args.delta_s),
                        "--s4p", str(s4p), "--out", str(run_json)])
         record["build_rc"] = rc
         record["build_s"] = round(time.time() - t0, 1)
@@ -89,7 +91,8 @@ def main(argv=None) -> int:
 
     payload = {"schema_version": "0.1.0", "kind": "candidate_sweep",
                "params": {"mode": args.mode, "length_mm": args.length, "s_mil": args.s_mil,
-                          "g_mil": args.g_mil, "fmax_ghz": args.fmax, "points": args.points},
+                          "g_mil": args.g_mil, "fmax_ghz": args.fmax, "points": args.points,
+                          "delta_s": args.delta_s},
                "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                "candidates": rows}
     args.out.parent.mkdir(parents=True, exist_ok=True)

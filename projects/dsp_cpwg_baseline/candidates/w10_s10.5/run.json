@@ -5,62 +5,58 @@
     "s": 10.5,
     "g": 10.0
   },
+  "mode": "diff",
+  "length_mm": 50.0,
+  "delta_s": 0.005,
   "stackup": "TU933P_2L_TOP",
+  "project": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\baseline\\BL_1797005913.aedt",
   "ports": [
     {
-      "port": "P1_1",
+      "port": "P0_1",
       "x": 0.0,
-      "y": 0.2603,
-      "created": [
-        "P1_1"
-      ]
+      "y": 0.26034999999999997,
+      "ok": true,
+      "error": null
+    },
+    {
+      "port": "P0_2",
+      "x": 0.0,
+      "y": -0.26034999999999997,
+      "ok": true,
+      "error": null
+    },
+    {
+      "port": "P1_1",
+      "x": 50.0,
+      "y": 0.26034999999999997,
+      "ok": true,
+      "error": null
     },
     {
       "port": "P1_2",
-      "x": 0.0,
-      "y": -0.2603,
-      "created": [
-        "P1_2"
-      ]
-    },
-    {
-      "port": "P2_1",
       "x": 50.0,
-      "y": 0.2603,
-      "created": [
-        "P2_1"
-      ]
-    },
-    {
-      "port": "P2_2",
-      "x": 50.0,
-      "y": -0.2603,
-      "created": [
-        "P2_2"
-      ]
+      "y": -0.26034999999999997,
+      "ok": true,
+      "error": null
     }
   ],
   "port_list": [
+    "P0_1",
+    "P0_2",
     "P1_1",
-    "P1_2",
-    "P2_1",
-    "P2_2"
+    "P1_2"
   ],
-  "project": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\baseline\\BL_1797004754.aedt",
-  "solve_s": 148.6,
   "sweeps": [
     "S20 : Last Adaptive",
-    "S20 : Sw20"
+    "S20 : SwS20"
   ],
+  "analyze": true,
+  "solve_s": 130.3,
+  "suspect_short": false,
   "exported": "D:/Work/ADS_AUTO_SIM/projects/dsp_cpwg_baseline/candidates/w10_s10.5/sparams.s4p",
-  "export_attempts": [
-    {
-      "attempt": 1,
-      "ok": true,
-      "exported": "D:/Work/ADS_AUTO_SIM/projects/dsp_cpwg_baseline/candidates/w10_s10.5/sparams.s4p",
-      "exists": true
-    }
-  ],
-  "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\candidates\\w10_s10.5\\sparams.s4p",
-  "s4p_size": 3957
+  "attempts": 1,
+  "exists": true,
+  "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\candidates\\w10_s10.5\\sparams.s4p",
+  "size": 3965,
+  "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\candidates\\w10_s10.5\\sparams.s4p"
 }

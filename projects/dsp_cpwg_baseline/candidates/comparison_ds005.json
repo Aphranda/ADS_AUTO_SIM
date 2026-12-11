@@ -1,0 +1,136 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "candidate_sweep",
+  "params": {
+    "mode": "diff",
+    "length_mm": 50.0,
+    "s_mil": 10.5,
+    "g_mil": 10.0,
+    "fmax_ghz": 10.0,
+    "points": 5,
+    "delta_s": 0.005
+  },
+  "generated_at": "2026-12-12T00:21:00+0800",
+  "candidates": [
+    {
+      "candidate": "w8.5_s10.5",
+      "w_mil": 8.5,
+      "s_mil": 10.5,
+      "g_mil": 10.0,
+      "mode": "diff",
+      "length_mm": 50.0,
+      "fmax_ghz": 10.0,
+      "points": 5,
+      "build_rc": 0,
+      "build_s": 176.6,
+      "solve_s": 160.0,
+      "port_list": [
+        "P0_1",
+        "P0_2",
+        "P1_1",
+        "P1_2"
+      ],
+      "status": "solved",
+      "score_rc": 0,
+      "metrics": {
+        "zdiff_mean_ohm": 100.63,
+        "zdiff_min_ohm": 99.85,
+        "sdd11_worst_db": -27.92,
+        "sdd21_min_db": -1.28,
+        "se_s11_worst_db": -18.84,
+        "scd21_worst_db": -36.22,
+        "skew_ps": null,
+        "tdr_window_ns": [
+          0.083,
+          0.25
+        ]
+      },
+      "gates": {
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "candidate": "w9_s10.5",
+      "w_mil": 9.0,
+      "s_mil": 10.5,
+      "g_mil": 10.0,
+      "mode": "diff",
+      "length_mm": 50.0,
+      "fmax_ghz": 10.0,
+      "points": 5,
+      "build_rc": 0,
+      "build_s": 155.0,
+      "solve_s": 138.6,
+      "port_list": [
+        "P0_1",
+        "P0_2",
+        "P1_1",
+        "P1_2"
+      ],
+      "status": "solved",
+      "score_rc": 0,
+      "metrics": {
+        "zdiff_mean_ohm": 100.0,
+        "zdiff_min_ohm": 96.81,
+        "sdd11_worst_db": -26.14,
+        "sdd21_min_db": -1.29,
+        "se_s11_worst_db": -23.82,
+        "scd21_worst_db": -39.42,
+        "skew_ps": null,
+        "tdr_window_ns": [
+          0.083,
+          0.25
+        ]
+      },
+      "gates": {
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "candidate": "w10_s10.5",
+      "w_mil": 10.0,
+      "s_mil": 10.5,
+      "g_mil": 10.0,
+      "mode": "diff",
+      "length_mm": 50.0,
+      "fmax_ghz": 10.0,
+      "points": 5,
+      "build_rc": 0,
+      "build_s": 146.5,
+      "solve_s": 130.3,
+      "port_list": [
+        "P0_1",
+        "P0_2",
+        "P1_1",
+        "P1_2"
+      ],
+      "status": "solved",
+      "score_rc": 0,
+      "metrics": {
+        "zdiff_mean_ohm": 99.11,
+        "zdiff_min_ohm": 92.54,
+        "sdd11_worst_db": -19.04,
+        "sdd21_min_db": -1.31,
+        "se_s11_worst_db": -22.27,
+        "scd21_worst_db": -41.16,
+        "skew_ps": null,
+        "tdr_window_ns": [
+          0.083,
+          0.25
+        ]
+      },
+      "gates": {
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass"
+      },
+      "verdict": "PASS"
+    }
+  ]
+}
