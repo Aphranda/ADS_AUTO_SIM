@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import traceback
@@ -123,6 +124,14 @@ def main(argv=None) -> int:
             if not args.skip_solve and len(app.port_list) >= need:
                 result = layout_ops.solve(app, "S20")
                 payload.update(result)
+                if result.get("timeout"):
+                    # AEDT was killed; the worker thread is still blocked inside
+                    # gRPC and release_desktop() would hang, so leave immediately.
+                    payload["status"] = "solve_timeout"
+                    flush(args.out, payload)
+                    print(json.dumps({"status": "solve_timeout", "solve_s": result.get("solve_s"),
+                                      "limit_s": result.get("limit_s")}, ensure_ascii=False))
+                    os._exit(0)
                 # Save right after solve: closing a dirty project blocks
                 # non-graphical AEDT in CloseProject.
                 try:

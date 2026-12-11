@@ -198,29 +198,61 @@ def add_setup_sweep(app, name: str, fmax_ghz: float, points: int, start_ghz: flo
 MIN_SOLVE_S = 30.0
 
 
-def solve(app, setup: str, attempts: int = 2) -> dict:
-    # analyze() returning True is not evidence on its own (pyaedt also returns
-    # True when the setup name does not match), so flag short wall times.
-    # gRPC faults (e.g. GetAllPortsList) make analyze() return False in seconds,
-    # which used to look like a degenerate model; retry once before believing it.
-    log = []
+def _kill_aedt() -> None:
+    """Last resort: a hung analyze() cannot be interrupted over gRPC."""
+    import subprocess as _sp
+
+    try:
+        _sp.run(["taskkill", "/F", "/IM", "ansysedt.exe"], capture_output=True, timeout=30)
+    except Exception:
+        pass
+
+
+def solve(app, setup: str, attempts: int = 2, timeout_s: int | None = None) -> dict:
+    """Solve with a hard wall-clock limit.
+
+    analyze() can hang indefinitely (R26: AEDT idle at 11 s CPU for 20 minutes),
+    so the call runs in a worker thread; on timeout AEDT is killed and the run is
+    recorded as a timeout instead of hanging the whole pipeline.
+    """
+    import os
+    import threading
+
+    limit = timeout_s or int(os.environ.get("SIMADS_SOLVE_TIMEOUT_S", "900"))
+    log: list[dict] = []
     ok = False
     for attempt in range(1, attempts + 1):
+        box: dict = {}
         t0 = time.time()
-        try:
-            ok = bool(app.analyze(setup))
-            err = None
-        except Exception as exc:                      # noqa: BLE001 - recorded
-            ok, err = False, f"{type(exc).__name__}: {exc}"
+
+        def _worker() -> None:
+            try:
+                box["ok"] = bool(app.analyze(setup))
+                box["err"] = None
+            except Exception as exc:                  # noqa: BLE001 - recorded
+                box["ok"] = False
+                box["err"] = f"{type(exc).__name__}: {exc}"
+
+        thread = threading.Thread(target=_worker, daemon=True)
+        thread.start()
+        thread.join(limit)
         seconds = round(time.time() - t0, 1)
-        log.append({"attempt": attempt, "ok": ok, "solve_s": seconds, "error": err})
+        if thread.is_alive():
+            log.append({"attempt": attempt, "ok": False, "solve_s": seconds,
+                        "error": f"timeout after {limit}s", "timeout": True})
+            _kill_aedt()
+            return {"analyze": False, "solve_s": seconds, "attempts": log,
+                    "suspect_short": False, "timeout": True, "limit_s": limit}
+        ok = bool(box.get("ok"))
+        log.append({"attempt": attempt, "ok": ok, "solve_s": seconds,
+                    "error": box.get("err")})
         if ok and seconds >= MIN_SOLVE_S:
             break
         if attempt < attempts:
             time.sleep(5)
     solved = bool(ok) and log[-1]["solve_s"] >= MIN_SOLVE_S
     return {"analyze": solved, "solve_s": log[-1]["solve_s"], "attempts": log,
-            "suspect_short": not solved}
+            "suspect_short": not solved, "timeout": False}
 
 
 def export(app, setup: str, sweep: str, out: Path, attempts: int = 3) -> dict:
