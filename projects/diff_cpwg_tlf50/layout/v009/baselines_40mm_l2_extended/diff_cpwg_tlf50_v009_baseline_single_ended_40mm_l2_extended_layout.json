@@ -1,0 +1,3326 @@
+{
+  "units": "mm",
+  "layout_id": "diff_cpwg_tlf50_v009_baseline_single_ended_40mm_l2_extended",
+  "shapes": [
+    {
+      "kind": "boundary",
+      "layer": "EM_BOUNDARY",
+      "name": "board_outline",
+      "x": -2.0,
+      "y": -15.0,
+      "w": 44.0,
+      "h": 30.0
+    },
+    {
+      "kind": "reference_ground_plane",
+      "layer": "GND_L2",
+      "name": "gnd_l2",
+      "metadata": {
+        "net": "GND"
+      },
+      "x": -2.0,
+      "y": -15.0,
+      "w": 44.0,
+      "h": 30.0
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "gnd_top_p",
+      "points": [
+        [
+          0,
+          0.3243475
+        ],
+        [
+          40.0,
+          0.3243475
+        ],
+        [
+          40.0,
+          14.0
+        ],
+        [
+          0,
+          14.0
+        ]
+      ],
+      "metadata": {
+        "net": "GND"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "gnd_top_n",
+      "points": [
+        [
+          0,
+          -14.0
+        ],
+        [
+          40.0,
+          -14.0
+        ],
+        [
+          40.0,
+          -0.3243475
+        ],
+        [
+          0,
+          -0.3243475
+        ]
+      ],
+      "metadata": {
+        "net": "GND"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_se",
+      "points": [
+        [
+          0,
+          -0.1743475
+        ],
+        [
+          40.0,
+          -0.1743475
+        ],
+        [
+          40.0,
+          0.1743475
+        ],
+        [
+          0,
+          0.1743475
+        ]
+      ],
+      "metadata": {
+        "net": "SIG_se"
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_1",
+      "x": 0.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_2",
+      "x": 1.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_3",
+      "x": 2.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_4",
+      "x": 2.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_5",
+      "x": 3.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_6",
+      "x": 4.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_7",
+      "x": 5.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_8",
+      "x": 5.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_9",
+      "x": 6.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_10",
+      "x": 7.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_11",
+      "x": 8.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_12",
+      "x": 8.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_13",
+      "x": 9.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_14",
+      "x": 10.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_15",
+      "x": 11.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_16",
+      "x": 11.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_17",
+      "x": 12.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_18",
+      "x": 13.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_19",
+      "x": 14.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_20",
+      "x": 14.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_21",
+      "x": 15.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_22",
+      "x": 16.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_23",
+      "x": 17.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_24",
+      "x": 17.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_25",
+      "x": 18.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_26",
+      "x": 19.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_27",
+      "x": 20.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_28",
+      "x": 20.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_29",
+      "x": 21.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_30",
+      "x": 22.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_31",
+      "x": 23.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_32",
+      "x": 23.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_33",
+      "x": 24.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_34",
+      "x": 25.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_35",
+      "x": 26.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_36",
+      "x": 26.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_37",
+      "x": 27.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_38",
+      "x": 28.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_39",
+      "x": 29.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_40",
+      "x": 29.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_41",
+      "x": 30.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_42",
+      "x": 31.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_43",
+      "x": 32.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_44",
+      "x": 32.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_45",
+      "x": 33.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_46",
+      "x": 34.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_47",
+      "x": 35.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_48",
+      "x": 35.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_49",
+      "x": 36.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_50",
+      "x": 37.25,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_51",
+      "x": 38.0,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_52",
+      "x": 38.75,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_53",
+      "x": 39.5,
+      "y": 0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_1",
+      "x": 0.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_2",
+      "x": 1.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_3",
+      "x": 2.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_4",
+      "x": 2.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_5",
+      "x": 3.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_6",
+      "x": 4.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_7",
+      "x": 5.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_8",
+      "x": 5.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_9",
+      "x": 6.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_10",
+      "x": 7.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_11",
+      "x": 8.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_12",
+      "x": 8.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_13",
+      "x": 9.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_14",
+      "x": 10.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_15",
+      "x": 11.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_16",
+      "x": 11.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_17",
+      "x": 12.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_18",
+      "x": 13.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_19",
+      "x": 14.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_20",
+      "x": 14.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_21",
+      "x": 15.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_22",
+      "x": 16.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_23",
+      "x": 17.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_24",
+      "x": 17.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_25",
+      "x": 18.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_26",
+      "x": 19.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_27",
+      "x": 20.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_28",
+      "x": 20.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_29",
+      "x": 21.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_30",
+      "x": 22.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_31",
+      "x": 23.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_32",
+      "x": 23.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_33",
+      "x": 24.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_34",
+      "x": 25.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_35",
+      "x": 26.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_36",
+      "x": 26.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_37",
+      "x": 27.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_38",
+      "x": 28.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_39",
+      "x": 29.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_40",
+      "x": 29.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_41",
+      "x": 30.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_42",
+      "x": 31.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_43",
+      "x": 32.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_44",
+      "x": 32.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_45",
+      "x": 33.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_46",
+      "x": 34.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_47",
+      "x": 35.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_48",
+      "x": 35.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_49",
+      "x": 36.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_50",
+      "x": 37.25,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_51",
+      "x": 38.0,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_52",
+      "x": 38.75,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_53",
+      "x": 39.5,
+      "y": -0.6493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_1",
+      "x": 0.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_2",
+      "x": 1.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_3",
+      "x": 2.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_4",
+      "x": 3.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_5",
+      "x": 3.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_6",
+      "x": 4.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_7",
+      "x": 5.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_8",
+      "x": 6.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_9",
+      "x": 6.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_10",
+      "x": 7.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_11",
+      "x": 8.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_12",
+      "x": 9.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_13",
+      "x": 9.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_14",
+      "x": 10.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_15",
+      "x": 11.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_16",
+      "x": 12.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_17",
+      "x": 12.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_18",
+      "x": 13.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_19",
+      "x": 14.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_20",
+      "x": 15.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_21",
+      "x": 15.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_22",
+      "x": 16.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_23",
+      "x": 17.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_24",
+      "x": 18.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_25",
+      "x": 18.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_26",
+      "x": 19.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_27",
+      "x": 20.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_28",
+      "x": 21.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_29",
+      "x": 21.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_30",
+      "x": 22.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_31",
+      "x": 23.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_32",
+      "x": 24.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_33",
+      "x": 24.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_34",
+      "x": 25.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_35",
+      "x": 26.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_36",
+      "x": 27.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_37",
+      "x": 27.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_38",
+      "x": 28.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_39",
+      "x": 29.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_40",
+      "x": 30.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_41",
+      "x": 30.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_42",
+      "x": 31.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_43",
+      "x": 32.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_44",
+      "x": 33.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_45",
+      "x": 33.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_46",
+      "x": 34.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_47",
+      "x": 35.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_48",
+      "x": 36.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_49",
+      "x": 36.875,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_50",
+      "x": 37.625,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_51",
+      "x": 38.375,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_p_row2_52",
+      "x": 39.125,
+      "y": 1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_p_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_1",
+      "x": 0.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_2",
+      "x": 1.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_3",
+      "x": 2.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_4",
+      "x": 3.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_5",
+      "x": 3.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_6",
+      "x": 4.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_7",
+      "x": 5.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_8",
+      "x": 6.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_9",
+      "x": 6.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_10",
+      "x": 7.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_11",
+      "x": 8.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_12",
+      "x": 9.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_13",
+      "x": 9.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_14",
+      "x": 10.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_15",
+      "x": 11.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_16",
+      "x": 12.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_17",
+      "x": 12.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_18",
+      "x": 13.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_19",
+      "x": 14.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_20",
+      "x": 15.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_21",
+      "x": 15.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_22",
+      "x": 16.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_23",
+      "x": 17.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_24",
+      "x": 18.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_25",
+      "x": 18.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_26",
+      "x": 19.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_27",
+      "x": 20.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_28",
+      "x": 21.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_29",
+      "x": 21.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_30",
+      "x": 22.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_31",
+      "x": 23.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_32",
+      "x": 24.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_33",
+      "x": 24.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_34",
+      "x": 25.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_35",
+      "x": 26.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_36",
+      "x": 27.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_37",
+      "x": 27.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_38",
+      "x": 28.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_39",
+      "x": 29.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_40",
+      "x": 30.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_41",
+      "x": 30.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_42",
+      "x": 31.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_43",
+      "x": 32.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_44",
+      "x": 33.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_45",
+      "x": 33.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_46",
+      "x": 34.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_47",
+      "x": 35.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_48",
+      "x": 36.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_49",
+      "x": 36.875,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_50",
+      "x": 37.625,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_51",
+      "x": 38.375,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    },
+    {
+      "kind": "via",
+      "layer": "cond",
+      "name": "outer_n_row2_52",
+      "x": 39.125,
+      "y": -1.4493,
+      "diameter": 0.3,
+      "pad_diameter": 0.55,
+      "metadata": {
+        "net": "GND",
+        "fence_paths": [
+          "outer_n_row2"
+        ]
+      }
+    }
+  ],
+  "ports": [
+    {
+      "kind": "port",
+      "layer": "cond",
+      "name": "P1",
+      "number": 1,
+      "x": 0.0,
+      "y": 0.0,
+      "width": 0.348695,
+      "orientation_deg": 180.0,
+      "reference": null,
+      "metadata": {
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_se",
+          "edge": 3
+        }
+      }
+    },
+    {
+      "kind": "port",
+      "layer": "cond",
+      "name": "P2",
+      "number": 2,
+      "x": 40.0,
+      "y": 0.0,
+      "width": 0.348695,
+      "orientation_deg": 0.0,
+      "reference": null,
+      "metadata": {
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_se",
+          "edge": 1
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "layout_id": "diff_cpwg_tlf50_v009_baseline_single_ended_40mm_l2_extended",
+    "stackup_id": "RO4003C_8MIL_2L",
+    "source_layout_id": "diff_cpwg_tlf50_v007_taper",
+    "generator": "tools/layout/generate_diff_cpwg_baselines.py",
+    "intended_use": "electromagnetic_simulation",
+    "topology": "uniform_single_ended_cpwg",
+    "suppress_default_reference_ground_plane": true,
+    "hfss": {
+      "differential_pairs": []
+    },
+    "feature_parameters": {
+      "uniform_line": {
+        "length_mm": 40.0,
+        "width_mm": 0.348695,
+        "pair_gap_mm": null,
+        "drawn_ground_gap_mm": 0.15
+      },
+      "ground_via_fence": {
+        "row_count": 2,
+        "row_spacing_mm": 0.8,
+        "pitch_mm": 0.75,
+        "stagger_fraction": 0.5
+      },
+      "reference_ground_extension": {
+        "enabled": true,
+        "lateral_margin_each_side_mm": 1.0,
+        "total_width_increase_mm": 2.0,
+        "method": "extend L2 reference ground and EM boundary laterally by 1 mm per side",
+        "simulation_only": true
+      }
+    }
+  }
+}
