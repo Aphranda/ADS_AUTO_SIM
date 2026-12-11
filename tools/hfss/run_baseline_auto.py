@@ -76,11 +76,15 @@ def main(argv=None) -> int:
             else:
                 layout_ops.draw_trace(app, "trace_p", "SIG_P", "TOP", yc, w, args.length)
                 layout_ops.draw_trace(app, "trace_n", "SIG_N", "TOP", -yc, w, args.length)
-            y_out = yc + w / 2 + g
-            layout_ops.draw_ground(app, "coplanar_p", "GND", "TOP", y_out, y_out + args.band_mm,
-                                   args.length)
-            layout_ops.draw_ground(app, "coplanar_n", "GND", "TOP", -y_out - args.band_mm,
-                                   -y_out, args.length)
+            if args.mode == "diff":
+                # Coplanar strips are only drawn for the pair: on a single-ended
+                # model they make AEDT pick 'TOP:GND:coplanar_n' with three
+                # ZReferences, which fails to solve in ~4 s (audit R1).
+                y_out = yc + w / 2 + g
+                layout_ops.draw_ground(app, "coplanar_p", "GND", "TOP", y_out,
+                                       y_out + args.band_mm, args.length)
+                layout_ops.draw_ground(app, "coplanar_n", "GND", "TOP", -y_out - args.band_mm,
+                                       -y_out, args.length)
             payload["status"] = "geometry"
             flush(args.out, payload)
 

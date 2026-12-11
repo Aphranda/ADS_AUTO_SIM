@@ -170,13 +170,28 @@ def add_setup_sweep(app, name: str, fmax_ghz: float, points: int, start_ghz: flo
 MIN_SOLVE_S = 30.0
 
 
-def solve(app, setup: str) -> dict:
+def solve(app, setup: str, attempts: int = 2) -> dict:
     # analyze() returning True is not evidence on its own (pyaedt also returns
     # True when the setup name does not match), so flag short wall times.
-    t0 = time.time()
-    ok = bool(app.analyze(setup))
-    seconds = round(time.time() - t0, 1)
-    return {"analyze": ok, "solve_s": seconds, "suspect_short": seconds < MIN_SOLVE_S}
+    # gRPC faults (e.g. GetAllPortsList) make analyze() return False in seconds,
+    # which used to look like a degenerate model; retry once before believing it.
+    log = []
+    ok = False
+    for attempt in range(1, attempts + 1):
+        t0 = time.time()
+        try:
+            ok = bool(app.analyze(setup))
+            err = None
+        except Exception as exc:                      # noqa: BLE001 - recorded
+            ok, err = False, f"{type(exc).__name__}: {exc}"
+        seconds = round(time.time() - t0, 1)
+        log.append({"attempt": attempt, "ok": ok, "solve_s": seconds, "error": err})
+        if ok and seconds >= 1.0:
+            break
+        if attempt < attempts:
+            time.sleep(5)
+    return {"analyze": ok, "solve_s": log[-1]["solve_s"], "attempts": log,
+            "suspect_short": (log[-1]["solve_s"] < MIN_SOLVE_S)}
 
 
 def export(app, setup: str, sweep: str, out: Path, attempts: int = 3) -> dict:

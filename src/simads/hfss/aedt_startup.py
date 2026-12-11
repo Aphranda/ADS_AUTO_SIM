@@ -587,8 +587,14 @@ def aedt_automation_lock(label: str, timeout_s: int | None = None):
         if os.name == "nt":
             import msvcrt
 
-            fp.seek(0)
-            if not fp.read(1):
+            try:
+                fp.seek(0)
+                empty = not fp.read(1)
+            except PermissionError:
+                # another process holds the byte-range lock; the retry loop below
+                # decides whether we can acquire it
+                empty = False
+            if empty:
                 fp.write("\0")
                 fp.flush()
             while True:
@@ -607,10 +613,11 @@ def aedt_automation_lock(label: str, timeout_s: int | None = None):
             "started_epoch": round(time.time(), 3),
             "lock_path": str(lock_path),
         }
-        fp.seek(0)
-        fp.truncate()
-        fp.write(json.dumps(metadata, ensure_ascii=True))
-        fp.flush()
+        if acquired:
+            fp.seek(0)
+            fp.truncate()
+            fp.write(json.dumps(metadata, ensure_ascii=True))
+            fp.flush()
         yield metadata
     finally:
         try:
