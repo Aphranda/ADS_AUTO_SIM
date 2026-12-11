@@ -88,13 +88,18 @@ Owner: 仿真 owner（工具/工作流）+ 需求方（判据）+ 独立复核�
 
 | 里程碑 | 状态 | 依据 |
 |---|---|---|
-| M0 方案 | ✅ | `docs/diff_cpwg/00`、`config/*` |
-| M1 环境门 | ✅ | `runs/smoke.json`（五步全绿） |
-| M2 基线建模 | ✅ | 工程 `BL_*.aedt`（2 层、梯形、4 端口） |
-| M3 求解 | ⚠️ 单端 50 mm 已出全波结果（Z0 50.4 Ω）；4 端口差分仍退化（R1/R6） | `results/se_10mil.s2p`、`ROUND_03_REPORT.md` |
-| M4 评分 | ✅ 工具就绪（skrf），待有效 s4p | `tools/score_diff_cpwg_skrf.py` |
-| M5 候选扫描 | ⬜ | — |
-| M6 收口 | ⬜ | — |
+| 里程碑 | 状态 | 依据 |
+|---|---|---|
+| M0 方案 | OK | `docs/diff_cpwg/00`、`config/*` |
+| M1 环境门 | OK | `runs/smoke.json`（五步全绿）、`03_M1` F1–F7 |
+| M2 基线建模+求解 | OK | 单端 50 mm Z0 50.4 ohm；差分 50 mm Zdiff 99.1 ohm（隔离求解，solve 129.6 s） |
+| M3 评分与门禁 | OK | G3–G7；W7 审计 82 项 0 失败 |
+| M4 候选扫描 | OK | 8.5/9.0/10 mil: 100.63 / 100.00 / 99.11 ohm |
+| M5 落盘与收口 | OK | `receipts/*.receipt.json`（4 个）、`EVIDENCE_INDEX.md` |
+| M6 弯折/参数化提取 | BLOCKED | 弯折需 EDB 多边形（R30）；板卡数据丢失（R15） |
+| M7 >30 GHz | PARTIAL | 端口模型限制，SDD21/SCD21 不可引用（ROUND_17/R19） |
+
+**当前可信结论以 `docs/dsp_sim/EVIDENCE_INDEX.md` 为准**（自动生成，且被 W7 审计覆盖检查）。
 
 ## 8. 难点复核清单（碰到问题先走这里）
 

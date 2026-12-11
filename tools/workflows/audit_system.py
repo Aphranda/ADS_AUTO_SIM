@@ -113,6 +113,17 @@ def main(argv=None) -> int:
     else:
         check("evidence", "scorer G7 self-test", False, "no reference s4p", warn_only=True)
 
+    # 4c. evidence index coverage: every score.json must be listed in the index,
+    # otherwise the "current conclusions" page silently drifts from the data.
+    index_path = REPO / "docs/dsp_sim/EVIDENCE_INDEX.md"
+    if index_path.exists():
+        text = index_path.read_text(encoding="utf-8")
+        scores = sorted((REPO / "projects/dsp_cpwg_baseline/results").glob("*score*.json"))
+        missing = [s.name for s in scores if s.name not in text]
+        check("evidence", "evidence index coverage", not missing, f"missing={missing[:5]} ({len(missing)})")
+    else:
+        check("evidence", "evidence index coverage", False, "index missing")
+
     # 5. reports: every ROUND_*_REPORT has the six-section skeleton
     reports = sorted((REPO / "docs/dsp_sim").glob("ROUND_*_REPORT.md"))
     check("docs", "round reports", len(reports) >= 1, f"{len(reports)} reports")
