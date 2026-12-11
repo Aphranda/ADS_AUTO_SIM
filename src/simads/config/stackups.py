@@ -15,6 +15,7 @@ class StackupMaterialConfig:
     hfss_material: str | None = None
     er: float | None = None
     loss_tangent: float | None = None
+    conductivity: float | None = None
     display_name: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
@@ -24,6 +25,7 @@ class StackupMaterialConfig:
             "hfss_material": self.hfss_material,
             "er": self.er,
             "loss_tangent": self.loss_tangent,
+            "conductivity": self.conductivity,
             "display_name": self.display_name,
         }
 
@@ -157,6 +159,7 @@ def stackup_from_mapping(data: dict[str, Any]) -> StackupConfig:
             hfss_material=str(material["hfss_material"]) if material.get("hfss_material") else None,
             er=_optional_float(material.get("er")),
             loss_tangent=_optional_float(material.get("loss_tangent")),
+            conductivity=_optional_float(material.get("conductivity")),
             display_name=str(material["display_name"]) if material.get("display_name") else None,
         )
         for name, material in materials_raw.items()

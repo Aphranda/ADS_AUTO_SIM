@@ -34,6 +34,19 @@ def ensure_material(app: Any, er: float, loss_tangent: float) -> None:
 
 def ensure_stackup_materials(app: Any, stackup: StackupConfig) -> None:
     for material in stackup.materials.values():
+        if material.kind == "conductor" and material.conductivity is not None:
+            props = {"permittivity": 1.0, "conductivity": float(material.conductivity)}
+            created = app.materials.add_material(material.name, properties=props)
+            if created:
+                created.permittivity = 1.0
+                created.conductivity = float(material.conductivity)
+                created.update()
+            else:
+                existing = app.materials.get(material.name)
+                if existing:
+                    existing.conductivity = float(material.conductivity)
+                    existing.update()
+            continue
         if material.kind != "dielectric":
             continue
         if material.er is None:
