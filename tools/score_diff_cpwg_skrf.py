@@ -122,6 +122,7 @@ def main() -> int:
         "skew_ps": None,
         "loss_ratio": ratio,
         "loss_ref_ghz": ref_ghz,
+        "short_line_bias": args.length_mm < 35.0,
         "tdr_window_ns": [round(0.25*t_line_ns, 3), round(0.75*t_line_ns, 3)],
     }
 
@@ -147,6 +148,8 @@ def main() -> int:
         "metrics": metrics,
         "gates": {k: ("pass" if v else "fail") for k, v in gates.items()},
         "verdict": "PASS" if all(gates.values()) else "FAIL",
+        "notes": (["length < 35 mm: pin-port launch biases Zdiff low by ~4%; de-embed before quoting"]
+                  if args.length_mm < 35.0 else []),
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
     dest = Path(args.out) if args.out else Path(args.s4p).with_name("score.json")
