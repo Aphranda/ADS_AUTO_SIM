@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Shared 3D Layout operations.
+
+Single home for the operations that were re-implemented in ~10 scripts:
+session + lock handling, stackup, copper drawing, pin ports, setup/sweep and
+solve/export. Scripts stay thin: parse args -> call these functions -> write
+evidence JSON.
+
+Conventions
+-----------
+* Everything is in millimetres.
+* ``open_layout`` removes stale locks only when no AEDT process is running.
+* Ports are pin ports (TOP -> reference layer): edge ports cannot be created
+  on the mirrored trace of a differential pair (only 3 of 4 succeed).
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import time
+from pathlib import Path
+from typing import Iterable, Sequence
+
+MIL = 0.0254
+
+
+# --------------------------------------------------------------------------- #
+# session
+# --------------------------------------------------------------------------- #
+def aedt_running() -> bool:
+    try:
+        out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq ansysedt.exe"],
+                             capture_output=True, text=True, timeout=20)
+        return "ansysedt.exe" in out.stdout.lower()
+    except Exception:
+        return False
+
+
+def clear_stale_locks(root: Path) -> int:
+    """Remove *.lock under *root* only when no AEDT process holds them."""
+    if aedt_running():
+        return 0
+    removed = 0
+    for lock in root.rglob("*.lock"):
+        try:
+            lock.unlink()
+            removed += 1
+        except OSError:
+            pass
+    return removed
+
+
+def open_layout(project: Path, design: str, version: str = "2026.1", wait_s: int = 5):
+    from ansys.aedt.core import Hfss3dLayout
+
+    project = Path(project)
+    clear_stale_locks(project.parent)
+    if wait_s:
+        time.sleep(wait_s)
+    project.parent.mkdir(parents=True, exist_ok=True)
+    return Hfss3dLayout(project=str(project), design=design, version=version,
+                        non_graphical=True, new_desktop=True, close_on_exit=False)
+
+
+# --------------------------------------------------------------------------- #
+# stackup / geometry
+# --------------------------------------------------------------------------- #
+def apply_stackup(app, stackup_path: Path) -> str:
+    from simads.config.stackups import load_stackup_config
+    from simads.hfss.stackup import ensure_stackup_materials, reset_stackup_from_config
+
+    cfg = load_stackup_config(Path(stackup_path))
+    ensure_stackup_materials(app, cfg)
+    reset_stackup_from_config(app, cfg)
+    return cfg.stackup_id
+
+
+def layer_names(app) -> list[str]:
+    raw = app.modeler.layers.layers
+    seq = raw.values() if hasattr(raw, "values") else raw
+    return sorted(getattr(x, "name", str(x)) for x in seq)
+
+
+def draw_trace(app, name: str, net: str, layer: str, y_mm: float, w_mm: float, length_mm: float):
+    return app.modeler.create_rectangle(layer, ["0mm", f"{y_mm - w_mm / 2}mm"],
+                                        [f"{length_mm}mm", f"{w_mm}mm"], name=name, net=net)
+
+
+def draw_ground(app, name: str, net: str, layer: str, y0_mm: float, y1_mm: float, length_mm: float):
+    return app.modeler.create_rectangle(layer, ["0mm", f"{y0_mm}mm"],
+                                        [f"{length_mm}mm", f"{y1_mm - y0_mm}mm"], name=name, net=net)
+
+
+# --------------------------------------------------------------------------- #
+# ports
+# --------------------------------------------------------------------------- #
+def add_pin_ports(app, sites: Iterable[tuple[str, float, float]], top: str, bottom: str) -> list[dict]:
+    """sites: (name, x_mm, y_mm). Returns one record per site."""
+    made = []
+    for name, x, y in sites:
+        before = set(app.port_list)
+        try:
+            app.create_pin_port(name=name, x=x, y=y, rotation=0,
+                                top_layer=top, bottom_layer=bottom)
+            ok = bool(set(app.port_list) - before)
+            err = None
+        except Exception as exc:                      # noqa: BLE001 - recorded as evidence
+            ok, err = False, f"{type(exc).__name__}: {exc}"
+        made.append({"port": name, "x": x, "y": y, "ok": ok, "error": err})
+    return made
+
+
+# --------------------------------------------------------------------------- #
+# setup / solve / export
+# --------------------------------------------------------------------------- #
+def add_setup_sweep(app, name: str, fmax_ghz: float, points: int, start_ghz: float = 0.05):
+    setup = app.create_setup(name)
+    setup.props["Frequency"] = f"{fmax_ghz}GHz"
+    setup.props["MaxDeltaS"] = 0.02
+    setup.props["MaximumPasses"] = 8
+    sweep = app.create_linear_count_sweep(setup=name, unit="GHz", start_frequency=start_ghz,
+                                          stop_frequency=fmax_ghz, num_of_freq_points=points,
+                                          name=f"Sw{name}", sweep_type="Interpolating")
+    return setup, sweep
+
+
+def solve(app, setup: str) -> dict:
+    t0 = time.time()
+    ok = bool(app.analyze(setup))
+    seconds = round(time.time() - t0, 1)
+    return {"analyze": ok, "solve_s": seconds, "suspect_short": seconds < 30}
+
+
+def export(app, setup: str, sweep: str, out: Path) -> dict:
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    exported = app.export_touchstone(setup=setup, sweep=sweep, output_file=str(out))
+    return {"exported": str(exported) if exported else None, "exists": out.exists(),
+            "path": str(out), "size": out.stat().st_size if out.exists() else 0}
+
+
+# --------------------------------------------------------------------------- #
+# evidence
+# --------------------------------------------------------------------------- #
+def write_json(path: Path, payload: dict) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")

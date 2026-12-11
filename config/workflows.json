@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1.0",
+  "note": "工作流清单：每个工作流 = 入口脚本 + 输入 + 产物 + 门禁。由 tools/workflows/run_workflow.py 执行。",
+  "env": {
+    "PYTHONPATH": ".deps",
+    "ANSYSEM_ROOT261": "D:\\Hardware\\ANSYS\\ANSYS Inc\\v261\\AnsysEM"
+  },
+  "workflows": {
+    "w0_contracts": {
+      "title": "输入契约检查（不需要 AEDT）",
+      "entry": "tools/contracts/check_contracts.py",
+      "args": ["--all"],
+      "inputs": ["config/stackups/*.json", "config/projects/*.json", "config/scoring/**/*.json"],
+      "artifacts": ["projects/dsp_cpwg_baseline/runs/contracts.json"],
+      "gates": ["层集合与 spec 一致", "带宽 min<max", "线宽/间距为正", "打分 profile 指标齐全"],
+      "timeout_s": 120
+    },
+    "w5_board_intake": {
+      "title": "板卡导入与测量（Extracta + EDB）",
+      "entry": "tools/analyze_diff_cpwg_baselines.py",
+      "args": ["--help"],
+      "inputs": ["*.brd"],
+      "artifacts": ["projects/dsp_cpwg_baseline/evidence/board_widths.json", "projects/dsp_cpwg_baseline/evidence/highspeed_nets.json"],
+      "gates": ["转换 0 error", "覆盖全部高速网络"],
+      "timeout_s": 1800
+    },
+    "w1_smoke": {
+      "title": "工具门：HFSS 3D Layout 冒烟",
+      "entry": "tools/hfss/smoke_hfss3dlayout.py",
+      "args": [],
+      "inputs": ["config/stackups/TU933P_2L_TOP.json"],
+      "artifacts": ["projects/dsp_cpwg_baseline/runs/smoke.json"],
+      "gates": ["叠层/几何/端口/求解/导出五步 PASS"],
+      "timeout_s": 900
+    },
+    "w2_build_solve_export": {
+      "title": "建模 + 求解 + 导出（单端或差分）",
+      "entry": "tools/hfss/run_baseline_auto.py",
+      "args": ["--mode", "{mode}", "--length", "{length}", "--w-mil", "{w}", "--s-mil", "{s}",
+               "--g-mil", "{g}", "--fmax", "{fmax}", "--points", "{points}",
+               "--s4p", "{s4p}", "--out", "{run_json}"],
+      "inputs": ["config/stackups/TU933P_2L_TOP.json", "config/projects/dsp_cpwg_baseline.json"],
+      "artifacts": ["{s4p}", "{run_json}"],
+      "gates": ["端口数 = 2(se)/4(diff)", "solve_s >= 30", "sNp 存在"],
+      "timeout_s": 2400
+    },
+    "w3_score": {
+      "title": "评分：混合模 + TDR + 门禁",
+      "entry": "tools/score_diff_cpwg_skrf.py",
+      "args": ["--s4p", "{s4p}", "--candidate", "{candidate}", "--out", "{score_json}"],
+      "inputs": ["config/scoring/diff_cpwg/diff_cpwg_launch_v1.json", "{s4p}"],
+      "artifacts": ["{score_json}"],
+      "gates": ["Zdiff / SDD11 / SDD21 / SCD21 按 profile"],
+      "timeout_s": 300
+    }
+  }
+}
