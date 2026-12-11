@@ -100,3 +100,18 @@ projects/diff_cpwg_tlf50/evidence/M1/
 | 证据 | G6 | 五工件齐全 + 独立复核 |
 
 M1 单独成门，是因为它最容易把“工具没起来”伪装成“设计不行”——这正是培训里那句“结果依赖输入与设置”。
+---
+
+## 7. 2026-12-11 现场失败记录（pyaedt 1.10 + AEDT 2026.1）
+
+| # | 现象 | 根因 | 处置 |
+|---|---|---|---|
+| F1 | `.brd` 导入报 `Extracta version could not be identified` | Cadence `extracta.exe` 不在 PATH | 把 `...\SPB_24.1\tools\bin` 加入用户 PATH（对照实验：只加 PATH 即恢复） |
+| F2 | `Hfss3dLayout(...)` 报 `AEDT is not installed` | pyaedt 1.3.0 的版本表没有 2026.1 | 升到 1.10.0（1.6.0 同样缺 `stackup`） |
+| F3 | `app.stackup` 不存在 | 1.10 改用 `app.modeler.layers` | 走 `simads.hfss.stackup.reset_stackup_from_config` |
+| F4 | `create_edge_port` 返回 None，误判为失败 | 成功时就是返回 None | 用 `app.port_list` 前后差分判断 |
+| F5 | `create_linear_count_sweep(units=...)` 报错 | 参数名是 `unit` | 改 `unit="GHz"` |
+| F6 | `CreatePolyline` / `CreateBox` 随机失败 | 僵尸 ansysedt 进程持有工程锁 | 统一走 `simads.hfss.session`（锁 + reaper），脚本禁止裸启动 |
+| F7 | `export_touchstone` 报 `oanalysis is None`、`export_results` 返回空 | sweep 未真正求解或导出接口未对齐 1.10 | 未解决；由 `tools/hfss/smoke_hfss3dlayout.py` 持续标红 |
+
+**结论**：F1–F6 属于“工具/工作流边界没守住”，F7 属于版本接口差异。两者都由 `docs/TOOL_REGISTRY.md` + 冒烟测试前置暴露。
