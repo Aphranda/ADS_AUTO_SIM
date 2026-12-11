@@ -85,7 +85,9 @@ def main() -> int:
     win = (tn >= 0.25 * t_line_ns) & (tn <= 0.75 * t_line_ns)
     z_win = z[win] if np.any(win) else z
 
+    power_sum = np.abs(band_sdd11) ** 2 + np.abs(band_sdd21) ** 2
     metrics = {
+        "power_sum_max": round(float(np.max(power_sum)), 3),
         "zdiff_mean_ohm": round(float(np.median(z_win)), 2),
         "zdiff_min_ohm": round(float(np.min(z_win)), 2),
         "sdd11_worst_db": round(float(np.max(db(band_sdd11))), 2),
@@ -97,7 +99,7 @@ def main() -> int:
     }
 
     limits = {m["id"]: m for m in scoring["metrics"]}
-    gates = {"G3": True, "G4": True, "G5": True}
+    gates = {"G3": True, "G4": True, "G5": True, "G6": True}
     tol = limits["zdiff_mean_ohm"]["tol_pct"] / 100.0
     gates["G3"] &= abs(metrics["zdiff_mean_ohm"] - 100.0) <= 100.0 * tol
     gates["G3"] &= metrics["zdiff_min_ohm"] >= limits["zdiff_min_ohm"]["min"]
