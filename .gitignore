@@ -337,3 +337,14 @@ projects/*/baseline/*.aedt
 projects/*/baseline/*.aedt.auto
 projects/*/results/
 .simads/
+
+# 证据：基线结果与评分（小文件，纳入版本库）
+!projects/dsp_cpwg_baseline/results/*.s4p
+!projects/dsp_cpwg_baseline/results/*.s2p
+!projects/dsp_cpwg_baseline/results/*.json
+# 证据：基线结果与评分（小文件，纳入版本库；其余 results 仍忽略）
+!projects/dsp_cpwg_baseline/results/
+projects/dsp_cpwg_baseline/results/*
+!projects/dsp_cpwg_baseline/results/*.s4p
+!projects/dsp_cpwg_baseline/results/*.s2p
+!projects/dsp_cpwg_baseline/results/*.json

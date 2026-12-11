@@ -23,6 +23,12 @@ sys.path.insert(0, str(REPO / "src"))
 MIL = 0.0254
 
 
+
+
+def _flush(path: Path, payload: dict) -> None:
+    """Write evidence after every stage so a hang never loses the context."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["diff", "se"], default="diff")
@@ -104,13 +110,16 @@ def main(argv=None) -> int:
         setup = app.create_setup("S20")
         setup.props["Frequency"] = f"{args.fmax}GHz"
         setup.props["MaxDeltaS"] = 0.02
-        setup.props["MaximumPasses"] = 8
+        # NOTE: setup.props["MaximumPasses"] is silently ignored by 3D Layout
+        # (it lives under AdaptiveSettings/.../MaxPasses); leave it at the default
+        # rather than pretending it was applied.
         app.create_linear_count_sweep(setup="S20", unit="GHz", start_frequency=0.05,
                                       stop_frequency=args.fmax, num_of_freq_points=args.points,
                                       name="Sw20", sweep_type="Interpolating")
         app.save_project()
         payload["project"] = str(proj)
         payload["status"] = "built"
+        _flush(args.out, payload)
 
         need = 2 if args.mode == "se" else 4
         if not args.skip_solve and len(app.port_list) >= need:
@@ -119,20 +128,37 @@ def main(argv=None) -> int:
             payload["solve_s"] = round(time.time() - t0, 1)
             if payload["solve_s"] < 30:
                 payload["solve_suspect_short"] = True
+            # Save right after the solve: closing a dirty project is what blocks
+            # non-graphical AEDT in CloseProject and hides every later message.
+            try:
+                app.save_project()
+            except Exception as exc:
+                payload["save_after_solve_error"] = f"{type(exc).__name__}: {exc}"
+            payload["sweeps"] = list(app.existing_analysis_sweeps)
+            _flush(args.out, payload)
+
+            from simads.hfss.aedt_startup import stable_export_touchstone
+
             args.s4p.parent.mkdir(parents=True, exist_ok=True)
-            exported = app.export_touchstone(setup="S20", sweep="Sw20", output_file=str(args.s4p))
+            exported, attempts = stable_export_touchstone(app, setup="S20", sweep="Sw20",
+                                                          output_file=str(args.s4p), attempts=3)
             payload["exported"] = str(exported)
+            payload["export_attempts"] = attempts
             payload["s4p"] = str(args.s4p) if args.s4p.exists() else None
-            payload["status"] = "solved"
+            payload["s4p_size"] = args.s4p.stat().st_size if args.s4p.exists() else 0
+            payload["status"] = "solved" if payload["s4p"] else "export_failed"
+            _flush(args.out, payload)
     except BaseException as exc:
         payload.update({"status": "failed", "error_type": type(exc).__name__, "error": str(exc),
                         "traceback": traceback.format_exc()})
+        _flush(args.out, payload)
     finally:
+        # Release last: a blocked close used to swallow the whole evidence JSON.
         if app is not None:
             try:
                 app.release_desktop(True, True)
-            except Exception:
-                pass
+            except Exception as exc:
+                payload["release_error"] = f"{type(exc).__name__}: {exc}"
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
         print(json.dumps({k: payload.get(k) for k in

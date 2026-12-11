@@ -36,6 +36,7 @@ def main() -> int:
     ap.add_argument("--candidate", default="unknown")
     ap.add_argument("--out", default=None)
     ap.add_argument("--zref", type=float, default=100.0)
+    ap.add_argument("--length-mm", type=float, default=50.0, help="trace length; sets the TDR window")
     args = ap.parse_args()
 
     import skrf as rf
@@ -48,33 +49,51 @@ def main() -> int:
     fghz = se.f / 1e9
     lo2, hi2 = max(lo, float(fghz[0])), min(hi, float(fghz[-1]))
 
-    mm = rf.Network(args.s4p)
-    mm.frequency.unit = "ghz"
-    mm.se2gmm(p=2)                            # in-place -> [d1, c1, d2, c2]
-    band = mm[f"{lo2:g}-{hi2:g}ghz"]
+    # Mixed mode is computed explicitly: the exported port order is
+    #   ][1]=P1_1 (x=0,+y)  [2]=P1_2 (x=0,-y)  [3]=P2_1 (x=L,+y)  [4]=P2_2 (x=L,-y)
+    # skrf's se2gmm orders the modes differently ([d1,d2,c1,c2] in 2.3.0), which
+    # silently mixed SDD21 up with SCD11 (SDD21 read -76 dB instead of -3 dB).
+    S = se.s
+    sdd11 = 0.5 * (S[:, 0, 0] - S[:, 0, 1] - S[:, 1, 0] + S[:, 1, 1])
+    sdd21 = 0.5 * (S[:, 2, 0] - S[:, 2, 1] - S[:, 3, 0] + S[:, 3, 1])
+    scd21 = 0.5 * (S[:, 2, 0] + S[:, 2, 1] - S[:, 3, 0] - S[:, 3, 1])
 
-    sdd11 = band.s[:, 0, 0]
-    sdd21 = band.s[:, 2, 0]
-    scd21 = band.s[:, 3, 0]
+    mask = (fghz >= lo2) & (fghz <= hi2)
+    band_f = se.f[mask]
+    band_sdd11 = sdd11[mask]
+    band_sdd21 = sdd21[mask]
+    band_scd21 = scd21[mask]
     se_band = se[f"{lo2:g}-{hi2:g}ghz"]
     se_s11 = np.maximum(db(se_band.s[:, 0, 0]), db(se_band.s[:, 1, 1]))
 
-    # TDR from Sdd11 (band-limited step)
-    t, step = band.s11.step_response(n=2048)
+    # TDR from Sdd11 (band-limited step), one-port network built from the
+    # differential reflection so skrf only handles the time-domain transform.
+    # DC extrapolation is required: without it skrf warns 'Frequency does not
+    # begin from 0' and the step response carries an offset (79 ohm vs 99 ohm).
+    # Build the time-domain network from ALL points: truncating to the profile
+    # band (0.1-40 GHz) drops 0.05-0.1 GHz and shifts the DC extrapolation by ~6%.
+    s11_net = rf.Network(frequency=rf.Frequency.from_f(se.f, unit="hz"),
+                         s=sdd11.reshape(-1, 1, 1), z0=args.zref)
+    s11_net = s11_net.extrapolate_to_dc(kind="linear")
+    t, step = s11_net.s11.step_response(n=4096)
     step = np.real(step)
     z = args.zref * (1 + step) / (1 - step)
     tn = t * 1e9
-    win = (tn > 0.2) & (tn < 3.0)
+    t_line_ns = args.length_mm / 150.0          # ~6.7 ps/mm effective, TU-933+
+    # Middle of the line: the first ~1/4 is launch discontinuity, the last ~1/4
+    # is already the far-end open. Report the window so the number is auditable.
+    win = (tn >= 0.25 * t_line_ns) & (tn <= 0.75 * t_line_ns)
     z_win = z[win] if np.any(win) else z
 
     metrics = {
         "zdiff_mean_ohm": round(float(np.median(z_win)), 2),
         "zdiff_min_ohm": round(float(np.min(z_win)), 2),
-        "sdd11_worst_db": round(float(np.max(db(sdd11))), 2),
-        "sdd21_min_db": round(float(np.min(db(sdd21))), 2),
+        "sdd11_worst_db": round(float(np.max(db(band_sdd11))), 2),
+        "sdd21_min_db": round(float(np.min(db(band_sdd21))), 2),
         "se_s11_worst_db": round(float(np.max(se_s11)), 2),
-        "scd21_worst_db": round(float(np.max(db(scd21))), 2),
+        "scd21_worst_db": round(float(np.max(db(band_scd21))), 2),
         "skew_ps": None,
+        "tdr_window_ns": [round(0.25*t_line_ns, 3), round(0.75*t_line_ns, 3)],
     }
 
     limits = {m["id"]: m for m in scoring["metrics"]}
@@ -93,7 +112,7 @@ def main() -> int:
         "candidate_id": args.candidate,
         "s4p": str(args.s4p),
         "engine": "scikit-rf " + rf.__version__,
-        "band_ghz": [float(band.f[0]), float(band.f[-1])],
+        "band_ghz": [round(lo2, 3), round(hi2, 3)],
         "metrics": metrics,
         "gates": {k: ("pass" if v else "fail") for k, v in gates.items()},
         "verdict": "PASS" if all(gates.values()) else "FAIL",
