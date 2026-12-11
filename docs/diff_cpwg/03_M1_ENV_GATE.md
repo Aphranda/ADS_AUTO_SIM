@@ -3,15 +3,13 @@
 Status: Active v1.0
 Domain: SIM
 Canonical: `docs/03_M1_ENV_GATE.md`
-Related: `docs/00_DESIGN_PROPOSAL.md` §8、`tools/env/preflight.py`、`tools/env/m1_measure.py`
-Last updated: 2026-12-08
+Related: `docs/TOOL_REGISTRY.md`、`tools/hfss/smoke_hfss3dlayout.py`、`docs/00_DESIGN_PROPOSAL.md` §8、`tools/env/preflight.py`、`tools/env/m1_measure.py`
+Last updated: 2026-12-11
 
 > M1 不是建模门，是**环境门**：在花几小时建 HFSS 模型之前，先用 3–5 分钟证明
 > 「AEDT 能非图形起来、pyaedt 能驱动它、连接器模型能导入且尺寸和图纸对得上」。
 > 这一门不过，后面所有几何讨论都可能是把环境问题误判成设计问题。
-
 ---
-
 ## 1. 固化成什么
 
 三条硬约束，任何一条破了就不算 M1：
@@ -28,9 +26,7 @@ Last updated: 2026-12-08
 preflight.py  ──►  m1_measure.py  ──►  receipt_m1.json  ──►  判定 PASS / FAIL
 （13 项检查，不占许可）   （起 AEDT、导 STEP、量尺、截图）      （门禁判据）        （写入证据目录）
 ```
-
 ---
-
 ## 2. 判据
 
 | 项 | 判据 | 来源 |
@@ -44,9 +40,7 @@ preflight.py  ──►  m1_measure.py  ──►  receipt_m1.json  ──►  �
 
 > 接地环 Ø4.34 目前在 STEP 里不是独立实体（是 Housing 上的一段面），所以 M1 只量 bbox；
 > 环尺寸靠 Outline 的标注，进 M2 再按焊盘落地几何复现。
-
 ---
-
 ## 3. 现场演示脚本（4 分钟）
 
 | 时间 | 动作 | 屏幕上出现什么 | 要讲的一句话 |
@@ -59,9 +53,7 @@ preflight.py  ──►  m1_measure.py  ──►  receipt_m1.json  ──►  �
 | 4:00 | 回到方案 M2 | 下一门 | “M2 才开始建 L1/L2 模型” |
 
 演示前 10 分钟自检：`run_m1.ps1 -PreflightOnly` 必须 PASS；AEDT 许可空闲（无残留 `ansysedt.exe`）。
-
 ---
-
 ## 4. 失败模式与处置
 
 | 现象 | 原因 | 处置 |
@@ -73,9 +65,7 @@ preflight.py  ──►  m1_measure.py  ──►  receipt_m1.json  ──►  �
 | 导入后尺寸是 0.390 而不是 9.91 | STEP 头单位被当成 inch | 导入时显式指定单位，并在 receipt 里记 `unit=mm` |
 | 量出来是 2 倍 / 0.5 倍 | 导入缩放 | 检查 `import_3d_cad` 的 scale 参数 |
 | `verdict: FAIL` 但数值只差一点 | 期望值取错版本图纸 | 先更新 `config/connectors/TLF50-001.json`，再重跑 |
-
 ---
-
 ## 5. 证据落在哪
 
 ```
@@ -86,9 +76,7 @@ projects/diff_cpwg_tlf50/evidence/M1/
 ```
 
 `receipt_m1.json` 是 M2 的**进入条件**：没有 PASS 的 M1 收据，M2 的几何审计不接受。
-
 ---
-
 ## 6. 与培训“五道门”的对应
 
 | 培训里的门 | 本项目的门 | 判据 |
@@ -99,9 +87,7 @@ projects/diff_cpwg_tlf50/evidence/M1/
 | 指标 | G3–G5 | TDR / 回损 / 模式转换 |
 | 证据 | G6 | 五工件齐全 + 独立复核 |
 
-M1 单独成门，是因为它最容易把“工具没起来”伪装成“设计不行”——这正是培训里那句“结果依赖输入与设置”。
----
-
+M1 单独成门，是因为它最容易把“工具没起来”伪装成“设计不行”——这正是培训里那句“结果依赖输入与设置”。---
 ## 7. 2026-12-11 现场失败记录（pyaedt 1.10 + AEDT 2026.1）
 
 | # | 现象 | 根因 | 处置 |

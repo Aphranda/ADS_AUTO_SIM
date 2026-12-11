@@ -103,16 +103,9 @@ def main(argv=None) -> int:
             app.analyze("S20")
             payload["solve_s"] = round(time.time() - t0, 1)
             args.s4p.parent.mkdir(parents=True, exist_ok=True)
-            files = app.export_results(export_folder=str(args.s4p.parent),
-                                       matrix_type="S", touchstone_format="RI") or []
-            payload["exported"] = files
-            for f in files:
-                if str(f).lower().endswith((".s4p", ".s2p", ".snp")):
-                    src = Path(f)
-                    if src.resolve() != args.s4p.resolve():
-                        src.replace(args.s4p)
-                    payload["s4p"] = str(args.s4p)
-                    break
+            exported = app.export_touchstone(setup="S20", sweep="Sw20", output_file=str(args.s4p))
+            payload["exported"] = str(exported)
+            payload["s4p"] = str(args.s4p) if args.s4p.exists() else None
             payload["status"] = "solved"
     except BaseException as exc:
         payload.update({"status": "failed", "error_type": type(exc).__name__, "error": str(exc),

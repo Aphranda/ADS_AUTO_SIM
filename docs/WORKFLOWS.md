@@ -1,0 +1,102 @@
+# 工作流目录（SIM 项目通用）
+
+Status: Active v1.0
+Domain: WORKFLOW
+Canonical: `docs/WORKFLOWS.md`
+Related: `docs/REPORT_TEMPLATE.md`、`docs/TOOL_REGISTRY.md`、`docs/dsp_sim/PROJECT_SYSTEM.md`
+Last updated: 2026-12-11
+
+> 每个工作流 = **输入 → 步骤 → 状态机 → 产物 → 门禁 → 失败处置**。
+> 脚本只是工作流的实现；工作流定义才是契约。改脚本不改定义，等于没改。
+
+## 0. 共同约定
+
+| 项 | 约定 |
+|---|---|
+| 会话 | 一律经 `simads.hfss.session`（锁 + reaper + ready 超时）；禁止裸 `Hfss3dLayout(...)` |
+| 状态文件 | 每次运行写 `runs/<workflow>_<stamp>.json`，含 `status`、`tool`、`inputs`、`steps`、`wall_s` |
+| 退出码 | 0 成功 / 2 参数或契约错 / 3 环境不可用 / 4 门禁未过 / 5 证据不全 |
+| 失败 | 先写证据再抛错；不允许“静默失败” |
+| 幂等 | 同一输入重跑结论一致；不一致必须能归因到版本或输入 |
+
+## 1. W1 建模（build）
+
+| 项 | 内容 |
+|---|---|
+| 输入 | 项目配置 `config/projects/*.json`、叠层 `config/stackups/*.json`、布局 JSON |
+| 步骤 | 叠层 → 材料 → 铜/介质几何 → 端口 → setup/sweep → 保存 |
+| 状态机 | `starting → stackup_ok → geometry_ok → ports_ok → setup_ok → built`；失败停在最后一步 |
+| 产物 | `.aedt` 工程、`runs/build_*.json` |
+| 门禁 | 层集合与配置一致；端口数量/位置符合契约；工程可保存 |
+| 失败处置 | 层不符：查 `reset_stackup_from_config`；端口不符：查 edge 编号与参考地；几何报错：查重叠/单位 |
+
+实现：`tools/hfss/run_baseline_auto.py`（基线）、`tools/hfss/build_diff_cpwg_hfss_layout.py`（simads 管线）。
+
+## 2. W2 求解与导出（solve & export）
+
+| 项 | 内容 |
+|---|---|
+| 输入 | W1 的工程、setup/sweep 名 |
+| 步骤 | `analyze` → 判定是否真求解 → `export_touchstone` |
+| 状态机 | `built → solving → solved → exported`；`solved` 需要 wall_s ≥ 阈值（50 mm/20 GHz 参考 ≥ 30 s） |
+| 产物 | `.sNp`、`runs/solve_*.json` |
+| 门禁 | 求解时间合理（异常短视为端口无效）；导出文件存在且端口数正确 |
+| 失败处置 | 时间过短：查端口参考地/重叠；导出报 `ExportNetworkData`：先减小模型（2 端口冒烟）确认导出路径，再查端口 |
+
+实现：`tools/hfss/run_baseline_auto.py`；导出稳定性参考 `simads.hfss.aedt_startup.stable_export_touchstone`。
+
+## 3. W3 评分（score）
+
+| 项 | 内容 |
+|---|---|
+| 输入 | `.s4p` + `config/scoring/*.json` |
+| 步骤 | 单端→混合模（skrf `se2gmm`）→ TDR（`step_response`）→ 指标 → 门禁 |
+| 状态机 | `s4p → mixed_mode → metrics → gated → score.json` |
+| 产物 | `results/<candidate>/score.json` |
+| 门禁 | Zdiff / SDD11 / SDD21 / SCD21 / 偏斜 按 profile |
+| 失败处置 | 数据异常：先查端口顺序与 `se2gmm(p=2)` 的端口分组；单位：Touchstone 头需为 GHz |
+
+实现：`tools/score_diff_cpwg_skrf.py`。
+
+## 4. W4 候选扫描（candidates）
+
+| 项 | 内容 |
+|---|---|
+| 输入 | 参数空间（线宽/间距/间隙/半径） |
+| 步骤 | 生成 candidate.json → 复用 W1–W3 → 汇总对比 |
+| 状态机 | `planned → running(n/N) → scored → ranked` |
+| 产物 | `candidates/<id>/candidate.json`、对比表 |
+| 门禁 | 每个候选必须有同口径 setup（否则不得对比） |
+| 失败处置 | 不收敛：记录并降级为“未评分”，不参与排序 |
+
+## 5. W5 板卡导入与测量（board intake）
+
+| 项 | 内容 |
+|---|---|
+| 输入 | `.brd`、叠层表、阻抗表 |
+| 步骤 | Extracta 转换 → EDB 打开 → 层/网络/线宽/长度测量 → 证据 |
+| 状态机 | `brd → aedb → measured → evidence` |
+| 产物 | `evidence/board_widths.json`、`evidence/highspeed_nets.json` |
+| 门禁 | 转换 0 error；测量覆盖全部高速网络 |
+| 失败处置 | `Extracta version could not be identified`：把 Cadence bin 放 PATH（见 `03_M1` F1） |
+
+实现：Edb（pyedb）脚本 + `tools/analyze_diff_cpwg_baselines.py`。
+
+## 6. W6 收口（closeout）
+
+| 项 | 内容 |
+|---|---|
+| 输入 | 前五个工作流的产物 |
+| 步骤 | 按 `docs/REPORT_TEMPLATE.md` 写汇报 → 独立复核 → `receipt.json` |
+| 状态机 | `draft → reviewed → approved / rejected` |
+| 门禁 | 证据齐全、结论可追、复核签字 |
+| 失败处置 | 复核 REJECT：回到对应工作流，不允许“改结论不改证据” |
+
+## 7. 工作流之间的依赖
+
+```
+W5(板卡事实) ─┐
+              ├─► W1 建模 ─► W2 求解导出 ─► W3 评分 ─► W4 候选 ─► W6 收口
+config/*  ────┘                                   ▲
+docs/TOOL_REGISTRY + smoke  ──────────────────────┘（工具门前置）
+```

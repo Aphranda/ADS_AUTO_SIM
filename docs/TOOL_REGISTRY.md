@@ -18,7 +18,7 @@ Last updated: 2026-12-11
 | Python | 3.11.9 | `D:\Aphranda\Python\python.exe` | 已验证 | — |
 | pyaedt / ansys-aedt-core | **1.10.0** | `<repo>\.deps` | ⚠️ 部分验证：见 §2 | — |
 | scikit-rf | 2.3.0 | `<repo>\.deps` | 已验证：mixed-mode + TDR | — |
-| PyYAML / psutil / numpy | 6.0.4 / 7.2.2 / 1.26.4 | `<repo>\.deps` | 已验证（pyaedt 依赖） | — |
+| PyYAML / psutil / numpy | 6.0.4 / 7.2.2 / 2.4.6 | `<repo>\.deps` | 已验证（pyaedt 依赖） | — |
 
 运行环境固定为：
 
@@ -39,13 +39,13 @@ $env:ANSYSEM_ROOT261 = "D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 
 | 用途 | 调用 | 状态 |
 |---|---|---|
-| 叠层 | `simads.hfss.stackup.reset_stackup_from_config(app, cfg)`（内部用 `app.modeler.layers`） | ✅ |
+| 叠层 | `simads.hfss.stackup.reset_stackup_from_config(app, cfg)`（`app.modeler.layers` 与 `app.modeler.stackup` 是同一对象） | ✅ 新建工程；重建时先确认层被清空 |
 | 画铜 | `app.modeler.create_rectangle(layer, origin, size, name=, net=)` | ✅ |
-| 端口 | `app.create_edge_port(assignment=trace, edge_number=n, is_wave_port=True)`，**成功时返回 None**，要比较 `app.port_list` 前后差分 | ✅ |
+| 端口 | `app.create_edge_port(assignment=trace, edge_number=n, is_wave_port=True)`；返回值不可靠（成功返回对象、失败返回 False），必须比较 `app.port_list` 前后差分 | ✅ |
 | setup | `app.create_setup("S20")` + `props["Frequency"]` | ✅ |
 | sweep | `app.create_linear_count_sweep(setup=, unit="GHz", ...)`（参数名是 `unit` 不是 `units`） | ✅ |
 | 求解 | `app.analyze("S20")` | ✅（3–30 s，50 mm / 20 GHz / 41 点） |
-| 导出 | `app.export_touchstone(setup=, sweep=, output_file=)` / `app.export_results(...)` | ❌ 当前返回空或 `oanalysis is None` |
+| 导出 | `app.export_touchstone(setup=, sweep=, output_file=)` | ✅ 2 端口小模型通过；⚠️ 4 端口 50 mm 模型报 `ExportNetworkData`（见 03_M1 F7） |
 
 ## 4. 规则
 
