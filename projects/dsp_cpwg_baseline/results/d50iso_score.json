@@ -17,6 +17,9 @@
     "se_s11_worst_db": -22.27,
     "scd21_worst_db": -41.16,
     "skew_ps": null,
+    "loss_ratio": 1.039,
+    "loss_ref_ghz": 10.0,
+    "short_line_bias": false,
     "tdr_window_ns": [
       0.083,
       0.25
@@ -26,8 +29,10 @@
     "G3": "pass",
     "G4": "pass",
     "G5": "pass",
-    "G6": "pass"
+    "G6": "pass",
+    "G7": "pass"
   },
   "verdict": "PASS",
-  "generated_at": "2026-12-12T01:58:43+0800"
+  "notes": [],
+  "generated_at": "2026-12-12T02:17:29+0800"
 }

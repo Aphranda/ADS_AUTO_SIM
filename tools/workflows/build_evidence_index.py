@@ -70,8 +70,9 @@ def main() -> int:
               "| 文件 | 候选 | Zdiff (Ω) | SDD11 (dB) | SDD21 (dB) | loss_ratio | 判定 |",
               "|---|---|---|---|---|---|---|"]
     for r in rows:
+        note = "" if r["ratio"] is not None else " (旧口径，无 G7)"
         lines.append(f"| {r['file']} | {r['candidate']} | {r['zdiff']} | {r['sdd11']} | "
-                     f"{r['sdd21']} | {r['ratio']} | {r['verdict']} |")
+                     f"{r['sdd21']} | {r['ratio']} | {r['verdict']}{note} |")
     lines += ["", f"## 3. 运行记录（runs/，共 {len(runs)} 个）", "",
               "只列最近 10 个；完整列表见目录。", "",
               "| 文件 | 状态 | solve_s |", "|---|---|---|"]
