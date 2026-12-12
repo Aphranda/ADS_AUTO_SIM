@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "lane_real_params",
+  "lane": "TX5_DIFFPAIR19",
+  "source": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX5_DIFFPAIR19_golden_layout.json",
+  "generator": "tools/layout/copy_board_geometry.py",
+  "variant": "board_copy",
+  "width_mm": 0.188,
+  "geometry_validation": "passed",
+  "nets": {
+    "D1_TX5_IN+": {
+      "net": "D1_TX5_IN+",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "length_mm": 47.019,
+      "trace_layer": "L4_ART",
+      "trace_bbox_mm": [
+        47.1386,
+        9.3513,
+        49.3077,
+        32.2011
+      ],
+      "pad_bbox_mm": [
+        47.2021,
+        9.331,
+        47.4309,
+        10.0099
+      ],
+      "pad_size_mm": [
+        0.2288,
+        0.6789
+      ],
+      "vias": [
+        {
+          "x": 49.2138,
+          "y": 32.1071,
+          "diameter_mm": 0.1524
+        },
+        {
+          "x": 47.3166,
+          "y": 9.4452,
+          "diameter_mm": 0.1524
+        }
+      ],
+      "ports": [
+        {
+          "name": "P1_P",
+          "x": 49.2138,
+          "y": 32.1071,
+          "width_mm": 0.188,
+          "orientation_deg": -94.79
+        },
+        {
+          "name": "P2_P",
+          "x": 47.3166,
+          "y": 9.4452,
+          "width_mm": 0.188,
+          "orientation_deg": 85.21
+        }
+      ],
+      "path_segments": [
+        [
+          22.741,
+          85.21
+        ]
+      ],
+      "bend_points": []
+    },
+    "D1_TX5_IN-": {
+      "net": "D1_TX5_IN-",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "length_mm": 47.019,
+      "trace_layer": "L4_ART",
+      "trace_bbox_mm": [
+        46.6227,
+        9.3513,
+        48.8419,
+        32.2011
+      ],
+      "pad_bbox_mm": [
+        46.6021,
+        9.331,
+        46.831,
+        10.0099
+      ],
+      "pad_size_mm": [
+        0.2289,
+        0.6789
+      ],
+      "vias": [
+        {
+          "x": 48.7136,
+          "y": 32.1071,
+          "diameter_mm": 0.1524
+        },
+        {
+          "x": 46.7167,
+          "y": 9.4452,
+          "diameter_mm": 0.1524
+        }
+      ],
+      "ports": [
+        {
+          "name": "P1_N",
+          "x": 48.7136,
+          "y": 32.1071,
+          "width_mm": 0.188,
+          "orientation_deg": -95.04
+        },
+        {
+          "name": "P2_N",
+          "x": 46.7167,
+          "y": 9.4452,
+          "width_mm": 0.188,
+          "orientation_deg": 84.96
+        }
+      ],
+      "path_segments": [
+        [
+          22.75,
+          84.96
+        ]
+      ],
+      "bend_points": []
+    }
+  },
+  "notes": "路径由两个端口的位置+朝向重建；朝向相差 180° 视为直线，否则取两条射线的交点作为拐点。连接器段 = 每个 net 的 pad_bbox + vias（TOP 焊盘 + 4 个连接器过孔）。"
+}

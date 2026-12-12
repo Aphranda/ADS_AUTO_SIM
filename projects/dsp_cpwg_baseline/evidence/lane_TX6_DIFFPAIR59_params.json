@@ -1,0 +1,93 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "lane_real_params",
+  "lane": "TX6_DIFFPAIR59",
+  "source": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX6_DIFFPAIR59_golden_layout.json",
+  "generator": "tools/layout/copy_board_geometry.py",
+  "variant": "board_copy",
+  "width_mm": 0.2469,
+  "geometry_validation": "passed",
+  "nets": {
+    "D1_TX6_IN+": {
+      "net": "D1_TX6_IN+",
+      "layers": [
+        "TOP"
+      ],
+      "length_mm": 36.272,
+      "trace_layer": "TOP",
+      "trace_bbox_mm": [
+        47.134,
+        13.7721,
+        49.3372,
+        31.2305
+      ],
+      "pad_bbox_mm": null,
+      "pad_size_mm": null,
+      "vias": [],
+      "ports": [
+        {
+          "name": "P1_P",
+          "x": 49.2138,
+          "y": 31.1071,
+          "width_mm": 0.2469,
+          "orientation_deg": -96.29
+        },
+        {
+          "name": "P2_P",
+          "x": 47.3164,
+          "y": 13.8956,
+          "width_mm": 0.2469,
+          "orientation_deg": 83.71
+        }
+      ],
+      "path_segments": [
+        [
+          17.316,
+          83.71
+        ]
+      ],
+      "bend_points": []
+    },
+    "D1_TX6_IN-": {
+      "net": "D1_TX6_IN-",
+      "layers": [
+        "TOP"
+      ],
+      "length_mm": 36.271,
+      "trace_layer": "TOP",
+      "trace_bbox_mm": [
+        46.5927,
+        13.7721,
+        48.8457,
+        31.2305
+      ],
+      "pad_bbox_mm": null,
+      "pad_size_mm": null,
+      "vias": [],
+      "ports": [
+        {
+          "name": "P1_N",
+          "x": 48.7136,
+          "y": 31.1071,
+          "width_mm": 0.2469,
+          "orientation_deg": -96.62
+        },
+        {
+          "name": "P2_N",
+          "x": 46.7162,
+          "y": 13.8956,
+          "width_mm": 0.2469,
+          "orientation_deg": 83.38
+        }
+      ],
+      "path_segments": [
+        [
+          17.327,
+          83.38
+        ]
+      ],
+      "bend_points": []
+    }
+  },
+  "notes": "路径由两个端口的位置+朝向重建；朝向相差 180° 视为直线，否则取两条射线的交点作为拐点。连接器段 = 每个 net 的 pad_bbox + vias（TOP 焊盘 + 4 个连接器过孔）。"
+}
