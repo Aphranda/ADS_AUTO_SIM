@@ -17,14 +17,17 @@ MIL = 1 / 0.0254
 
 def w_mil(p):
     try:
-        raw = str(p.width)
-        n = float(re.sub(r"[^0-9.]", "", raw.split()[0]))
-        u = raw.split()[-1].lower()
+        raw = str(p.width).strip().lower()
+        m = re.match(r"([0-9.]+)\s*([a-z]*)", raw)
+        n = float(m.group(1))
+        u = (m.group(2) or "mil").strip()
         if u == "in":
             return n * 1000
         if u == "mil":
             return n
-        return n * MIL
+        if u in ("mm", "millimeter"):
+            return n * MIL
+        return n
     except Exception:
         return None
 
