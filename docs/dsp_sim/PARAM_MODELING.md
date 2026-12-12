@@ -207,3 +207,24 @@ Douglas-Peucker 多段直线去拟合——这会凭空造出拐点。做法改�
 导致扫频/导出不可用。修法：布尔阶段按"导体组"做 **unite**（信号：trace + barrel + pads + connector pad；
 地：4 个 plane + 4 个地孔 + 地盘），并把端口参考面名字重映射到 unite 后幸存的实体名
 （否则 `AutoIdentify portN` 失败）。修完后 20 mm 模型 validation_check = True、相交告警 0 条、导出正常。
+
+## 10. 角点表（W12 实跑，20 mm S1，3 变体）
+
+`tools/workflows/run_param_channel.py --spec rebuild/quick/spec.json --variants "base:;anti32:via.anti_pad_radius_mil=32;pitch35:via.pair_pitch_mil=35"`
+→ `runs/param_channel_sweep.json`（**verdict PASS，3/3 solved，469 s**）。
+
+| 变体 | 覆盖 | Zdiff 均值 (Ω) | Zdiff 最小 (Ω) | SDD11 (dB) | SDD21@10 GHz (dB) | SCD21 (dB) |
+|---|---|---|---|---|---|---|
+| base | 标称 | 101.55 | 85.26 | -11.75 | -1.51 | -9.68 |
+| anti32 | 反焊盘 28.5→32 mil | 101.04 | 81.65 | -10.77 | -1.62 | -9.77 |
+| pitch35 | 对间距 29.8→35 mil | 100.14 | 78.98 | -11.84 | -1.36 | -10.25 |
+
+图：`results/fig_corner_table.svg`（红色虚线为门限）。
+
+判读：
+
+1. **Zdiff 对两个角点不敏感**（-0.5 Ω / -1.4 Ω），说明差分阻抗主要由线宽/间距决定，反焊盘与过孔对间距影响的是局部；
+2. **Zdiff 最小值明显恶化**（85.3 → 81.7 → 79.0 Ω），也就是过孔过渡处的阻抗凹陷随反焊盘/间距变大而变深；
+3. SCD21 全部在 -10 dB 量级、SDD11 全部 -11 dB 量级 → **G4/G5 不过**，与 §9 的结论一致（20 mm 短线 + 不平衡过孔过渡），
+   不是参数扫错了，而是这个结构本身需要 S2（真实 fan-out）或更长的线才谈得上门限。
+4. 角点表的用途已经成立：**同一闭环下改参数 → 重建 → 求解 → 打分 → 出表**，用时 7.8 min/3 变体。
