@@ -24,12 +24,13 @@
 | d20_score.json | d20 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | d35_score.json | d35 | 100.56 | -18.37 | -1.18 | 1.335 | PASS |
 | d50iso_score.json | d50iso | 99.11 | -19.04 | -1.31 | 1.039 | PASS |
+| dk33_score.json | dk33 | 100.44 | -19.08 | -1.1 | 1.624 | FAIL |
 | ppL2_score.json | ppL2 | 18.35 | -0.27 | -93.86 | 31.522 | FAIL |
 | ppL_score.json | ppL | 1087.67 | -1.26 | -28.66 | 17.812 | FAIL |
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | rep2_score.json | rep2 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 
-## 3. 运行记录（runs/，共 68 个）
+## 3. 运行记录（runs/，共 70 个）
 
 只列最近 10 个；完整列表见目录。
 
