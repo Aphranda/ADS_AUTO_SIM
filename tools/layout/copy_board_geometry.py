@@ -234,23 +234,33 @@ def main(argv=None) -> int:
 
     ports = []
     num = 1
+    import math as _m
     for net in wanted:
-        best = None
+        cands = []
         for item in ends.get(net, []):
-            (a0, a1) = item["ends"]
-            span = abs(a1[0] - a0[0]) + abs(a1[1] - a0[1])
-            if best is None or span > best[0]:
-                best = (span, a0, a1, item["w_mm"], item["layer"])
+            a0, a1 = item["ends"]
+            cands.append((a0, item["w_mm"], item["layer"]))
+            cands.append((a1, item["w_mm"], item["layer"]))
+        if not cands:
+            continue
+        # the two farthest-apart endpoints across ALL layers of this net
+        best = None
+        for i in range(len(cands)):
+            for j in range(i + 1, len(cands)):
+                d2 = (cands[i][0][0] - cands[j][0][0]) ** 2 + (cands[i][0][1] - cands[j][0][1]) ** 2
+                if best is None or d2 > best[0]:
+                    best = (d2, cands[i], cands[j])
         if best is None:
             continue
-        _, a0, a1, w_mm, layer = best
-        side = "P" if net.rstrip("+-").endswith("+") or net.endswith("+") else ("N" if net.endswith("-") else f"X{num}")
-        for k, (pt, other) in enumerate(((a0, a1), (a1, a0))):
-            import math as _m
-            ang = _m.degrees(_m.atan2(other[1] - pt[1], other[0] - pt[0]))
+        side = "P" if net.endswith("+") else ("N" if net.endswith("-") else f"X{num}")
+        _, c0, c1 = best
+        for k, c in enumerate((c0, c1)):
+            pt, w_mm, layer = c
+            other = c1 if k == 0 else c0
+            ang = _m.degrees(_m.atan2(other[0][1] - pt[1], other[0][0] - pt[0]))
             ports.append({"name": f"P{k + 1}_{side}", "number": num,
                           "x": round(pt[0], 4), "y": round(pt[1], 4),
-                          "width": round((w_mm or 0.2) * 1.0, 4),
+                          "width": round(w_mm or 0.2, 4),
                           "layer": layer, "orientation_deg": round(ang, 2),
                           "reference": None, "kind": "port",
                           "metadata": {"net": net}})
