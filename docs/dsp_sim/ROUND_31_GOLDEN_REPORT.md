@@ -28,7 +28,7 @@ setup 创建之前/失败），所以重新打开后设计里干干净净。
 | setup 持久化 | 重新打开后仍存在 | **FAIL** |
 | S 参数 | 可导出 | FAIL（无 setup → 无解） |
 
-## 5. 偏差与残余（结论）
+## 5. 偏差与残余
 
 - 数据层 1:1：完成（弧段/孔洞/过孔/面积 ≤0.019%，约束门 0 违规）
 - 建模层 1:1：完成（8 lane、46 图元，零失败）
@@ -45,19 +45,19 @@ setup 创建之前/失败），所以重新打开后设计里干干净净。
 | R56 | 写入器缺少"setup 创建后立即保存 + 导出前断言" | OPEN（明确可修） |
 | R30 | Zdiff 与校准 | OPEN（依赖 R56） |
 
-## 5. 提交与凭证
+## 6. 提交与凭证
 
 | 类型 | 路径 |
 |---|---|
 | 本轮证据 | `KeyError: Setup GOLD not available` |
 | 工程 | `golden/run/TX1_port.aedt`（无 setup） |
 
-## 6. 下一步（下阶段第一条）
+## 7. 下一步
 
 在 `write_golden_com.py` 末尾统一执行：创建 setup → `save_project()` → 重新打开断言
 `'GOLD' in [s.name for s in app.setups]` → 再 analyze → 再 export。
 
-## 7. 收口清单
+## 8. 收口清单
 
 - R55 的根因定位到"setup 未持久化"，不是求解器问题
 - 修复动作具体、成本极低
