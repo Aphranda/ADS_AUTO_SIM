@@ -58,6 +58,34 @@ def mask_from_polygon(pts: np.ndarray, step: float = STEP_MM):
     return inside, lo, step
 
 
+def stroke_width_um(mask, step) -> float:
+    """Full width of a constant-width stroke, from the distance transform.
+
+    The distance transform of a strip is uniform on [0, w/2], so a histogram mode
+    is meaningless (the first version returned 22 um for a 200 um trace). The
+    99th percentile is the ridge distance, so 2x that is the stroke width.
+    """
+    from scipy import ndimage
+
+    dist = ndimage.distance_transform_edt(mask) * step
+    return float(2 * np.percentile(dist[mask], 99) * 1000)
+
+
+def core_mask(mask, lo, step, width_um: float, tol: float = 0.15):
+    """Keep only the constant-width part of the stroke (drop pads / fan-out).
+
+    The board polygon for a lane is not a pure stroke: near the connector the
+    trace flares to the via pitch, so the medial width grows. Those wide regions
+    pull the centroid sideways and produced the S-shaped, over-segmented path in
+    ROUND_26. Masking by width removes them before the centreline is fitted.
+    """
+    from scipy import ndimage
+
+    dist = ndimage.distance_transform_edt(mask) * step
+    local = 2 * dist * 1000
+    return mask & (np.abs(local - width_um) <= tol * width_um)
+
+
 def centreline(mask, lo, step):
     ys, xs = np.nonzero(mask)
     if len(xs) < 10:
@@ -200,6 +228,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lane", default="TX1_HTX1")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--width-filter", action="store_true", default=True,
+                    help="fit the centreline on the constant-width core only (default on)")
+    ap.add_argument("--no-width-filter", dest="width_filter", action="store_false",
+                    help="use the whole polygon (includes pads / fan-out)")
     args = ap.parse_args(argv)
 
     data = json.loads((LANES / f"{args.lane}_golden_layout.json").read_text(encoding="utf-8"))
@@ -213,8 +245,10 @@ def main(argv=None) -> int:
                    key=lambda s: len(s.get("points") or []))
         pts = np.array([[p[0], p[1]] for p in poly["points"]], float)
         mask, lo, step = mask_from_polygon(pts)
+        w_um = stroke_width_um(mask, step)
+        core = core_mask(mask, lo, step, w_um) if args.width_filter else mask
         dist = ndimage.distance_transform_edt(mask) * step
-        cl = centreline(mask, lo, step)
+        cl = centreline(core, lo, step)
         simple = dp_simplify(cl, DP_TOL_MM)
         segs, bends = segments_of(simple)
         ref = reference_path([p for p in ports if (p.get("metadata") or {}).get("net") == net])
@@ -222,6 +256,8 @@ def main(argv=None) -> int:
         report["nets"][net] = {
             "layer": poly.get("layer"),
             "width_um_from_distance_transform": round(2 * float(np.percentile(dist[mask], 99)) * 1000, 1),
+            "width_um_modal": round(w_um, 1),
+            "core_fraction": round(float(core.sum()) / max(float(mask.sum()), 1.0), 3),
             "centreline_points": len(cl),
             "simplified_points": len(simple),
             "segments": segs,
