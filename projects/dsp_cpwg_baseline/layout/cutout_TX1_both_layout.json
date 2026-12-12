@@ -83062,6 +83062,3546 @@
           35.48
         ]
       ]
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_D1_TX1_IN+_0",
+      "x": 46.2138,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "D1_TX1_IN+"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_D1_TX1_IN+_1",
+      "x": 43.7162,
+      "y": 9.4488,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "D1_TX1_IN+"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_D1_TX1_IN-_2",
+      "x": 45.7137,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "D1_TX1_IN-"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_D1_TX1_IN-_3",
+      "x": 43.1162,
+      "y": 9.448,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "D1_TX1_IN-"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_4",
+      "x": 39.606,
+      "y": 15.7457,
+      "diameter": 0.7,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_5",
+      "x": 39.606,
+      "y": 11.7457,
+      "diameter": 0.7,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_6",
+      "x": 39.606,
+      "y": 7.7457,
+      "diameter": 0.7,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_7",
+      "x": 51.2138,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_8",
+      "x": 51.2138,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_9",
+      "x": 51.2138,
+      "y": 32.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_10",
+      "x": 51.2138,
+      "y": 31.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_11",
+      "x": 51.2138,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_12",
+      "x": 50.2138,
+      "y": 35.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_13",
+      "x": 50.7136,
+      "y": 34.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_14",
+      "x": 50.7136,
+      "y": 33.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_15",
+      "x": 50.7136,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_16",
+      "x": 50.7136,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_17",
+      "x": 50.2138,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_18",
+      "x": 50.2138,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_19",
+      "x": 50.7136,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_20",
+      "x": 48.7136,
+      "y": 36.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_21",
+      "x": 49.2138,
+      "y": 36.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_22",
+      "x": 49.7136,
+      "y": 36.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_23",
+      "x": 49.7136,
+      "y": 35.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_24",
+      "x": 49.2138,
+      "y": 35.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_25",
+      "x": 48.7136,
+      "y": 35.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_26",
+      "x": 48.7136,
+      "y": 35.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_27",
+      "x": 49.2138,
+      "y": 35.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_28",
+      "x": 48.7136,
+      "y": 34.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_29",
+      "x": 48.7136,
+      "y": 33.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_30",
+      "x": 48.7136,
+      "y": 34.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_31",
+      "x": 48.7136,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_32",
+      "x": 49.2138,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_33",
+      "x": 49.7136,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_34",
+      "x": 49.7136,
+      "y": 31.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_35",
+      "x": 49.7136,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_36",
+      "x": 48.7136,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_37",
+      "x": 49.2138,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_38",
+      "x": 47.7136,
+      "y": 36.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_39",
+      "x": 48.2138,
+      "y": 36.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_40",
+      "x": 47.7136,
+      "y": 36.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_41",
+      "x": 48.2138,
+      "y": 36.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_42",
+      "x": 48.2138,
+      "y": 35.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_43",
+      "x": 47.7136,
+      "y": 35.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_44",
+      "x": 47.7136,
+      "y": 35.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_45",
+      "x": 48.2138,
+      "y": 35.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_46",
+      "x": 47.7136,
+      "y": 34.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_47",
+      "x": 48.2138,
+      "y": 34.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_48",
+      "x": 47.7136,
+      "y": 33.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_49",
+      "x": 48.2138,
+      "y": 33.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_50",
+      "x": 47.7136,
+      "y": 34.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_51",
+      "x": 48.2138,
+      "y": 34.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_52",
+      "x": 48.2138,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_53",
+      "x": 48.2138,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_54",
+      "x": 47.7136,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_55",
+      "x": 48.2138,
+      "y": 31.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_56",
+      "x": 47.7136,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_57",
+      "x": 47.2138,
+      "y": 36.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_58",
+      "x": 46.7136,
+      "y": 36.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_59",
+      "x": 46.7136,
+      "y": 33.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_60",
+      "x": 47.2138,
+      "y": 33.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_61",
+      "x": 46.7136,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_62",
+      "x": 47.2138,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_63",
+      "x": 46.7136,
+      "y": 31.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_64",
+      "x": 47.2138,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_65",
+      "x": 46.2138,
+      "y": 36.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_66",
+      "x": 45.7137,
+      "y": 32.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_67",
+      "x": 46.2138,
+      "y": 32.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_68",
+      "x": 45.1957,
+      "y": 32.0467,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_69",
+      "x": 50.7136,
+      "y": 34.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_70",
+      "x": 50.2138,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_71",
+      "x": 49.7136,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_72",
+      "x": 49.7136,
+      "y": 32.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_73",
+      "x": 49.2138,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_74",
+      "x": 48.7136,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_75",
+      "x": 47.7136,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_76",
+      "x": 48.2138,
+      "y": 32.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_77",
+      "x": 48.2138,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_78",
+      "x": 46.7136,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_79",
+      "x": 46.7136,
+      "y": 32.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_80",
+      "x": 47.2138,
+      "y": 32.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_81",
+      "x": 46.7136,
+      "y": 31.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_82",
+      "x": 45.2305,
+      "y": 31.3667,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_83",
+      "x": 45.7137,
+      "y": 33.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_84",
+      "x": 45.0403,
+      "y": 33.5206,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_85",
+      "x": 45.7137,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_86",
+      "x": 45.1719,
+      "y": 32.6464,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_87",
+      "x": 46.2138,
+      "y": 33.1071,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_88",
+      "x": 46.2138,
+      "y": 33.607,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_89",
+      "x": 42.5079,
+      "y": 10.3914,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_90",
+      "x": 42.4927,
+      "y": 9.4338,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_91",
+      "x": 42.5163,
+      "y": 9.8956,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_92",
+      "x": 42.6641,
+      "y": 9.0518,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_93",
+      "x": 42.6532,
+      "y": 10.9121,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_94",
+      "x": 42.6532,
+      "y": 11.9281,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_95",
+      "x": 42.6532,
+      "y": 12.9441,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_96",
+      "x": 42.5107,
+      "y": 13.4478,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_97",
+      "x": 42.513,
+      "y": 14.336,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_98",
+      "x": 42.5163,
+      "y": 13.8956,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_99",
+      "x": 42.6197,
+      "y": 14.7704,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_100",
+      "x": 42.6009,
+      "y": 15.3683,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_101",
+      "x": 42.6085,
+      "y": 15.937,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_102",
+      "x": 42.6055,
+      "y": 16.5224,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_103",
+      "x": 42.5928,
+      "y": 16.969,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_104",
+      "x": 42.5963,
+      "y": 17.429,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_105",
+      "x": 42.5963,
+      "y": 17.937,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_106",
+      "x": 42.5963,
+      "y": 18.445,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_107",
+      "x": 42.5963,
+      "y": 18.953,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_108",
+      "x": 42.5963,
+      "y": 19.461,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_109",
+      "x": 42.5963,
+      "y": 19.969,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_110",
+      "x": 42.5963,
+      "y": 20.477,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_111",
+      "x": 42.5963,
+      "y": 20.985,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_112",
+      "x": 42.5963,
+      "y": 21.493,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_113",
+      "x": 42.5963,
+      "y": 22.001,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_114",
+      "x": 42.5963,
+      "y": 22.509,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_115",
+      "x": 42.5963,
+      "y": 23.017,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_116",
+      "x": 42.5963,
+      "y": 23.525,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_117",
+      "x": 42.6044,
+      "y": 24.6311,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_118",
+      "x": 42.5963,
+      "y": 24.033,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_119",
+      "x": 42.6588,
+      "y": 25.2326,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_120",
+      "x": 43.6507,
+      "y": 8.8511,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_121",
+      "x": 43.1503,
+      "y": 8.8585,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_122",
+      "x": 43.6862,
+      "y": 10.9639,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_123",
+      "x": 43.1719,
+      "y": 10.9479,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_124",
+      "x": 42.6728,
+      "y": 11.4394,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_125",
+      "x": 43.6352,
+      "y": 12.8278,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_126",
+      "x": 43.1208,
+      "y": 12.8359,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_127",
+      "x": 42.6728,
+      "y": 12.4554,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_128",
+      "x": 42.7177,
+      "y": 25.6753,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_129",
+      "x": 42.8409,
+      "y": 26.1772,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_130",
+      "x": 43.2483,
+      "y": 27.1935,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_131",
+      "x": 43.0078,
+      "y": 26.6736,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_132",
+      "x": 43.6209,
+      "y": 27.7871,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_133",
+      "x": 44.495,
+      "y": 9.0645,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_134",
+      "x": 44.1538,
+      "y": 9.0551,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_135",
+      "x": 44.9476,
+      "y": 8.8537,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_136",
+      "x": 44.3014,
+      "y": 9.4653,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_137",
+      "x": 44.3139,
+      "y": 10.3381,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_138",
+      "x": 44.3164,
+      "y": 9.8956,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_139",
+      "x": 44.9247,
+      "y": 10.9398,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_140",
+      "x": 44.4729,
+      "y": 11.4587,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_141",
+      "x": 44.1429,
+      "y": 11.4625,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_142",
+      "x": 44.4922,
+      "y": 10.9355,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_143",
+      "x": 44.1508,
+      "y": 10.9431,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_144",
+      "x": 44.9374,
+      "y": 12.8278,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_145",
+      "x": 44.4729,
+      "y": 12.4747,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_146",
+      "x": 44.1429,
+      "y": 12.4785,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_147",
+      "x": 44.4922,
+      "y": 11.9515,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_148",
+      "x": 44.1508,
+      "y": 11.9591,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_149",
+      "x": 44.4922,
+      "y": 12.9675,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_150",
+      "x": 44.1508,
+      "y": 12.9751,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_151",
+      "x": 44.3032,
+      "y": 13.4516,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_152",
+      "x": 44.3062,
+      "y": 14.3309,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_153",
+      "x": 44.3164,
+      "y": 13.8956,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_154",
+      "x": 44.3951,
+      "y": 14.6891,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_155",
+      "x": 44.1838,
+      "y": 15.0373,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_156",
+      "x": 44.4307,
+      "y": 15.4292,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_157",
+      "x": 44.1838,
+      "y": 15.7993,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_158",
+      "x": 44.4307,
+      "y": 16.1912,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_159",
+      "x": 44.1838,
+      "y": 16.5613,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_160",
+      "x": 44.4307,
+      "y": 16.9532,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_161",
+      "x": 44.1838,
+      "y": 17.3233,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_162",
+      "x": 44.4307,
+      "y": 17.7152,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_163",
+      "x": 44.1838,
+      "y": 18.0853,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_164",
+      "x": 44.4307,
+      "y": 18.4772,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_165",
+      "x": 44.1838,
+      "y": 18.8473,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_166",
+      "x": 44.4307,
+      "y": 19.2392,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_167",
+      "x": 44.1838,
+      "y": 19.6093,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_168",
+      "x": 44.4307,
+      "y": 20.0012,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_169",
+      "x": 44.1838,
+      "y": 20.3713,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_170",
+      "x": 44.4307,
+      "y": 20.7632,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_171",
+      "x": 44.1838,
+      "y": 21.1333,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_172",
+      "x": 44.4307,
+      "y": 22.2872,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_173",
+      "x": 44.4307,
+      "y": 21.5252,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_174",
+      "x": 44.1838,
+      "y": 21.8953,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_175",
+      "x": 44.1838,
+      "y": 22.6573,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_176",
+      "x": 44.4307,
+      "y": 23.0492,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_177",
+      "x": 44.1838,
+      "y": 23.4193,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_178",
+      "x": 44.2735,
+      "y": 24.4996,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_179",
+      "x": 44.3535,
+      "y": 24.8265,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_180",
+      "x": 44.4307,
+      "y": 23.8112,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_181",
+      "x": 44.1838,
+      "y": 24.1813,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_182",
+      "x": 44.447,
+      "y": 25.8468,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_183",
+      "x": 44.258,
+      "y": 25.1767,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_184",
+      "x": 44.4335,
+      "y": 25.4734,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_185",
+      "x": 44.8473,
+      "y": 26.6873,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_186",
+      "x": 44.6669,
+      "y": 26.2405,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_187",
+      "x": 43.9118,
+      "y": 28.2176,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_188",
+      "x": 44.3113,
+      "y": 28.6794,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_189",
+      "x": 44.7421,
+      "y": 29.0596,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_190",
+      "x": 46.1147,
+      "y": 10.3381,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_191",
+      "x": 46.1208,
+      "y": 9.4407,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_192",
+      "x": 46.1162,
+      "y": 9.8956,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_193",
+      "x": 45.9316,
+      "y": 9.0457,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_194",
+      "x": 45.4477,
+      "y": 8.8463,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_195",
+      "x": 45.4391,
+      "y": 10.956,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_196",
+      "x": 45.943,
+      "y": 11.4353,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_197",
+      "x": 45.9351,
+      "y": 10.9042,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_198",
+      "x": 45.4518,
+      "y": 12.8199,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_199",
+      "x": 45.943,
+      "y": 12.4513,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_200",
+      "x": 45.9351,
+      "y": 12.9362,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_201",
+      "x": 45.9351,
+      "y": 11.9202,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_202",
+      "x": 46.1188,
+      "y": 13.444,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_203",
+      "x": 46.1122,
+      "y": 14.3462,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_204",
+      "x": 46.163,
+      "y": 14.6738,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_205",
+      "x": 45.9913,
+      "y": 15.0089,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_206",
+      "x": 45.9913,
+      "y": 16.5329,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_207",
+      "x": 45.9913,
+      "y": 15.7709,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_208",
+      "x": 45.9913,
+      "y": 17.2949,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_209",
+      "x": 45.9913,
+      "y": 18.8189,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_210",
+      "x": 45.9913,
+      "y": 18.0569,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_211",
+      "x": 45.9913,
+      "y": 19.5809,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_212",
+      "x": 45.9913,
+      "y": 21.1049,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_213",
+      "x": 45.9913,
+      "y": 20.3429,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_214",
+      "x": 45.9913,
+      "y": 21.8669,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_215",
+      "x": 45.9913,
+      "y": 23.3909,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_216",
+      "x": 45.9913,
+      "y": 22.6289,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_217",
+      "x": 46.1211,
+      "y": 24.5595,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_218",
+      "x": 45.9913,
+      "y": 24.1529,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_219",
+      "x": 46.1617,
+      "y": 25.0236,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_220",
+      "x": 45.1673,
+      "y": 27.0573,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_221",
+      "x": 45.4472,
+      "y": 27.541,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_222",
+      "x": 45.8742,
+      "y": 27.9878,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_223",
+      "x": 45.1129,
+      "y": 29.6393,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_224",
+      "x": 45.215,
+      "y": 30.2588,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_225",
+      "x": 45.2234,
+      "y": 30.8254,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_226",
+      "x": 46.3039,
+      "y": 9.0424,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_227",
+      "x": 47.2745,
+      "y": 8.861,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_228",
+      "x": 46.7744,
+      "y": 8.8684,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_229",
+      "x": 47.2387,
+      "y": 10.987,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_230",
+      "x": 46.7243,
+      "y": 10.971,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_231",
+      "x": 46.2885,
+      "y": 11.4315,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_232",
+      "x": 46.2768,
+      "y": 10.9042,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_233",
+      "x": 47.3004,
+      "y": 12.8118,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_234",
+      "x": 46.786,
+      "y": 12.8199,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_235",
+      "x": 46.2885,
+      "y": 12.4475,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_236",
+      "x": 46.2768,
+      "y": 12.9362,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_237",
+      "x": 46.2768,
+      "y": 11.9202,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_238",
+      "x": 46.2415,
+      "y": 16.1595,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_239",
+      "x": 46.2415,
+      "y": 15.3975,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_240",
+      "x": 46.2415,
+      "y": 17.6835,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_241",
+      "x": 46.2415,
+      "y": 16.9215,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_242",
+      "x": 46.2415,
+      "y": 18.4455,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_243",
+      "x": 46.2415,
+      "y": 19.9695,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_244",
+      "x": 46.2415,
+      "y": 19.2075,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_245",
+      "x": 46.2415,
+      "y": 20.7315,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_246",
+      "x": 46.2415,
+      "y": 22.2555,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_247",
+      "x": 46.2415,
+      "y": 21.4935,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_248",
+      "x": 46.2415,
+      "y": 23.0175,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_249",
+      "x": 46.2415,
+      "y": 23.7795,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_250",
+      "x": 46.421,
+      "y": 25.8803,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_251",
+      "x": 46.2443,
+      "y": 25.4104,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_252",
+      "x": 46.8612,
+      "y": 26.7073,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_253",
+      "x": 46.6212,
+      "y": 26.2938,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_254",
+      "x": 47.195,
+      "y": 27.0876,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_255",
+      "x": 46.2676,
+      "y": 28.4013,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_256",
+      "x": 46.7048,
+      "y": 29.2735,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_257",
+      "x": 46.5945,
+      "y": 28.8849,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_258",
+      "x": 46.6844,
+      "y": 30.5133,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_259",
+      "x": 46.6827,
+      "y": 29.924,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_260",
+      "x": 48.1066,
+      "y": 9.0551,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_261",
+      "x": 47.7124,
+      "y": 9.0551,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_262",
+      "x": 47.9108,
+      "y": 9.4554,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_263",
+      "x": 47.9003,
+      "y": 10.305,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_264",
+      "x": 47.9163,
+      "y": 9.8956,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_265",
+      "x": 48.579,
+      "y": 8.86,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_266",
+      "x": 48.5437,
+      "y": 10.9634,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_267",
+      "x": 48.0731,
+      "y": 11.3152,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_268",
+      "x": 47.751,
+      "y": 11.3231,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_269",
+      "x": 48.0924,
+      "y": 10.8034,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_270",
+      "x": 47.751,
+      "y": 10.8034,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_271",
+      "x": 48.0924,
+      "y": 11.8194,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_272",
+      "x": 47.751,
+      "y": 11.8194,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_273",
+      "x": 48.5541,
+      "y": 12.8199,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_274",
+      "x": 48.0731,
+      "y": 12.3312,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_275",
+      "x": 47.751,
+      "y": 12.3391,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_276",
+      "x": 48.0924,
+      "y": 12.8354,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_277",
+      "x": 47.751,
+      "y": 12.8354,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_278",
+      "x": 47.9034,
+      "y": 13.4633,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_279",
+      "x": 47.9029,
+      "y": 14.3436,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_280",
+      "x": 47.9461,
+      "y": 13.922,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_281",
+      "x": 47.9842,
+      "y": 14.6891,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_282",
+      "x": 47.7888,
+      "y": 14.9588,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_283",
+      "x": 48.0223,
+      "y": 15.3573,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_284",
+      "x": 47.7888,
+      "y": 15.7208,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_285",
+      "x": 48.0223,
+      "y": 16.1193,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_286",
+      "x": 47.7888,
+      "y": 16.4828,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_287",
+      "x": 48.0223,
+      "y": 16.8813,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_288",
+      "x": 47.7888,
+      "y": 17.2448,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_289",
+      "x": 48.0223,
+      "y": 17.6433,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_290",
+      "x": 47.7888,
+      "y": 18.0068,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_291",
+      "x": 48.0223,
+      "y": 18.4053,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_292",
+      "x": 47.7888,
+      "y": 18.7688,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_293",
+      "x": 48.0223,
+      "y": 19.1673,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_294",
+      "x": 47.7888,
+      "y": 19.5308,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_295",
+      "x": 48.0223,
+      "y": 19.9293,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_296",
+      "x": 47.7888,
+      "y": 20.2928,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_297",
+      "x": 48.0223,
+      "y": 20.6913,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_298",
+      "x": 47.7888,
+      "y": 21.0548,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_299",
+      "x": 48.0223,
+      "y": 21.4533,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_300",
+      "x": 47.7888,
+      "y": 21.8168,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_301",
+      "x": 48.0223,
+      "y": 22.2153,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_302",
+      "x": 47.7888,
+      "y": 22.5788,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_303",
+      "x": 48.0223,
+      "y": 22.9773,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_304",
+      "x": 47.7888,
+      "y": 23.3408,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_305",
+      "x": 48.0223,
+      "y": 23.7393,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_306",
+      "x": 47.9019,
+      "y": 24.5262,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_307",
+      "x": 47.7888,
+      "y": 24.1028,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_308",
+      "x": 48.0352,
+      "y": 25.2933,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_309",
+      "x": 47.9621,
+      "y": 24.9065,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_310",
+      "x": 48.2354,
+      "y": 25.6202,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_311",
+      "x": 48.4223,
+      "y": 25.9537,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_312",
+      "x": 47.5351,
+      "y": 27.4343,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_313",
+      "x": 48.0794,
+      "y": 28.3769,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_314",
+      "x": 47.8455,
+      "y": 27.8442,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_315",
+      "x": 48.212,
+      "y": 29.4993,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_316",
+      "x": 48.1955,
+      "y": 28.9235,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_317",
+      "x": 48.2153,
+      "y": 30.5232,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_318",
+      "x": 48.2171,
+      "y": 29.9834,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_319",
+      "x": 49.0687,
+      "y": 12.8118,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_320",
+      "x": 49.6247,
+      "y": 16.5646,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_321",
+      "x": 49.6247,
+      "y": 16.0566,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_322",
+      "x": 49.6247,
+      "y": 17.5806,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_323",
+      "x": 49.6247,
+      "y": 17.0726,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_324",
+      "x": 49.6247,
+      "y": 18.5966,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_325",
+      "x": 49.6247,
+      "y": 18.0886,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_326",
+      "x": 49.6247,
+      "y": 20.1206,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_327",
+      "x": 49.6247,
+      "y": 19.6126,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_328",
+      "x": 49.6247,
+      "y": 19.1046,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_329",
+      "x": 49.6247,
+      "y": 21.1366,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_330",
+      "x": 49.6247,
+      "y": 20.6286,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_331",
+      "x": 49.6247,
+      "y": 22.1526,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_332",
+      "x": 49.6247,
+      "y": 21.6446,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_333",
+      "x": 49.6247,
+      "y": 23.6766,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_334",
+      "x": 49.6247,
+      "y": 23.1686,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_335",
+      "x": 49.6247,
+      "y": 22.6606,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_336",
+      "x": 49.7159,
+      "y": 24.653,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_337",
+      "x": 49.6011,
+      "y": 24.1282,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_338",
+      "x": 48.7022,
+      "y": 26.3205,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_339",
+      "x": 49.1226,
+      "y": 26.8074,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_340",
+      "x": 49.6743,
+      "y": 28.3807,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_341",
+      "x": 49.4094,
+      "y": 27.2875,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_342",
+      "x": 49.5658,
+      "y": 27.8178,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_343",
+      "x": 49.7027,
+      "y": 29.4861,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_344",
+      "x": 49.7078,
+      "y": 28.891,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_345",
+      "x": 49.7126,
+      "y": 30.5064,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_346",
+      "x": 49.7172,
+      "y": 29.9834,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_347",
+      "x": 50.2034,
+      "y": 25.5153,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_348",
+      "x": 49.9631,
+      "y": 25.1465,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_349",
+      "x": 50.4952,
+      "y": 25.8755,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_350",
+      "x": 50.7898,
+      "y": 26.2649,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_351",
+      "x": 51.2127,
+      "y": 29.4767,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_352",
+      "x": 51.21,
+      "y": 30.4998,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_GND_353",
+      "x": 51.2171,
+      "y": 29.9834,
+      "diameter": 0.1524,
+      "diameter_source": "hole",
+      "net": "GND"
     }
   ],
   "ports": [],
@@ -83076,7 +86616,7 @@
     "geometry_validation": {
       "status": "passed",
       "polygon_count": 13,
-      "via_count": 0,
+      "via_count": 354,
       "area_tolerance": 0.005,
       "area_checks": [
         {

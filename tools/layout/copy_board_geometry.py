@@ -190,10 +190,15 @@ def main(argv=None) -> int:
                            "name": f"{net}_{len(shapes)}", "net": net,
                            "points": [[x, y] for x, y in pts_mm]})
 
+        # whole-board mode: also pull vias for every net we just copied (R70)
+        if not wanted:
+            nets_in_shapes = sorted({str(s.get("net", "")) for s in shapes if s.get("net")})
+        else:
+            nets_in_shapes = wanted
         # vias live in padstack instances, not primitives (R38)
         try:
             ps = edb.padstacks
-            for net in wanted:
+            for net in nets_in_shapes:
                 try:
                     insts = ps.get_via_instance_from_net(net) or []
                 except Exception:
