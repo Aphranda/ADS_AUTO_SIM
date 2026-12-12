@@ -26,24 +26,26 @@
 | d35_score.json | d35 | 100.56 | -18.37 | -1.18 | 1.335 | PASS |
 | d50iso_score.json | d50iso | 99.11 | -19.04 | -1.31 | 1.039 | PASS |
 | dk33_score.json | dk33 | 100.44 | -19.08 | -1.1 | 1.624 | FAIL |
+| golden_TX1_4p_acc3g_score.json | golden_TX1_4p_acc3g | 85.24 | -14.44 | -0.71 | 1.652 | FAIL |
+| golden_TX1_4p_dense_score.json | golden_TX1_4p_dense | 84.02 | -13.68 | -0.72 | 1.773 | FAIL |
 | golden_TX1_4p_score.json | golden_TX1_4p | 92.27 | -13.95 | -0.42 | 2.715 | FAIL |
 | ppL2_score.json | ppL2 | 18.35 | -0.27 | -93.86 | 31.522 | FAIL |
 | ppL_score.json | ppL | 1087.67 | -1.26 | -28.66 | 17.812 | FAIL |
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | rep2_score.json | rep2 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 
-## 3. 运行记录（runs/，共 109 个）
+## 3. 运行记录（runs/，共 111 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w7_system_audit_20261212-005440.json | PASS | 0.1 |
 | wf_w7_system_audit_20261212-022239.json | PASS | 1.1 |
 | wf_w7_system_audit_20261212-022438.json | PASS | 1.1 |
 | wf_w7_system_audit_20261212-084041.json | PASS | 1.6 |
 | wf_w7_system_audit_20261212-202919.json | PASS | 2.8 |
 | wf_w7_system_audit_20261212-204451.json | PASS | 1.2 |
+| wf_w7_system_audit_20261212-210815.json | PASS | 3.1 |
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |

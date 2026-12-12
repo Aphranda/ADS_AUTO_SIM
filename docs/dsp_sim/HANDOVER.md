@@ -42,6 +42,10 @@
 | 2L 消融（上一轮） | `TX1_2L.aedb` 删层 → 端口几何失效（`ValidateCircuit=0`）；删 462 过孔不改变错误 | `runs/solve_TX1_2L_r5.json`、`runs/ablate_novias.json` |
 | **公开 API 删端口** | PASS：`edb.ports[name].core.delete()`（`LayoutObj.delete()`）删完重开 `ports=[]` | `docs/dsp_sim/OPEN_SOURCE_REFERENCES.md` §2.1 |
 | **4 端口端面模型** | PASS：`TX1_4p.aedb` 4 端口（`P1_N/P1_P` 近端→`L2_GND`，`P2_N/P2_P` 远端→`L3_GND`），`ValidateCircuit=1` | `runs/solve_TX1_4p.json` |
+| **4 端口求解 + 打分** | PASS：7 m 26 s、s4p 1897 B；SDD11 -13.95 dB、SDD21 -0.42 dB、SCD21 -57.85 dB | `results/golden_TX1_4p.s4p`、`results/golden_TX1_4p_score.json` |
+| **准静态 Zdiff** | **99.8 Ω**（50 MHz，SDD11 -36.5 dB）→ 比 95 Ω 高 5.1%，在 ±10% 内 | `results/golden_TX1_4p_dense.s4p` |
+| 网格无关性 | 自适应 1 GHz/δs0.1 与 3 GHz/δs0.005 两条曲线逐点差 < 3% → 1–3 GHz 波动是物理不是数值 | `results/golden_TX1_4p_acc3g.s4p` |
+| 打分 Zdiff 92.27/84.02/85.24 | **不可用**：TDR 窗口 0.039–0.117 ns 需 ≳13 GHz 带宽，实际只有 0.95/3 GHz → 见 ROUND_24 §2 | `results/*_score.json` |
 
 ## 3. 下一步（按顺序做）
 
@@ -97,13 +101,15 @@ $env:ANSYSEM_ROOT261="D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 | R70 | 整层导出缺过孔 | 关闭（354 是 layout JSON 口径，EDB 实测 462） | `runs/inspect_TX1_2L.json` vias=462 |
 | R71 | 裁切模型出 sNp | **关闭**（4 端口 s4p，1897 B） | `results/golden_TX1_4p.s4p` |
 | R74 | 3 层精简模型端口失效 | OPEN（先减层后建端口） | 2L 模型 `ValidateCircuit=1` 且出 s4p |
-| R75 | 裁切模型端口不合格：`P_plus` 在走线中段 t=0.79，且缺远端一对 | **关闭**（4 端口端面模型，门禁 PASS，Zdiff 92.27 Ω） | `runs/portcheck_TX1_4p.json`、`results/golden_TX1_4p_score.json` |
+| R75 | 裁切模型端口不合格：`P_plus` 在走线中段 t=0.79，且缺远端一对 | **关闭**（4 端口端面模型，门禁 PASS） | `runs/portcheck_TX1_4p.json` |
 | R76 | "已建端口删不掉" | **关闭（误判）**：`edb.ports[name].core.delete()` 是公开文档 API | `OPEN_SOURCE_REFERENCES.md` §2.1 实测 ports=[] |
 | R77 | 端口位置无门禁（`ValidateCircuit` 查不出中段端口） | **关闭**（新增 `check_port_placement.py`） | TX1 判 FAIL、端面端口模型判 PASS |
 | R78 | 从 layout JSON 重铺工程失败（`CreatePolygon`，GND 多边形 4438/5425 点、net 映射成 `SIG`） | OPEN（已不需要：删端口路线走通） | 若再做：新工程端口数=0 且 `ValidateCircuit=1` |
 | R79 | 端口门禁对 `create_edge_port_vertical` 端口误判 `ERROR`（`reference_object` 抛异常） | **关闭**（改读 `reference_layer`，`TX1_4p` 判 PASS，t=0.01/1.00） | `runs/portcheck_TX1_4p.json` |
 | R80 | `reference_layer` 回读低一层（pyedb 0.88 传字符串而非 Layer 对象） | OPEN（低优先：s4p 物理正常） | 传 Layer 对象重建后回读一致 |
-| R30 | Zdiff 与参数化模型校准 | OPEN（现 **92.27 Ω** vs 95 Ω，-2.9%） | 与参数化模型/`PP_*` 基线对照后的校准表 |
+| R30 | Zdiff 与参数化模型校准 | OPEN（准静态 **99.8 Ω**，比 95 Ω 高 5.1%） | ≥45 mm 或去嵌后的校准表 |
+| R81 | 实测 w=188.7 µm / gap=243.8 µm 与板级 8.2/8.8 mil 的分配差 ~10%（pitch 432.5 µm 与 17 mil 完全一致） | OPEN | 用 EDB 原生测量复核 w/gap |
+| R82 | Zdiff(f)/TDR 需要带宽 ≳13 GHz 才可分辨 23.4 mm 线；现有 0.95/3 GHz 数据不足 | OPEN（决策 D2：要曲线就跑 10 GHz 带） | 10 GHz 带 s4p + 可分辨 TDR |
 
 > 交接原则：**每一轮以证据（ValidateCircuit 输出 / s4p / Zdiff）收口**，不把 `analyze=True` 当成功。
 > 新增一条：**先过端口门禁再求解**——一个中段端口能让 22 分钟求解和 788 B s4p 全部变成废数据。

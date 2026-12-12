@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1.0",
+  "score_profile_id": "diff_cpwg_launch_v1",
+  "candidate_id": "golden_TX1_4p_dense",
+  "s4p": "projects\\dsp_cpwg_baseline\\results\\golden_TX1_4p_dense.s4p",
+  "engine": "scikit-rf 2.3.0",
+  "band_ghz": [
+    0.1,
+    3.0
+  ],
+  "metrics": {
+    "power_sum_max": 0.973,
+    "zdiff_mean_ohm": 84.02,
+    "zdiff_min_ohm": 82.54,
+    "sdd11_worst_db": -13.68,
+    "sdd21_min_db": -0.72,
+    "se_s11_worst_db": -17.35,
+    "scd21_worst_db": -50.04,
+    "skew_ps": null,
+    "loss_ratio": 1.773,
+    "loss_ref_ghz": 1.55,
+    "short_line_bias": true,
+    "tdr_window_ns": [
+      0.039,
+      0.117
+    ]
+  },
+  "gates": {
+    "G3": "fail",
+    "G4": "pass",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "fail"
+  },
+  "verdict": "FAIL",
+  "notes": [
+    "length < 35 mm: pin-port launch biases Zdiff low by ~4%; de-embed before quoting"
+  ],
+  "generated_at": "2026-12-12T21:33:57+0800"
+}
