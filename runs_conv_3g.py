@@ -94,6 +94,19 @@ try:
     print("ANALYZE", box, "timeout", th.is_alive(), round(time.time() - t0, 1), flush=True)
     app.save_project()
     print("EXPORT", layout_ops.export(app, SETUP, SWEEP, S4P, attempts=2), flush=True)
+    # Run record next to the evidence: the receipt tool needs a solved run JSON.
+    import json as _json
+    run_json = PROJ.with_suffix(".run.json")
+    run_json.write_text(_json.dumps({
+        "schema_version": "0.1.0", "kind": "solve_run", "status": "solved",
+        "mode": "diff", "port_type": "differential_wave_port",
+        "project": str(PROJ), "port_list": list(app.port_list),
+        "adaptive_ghz": ADAPT, "fmax_ghz": FMAX, "points": POINTS,
+        "delta_s": DELTA_S, "cores": cores,
+        "solve_s": round(time.time() - t0, 1),
+        "s4p": str(S4P), "s4p_bytes": S4P.stat().st_size if S4P.exists() else 0,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("run json:", run_json, flush=True)
 finally:
     try:
         app.release_desktop(True, True)

@@ -1,0 +1,113 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "receipt",
+  "candidate": "TX1_diffport_40g_baseline",
+  "verdict": "PASS",
+  "reviewer": "cross-check:lead (nominal baseline; G7 open as R87)",
+  "generated_at": "2026-12-12T23:16:07+0800",
+  "checks": [
+    {
+      "check": "run exists",
+      "ok": true,
+      "detail": "projects\\dsp_cpwg_baseline\\runs\\TX1_diffport_40g_baseline.run.json"
+    },
+    {
+      "check": "run solved",
+      "ok": true,
+      "detail": "solved"
+    },
+    {
+      "check": "solve long enough",
+      "ok": true,
+      "detail": "1220.9 s"
+    },
+    {
+      "check": "convergence set",
+      "ok": true,
+      "detail": "delta_s=0.005"
+    },
+    {
+      "check": "convergence <= 0.005",
+      "ok": true,
+      "detail": "delta_s=0.005"
+    },
+    {
+      "check": "port count",
+      "ok": true,
+      "detail": "4 ports (expect 4)"
+    },
+    {
+      "check": "s4p exists",
+      "ok": true,
+      "detail": "projects\\dsp_cpwg_baseline\\results\\TX1_diffport_40g.s4p"
+    },
+    {
+      "check": "s4p non-trivial",
+      "ok": true,
+      "detail": "29235 B"
+    },
+    {
+      "check": "score exists",
+      "ok": true,
+      "detail": "projects\\dsp_cpwg_baseline\\results\\TX1_diffport_40g_score.json"
+    },
+    {
+      "check": "score verdict present",
+      "ok": true,
+      "detail": "FAIL"
+    },
+    {
+      "check": "zdiff measured",
+      "ok": true,
+      "detail": "99.57"
+    },
+    {
+      "check": "score matches s4p",
+      "ok": true,
+      "detail": "projects\\dsp_cpwg_baseline\\results\\TX1_diffport_40g.s4p"
+    },
+    {
+      "check": "reviewer named",
+      "ok": true,
+      "detail": "cross-check:lead (nominal baseline; G7 open as R87)"
+    }
+  ],
+  "failed": [],
+  "metrics": {
+    "power_sum_max": 0.962,
+    "zdiff_mean_ohm": 99.57,
+    "zdiff_min_ohm": 98.49,
+    "sdd11_worst_db": -24.79,
+    "sdd21_min_db": -1.94,
+    "se_s11_worst_db": -12.34,
+    "scd21_worst_db": -35.62,
+    "skew_ps": null,
+    "loss_ratio": 0.598,
+    "loss_ref_ghz": 10.0,
+    "short_line_bias": false,
+    "tdr_window_ns": [
+      0.083,
+      0.25
+    ]
+  },
+  "gates": {
+    "G3": "pass",
+    "G4": "pass",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "fail"
+  },
+  "score_verdict": "FAIL",
+  "geometry": {
+    "w": 8.2,
+    "s": 8.8,
+    "g": 10.0
+  },
+  "solve_s": 1220.9,
+  "delta_s": 0.005,
+  "sha256": {
+    "projects\\dsp_cpwg_baseline\\runs\\TX1_diffport_40g_baseline.run.json": "9db679147f7e885a51edb128d8f981681861b8547a13277b595baec73ab438f0",
+    "projects\\dsp_cpwg_baseline\\results\\TX1_diffport_40g.s4p": "aed50b35589f6eb78434f61bb977111a4f0a1d78d27ea510b3acadc13b6b5adf",
+    "projects\\dsp_cpwg_baseline\\results\\TX1_diffport_40g_score.json": "3b3d0bc20398bf70385fc77efce65cd16c91b2e3079eac6f53019ae0fcfca333"
+  }
+}
