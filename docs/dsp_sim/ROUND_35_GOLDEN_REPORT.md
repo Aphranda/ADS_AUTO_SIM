@@ -36,7 +36,7 @@ GrpcApiError: Failed to execute gRPC AEDT command: GetChildObject
 即使 `settings.use_grpc_api = False`，该设计对象仍是 gRPC 包装，**属性树不可访问**（与之前
 `CreatePolygon`/`CreateRectangle` 同类限制）。
 
-## 3. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
@@ -44,7 +44,7 @@ GrpcApiError: Failed to execute gRPC AEDT command: GetChildObject
 | 根因 | Ports Requested: None | **已定位** |
 | 修复 | setup 纳入 4 个端口 | 受阻（属性树不可访问） |
 
-## 4. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 |
 |---|---|---|
