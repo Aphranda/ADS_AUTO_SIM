@@ -17711,6 +17711,7 @@
       "D1_TX7_IN+"
     ],
     "variant": "board_copy",
+    "suppress_default_reference_ground_plane": true,
     "topology": "differential_pair_board_copy",
     "geometry_validation": {
       "status": "passed",

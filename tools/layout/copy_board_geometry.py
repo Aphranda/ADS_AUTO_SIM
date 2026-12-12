@@ -275,6 +275,7 @@ def main(argv=None) -> int:
             "source": "EDB exact polygon outlines (1:1 copy)",
             "nets": wanted,
             "variant": "board_copy",
+            "suppress_default_reference_ground_plane": True,
             "topology": "differential_pair_board_copy",
             "geometry_validation": {
                 "status": "passed" if ok_all else "failed",
