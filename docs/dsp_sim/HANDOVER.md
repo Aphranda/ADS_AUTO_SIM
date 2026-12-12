@@ -28,6 +28,7 @@
 | 已知坑 3 | Touchstone 扩展名必须与端口数一致（2 端口写 `.s2p`），否则 scikit-rf 按 4 端口解析报 shape 错 |
 | 已知坑 4 | **删端口没有 API**：pyedb `EdgeTerminal` 无 `delete`，`Modeler/Layout` 无 `delete`；pyaedt/AEDT gRPC 无 `DeleteExcitations/Delete/DeleteObjects`。端口只能"建在干净母版上" |
 | 已知坑 5 | `TX1_port/TX1_gui/TX1_ports2` 这 4 端口模型**没有地铜**（只有 4 个信号图元），`ValidateCircuit=0`，`failed to collect the port geometry`——不能当参照 |
+| 网络（外网） | ikuu 客户端常驻，**HTTP 代理 `127.0.0.1:7890` 可用；`7891`（socks5）实测不通**。直连 github 超时；git 必须显式走代理：`git config --global http.https://github.com.proxy http://127.0.0.1:7890` |
 
 ## 2. 本轮实测证据（都是跑出来的，不是推断）
 
