@@ -57,6 +57,8 @@ def main(argv=None) -> int:
     ap.add_argument("--preclean", action="store_true", help="kill AEDT and clear stale locks first")
     ap.add_argument("--no-coplanar", action="store_true",
                     help="skip the coplanar ground strips (test for parallel-plate loss)")
+    ap.add_argument("--signal-layer", default=None, help="defaults to the stackup geometry")
+    ap.add_argument("--ref-layer", default=None, help="defaults to the stackup geometry")
     ap.add_argument("--isolated-solve", action="store_true",
                     help="solve+export in a child process (hard wall-clock timeout)")
     ap.add_argument("--skip-solve", action="store_true")
@@ -80,25 +82,31 @@ def main(argv=None) -> int:
     try:
         with layout_ops.open_layout(proj, "BL", version=args.version) as app:
             payload["stackup"] = layout_ops.apply_stackup(app, args.stackup)
+            from simads.config.stackups import load_stackup_config as _load
+
+            _cfg = _load(args.stackup)
+            sig_layer = args.signal_layer or _cfg.geometry.signal_layer
+            ref_layer = args.ref_layer or _cfg.geometry.reference_ground_layer
+            payload["sig_layer"], payload["ref_layer"] = sig_layer, ref_layer
             payload["project"] = str(proj)
 
             # reference plane on L2 (never on TOP: a TOP rectangle under the
             # traces overlaps them and degenerates the port solution)
-            layout_ops.draw_ground(app, "gnd_l2", "GND", "L2_GND", -yc - w / 2 - g - args.band_mm,
+            layout_ops.draw_ground(app, f"gnd_{ref_layer.lower()}", "GND", ref_layer, -yc - w / 2 - g - args.band_mm,
                                    +yc + w / 2 + g + args.band_mm, args.length)
             if args.mode == "se":
-                layout_ops.draw_trace(app, "trace", "SIG", "TOP", 0.0, w, args.length)
+                layout_ops.draw_trace(app, "trace", "SIG", sig_layer, 0.0, w, args.length)
             else:
-                layout_ops.draw_trace(app, "trace_p", "SIG_P", "TOP", yc, w, args.length)
-                layout_ops.draw_trace(app, "trace_n", "SIG_N", "TOP", -yc, w, args.length)
+                layout_ops.draw_trace(app, "trace_p", "SIG_P", sig_layer, yc, w, args.length)
+                layout_ops.draw_trace(app, "trace_n", "SIG_N", sig_layer, -yc, w, args.length)
             if args.mode == "diff" and not args.no_coplanar:
                 # Coplanar strips are only drawn for the pair: on a single-ended
                 # model they make AEDT pick 'TOP:GND:coplanar_n' with three
                 # ZReferences, which fails to solve in ~4 s (audit R1).
                 y_out = yc + w / 2 + g
-                layout_ops.draw_ground(app, "coplanar_p", "GND", "TOP", y_out,
+                layout_ops.draw_ground(app, "coplanar_p", "GND", sig_layer, y_out,
                                        y_out + args.band_mm, args.length)
-                layout_ops.draw_ground(app, "coplanar_n", "GND", "TOP", -y_out - args.band_mm,
+                layout_ops.draw_ground(app, "coplanar_n", "GND", sig_layer, -y_out - args.band_mm,
                                        -y_out, args.length)
             payload["status"] = "geometry"
             flush(args.out, payload)
@@ -107,7 +115,7 @@ def main(argv=None) -> int:
             if args.port_type == "pin":
                 sites = [(f"P{ix}_{iy+1}", x, y)
                          for ix, x in enumerate((0.0, args.length)) for iy, y in enumerate(ys)]
-                made = layout_ops.add_pin_ports(app, sites, top="TOP", bottom="L2_GND")
+                made = layout_ops.add_pin_ports(app, sites, top=sig_layer, bottom=ref_layer)
             else:
                 traces = ("trace",) if args.mode == "se" else ("trace_p", "trace_n")
                 sites = []

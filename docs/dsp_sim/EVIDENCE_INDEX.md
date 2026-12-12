@@ -19,6 +19,7 @@
 
 | 文件 | 候选 | Zdiff (Ω) | SDD11 (dB) | SDD21 (dB) | loss_ratio | 判定 |
 |---|---|---|---|---|---|---|
+| board_l4_score.json | board_l4 | 99.74 | -14.7 | -0.47 | 0.572 | FAIL |
 | board_top_score.json | board_top | 99.81 | -19.96 | -0.75 | 1.153 | PASS |
 | d20_score.json | d20 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | d35_score.json | d35 | 100.56 | -18.37 | -1.18 | 1.335 | PASS |
@@ -28,7 +29,7 @@
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | rep2_score.json | rep2 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 
-## 3. 运行记录（runs/，共 66 个）
+## 3. 运行记录（runs/，共 68 个）
 
 只列最近 10 个；完整列表见目录。
 

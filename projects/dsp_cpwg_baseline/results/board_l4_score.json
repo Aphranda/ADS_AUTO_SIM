@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1.0",
+  "score_profile_id": "diff_cpwg_launch_v1",
+  "candidate_id": "board_l4",
+  "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\board_l4_082342.s4p",
+  "engine": "scikit-rf 2.3.0",
+  "band_ghz": [
+    0.1,
+    10.0
+  ],
+  "metrics": {
+    "power_sum_max": 0.959,
+    "zdiff_mean_ohm": 99.74,
+    "zdiff_min_ohm": 99.39,
+    "sdd11_worst_db": -14.7,
+    "sdd21_min_db": -0.47,
+    "se_s11_worst_db": -25.05,
+    "scd21_worst_db": -53.54,
+    "skew_ps": null,
+    "loss_ratio": 0.572,
+    "loss_ref_ghz": 10.0,
+    "short_line_bias": true,
+    "tdr_window_ns": [
+      0.042,
+      0.125
+    ]
+  },
+  "gates": {
+    "G3": "pass",
+    "G4": "pass",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "fail"
+  },
+  "verdict": "FAIL",
+  "notes": [
+    "length < 35 mm: pin-port launch biases Zdiff low by ~4%; de-embed before quoting"
+  ],
+  "generated_at": "2026-12-12T08:25:52+0800"
+}
