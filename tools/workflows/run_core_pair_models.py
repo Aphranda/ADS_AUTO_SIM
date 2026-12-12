@@ -104,8 +104,18 @@ def main(argv=None) -> int:
         rc_svg, out_svg = run([PY, str(REPO / "tools/layout/render_layout_svg.py"),
                                "--layout", str(layout),
                                "--out", str(OUT_DIR / f"{name}_param.svg")])
+        con_json = OUT_DIR / f"{name}_constraints.json"
+        rc_con, out_con = run([PY, str(REPO / "tools/layout/check_layout_constraints.py"),
+                               "--layout", str(layout), "--json-out", str(con_json)])
+        try:
+            con = json.loads(con_json.read_text(encoding="utf-8"))
+        except Exception:
+            con = {"verdict": "FAIL", "violations": [{"rule": "R0", "detail": "checker not run"}]}
         val = (json.loads(layout.read_text(encoding="utf-8")).get("metadata") or {}).get("geometry_validation") or {}
-        built.append({**pair, "status": "ok" if (rc_dxf == 0 and rc_svg == 0) else "PARTIAL",
+        ok_all = (rc_dxf == 0 and rc_svg == 0 and con.get("verdict") == "PASS")
+        built.append({**pair, "status": "ok" if ok_all else "PARTIAL",
+                      "constraints": con.get("verdict"),
+                      "violations": len(con.get("violations") or []),
                       "layout": str(layout.relative_to(REPO)),
                       "dxf": str(layout.with_suffix(".dxf").relative_to(REPO)),
                       "svg": str((OUT_DIR / f"{name}_param.svg").relative_to(REPO)),

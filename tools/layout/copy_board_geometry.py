@@ -21,6 +21,45 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 
 
+
+def tessellate_polygon(pd, chord_mm: float = 0.005) -> list[tuple[float, float]]:
+    """Expand a PolygonData (vertices + ArcData) into a dense mm point list."""
+    import math as _m
+    pts: list[tuple[float, float]] = []
+    try:
+        arcs = list(pd.arcs)
+    except Exception:
+        arcs = []
+    if not arcs:
+        return [(round(float(q[0]) * 1000, 4), round(float(q[1]) * 1000, 4))
+                for q in pd.points if _m.isfinite(float(q[0])) and _m.isfinite(float(q[1]))]
+    for a in arcs:
+        try:
+            if a.is_point:
+                continue
+            sx, sy = float(a.start[0]) * 1000, float(a.start[1]) * 1000
+            ex, ey = float(a.end[0]) * 1000, float(a.end[1]) * 1000
+            if a.is_segment:
+                pts.append((round(sx, 4), round(sy, 4)))
+                continue
+            cx, cy = float(a.center[0]) * 1000, float(a.center[1]) * 1000
+            r = float(a.radius) * 1000
+            a0 = _m.atan2(sy - cy, sx - cx)
+            a1 = _m.atan2(ey - cy, ex - cx)
+            ccw = bool(a.is_ccw)
+            if ccw and a1 <= a0:
+                a1 += 2 * _m.pi
+            elif (not ccw) and a1 >= a0:
+                a1 -= 2 * _m.pi
+            span = abs(a1 - a0)
+            n = max(2, int(_m.ceil(r * span / max(chord_mm, 1e-4))))
+            for k in range(n + 1):
+                ang = a0 + (a1 - a0) * k / n
+                pts.append((round(cx + r * _m.cos(ang), 4), round(cy + r * _m.sin(ang), 4)))
+        except Exception:
+            continue
+    return pts
+
 def shoelace_mm2(pts: list[tuple[float, float]]) -> float:
     a = 0.0
     n = len(pts)
@@ -36,22 +75,31 @@ def main(argv=None) -> int:
 
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--aedb", type=Path, required=True)
-    ap.add_argument("--nets", required=True, help="comma separated net names")
+    ap.add_argument("--nets", default="", help="comma separated net names")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--label", default=None)
     ap.add_argument("--svg", type=Path, default=None)
     ap.add_argument("--version", default="2026.1")
+    ap.add_argument("--arc-chord-mm", type=float, default=0.005,
+                    help="arc tessellation chord length in mm")
+    ap.add_argument("--whole-board", action="store_true",
+                    help="copy every copper primitive on --layers instead of --nets")
+    ap.add_argument("--layers", default="TOP,L4_ART")
     ap.add_argument("--area-tol", type=float, default=0.005,
                     help="relative area tolerance for the 1:1 check")
     args = ap.parse_args(argv)
 
-    wanted = [n.strip() for n in args.nets.split(",") if n.strip()]
+    wanted = [n.strip() for n in (args.nets or "").split(",") if n.strip()]
+    board_layers = {x.strip().upper() for x in args.layers.split(",") if x.strip()}
     edb = Edb(str(args.aedb), version=args.version)
     shapes, vias, checks = [], [], []
     try:
         for prim in edb.modeler.primitives:
             net = getattr(prim, "net_name", None)
-            if net not in wanted:
+            if args.whole_board:
+                if str(getattr(prim, "layer_name", "")).upper() not in board_layers:
+                    continue
+            elif net not in wanted:
                 continue
             kind = type(prim).__name__
             if kind.lower() == "via":
@@ -68,9 +116,8 @@ def main(argv=None) -> int:
             pd = getattr(prim, "polygon_data", None)
             if pd is None:
                 continue
-            pts_m = [(float(q[0]), float(q[1])) for q in pd.points]
-            pts_m = [(x, y) for x, y in pts_m if math.isfinite(x) and math.isfinite(y)]
-            pts_mm = [(round(x * 1000, 4), round(y * 1000, 4)) for x, y in pts_m]
+            pts_mm = tessellate_polygon(pd, args.arc_chord_mm)
+            pts_mm = [(x, y) for x, y in pts_mm if abs(x) < 1e4 and abs(y) < 1e4]
             pts_mm = [(x, y) for x, y in pts_mm if abs(x) < 1e4 and abs(y) < 1e4]
             if len(pts_mm) < 3:
                 continue
