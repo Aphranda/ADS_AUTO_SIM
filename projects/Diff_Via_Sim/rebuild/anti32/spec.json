@@ -1,0 +1,132 @@
+{
+  "schema": "simads.diff_via_channel/1.0.0",
+  "name": "Diff_Via_Sim_20mm_quick",
+  "description": "60 mm differential microstrip channel: 30 mm top-layer line -> differential via transition -> 30 mm bottom-layer line.",
+  "units": {
+    "length": "mm",
+    "native": "mil",
+    "mil_to_mm": 0.0254
+  },
+  "provenance": {
+    "source_deck": "projects/Diff_Via_Sim/4.Ansys HFSS 过孔互连仿真及优化(wf).pptx",
+    "source_slides": {
+      "stackup": "p9-p18 (6-layer, mil unit, elevation formulas)",
+      "via": "p19-p31 (drill/pad/anti-pad radii, mirrored pair)",
+      "line": "p32-p37 (trace_w / trace_gap / clean-out)",
+      "ports": "p42-p44 (wave port + differential pair)",
+      "solve": "p45-p49, p54-p55 (max passes 16, dS 0.005, 0-38 GHz, 401 pts, deembed -10 mm)"
+    },
+    "user_requirement": "top 30 mm differential line, via transition, bottom 30 mm differential line, 60 mm total",
+    "assumptions": [
+      "Copper thickness 1.4 mil: p11 dialog evaluates L1_Cond_Thickness to 1.4 mil and p20 uses L6_Cond_Elevation=64.4 mil, which is only self-consistent with 6x1.4 mil copper + 5x11.2 mil dielectric. p11 body text says 1.8 mil (inconsistent, treated as the stale value).",
+      "Elevations are signed negative when used as z coordinates (p10 formula omits the sign). This model uses z<=0 downward from the L1 top surface.",
+      "Single dielectric material M6 (Dk 3.5, df 0.005) for all five cores: p16 creates R-5575G with 3.5/0.005 while p5 calls the board M6.",
+      "No non-functional pads (NFP): p21-p23 only build L1/L6 pads, matching the no-NFP variant discussed on p19.",
+      "L6 is the last copper layer, so the L1->L6 through via has zero stub.",
+      "Signal vias are through-drilled; L2..L5 planes are cleared with one stadium anti-pad that encloses both vias (p25-p30 build a cylinder+box union anti-pad).",
+      "Ground return vias are added between L2..L5 because the reference plane changes from L2 (top line) to L5 (bottom line); without them the transition return current is broken.",
+      "The 0-38 GHz bandwidth is kept; the 60 mm line is intentionally long so insertion loss and mode conversion are visible."
+    ]
+  },
+  "stackup": {
+    "layer_count": 6,
+    "signal_top_layer": 1,
+    "signal_bottom_layer": 6,
+    "copper_thickness_mil": 1.4,
+    "dielectric_thickness_mil": 11.2,
+    "board_thickness_mil": 64.4,
+    "copper_material": "copper",
+    "dielectric_material": "M6",
+    "dielectric_dk": 3.5,
+    "dielectric_df": 0.005,
+    "board_width_mm": 6.0,
+    "signal_via_center_x_mm": 10.0,
+    "line_length_top_mm": 10.0,
+    "line_length_bottom_mm": 10.0
+  },
+  "line": {
+    "target_diff_ohm": 100.0,
+    "gap_mm": 0.2,
+    "cpw_gap_mm": 0.2,
+    "note_gap": "line-region gap; the trace flares out to the 29.8 mil via pitch over the last 0.7 mm",
+    "trace_width_mm": null,
+    "trace_gap_mm": null,
+    "impedance_model": "hammerstad_jensen_single_ended + 2*Z0*(1-0.48*exp(-0.96*s/h)) coupling correction",
+    "impedance_tolerance_pct": 10.0
+  },
+  "via": {
+    "drill_radius_mil": 5.0,
+    "pad_radius_mil": 9.0,
+    "anti_pad_radius_mil": 32.0,
+    "pair_pitch_mil": 29.8,
+    "anti_pad_shape": "stadium",
+    "anti_pad_layers": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "pad_layers": [
+      1,
+      6
+    ],
+    "barrel_layers": [
+      1,
+      6
+    ]
+  },
+  "ground_vias": {
+    "enabled": true,
+    "count": 4,
+    "drill_radius_mil": 5.0,
+    "pad_radius_mil": 9.0,
+    "offset_x_mm": 1.1,
+    "offset_y_mm": 0.9,
+    "stitching": {
+      "enabled": true,
+      "pitch_mm": 1.5,
+      "offset_y_mm": 0.85,
+      "start_mm": 1.0,
+      "stop_mm": 19.0
+    },
+    "connect_layers": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "ports": {
+    "type": "wave",
+    "air_height_mm": 1.0,
+    "lateral_margin_mm": 1.0,
+    "renormalize_ohm": 50.0,
+    "differential_pairs": 2
+  },
+  "air_box": {
+    "margin_mm": 10.0,
+    "boundary": "radiation"
+  },
+  "solve": {
+    "solution_type": "Terminal",
+    "adaptive_frequency_ghz": 5.0,
+    "max_passes": 6,
+    "max_delta_s": 0.005,
+    "min_passes": 1,
+    "min_iterations": 1,
+    "sweep": {
+      "type": "interpolating",
+      "start_ghz": 0.0,
+      "stop_ghz": 10.0,
+      "points": 21
+    },
+    "deembed_mm": -10.0
+  },
+  "checks": {
+    "min_annular_clearance_mm": 0.05,
+    "min_ground_via_to_antipad_mm": 0.25,
+    "min_lateral_margin_mm": 0.5,
+    "board_thickness_tolerance_mil": 0.01
+  },
+  "stage": "S1"
+}
