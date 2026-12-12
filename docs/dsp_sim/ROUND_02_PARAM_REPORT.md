@@ -39,8 +39,23 @@ Related: `ROUND_01_PARAM_REPORT.md`
 - `runs/board_top_*.json`（solve 93.6 s）
 - `evidence/diff_pairs_stats.json`（TOP：9.65 mil / pitch 19）
 
-## 5. 下一步
+## 7. 下一步
 
 1. 逐层核对阻抗表（按层/按网络族拆开），确认 93/95/100 各对应哪些层；
 2. 用 EDB 精确量边距（当前用中心距−线宽近似）；
 3. 再跑 L4 参数（7.47 mil / 17 pitch）做第二条对照。
+
+## 4. 质量门
+
+| 门 | 判据 | 结论 |
+|---|---|---|
+| 数值门 | solve 93.6 s > 30 s | PASS |
+| 指标门 | G3-G7 全 PASS；Zdiff 99.81 ohm | PASS |
+| 一致性 | 与阻抗表 93/95 ohm 不一致 | OPEN（待查） |
+| 体系自检 | W7 89 项 | PASS |
+
+## 8. 收口清单
+
+- 板卡 TOP 真实参数已建模并有证据
+- 与阻抗表的不一致被记录为待查项，未当作结论
+- 下一步给出三层核对方案

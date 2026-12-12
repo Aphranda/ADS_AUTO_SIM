@@ -19,6 +19,7 @@
 
 | 文件 | 候选 | Zdiff (Ω) | SDD11 (dB) | SDD21 (dB) | loss_ratio | 判定 |
 |---|---|---|---|---|---|---|
+| board_top_score.json | board_top | 99.81 | -19.96 | -0.75 | 1.153 | PASS |
 | d20_score.json | d20 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | d35_score.json | d35 | 100.56 | -18.37 | -1.18 | 1.335 | PASS |
 | d50iso_score.json | d50iso | 99.11 | -19.04 | -1.31 | 1.039 | PASS |
@@ -27,22 +28,22 @@
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | rep2_score.json | rep2 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 
-## 3. 运行记录（runs/，共 54 个）
+## 3. 运行记录（runs/，共 66 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_neg_20261211-234427.json | FAIL | 0.1 |
-| wf_w0_contracts_20261211-234424.json | PASS | 0.1 |
-| wf_w0_contracts_20261212-000534.json | PASS | 0.1 |
-| wf_w0_contracts_20261212-003443.json | PASS | 0.1 |
-| wf_w0_contracts_233841.json | PASS | 0.1 |
+| wf_w1_smoke_20261212-022127.json | PASS | 71.8 |
+| wf_w1_smoke_20261212-022326.json | PASS | 71.8 |
 | wf_w2_build_solve_export_20261212-003738.json | FAIL | 28.5 |
 | wf_w2_build_solve_export_20261212-003822.json | FAIL | 28.7 |
+| wf_w2_build_solve_export_20261212-021930.json | FAIL | 95.9 |
 | wf_w6_receipt_20261212-003139.json | PASS | 0.1 |
 | wf_w7_system_audit_20261212-003224.json | PASS | 0.1 |
 | wf_w7_system_audit_20261212-005440.json | PASS | 0.1 |
+| wf_w7_system_audit_20261212-022239.json | PASS | 1.1 |
+| wf_w7_system_audit_20261212-022438.json | PASS | 1.1 |
 
 ## 4. 收口凭证（receipts/，共 4 个）
 
