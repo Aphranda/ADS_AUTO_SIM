@@ -17896,7 +17896,64 @@
       "net": "D1_TX1_IN+"
     }
   ],
-  "ports": [],
+  "ports": [
+    {
+      "name": "P1_N",
+      "number": 1,
+      "x": 43.1162,
+      "y": 9.448,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 83.6,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX1_IN-"
+      }
+    },
+    {
+      "name": "P2_N",
+      "number": 2,
+      "x": 45.7137,
+      "y": 32.607,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": -96.4,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX1_IN-"
+      }
+    },
+    {
+      "name": "P1_P",
+      "number": 3,
+      "x": 43.7162,
+      "y": 9.4488,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 83.84,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX1_IN+"
+      }
+    },
+    {
+      "name": "P2_P",
+      "number": 4,
+      "x": 46.2138,
+      "y": 32.607,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": -96.16,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX1_IN+"
+      }
+    }
+  ],
   "metadata": {
     "layout_id": "TX1_HTX1",
     "generator": "tools/layout/copy_board_geometry.py",

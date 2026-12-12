@@ -17861,8 +17861,8 @@
       "name": "via_D1_TX1_IN-_0",
       "x": 45.7137,
       "y": 32.607,
-      "diameter": 0.3,
-      "diameter_source": "default",
+      "diameter": 0.1524,
+      "diameter_source": "hole",
       "net": "D1_TX1_IN-"
     },
     {
@@ -17871,8 +17871,8 @@
       "name": "via_D1_TX1_IN-_1",
       "x": 43.1162,
       "y": 9.448,
-      "diameter": 0.3,
-      "diameter_source": "default",
+      "diameter": 0.1524,
+      "diameter_source": "hole",
       "net": "D1_TX1_IN-"
     },
     {
@@ -17881,8 +17881,8 @@
       "name": "via_D1_TX1_IN+_2",
       "x": 46.2138,
       "y": 32.607,
-      "diameter": 0.3,
-      "diameter_source": "default",
+      "diameter": 0.1524,
+      "diameter_source": "hole",
       "net": "D1_TX1_IN+"
     },
     {
@@ -17891,12 +17891,69 @@
       "name": "via_D1_TX1_IN+_3",
       "x": 43.7162,
       "y": 9.4488,
-      "diameter": 0.3,
-      "diameter_source": "default",
+      "diameter": 0.1524,
+      "diameter_source": "hole",
       "net": "D1_TX1_IN+"
     }
   ],
-  "ports": [],
+  "ports": [
+    {
+      "name": "P1_N",
+      "number": 1,
+      "x": 43.1162,
+      "y": 9.448,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 83.6,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX1_IN-"
+      }
+    },
+    {
+      "name": "P2_N",
+      "number": 2,
+      "x": 45.7137,
+      "y": 32.607,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": -96.4,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX1_IN-"
+      }
+    },
+    {
+      "name": "P1_P",
+      "number": 3,
+      "x": 43.7162,
+      "y": 9.4488,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 83.84,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX1_IN+"
+      }
+    },
+    {
+      "name": "P2_P",
+      "number": 4,
+      "x": 46.2138,
+      "y": 32.607,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": -96.16,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX1_IN+"
+      }
+    }
+  ],
   "metadata": {
     "layout_id": "D1_TX1_IN_copy",
     "generator": "tools/layout/copy_board_geometry.py",

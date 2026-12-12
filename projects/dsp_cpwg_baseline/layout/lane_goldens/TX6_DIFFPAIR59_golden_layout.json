@@ -18960,7 +18960,64 @@
       ]
     }
   ],
-  "ports": [],
+  "ports": [
+    {
+      "name": "P1_N",
+      "number": 1,
+      "x": 48.7136,
+      "y": 31.1071,
+      "width": 0.2469,
+      "layer": "TOP",
+      "orientation_deg": -96.62,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX6_IN-"
+      }
+    },
+    {
+      "name": "P2_N",
+      "number": 2,
+      "x": 46.7162,
+      "y": 13.8956,
+      "width": 0.2469,
+      "layer": "TOP",
+      "orientation_deg": 83.38,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX6_IN-"
+      }
+    },
+    {
+      "name": "P1_P",
+      "number": 3,
+      "x": 49.2138,
+      "y": 31.1071,
+      "width": 0.2469,
+      "layer": "TOP",
+      "orientation_deg": -96.29,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX6_IN+"
+      }
+    },
+    {
+      "name": "P2_P",
+      "number": 4,
+      "x": 47.3164,
+      "y": 13.8956,
+      "width": 0.2469,
+      "layer": "TOP",
+      "orientation_deg": 83.71,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX6_IN+"
+      }
+    }
+  ],
   "metadata": {
     "layout_id": "TX6_DIFFPAIR59",
     "generator": "tools/layout/copy_board_geometry.py",

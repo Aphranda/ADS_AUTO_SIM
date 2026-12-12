@@ -113,6 +113,7 @@ def main(argv=None) -> int:
     board_layers = {x.strip().upper() for x in args.layers.split(",") if x.strip()}
     edb = Edb(str(args.aedb), version=args.version)
     shapes, vias, checks = [], [], []
+    ends: dict[str, list] = {}
     try:
         for prim in edb.modeler.primitives:
             net = getattr(prim, "net_name", None)
@@ -136,6 +137,23 @@ def main(argv=None) -> int:
             pd = getattr(prim, "polygon_data", None)
             if pd is None:
                 continue
+            try:
+                cl = list(prim.center_line) if getattr(prim, "center_line", None) is not None else []
+                if len(cl) >= 2:
+                    a0 = (float(cl[0][0]) * 1000.0, float(cl[0][1]) * 1000.0)
+                    a1 = (float(cl[-1][0]) * 1000.0, float(cl[-1][1]) * 1000.0)
+                    w_mm = None
+                    try:
+                        raw_w = str(prim.width).strip().lower()
+                        digits = "".join(ch for ch in raw_w if ch.isdigit() or ch == ".")
+                        val = float(digits)
+                        w_mm = val * 0.0254 if raw_w.endswith("mil") else val
+                    except Exception:
+                        w_mm = None
+                    ends.setdefault(net, []).append({"ends": (a0, a1), "w_mm": w_mm,
+                                                     "layer": str(prim.layer_name)})
+            except Exception:
+                pass
             pts_mm = tessellate_polygon(pd, args.arc_chord_mm)
             pts_mm = [(x, y) for x, y in pts_mm if abs(x) < 1e4 and abs(y) < 1e4]
             pts_mm = [(x, y) for x, y in pts_mm if abs(x) < 1e4 and abs(y) < 1e4]
@@ -214,6 +232,30 @@ def main(argv=None) -> int:
     if not shapes:
         raise SystemExit("no polygons found for the requested nets")
 
+    ports = []
+    num = 1
+    for net in wanted:
+        best = None
+        for item in ends.get(net, []):
+            (a0, a1) = item["ends"]
+            span = abs(a1[0] - a0[0]) + abs(a1[1] - a0[1])
+            if best is None or span > best[0]:
+                best = (span, a0, a1, item["w_mm"], item["layer"])
+        if best is None:
+            continue
+        _, a0, a1, w_mm, layer = best
+        side = "P" if net.rstrip("+-").endswith("+") or net.endswith("+") else ("N" if net.endswith("-") else f"X{num}")
+        for k, (pt, other) in enumerate(((a0, a1), (a1, a0))):
+            import math as _m
+            ang = _m.degrees(_m.atan2(other[1] - pt[1], other[0] - pt[0]))
+            ports.append({"name": f"P{k + 1}_{side}", "number": num,
+                          "x": round(pt[0], 4), "y": round(pt[1], 4),
+                          "width": round((w_mm or 0.2) * 1.0, 4),
+                          "layer": layer, "orientation_deg": round(ang, 2),
+                          "reference": None, "kind": "port",
+                          "metadata": {"net": net}})
+            num += 1
+
     xs = [p[0] for s in shapes for p in s["points"]]
     ys = [p[1] for s in shapes for p in s["points"]]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
@@ -226,7 +268,7 @@ def main(argv=None) -> int:
         "units": "mm",
         "layout_id": args.label or Path(args.out).stem,
         "shapes": shapes + vias,
-        "ports": [],
+        "ports": ports,
         "metadata": {
             "layout_id": args.label or Path(args.out).stem,
             "generator": "tools/layout/copy_board_geometry.py",

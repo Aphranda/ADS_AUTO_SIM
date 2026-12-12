@@ -9,6 +9,33 @@
   <circle cx="377.683602" cy="3720.635685" r="11.008909" fill="#f97316"><title>via_D1_TX1_IN-_1</title></circle>
   <circle cx="825.205875" cy="374.76523" r="11.008909" fill="#f97316"><title>via_D1_TX1_IN+_2</title></circle>
   <circle cx="464.367927" cy="3720.520106" r="11.008909" fill="#f97316"><title>via_D1_TX1_IN+_3</title></circle>
-  
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P1_N x=43.1162 y=9.448</title>
+  <line x1="377.683602" y1="3707.055141" x2="377.683602" y2="3734.216229" stroke="#111827" stroke-width="2"/>
+  <line x1="377.683602" y1="3720.635685" x2="361.683602" y2="3720.635685" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="377.683602" cy="3720.635685" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="367.683602" y="3712.635685" text-anchor="end" font-size="13" font-weight="700" fill="#111827">P1_N</text>
+</g>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P2_N x=45.7137 y=32.607</title>
+  <line x1="752.954491" y1="361.184686" x2="752.954491" y2="388.345774" stroke="#111827" stroke-width="2"/>
+  <line x1="752.954491" y1="374.76523" x2="768.954491" y2="374.76523" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="752.954491" cy="374.76523" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="762.954491" y="366.76523" text-anchor="start" font-size="13" font-weight="700" fill="#111827">P2_N</text>
+</g>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P1_P x=43.7162 y=9.4488</title>
+  <line x1="464.367927" y1="3706.939562" x2="464.367927" y2="3734.10065" stroke="#111827" stroke-width="2"/>
+  <line x1="464.367927" y1="3720.520106" x2="448.367927" y2="3720.520106" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="464.367927" cy="3720.520106" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="454.367927" y="3712.520106" text-anchor="end" font-size="13" font-weight="700" fill="#111827">P1_P</text>
+</g>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P2_P x=46.2138 y=32.607</title>
+  <line x1="825.205875" y1="361.184686" x2="825.205875" y2="388.345774" stroke="#111827" stroke-width="2"/>
+  <line x1="825.205875" y1="374.76523" x2="841.205875" y2="374.76523" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="825.205875" cy="374.76523" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="835.205875" y="366.76523" text-anchor="start" font-size="13" font-weight="700" fill="#111827">P2_P</text>
+</g>
   <text x="16" y="24" font-family="Arial, sans-serif" font-size="16" fill="#111827">TX1_HTX1</text>
 </svg>

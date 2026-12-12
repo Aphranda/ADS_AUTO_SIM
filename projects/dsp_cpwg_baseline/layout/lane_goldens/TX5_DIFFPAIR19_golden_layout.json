@@ -20252,7 +20252,64 @@
       "net": "D1_TX5_IN+"
     }
   ],
-  "ports": [],
+  "ports": [
+    {
+      "name": "P1_N",
+      "number": 1,
+      "x": 48.7136,
+      "y": 32.1071,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": -95.04,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX5_IN-"
+      }
+    },
+    {
+      "name": "P2_N",
+      "number": 2,
+      "x": 46.7167,
+      "y": 9.4452,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 84.96,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX5_IN-"
+      }
+    },
+    {
+      "name": "P1_P",
+      "number": 3,
+      "x": 49.2138,
+      "y": 32.1071,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": -94.79,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX5_IN+"
+      }
+    },
+    {
+      "name": "P2_P",
+      "number": 4,
+      "x": 47.3166,
+      "y": 9.4452,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 85.21,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "D1_TX5_IN+"
+      }
+    }
+  ],
   "metadata": {
     "layout_id": "TX5_DIFFPAIR19",
     "generator": "tools/layout/copy_board_geometry.py",
