@@ -56,21 +56,14 @@ def main(argv=None) -> int:
                 except Exception as exc:
                     failed.append((s["name"], type(exc).__name__, str(exc)[:120]))
             for s in vias:
-                for meth in ("create_via", "create_circle"):
-                    fn = getattr(app.modeler, meth, None)
-                    if fn is None:
-                        continue
-                    try:
-                        if meth == "create_via":
-                            fn(x=s["x"], y=s["y"], diameter=s["diameter"],
-                               name=str(s["name"])[:40], net=str(s.get("net", "GND"))[:40])
-                        else:
-                            fn([s["x"], s["y"]], s["diameter"] / 2, layer="pcvia1",
-                               name=str(s["name"])[:40], net=str(s.get("net", "GND"))[:40])
-                        made += 1
-                        break
-                    except Exception as exc:
-                        failed.append((s["name"], type(exc).__name__, str(exc)[:120]))
+                try:
+                    app.modeler.create_via(padstack="PlanarEMVia", x=float(s["x"]), y=float(s["y"]),
+                                           hole_diam=float(s.get("diameter", 0.15)),
+                                           top_layer="TOP", bot_layer="L4_ART",
+                                           name=str(s["name"])[:40], net=str(s.get("net", "GND"))[:40])
+                    made += 1
+                except Exception as exc:
+                    failed.append((s["name"], type(exc).__name__, str(exc)[:120]))
             app.save_project()
     finally:
         try:
