@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "channel_mixed_mode_score",
+  "s4p": "projects\\dsp_cpwg_baseline\\results\\TX1_diffport_40g.s4p",
+  "pairs": "1,2;3,4",
+  "port_header": [
+    "! Port[1] = DIFF1:T1",
+    "! Port[2] = DIFF1:T2",
+    "! Port[3] = DIFF2:T1",
+    "! Port[4] = DIFF2:T2"
+  ],
+  "points": 41,
+  "f_ghz": [
+    0.05,
+    40.0
+  ],
+  "length_mm": 50.0,
+  "metrics": {
+    "scheme": "diff-diff",
+    "sdd11_worst_db": -24.79,
+    "sdd21_min_db": -1.94,
+    "sdd22_worst_db": -25.48,
+    "scd21_worst_db": -35.62,
+    "zdiff_mean_ohm": 100.46,
+    "zdiff_min_ohm": 92.12,
+    "sdd21_db_at_fcheck": -1.35
+  },
+  "gates": {
+    "G3": true,
+    "G4": true,
+    "G5": true
+  },
+  "verdict": "PASS",
+  "notes": "terminal->mixed-mode transform; header lines recorded so the pairing is auditable"
+}

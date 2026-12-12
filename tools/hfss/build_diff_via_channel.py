@@ -1,4 +1,4 @@
-﻿"""Build the parametric differential via-transition channel in AEDT HFSS.
+"""Build the parametric differential via-transition channel in AEDT HFSS.
 
 The analytic plan comes from :mod:`simads.hfss.via_channel`; this script only
 translates that plan into AEDT objects, using HFSS design variables so the
@@ -109,8 +109,9 @@ def _build_ports(hfss: Any, design: Design) -> list[dict[str, Any]]:
         sheet_name = f"{name}_sheet"
         sheet = hfss.modeler.create_rectangle(
             orientation="YZ",
-            origin=[spec_port["x_expr"], "-Port_w/2", spec_port["z_expr"]],
-            sizes=["Port_w", spec_port["height_expr"]],
+            origin=[spec_port["x_expr"], spec_port.get("y0_expr", "-Port_w/2"),
+                    spec_port["z_expr"]],
+            sizes=[spec_port.get("w_expr", "Port_w"), spec_port["height_expr"]],
             name=sheet_name,
         )
         if not sheet:

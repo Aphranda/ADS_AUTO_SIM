@@ -1,4 +1,4 @@
-﻿"""Parametric differential via-transition channel (pure geometry, no AEDT).
+"""Parametric differential via-transition channel (pure geometry, no AEDT).
 
 The model is the one described in ``projects/Diff_Via_Sim``:
 
@@ -241,6 +241,7 @@ class Design:
     booleans: list[dict[str, Any]] = field(default_factory=list)
     ports: list[dict[str, Any]] = field(default_factory=list)
     findings: list[dict[str, Any]] = field(default_factory=list)
+    port_scheme: str = "diff-diff"
 
     # derived echoes --------------------------------------------------------
     @property
@@ -573,6 +574,36 @@ def build_design(spec: Spec) -> Design:
             "references": ["plane_L5"],
         }
     )
+    # --- port scheme -------------------------------------------------------
+    # "diff-diff" (default): one wide wave-port sheet per end, two terminals each
+    # (the pair). "diff-se": keep the differential end (port1) and split the far
+    # end into TWO single-ended 50 ohm wave ports, one per trace - the structure
+    # the DSP lane really has when it fans out to 2 x 50 ohm / connectors
+    # (docs/diff_cpwg/00_DESIGN_PROPOSAL.md A/B/C segments). Each SE sheet is
+    # w + 2*margin wide, so the two sheets never touch.
+    scheme = str(port_spec.get("scheme", "diff-diff"))
+    design.port_scheme = scheme
+    if scheme == "diff-se":
+        design.ports.pop()          # drop the wide port2
+        se_margin = float(port_spec.get("se_lateral_margin_mm", port_spec["lateral_margin_mm"]))
+        for tag, sign, terminal in (("p", 1.0, "trace_L6_a"), ("n", -1.0, "trace_L6_b")):
+            design.ports.append(
+                {
+                    "name": f"port2_{tag}",
+                    "x_mm": total_l,
+                    "x_expr": "L_total",
+                    "y_mm": [sign * pitch / 2.0 - trace_half - se_margin,
+                             sign * pitch / 2.0 + trace_half + se_margin],
+                    "z_mm": [cu_layers[6].z_bottom_mm - air_h, cu_layers[5].z_top_mm],
+                    "z_expr": "z11-Air_h",
+                    "height_expr": "Die_h+2*Cu_t+Air_h",
+                    "terminals": [terminal],
+                    "references": ["plane_L5"],
+                    "y0_expr": f"{sign}*Pitch/2-Trace_w/2-Se_m",
+                    "w_expr": "Trace_w+2*Se_m",
+                    "single_ended": True,
+                }
+            )
 
     design.findings = audit(design)
     attach_expressions(design)
@@ -604,6 +635,7 @@ def design_variables(design: Design) -> dict[str, str]:
         "Air_h": f"{design.spec.ports['air_height_mm']}mm",
         "Port_h": "Cu_t+Air_h",
         "Port_w": "Pitch+Trace_w+2mm",
+        "Se_m": f"{float(design.spec.ports.get('se_lateral_margin_mm', design.spec.ports['lateral_margin_mm']))}mm",
     }
     # z build-up boundaries z0..z11 (z0 = top of L1, z11 = bottom of L6)
     out["z0"] = "0mm"

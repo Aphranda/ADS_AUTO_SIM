@@ -1,0 +1,2072 @@
+{
+  "status": "ok",
+  "spec": "projects\\Diff_Via_Sim\\rebuild\\diff_se\\spec.json",
+  "project": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\diff_se\\diff_via_channel.aedt",
+  "design": "DiffViaChannel",
+  "version": "2026.1",
+  "non_graphical": true,
+  "plan": {
+    "spec": "Diff_Via_Sim_60mm_diff-se",
+    "board": {
+      "thickness_mm": 1.63576,
+      "width_mm": 6.0,
+      "length_mm": 60.0,
+      "layers": [
+        {
+          "label": "L1",
+          "kind": "copper",
+          "z_top_mm": 0.0,
+          "z_bottom_mm": -0.03556,
+          "thickness_mm": 0.03556
+        },
+        {
+          "label": "D1",
+          "kind": "dielectric",
+          "z_top_mm": -0.03556,
+          "z_bottom_mm": -0.32004,
+          "thickness_mm": 0.28448
+        },
+        {
+          "label": "L2",
+          "kind": "copper",
+          "z_top_mm": -0.32004,
+          "z_bottom_mm": -0.3556,
+          "thickness_mm": 0.03556
+        },
+        {
+          "label": "D2",
+          "kind": "dielectric",
+          "z_top_mm": -0.3556,
+          "z_bottom_mm": -0.64008,
+          "thickness_mm": 0.28448
+        },
+        {
+          "label": "L3",
+          "kind": "copper",
+          "z_top_mm": -0.64008,
+          "z_bottom_mm": -0.67564,
+          "thickness_mm": 0.03556
+        },
+        {
+          "label": "D3",
+          "kind": "dielectric",
+          "z_top_mm": -0.67564,
+          "z_bottom_mm": -0.96012,
+          "thickness_mm": 0.28448
+        },
+        {
+          "label": "L4",
+          "kind": "copper",
+          "z_top_mm": -0.96012,
+          "z_bottom_mm": -0.99568,
+          "thickness_mm": 0.03556
+        },
+        {
+          "label": "D4",
+          "kind": "dielectric",
+          "z_top_mm": -0.99568,
+          "z_bottom_mm": -1.28016,
+          "thickness_mm": 0.28448
+        },
+        {
+          "label": "L5",
+          "kind": "copper",
+          "z_top_mm": -1.28016,
+          "z_bottom_mm": -1.31572,
+          "thickness_mm": 0.03556
+        },
+        {
+          "label": "D5",
+          "kind": "dielectric",
+          "z_top_mm": -1.31572,
+          "z_bottom_mm": -1.6002,
+          "thickness_mm": 0.28448
+        },
+        {
+          "label": "L6",
+          "kind": "copper",
+          "z_top_mm": -1.6002,
+          "z_bottom_mm": -1.63576,
+          "thickness_mm": 0.03556
+        }
+      ]
+    },
+    "line": {
+      "target_diff_ohm": 100.0,
+      "trace_w_mm": 0.46293,
+      "trace_gap_mm": 0.29399,
+      "pitch_mm": 0.75692,
+      "z_diff_estimate_ohm": 100.0
+    },
+    "via": {
+      "drill_r_mm": 0.127,
+      "pad_r_mm": 0.2286,
+      "anti_r_mm": 0.7239,
+      "pitch_mm": 0.75692
+    },
+    "ports": [
+      {
+        "name": "port1",
+        "x_mm": 0.0,
+        "x_expr": "0mm",
+        "y_mm": [
+          -1.6099231032941324,
+          1.6099231032941324
+        ],
+        "z_mm": [
+          -0.3555999999999999,
+          0.6799600000000001
+        ],
+        "z_expr": "z3",
+        "height_expr": "Port_h",
+        "terminals": [
+          "trace_L1_a",
+          "trace_L1_b"
+        ],
+        "references": [
+          "plane_L2"
+        ]
+      },
+      {
+        "name": "port2_p",
+        "x_mm": 60.0,
+        "x_expr": "L_total",
+        "y_mm": [
+          0.046996896705867625,
+          0.7099231032941323
+        ],
+        "z_mm": [
+          -2.6357600000000003,
+          -1.28016
+        ],
+        "z_expr": "z11-Air_h",
+        "height_expr": "Die_h+2*Cu_t+Air_h",
+        "terminals": [
+          "trace_L6_a"
+        ],
+        "references": [
+          "plane_L5"
+        ],
+        "y0_expr": "1.0*Pitch/2-Trace_w/2-Se_m",
+        "w_expr": "Trace_w+2*Se_m",
+        "single_ended": true
+      },
+      {
+        "name": "port2_n",
+        "x_mm": 60.0,
+        "x_expr": "L_total",
+        "y_mm": [
+          -0.7099231032941323,
+          -0.046996896705867625
+        ],
+        "z_mm": [
+          -2.6357600000000003,
+          -1.28016
+        ],
+        "z_expr": "z11-Air_h",
+        "height_expr": "Die_h+2*Cu_t+Air_h",
+        "terminals": [
+          "trace_L6_b"
+        ],
+        "references": [
+          "plane_L5"
+        ],
+        "y0_expr": "-1.0*Pitch/2-Trace_w/2-Se_m",
+        "w_expr": "Trace_w+2*Se_m",
+        "single_ended": true
+      }
+    ],
+    "counts": {
+      "primitives": 49,
+      "booleans": 9,
+      "copper": 34,
+      "dielectric": 5,
+      "drill": 6,
+      "antipad": 3
+    },
+    "findings": [
+      {
+        "check": "S1_board_thickness",
+        "ok": true,
+        "severity": "error",
+        "detail": "sum(layers)=1.635760 mm, spec=1.635760 mm, delta=+0.00e+00 mm"
+      },
+      {
+        "check": "S2_layers_contiguous",
+        "ok": true,
+        "severity": "error",
+        "detail": "adjacent layers share a z plane"
+      },
+      {
+        "check": "S3_signal_layers",
+        "ok": true,
+        "severity": "error",
+        "detail": "L1 top z=0, L6 bottom z=-1.635760 mm"
+      },
+      {
+        "check": "V1_radius_order",
+        "ok": true,
+        "severity": "error",
+        "detail": "drill=0.1270 < pad=0.2286 < anti=0.7239 mm"
+      },
+      {
+        "check": "V2_annular_ring",
+        "ok": true,
+        "severity": "error",
+        "detail": "pad-drill annular ring=0.1016 mm (min 0.05), i.e. 4.00 mil"
+      },
+      {
+        "check": "V3_antipad_clearance",
+        "ok": true,
+        "severity": "error",
+        "detail": "anti-pad - pad = 0.4953 mm (19.50 mil)"
+      },
+      {
+        "check": "V4_pad_to_pad",
+        "ok": true,
+        "severity": "error",
+        "detail": "pitch=0.7569 mm, 2*pad=0.4572 mm, clearance=0.2997 mm"
+      },
+      {
+        "check": "V5_antipad_needs_stadium",
+        "ok": true,
+        "severity": "error",
+        "detail": "pitch=0.7569 < 2*anti_r=1.4478 mm -> the two anti-pads overlap, so a single stadium cut-out is required (matches the deck's cylinder+box union)"
+      },
+      {
+        "check": "V6_stadium_span",
+        "ok": true,
+        "severity": "error",
+        "detail": "slot box spans y=0.7569 mm between the two via centres (pitch 0.7569 mm)"
+      },
+      {
+        "check": "V7_stadium_outer",
+        "ok": true,
+        "severity": "error",
+        "detail": "anti-pad outer edge y=±1.1024 mm vs board half width 3.0000 mm"
+      },
+      {
+        "check": "V8_barrel_span",
+        "ok": true,
+        "severity": "error",
+        "detail": "barrel z=-1.635760..0.000000 mm, board thickness 1.635760 mm"
+      },
+      {
+        "check": "V9_no_stub",
+        "ok": true,
+        "severity": "info",
+        "detail": "L6 is the last copper layer, so the L1->L6 through via terminates at the far pad: stub length 0 mm"
+      },
+      {
+        "check": "L1_gap_positive",
+        "ok": true,
+        "severity": "error",
+        "detail": "w=0.4629 mm, gap=0.2940 mm, pitch=0.7569 mm"
+      },
+      {
+        "check": "L2_diff_impedance_estimate",
+        "ok": true,
+        "severity": "warning",
+        "detail": "analytic Zdiff=100.00 ohm vs target 100.0±10% (estimate only, needs TDR/HFSS confirmation)"
+      },
+      {
+        "check": "L3_line_length",
+        "ok": true,
+        "severity": "error",
+        "detail": "L1=30.000 mm + L6=30.000 mm = 60.000 mm"
+      },
+      {
+        "check": "L4_trace_reaches_pad",
+        "ok": true,
+        "severity": "error",
+        "detail": "L1 trace ends at x=30.0000 mm, via pad spans x=29.7714..30.2286 mm"
+      },
+      {
+        "check": "P1_port_height[port1]",
+        "ok": true,
+        "severity": "warning",
+        "detail": "port height 1.0356 mm = 3.64 x substrate height 0.2845 mm"
+      },
+      {
+        "check": "P2_port_covers_traces[port1]",
+        "ok": true,
+        "severity": "error",
+        "detail": "port half width 1.6099 mm vs outer trace edge 0.6099 mm"
+      },
+      {
+        "check": "P3_port_span[port1]",
+        "ok": true,
+        "severity": "error",
+        "detail": "z=-0.355600..0.679960 mm; L1 copper -0.035560..0.000000; L2 reference -0.355600..-0.320040 mm"
+      },
+      {
+        "check": "P1_port_height[port2_p]",
+        "ok": true,
+        "severity": "warning",
+        "detail": "port height 1.3556 mm = 4.77 x substrate height 0.2845 mm"
+      },
+      {
+        "check": "P2_port_covers_traces[port2_p]",
+        "ok": true,
+        "severity": "error",
+        "detail": "port half width 0.7099 mm vs outer trace edge 0.6099 mm"
+      },
+      {
+        "check": "P3_port_span[port2_p]",
+        "ok": true,
+        "severity": "error",
+        "detail": "z=-2.635760..-1.280160 mm; L6 copper -1.635760..-1.600200; L5 reference -1.315720..-1.280160 mm"
+      },
+      {
+        "check": "P1_port_height[port2_n]",
+        "ok": true,
+        "severity": "warning",
+        "detail": "port height 1.3556 mm = 4.77 x substrate height 0.2845 mm"
+      },
+      {
+        "check": "P2_port_covers_traces[port2_n]",
+        "ok": false,
+        "severity": "error",
+        "detail": "port half width -0.0470 mm vs outer trace edge 0.6099 mm"
+      },
+      {
+        "check": "P3_port_span[port2_n]",
+        "ok": true,
+        "severity": "error",
+        "detail": "z=-2.635760..-1.280160 mm; L6 copper -1.635760..-1.600200; L5 reference -1.315720..-1.280160 mm"
+      },
+      {
+        "check": "P4_ports_on_boundary",
+        "ok": true,
+        "severity": "info",
+        "detail": "port sheets sit on the x=0 / x=60 mm air-box faces, i.e. on the radiation boundary"
+      },
+      {
+        "check": "G1_gnd_via_clearance",
+        "ok": true,
+        "severity": "error",
+        "detail": "min ground-via barrel to anti-pad edge = 0.3665 mm (min 0.25 mm)"
+      },
+      {
+        "check": "G2_gnd_via_inside_board",
+        "ok": true,
+        "severity": "error",
+        "detail": "outermost ground via edge y=1.0270 mm vs half width 3.0000 mm"
+      },
+      {
+        "check": "G3_gnd_via_reference_layers",
+        "ok": true,
+        "severity": "error",
+        "detail": "ground vias are padded on layers [2, 3, 4, 5], tying all four reference planes together"
+      },
+      {
+        "check": "B1_board_containment",
+        "ok": true,
+        "severity": "error",
+        "detail": "every copper/dielectric solid is inside the board envelope"
+      },
+      {
+        "check": "A1_air_box_contains_board",
+        "ok": true,
+        "severity": "error",
+        "detail": "air box x[0.0,60.0] y[-13.0,13.0] z[-11.6,10.0] mm"
+      },
+      {
+        "check": "E1_no_unintended_copper_in_dielectric",
+        "ok": true,
+        "severity": "error",
+        "detail": "no signal-layer copper overlaps a dielectric solid"
+      },
+      {
+        "check": "Z_solid_count",
+        "ok": true,
+        "severity": "info",
+        "detail": "49 primitives, 9 boolean operations, 3 ports"
+      }
+    ],
+    "failed_checks": [
+      "P2_port_covers_traces[port2_n]"
+    ]
+  },
+  "audit_status": "fail",
+  "solution_type": "Terminal",
+  "materials": {
+    "copper": "copper",
+    "dielectric": "M6"
+  },
+  "variables": {
+    "Cu_t": "1.4mil",
+    "Die_h": "11.2mil",
+    "Board_t": "6*Cu_t+5*Die_h",
+    "L_total": "60mm",
+    "L_top": "30mm",
+    "W_board": "6mm",
+    "Via_r": "5mil",
+    "Pad_r": "9mil",
+    "Anti_r": "28.5mil",
+    "Pitch": "29.8mil",
+    "Via_x": "30mm",
+    "Trace_w": "0.462926mm",
+    "Trace_gap": "Pitch-Trace_w",
+    "Gnd_r": "5mil",
+    "Gnd_pad": "9mil",
+    "Gnd_dx": "1.1mm",
+    "Gnd_dy": "0.9mm",
+    "Air_m": "10mm",
+    "Air_h": "1mm",
+    "Port_h": "Cu_t+Air_h",
+    "Port_w": "Pitch+Trace_w+2mm",
+    "Se_m": "0.1mm",
+    "z0": "0mm",
+    "z1": "z0-Cu_t",
+    "z2": "z1-Die_h",
+    "z3": "z2-Cu_t",
+    "z4": "z3-Die_h",
+    "z5": "z4-Cu_t",
+    "z6": "z5-Die_h",
+    "z7": "z6-Cu_t",
+    "z8": "z7-Die_h",
+    "z9": "z8-Cu_t",
+    "z10": "z9-Die_h",
+    "z11": "z10-Cu_t"
+  },
+  "solid_count": 49,
+  "booleans": [
+    {
+      "op": "subtract",
+      "target": "plane_L2",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "plane_L3",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "plane_L4",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "plane_L5",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "diel_1",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "diel_2",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "diel_3",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "diel_4",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "diel_5",
+      "ok": true
+    },
+    {
+      "op": "delete_tools",
+      "count": 9,
+      "ok": true
+    }
+  ],
+  "radiation": "Rad__7G0TAI",
+  "ports": [
+    {
+      "name": "port1",
+      "sheet": "port1_sheet",
+      "created": true,
+      "object": "port1",
+      "bbox_mm": [
+        [
+          3.63689453992284e-16,
+          -1.609923,
+          -0.355599999999999
+        ],
+        [
+          3.63689453992284e-16,
+          1.609923,
+          0.679960000000001
+        ]
+      ],
+      "expected_bbox_mm": [
+        [
+          0.0,
+          -1.6099231032941324,
+          -0.3555999999999999
+        ],
+        [
+          0.0,
+          1.6099231032941324,
+          0.6799600000000001
+        ]
+      ],
+      "sheet_max_delta_mm": 0.0,
+      "sheet_match": true
+    },
+    {
+      "name": "port2_p",
+      "sheet": "port2_p_sheet",
+      "created": true,
+      "object": "port2_p",
+      "bbox_mm": [
+        [
+          60.0,
+          0.0469969999999997,
+          -2.63576
+        ],
+        [
+          60.0,
+          0.709923,
+          -1.28016
+        ]
+      ],
+      "expected_bbox_mm": [
+        [
+          60.0,
+          0.046996896705867625,
+          -2.6357600000000003
+        ],
+        [
+          60.0,
+          0.7099231032941323,
+          -1.28016
+        ]
+      ],
+      "sheet_max_delta_mm": 0.0,
+      "sheet_match": true
+    },
+    {
+      "name": "port2_n",
+      "sheet": "port2_n_sheet",
+      "created": true,
+      "object": "port2_n",
+      "bbox_mm": [
+        [
+          60.0,
+          -0.709923,
+          -2.63576
+        ],
+        [
+          60.0,
+          -0.0469970000000003,
+          -1.28016
+        ]
+      ],
+      "expected_bbox_mm": [
+        [
+          60.0,
+          -0.7099231032941323,
+          -2.6357600000000003
+        ],
+        [
+          60.0,
+          -0.046996896705867625,
+          -1.28016
+        ]
+      ],
+      "sheet_max_delta_mm": 0.0,
+      "sheet_match": true
+    }
+  ],
+  "terminals": {
+    "port1": [
+      "port1_T1",
+      "port1_T2"
+    ],
+    "port2": [
+      "port2_p_T1",
+      "port2_n_T1"
+    ]
+  },
+  "differential_pairs": [
+    {
+      "port": "port1",
+      "positive": "port1_T1",
+      "negative": "port1_T2",
+      "ok": true
+    },
+    {
+      "port": "port2",
+      "positive": "port2_p_T1",
+      "negative": "port2_n_T1",
+      "ok": true
+    }
+  ],
+  "setup": {
+    "name": "Setup_0to38G"
+  },
+  "sweep": {
+    "name": "Sweep_0to38G_401pt"
+  },
+  "validation_check": true,
+  "solids": [
+    {
+      "name": "diel_1",
+      "material": "M6",
+      "volume_mm3": 102.326311,
+      "bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.32004
+        ],
+        [
+          60.0,
+          3.0,
+          -0.03556
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.32004
+        ],
+        [
+          60.0,
+          3.0,
+          -0.03556
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "diel_2",
+      "material": "M6",
+      "volume_mm3": 102.326311,
+      "bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.64008
+        ],
+        [
+          60.0,
+          3.0,
+          -0.3556
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.64008
+        ],
+        [
+          60.0,
+          3.0,
+          -0.3556
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "diel_3",
+      "material": "M6",
+      "volume_mm3": 102.326311,
+      "bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.96012
+        ],
+        [
+          60.0,
+          3.0,
+          -0.67564
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.96012
+        ],
+        [
+          60.0,
+          3.0,
+          -0.67564
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "diel_4",
+      "material": "M6",
+      "volume_mm3": 102.326311,
+      "bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -1.28016
+        ],
+        [
+          60.0,
+          3.0,
+          -0.99568
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -1.28016
+        ],
+        [
+          60.0,
+          3.0,
+          -0.99568
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "diel_5",
+      "material": "M6",
+      "volume_mm3": 102.326311,
+      "bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -1.6002
+        ],
+        [
+          60.0,
+          3.0,
+          -1.31572
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -1.6002
+        ],
+        [
+          60.0,
+          3.0,
+          -1.31572
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "plane_L2",
+      "material": "copper",
+      "volume_mm3": 12.704089,
+      "bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.3556
+        ],
+        [
+          60.0,
+          3.0,
+          -0.32004
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.3556
+        ],
+        [
+          60.0,
+          3.0,
+          -0.32004
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "plane_L3",
+      "material": "copper",
+      "volume_mm3": 12.704089,
+      "bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.67564
+        ],
+        [
+          60.0,
+          3.0,
+          -0.64008
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.67564
+        ],
+        [
+          60.0,
+          3.0,
+          -0.64008
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "plane_L4",
+      "material": "copper",
+      "volume_mm3": 12.704089,
+      "bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.99568
+        ],
+        [
+          60.0,
+          3.0,
+          -0.96012
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -0.99568
+        ],
+        [
+          60.0,
+          3.0,
+          -0.96012
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "plane_L5",
+      "material": "copper",
+      "volume_mm3": 12.704089,
+      "bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -1.31572
+        ],
+        [
+          60.0,
+          3.0,
+          -1.28016
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -3.0,
+          -1.31572
+        ],
+        [
+          60.0,
+          3.0,
+          -1.28016
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "trace_L1_a",
+      "material": "copper",
+      "volume_mm3": 0.493849,
+      "bbox_mm": [
+        [
+          0.0,
+          -0.60992,
+          -0.03556
+        ],
+        [
+          30.0,
+          -0.147,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -0.60992,
+          -0.03556
+        ],
+        [
+          30.0,
+          -0.147,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06,
+      "bbox_match": true
+    },
+    {
+      "name": "trace_L6_a",
+      "material": "copper",
+      "volume_mm3": 0.493849,
+      "bbox_mm": [
+        [
+          30.0,
+          -0.60992,
+          -1.63576
+        ],
+        [
+          60.0,
+          -0.147,
+          -1.6002
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.0,
+          -0.60992,
+          -1.63576
+        ],
+        [
+          60.0,
+          -0.147,
+          -1.6002
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06,
+      "bbox_match": true
+    },
+    {
+      "name": "trace_L1_b",
+      "material": "copper",
+      "volume_mm3": 0.493849,
+      "bbox_mm": [
+        [
+          0.0,
+          0.147,
+          -0.03556
+        ],
+        [
+          30.0,
+          0.60992,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          0.147,
+          -0.03556
+        ],
+        [
+          30.0,
+          0.60992,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06,
+      "bbox_match": true
+    },
+    {
+      "name": "trace_L6_b",
+      "material": "copper",
+      "volume_mm3": 0.493849,
+      "bbox_mm": [
+        [
+          30.0,
+          0.147,
+          -1.63576
+        ],
+        [
+          60.0,
+          0.60992,
+          -1.6002
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.0,
+          0.147,
+          -1.63576
+        ],
+        [
+          60.0,
+          0.60992,
+          -1.6002
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06,
+      "bbox_match": true
+    },
+    {
+      "name": "barrel_a",
+      "material": "copper",
+      "volume_mm3": 0.082885,
+      "bbox_mm": [
+        [
+          29.873,
+          -0.50546,
+          -1.63576
+        ],
+        [
+          30.127,
+          -0.25146,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          29.873,
+          -0.50546,
+          -1.63576
+        ],
+        [
+          30.127,
+          -0.25146,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "pad_L1_a",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          29.7714,
+          -0.60706,
+          -0.03556
+        ],
+        [
+          30.2286,
+          -0.14986,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          29.7714,
+          -0.60706,
+          -0.03556
+        ],
+        [
+          30.2286,
+          -0.14986,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "pad_L6_a",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          29.7714,
+          -0.60706,
+          -1.63576
+        ],
+        [
+          30.2286,
+          -0.14986,
+          -1.6002
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          29.7714,
+          -0.60706,
+          -1.63576
+        ],
+        [
+          30.2286,
+          -0.14986,
+          -1.6002
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "barrel_b",
+      "material": "copper",
+      "volume_mm3": 0.082885,
+      "bbox_mm": [
+        [
+          29.873,
+          0.25146,
+          -1.63576
+        ],
+        [
+          30.127,
+          0.50546,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          29.873,
+          0.25146,
+          -1.63576
+        ],
+        [
+          30.127,
+          0.50546,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "pad_L1_b",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          29.7714,
+          0.14986,
+          -0.03556
+        ],
+        [
+          30.2286,
+          0.60706,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          29.7714,
+          0.14986,
+          -0.03556
+        ],
+        [
+          30.2286,
+          0.60706,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "pad_L6_b",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          29.7714,
+          0.14986,
+          -1.63576
+        ],
+        [
+          30.2286,
+          0.60706,
+          -1.6002
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          29.7714,
+          0.14986,
+          -1.63576
+        ],
+        [
+          30.2286,
+          0.60706,
+          -1.6002
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_barrel_mm",
+      "material": "copper",
+      "volume_mm3": 0.082885,
+      "bbox_mm": [
+        [
+          28.773,
+          -1.027,
+          -1.63576
+        ],
+        [
+          29.027,
+          -0.773,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.773,
+          -1.027,
+          -1.63576
+        ],
+        [
+          29.027,
+          -0.773,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L2_mm",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          28.6714,
+          -1.1286,
+          -0.3556
+        ],
+        [
+          29.1286,
+          -0.6714,
+          -0.32004
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.6714,
+          -1.1286,
+          -0.3556
+        ],
+        [
+          29.1286,
+          -0.6714,
+          -0.32004
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L3_mm",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          28.6714,
+          -1.1286,
+          -0.67564
+        ],
+        [
+          29.1286,
+          -0.6714,
+          -0.64008
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.6714,
+          -1.1286,
+          -0.67564
+        ],
+        [
+          29.1286,
+          -0.6714,
+          -0.64008
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L4_mm",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          28.6714,
+          -1.1286,
+          -0.99568
+        ],
+        [
+          29.1286,
+          -0.6714,
+          -0.96012
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.6714,
+          -1.1286,
+          -0.99568
+        ],
+        [
+          29.1286,
+          -0.6714,
+          -0.96012
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L5_mm",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          28.6714,
+          -1.1286,
+          -1.31572
+        ],
+        [
+          29.1286,
+          -0.6714,
+          -1.28016
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.6714,
+          -1.1286,
+          -1.31572
+        ],
+        [
+          29.1286,
+          -0.6714,
+          -1.28016
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_barrel_mp",
+      "material": "copper",
+      "volume_mm3": 0.082885,
+      "bbox_mm": [
+        [
+          28.773,
+          0.773,
+          -1.63576
+        ],
+        [
+          29.027,
+          1.027,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.773,
+          0.773,
+          -1.63576
+        ],
+        [
+          29.027,
+          1.027,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L2_mp",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          28.6714,
+          0.6714,
+          -0.3556
+        ],
+        [
+          29.1286,
+          1.1286,
+          -0.32004
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.6714,
+          0.6714,
+          -0.3556
+        ],
+        [
+          29.1286,
+          1.1286,
+          -0.32004
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L3_mp",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          28.6714,
+          0.6714,
+          -0.67564
+        ],
+        [
+          29.1286,
+          1.1286,
+          -0.64008
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.6714,
+          0.6714,
+          -0.67564
+        ],
+        [
+          29.1286,
+          1.1286,
+          -0.64008
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L4_mp",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          28.6714,
+          0.6714,
+          -0.99568
+        ],
+        [
+          29.1286,
+          1.1286,
+          -0.96012
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.6714,
+          0.6714,
+          -0.99568
+        ],
+        [
+          29.1286,
+          1.1286,
+          -0.96012
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L5_mp",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          28.6714,
+          0.6714,
+          -1.31572
+        ],
+        [
+          29.1286,
+          1.1286,
+          -1.28016
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          28.6714,
+          0.6714,
+          -1.31572
+        ],
+        [
+          29.1286,
+          1.1286,
+          -1.28016
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_barrel_pm",
+      "material": "copper",
+      "volume_mm3": 0.082885,
+      "bbox_mm": [
+        [
+          30.973,
+          -1.027,
+          -1.63576
+        ],
+        [
+          31.227,
+          -0.773,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.973,
+          -1.027,
+          -1.63576
+        ],
+        [
+          31.227,
+          -0.773,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L2_pm",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          30.8714,
+          -1.1286,
+          -0.3556
+        ],
+        [
+          31.3286,
+          -0.6714,
+          -0.32004
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.8714,
+          -1.1286,
+          -0.3556
+        ],
+        [
+          31.3286,
+          -0.6714,
+          -0.32004
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L3_pm",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          30.8714,
+          -1.1286,
+          -0.67564
+        ],
+        [
+          31.3286,
+          -0.6714,
+          -0.64008
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.8714,
+          -1.1286,
+          -0.67564
+        ],
+        [
+          31.3286,
+          -0.6714,
+          -0.64008
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L4_pm",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          30.8714,
+          -1.1286,
+          -0.99568
+        ],
+        [
+          31.3286,
+          -0.6714,
+          -0.96012
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.8714,
+          -1.1286,
+          -0.99568
+        ],
+        [
+          31.3286,
+          -0.6714,
+          -0.96012
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L5_pm",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          30.8714,
+          -1.1286,
+          -1.31572
+        ],
+        [
+          31.3286,
+          -0.6714,
+          -1.28016
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.8714,
+          -1.1286,
+          -1.31572
+        ],
+        [
+          31.3286,
+          -0.6714,
+          -1.28016
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_barrel_pp",
+      "material": "copper",
+      "volume_mm3": 0.082885,
+      "bbox_mm": [
+        [
+          30.973,
+          0.773,
+          -1.63576
+        ],
+        [
+          31.227,
+          1.027,
+          0.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.973,
+          0.773,
+          -1.63576
+        ],
+        [
+          31.227,
+          1.027,
+          0.0
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L2_pp",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          30.8714,
+          0.6714,
+          -0.3556
+        ],
+        [
+          31.3286,
+          1.1286,
+          -0.32004
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.8714,
+          0.6714,
+          -0.3556
+        ],
+        [
+          31.3286,
+          1.1286,
+          -0.32004
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L3_pp",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          30.8714,
+          0.6714,
+          -0.67564
+        ],
+        [
+          31.3286,
+          1.1286,
+          -0.64008
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.8714,
+          0.6714,
+          -0.67564
+        ],
+        [
+          31.3286,
+          1.1286,
+          -0.64008
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L4_pp",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          30.8714,
+          0.6714,
+          -0.99568
+        ],
+        [
+          31.3286,
+          1.1286,
+          -0.96012
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.8714,
+          0.6714,
+          -0.99568
+        ],
+        [
+          31.3286,
+          1.1286,
+          -0.96012
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "gnd_pad_L5_pp",
+      "material": "copper",
+      "volume_mm3": 0.005838,
+      "bbox_mm": [
+        [
+          30.8714,
+          0.6714,
+          -1.31572
+        ],
+        [
+          31.3286,
+          1.1286,
+          -1.28016
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          30.8714,
+          0.6714,
+          -1.31572
+        ],
+        [
+          31.3286,
+          1.1286,
+          -1.28016
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    },
+    {
+      "name": "air_box",
+      "material": "air",
+      "volume_mm3": 33751.7856,
+      "bbox_mm": [
+        [
+          0.0,
+          -13.0,
+          -11.63576
+        ],
+        [
+          60.0,
+          13.0,
+          10.0
+        ]
+      ],
+      "plan_bbox_mm": [
+        [
+          0.0,
+          -13.0,
+          -11.63576
+        ],
+        [
+          60.0,
+          13.0,
+          10.0
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "bbox_match": true
+    }
+  ],
+  "readback": {
+    "count": 40,
+    "bbox_mismatch": [],
+    "missing_plan": []
+  },
+  "saved": true,
+  "messages": [],
+  "elapsed_s": 18.3,
+  "lifecycle": {
+    "label": "build_diff_via_channel",
+    "status": "ok",
+    "started_epoch": 1797089005.162,
+    "elapsed_s": 18.297,
+    "event_count": 26,
+    "events": [
+      {
+        "label": "build_diff_via_channel",
+        "operation": "lifecycle_start",
+        "status": "running",
+        "timestamp_epoch": 1797089005.162,
+        "elapsed_s": 0.0
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "launch_hfss",
+        "status": "running",
+        "timestamp_epoch": 1797089005.912,
+        "elapsed_s": 0.75
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "launch_hfss",
+        "status": "ok",
+        "timestamp_epoch": 1797089018.669,
+        "elapsed_s": 13.516,
+        "duration_s": 12.766
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "materials",
+        "status": "running",
+        "timestamp_epoch": 1797089018.706,
+        "elapsed_s": 13.547
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "materials",
+        "status": "ok",
+        "timestamp_epoch": 1797089019.015,
+        "elapsed_s": 13.859,
+        "duration_s": 0.312
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "variables",
+        "status": "running",
+        "timestamp_epoch": 1797089019.015,
+        "elapsed_s": 13.859
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "variables",
+        "status": "ok",
+        "timestamp_epoch": 1797089019.732,
+        "elapsed_s": 14.578,
+        "duration_s": 0.719
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "geometry",
+        "status": "running",
+        "timestamp_epoch": 1797089019.733,
+        "elapsed_s": 14.578
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "geometry",
+        "status": "ok",
+        "timestamp_epoch": 1797089021.024,
+        "elapsed_s": 15.875,
+        "duration_s": 1.297
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "booleans",
+        "status": "running",
+        "timestamp_epoch": 1797089021.024,
+        "elapsed_s": 15.875
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "booleans",
+        "status": "ok",
+        "timestamp_epoch": 1797089021.288,
+        "elapsed_s": 16.125,
+        "duration_s": 0.25
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "radiation_boundary",
+        "status": "running",
+        "timestamp_epoch": 1797089021.289,
+        "elapsed_s": 16.141
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "radiation_boundary",
+        "status": "ok",
+        "timestamp_epoch": 1797089021.449,
+        "elapsed_s": 16.297,
+        "duration_s": 0.156
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "ports",
+        "status": "running",
+        "timestamp_epoch": 1797089021.449,
+        "elapsed_s": 16.297
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "ports",
+        "status": "ok",
+        "timestamp_epoch": 1797089022.213,
+        "elapsed_s": 17.063,
+        "duration_s": 0.766
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "differential_pairs",
+        "status": "running",
+        "timestamp_epoch": 1797089022.214,
+        "elapsed_s": 17.063
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "differential_pairs",
+        "status": "ok",
+        "timestamp_epoch": 1797089022.231,
+        "elapsed_s": 17.078,
+        "duration_s": 0.015
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "setup_and_sweep",
+        "status": "running",
+        "timestamp_epoch": 1797089022.231,
+        "elapsed_s": 17.078
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "setup_and_sweep",
+        "status": "ok",
+        "timestamp_epoch": 1797089022.515,
+        "elapsed_s": 17.359,
+        "duration_s": 0.281
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "validation_check",
+        "status": "running",
+        "timestamp_epoch": 1797089022.515,
+        "elapsed_s": 17.359
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "validation_check",
+        "status": "ok",
+        "timestamp_epoch": 1797089022.822,
+        "elapsed_s": 17.672,
+        "duration_s": 0.313
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "readback",
+        "status": "running",
+        "timestamp_epoch": 1797089022.822,
+        "elapsed_s": 17.672
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "readback",
+        "status": "ok",
+        "timestamp_epoch": 1797089023.093,
+        "elapsed_s": 17.938,
+        "duration_s": 0.266
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "save_project",
+        "status": "running",
+        "timestamp_epoch": 1797089023.094,
+        "elapsed_s": 17.938
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "save_project",
+        "status": "ok",
+        "timestamp_epoch": 1797089023.436,
+        "elapsed_s": 18.281,
+        "duration_s": 0.343
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "lifecycle_finish",
+        "status": "ok",
+        "timestamp_epoch": 1797089023.443,
+        "elapsed_s": 18.281,
+        "total_elapsed_s": 18.281
+      }
+    ],
+    "event_log": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\diff_se\\diff_via_channel.events.jsonl"
+  },
+  "desktop_released": true
+}

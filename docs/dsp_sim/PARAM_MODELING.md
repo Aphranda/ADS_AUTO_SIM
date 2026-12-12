@@ -56,6 +56,32 @@ DSP 侧是差分（100 Ω 一对），板上经常要**拆成两条 50 Ω 单端
 
 > 即使只做 `diff-diff`，也要报 SCD21：差分端口测到的模式转换同样能反映"正负路不等长/地孔不对称"。
 
+### 3.1 "差分端口"到底由哪几层组成（已逐层落实）
+
+| 层 | 内容 | 现状 |
+|---|---|---|
+| 几何 | 一个波端口面覆盖两条线 → HFSS 自动给出 2 个 terminal（`port1_T1/T2`） | ✅ 已有（`_build_ports`） |
+| 数据 | 导出的是 **terminal Touchstone**（每 terminal 一个端口），不是差分端口 | ✅ 已有 |
+| 混合模 | 用标准变换从 terminal 数据算 SDD/SCD：`SDD11=0.5(S11-S12-S21+S22)`、`SCD21=0.5(S31+S32-S41-S42)` | ✅ 新增 `tools/score_channel_mixed_mode.py`（用 40 GHz 数据验证：Zdiff 100.46 Ω / SCD21 -35.6 dB，G3/G4/G5 PASS） |
+| setup 声明 | HFSS 求解设置里的 "Differential Pairs" 域（pyaedt `get_solution_data(domain="Differential Pairs")`、`USE_DIFF_PAIRS` 上下文） | ⛔ 待接（R89）：不声明也能靠 terminal 导出 + 后处理得到同样结论，但报告里不能直接出 `S(Diff,Diff)` |
+
+**结论**：差分结果链路已经可用（terminal 导出 + 显式配对 + 混合模），缺的是"在 setup 里声明差分对"这一步（R89），
+它影响的是"能不能在 AEDT 报告里直接看 S(Diff,Diff)"，不影响数值结论。
+
+## 3.2 已实现的 `diff-se` 模型
+
+`projects/Diff_Via_Sim/rebuild/diff_se/`：`ports.scheme="diff-se"`，
+近端 1 个差分波端口（2 terminals）、远端 **2 个 50 Ω 单端波端口**（各 1 terminal）：
+
+| 端口 | y 范围 (mm) | sheet_match |
+|---|---|---|
+| port1（差分） | -1.610 … +1.610 | True |
+| port2_p（单端） | 0.047 … 0.710 | True |
+| port2_n（单端） | -0.710 … -0.047 | True |
+
+单端面宽度 = `Trace_w + 2*Se_m`（`Se_m` 已进变量表，34 个变量），两面之间留 0.094 mm 不重叠。
+评分用 `--pairs "1,2;3;4"`：SDD11/SDD21/SCD21 + 单端 S11/Z0 一起判（G3 同时要求差分 100±10 Ω 与单端 50±5 Ω）。
+
 ## 4. 命令
 
 ```powershell
@@ -97,3 +123,14 @@ python tools\workflows\run_param_channel.py `
 | 扫描表 W12 | ✅ 已注册；首轮扫描待求解完成后跑 |
 | `diff-se` 端口方案 | ⛔ R88：builder 需在单端侧建 2 个 50 Ω 波端口并输出 4 端口（2 diff + 2 SE） |
 | 扫描结果可视化 | ⛔ 待做（复用 `tools/plot_param_heatmap_svg.py`，改为按变体画 Zdiff/SCD21） |
+
+## 7. 仓库里的参数化建模资产（先复用，不重造）
+
+| 项目 / 位置 | 参数化载体 | 能复用的是什么 |
+|---|---|---|
+| `projects/Diff_Via_Sim/` | `model/diff_via_channel_spec.json` + `simads/hfss/via_channel.py` | **本目标的主载体**：线 + 过孔 + 地孔全部 spec 驱动，33→34 个 design variables |
+| `projects/dsp_cpwg_baseline/` | `layout/*.json`、`config/pipelines/*.json`、`candidates/` | 参数网格扫描（W4 `run_candidates.py`）、打分器、汇总表 |
+| `tools/hfss/run_param_pair.py` | `--segments "20:0,10:90,20:0"` + w/s | 弯折/L 形走线参数化（含转角） |
+| `tools/hfss/build_diff_via_pcb.py` | `projects/Diff_Via_Sim/pcb/*` | 6 层 PCB 版（另一套过孔/反焊盘参数） |
+| `projects/diff_cpwg_tlf50/` | `config/projects/diff_cpwg_tlf50.json` | 差分→2×50 Ω 单端 + 连接器的端口/判据范例 |
+| `projects/TX_band1_RO4350/`、`bfp_*`、`pixel_qr_*`、`hfss_sma_connector/` | `config/pipelines/*.json` | 参数扫描 + 候选打分 + 汇总的成熟套路（结构不同，流程可抄） |
