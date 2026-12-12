@@ -26,7 +26,7 @@ ValueError: Layout port P1 not found
 
 这不是几何问题——多边形与过孔都已就位，只是缺"电气入口"。
 
-## 3. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
@@ -34,7 +34,7 @@ ValueError: Layout port P1 not found
 | 几何写入 | 需要端口 | **FAIL**（缺 P1/P2） |
 | 失败可见 | 异常信息明确 | PASS |
 
-## 4. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 | 复验判据 |
 |---|---|---|---|
@@ -42,7 +42,7 @@ ValueError: Layout port P1 not found
 | R45 | 过孔 pad 直径/反焊盘未建模 | OPEN | 需要时补 |
 | R30 | 求解与校准 | OPEN | Zdiff 出数 |
 
-## 5. 下一步（明确）
+## 7. 下一步
 
 1. 在 `copy_board_geometry.py` 里加端口生成：每网络的**最大多边形**取 x 最小/最大处的边界点，
    按该网络线宽、所在层生成两个 edge-gap 端口（P1_P/P2_P/P1_N/P2_N）；
@@ -57,9 +57,7 @@ ValueError: Layout port P1 not found
 | 工具 | `tools/workflows/build_golden_model.py` |
 | 证据 | `golden/run/apply_report.json`（本次未生成，异常在 stderr） |
 
-## 7. 下一步
 
-见 §5。
 
 ## 8. 收口清单
 
