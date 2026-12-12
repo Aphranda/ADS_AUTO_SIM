@@ -1,0 +1,308 @@
+{
+  "project": "D:\\Work\\DSP\\DSP.aedt",
+  "design": "DSP",
+  "api_contract": "AEDT/PyAEDT read-only; no direct .aedt/.aedb parsing or editing",
+  "layers_requested": [
+    "TOP"
+  ],
+  "signal_nets": [
+    "CL0_ON",
+    "CL0_OP",
+    "CL1_ON",
+    "CL1_OP"
+  ],
+  "aedt_startup": {
+    "PYAEDT_USE_PRE_GRPC_ARGS": "True",
+    "grpc_secure_mode_env": "False",
+    "HPEESOF_DIR": null,
+    "SIMADS_AEDT_WAIT_FOR_LICENSE": "True",
+    "SIMADS_AEDT_DESKTOP_TIMEOUT_S": "300",
+    "SIMADS_AEDT_HIDDEN_GRAPHICAL": null,
+    "ANSYS_DISABLE_DISPLAY": null,
+    "SIMADS_AEDT_USER_ROOT": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user",
+    "HOME": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user",
+    "USERPROFILE": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user",
+    "APPDATA": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user\\AppData\\Roaming",
+    "LOCALAPPDATA": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user\\AppData\\Local",
+    "TEMP": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user\\Temp",
+    "settings.grpc_secure_mode": false,
+    "settings.grpc_local": true,
+    "settings.grpc_listen_all": false,
+    "settings.wait_for_license": true,
+    "settings.desktop_launch_timeout": 300,
+    "settings.enable_desktop_logs": false,
+    "settings.use_grpc_api": null,
+    "settings.number_of_grpc_api_retries": 6
+  },
+  "aedt_lock": {
+    "label": "extract_hfss3dlayout_parameterized_layout",
+    "pid": 20964,
+    "started_epoch": 1797035690.363,
+    "lock_path": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_automation.lock"
+  },
+  "project_lock": {
+    "project": "D:\\Work\\DSP\\DSP.aedt",
+    "lock_path": "D:\\Work\\DSP\\DSP.aedt.lock",
+    "exists": false,
+    "removed": false,
+    "action": "none"
+  },
+  "aedt_reaper": {
+    "started": true,
+    "label": "extract_hfss3dlayout_parameterized_layout",
+    "aedt_process_id": 18768,
+    "parent_pid": 20964,
+    "reaper_pid": 10016,
+    "execute": true,
+    "execute_requested": true,
+    "terminate_disabled": false,
+    "script_started": true,
+    "execute_block_reason": null,
+    "output": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_reaper\\extract_hfss3dlayout_parameterized_layout_20964_18768_run_log.json",
+    "event_log": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_reaper\\extract_hfss3dlayout_parameterized_layout_20964_18768_events.jsonl",
+    "owner_record": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_reaper\\extract_hfss3dlayout_parameterized_layout_20964_18768_owner.json",
+    "silent": true,
+    "helper_executable": "D:\\Aphranda\\Python\\pythonw.exe",
+    "target_create_time_epoch": 1797035690.5709243
+  },
+  "aedt_ready": {
+    "auto_open": {
+      "api": null,
+      "ok": false,
+      "result": "set_auto_open is unavailable for this AEDT app"
+    },
+    "timeout_s": 180.0,
+    "settle_s": 3.0,
+    "design_name": "DSP",
+    "project_name": "DSP",
+    "project_name_error": null,
+    "modeler_loaded": true,
+    "setup_names": []
+  },
+  "model_units": "mm",
+  "variables": {
+    "available": true,
+    "variables": {},
+    "project_variables": {},
+    "design_variables": {}
+  },
+  "ports": [],
+  "layers": {
+    "modeler.all_layers": [
+      "SIwave Regions",
+      "Rats",
+      "Errors",
+      "Symbols",
+      "Postprocessing",
+      "Outline"
+    ],
+    "modeler.layers": {
+      "0": {
+        "name": "SIwave Regions",
+        "type": "siwavehfsssolverregions",
+        "thickness": 0,
+        "elevation": null,
+        "material": "copper"
+      },
+      "1": {
+        "name": "Rats",
+        "type": "rat",
+        "thickness": 0,
+        "elevation": null,
+        "material": "copper"
+      },
+      "2": {
+        "name": "Errors",
+        "type": "error",
+        "thickness": 0,
+        "elevation": null,
+        "material": "copper"
+      },
+      "3": {
+        "name": "Symbols",
+        "type": "symbol",
+        "thickness": 0,
+        "elevation": null,
+        "material": "copper"
+      },
+      "4": {
+        "name": "Postprocessing",
+        "type": "postprocessing",
+        "thickness": 0,
+        "elevation": null,
+        "material": "copper"
+      },
+      "5": {
+        "name": "Outline",
+        "type": "outline",
+        "thickness": 0,
+        "elevation": null,
+        "material": "copper"
+      }
+    }
+  },
+  "names_by_layer": {
+    "TOP": []
+  },
+  "objects": [],
+  "modeler_components": {},
+  "components_by_name": {},
+  "components": {},
+  "api_limits": [
+    "No primitive point/bbox geometry was exposed by the current 3D Layout gRPC API for selected objects."
+  ],
+  "distilled": {
+    "project": "D:\\Work\\DSP\\DSP.aedt",
+    "design": "DSP",
+    "ports": [],
+    "signal_nets": [
+      "CL0_ON",
+      "CL0_OP",
+      "CL1_ON",
+      "CL1_OP"
+    ],
+    "signal_object_count": 0,
+    "signal_bbox_mm": null,
+    "signal_bbox_size_mm": null,
+    "void_object_count": 0,
+    "void_bbox_mm": null,
+    "gnd_via_count": 0,
+    "components": {},
+    "signal_objects": [],
+    "void_objects": [],
+    "nearby_gnd_via_candidates": [],
+    "api_limits": [
+      "No primitive point/bbox geometry was exposed by the current 3D Layout gRPC API for selected objects."
+    ]
+  },
+  "lifecycle": {
+    "label": "extract_hfss3dlayout_parameterized_layout",
+    "status": "ok",
+    "started_epoch": 1797035689.967,
+    "elapsed_s": 17.953,
+    "event_count": 16,
+    "events": [
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "lifecycle_start",
+        "status": "running",
+        "timestamp_epoch": 1797035689.967,
+        "elapsed_s": 0.0
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "apply_pyaedt_settings",
+        "status": "running",
+        "timestamp_epoch": 1797035690.363,
+        "elapsed_s": 0.39
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "apply_pyaedt_settings",
+        "status": "ok",
+        "timestamp_epoch": 1797035690.363,
+        "elapsed_s": 0.39,
+        "duration_s": 0.0
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "acquire_aedt_automation_lock",
+        "status": "running",
+        "timestamp_epoch": 1797035690.363,
+        "elapsed_s": 0.39
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "acquire_aedt_automation_lock",
+        "status": "ok",
+        "timestamp_epoch": 1797035690.363,
+        "elapsed_s": 0.39,
+        "duration_s": 0.0
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "prepare_aedt_project_lock",
+        "status": "running",
+        "timestamp_epoch": 1797035690.366,
+        "elapsed_s": 0.406
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "prepare_aedt_project_lock",
+        "status": "ok",
+        "timestamp_epoch": 1797035690.366,
+        "elapsed_s": 0.406,
+        "duration_s": 0.0
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "start_hfss3dlayout",
+        "status": "running",
+        "timestamp_epoch": 1797035690.367,
+        "elapsed_s": 0.406
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "start_hfss3dlayout",
+        "status": "ok",
+        "timestamp_epoch": 1797035697.42,
+        "elapsed_s": 7.453,
+        "duration_s": 7.047
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "wait_for_hfss3dlayout_ready",
+        "status": "running",
+        "timestamp_epoch": 1797035697.432,
+        "elapsed_s": 7.468
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "wait_for_hfss3dlayout_ready",
+        "status": "ok",
+        "timestamp_epoch": 1797035700.442,
+        "elapsed_s": 10.468,
+        "duration_s": 3.0
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "release_desktop",
+        "status": "running",
+        "timestamp_epoch": 1797035701.923,
+        "elapsed_s": 11.953
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "release_desktop",
+        "status": "ok",
+        "timestamp_epoch": 1797035707.916,
+        "elapsed_s": 17.953,
+        "duration_s": 6.0
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "release_aedt_automation_lock",
+        "status": "running",
+        "timestamp_epoch": 1797035707.917,
+        "elapsed_s": 17.953
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "release_aedt_automation_lock",
+        "status": "ok",
+        "timestamp_epoch": 1797035707.917,
+        "elapsed_s": 17.953,
+        "duration_s": 0.0
+      },
+      {
+        "label": "extract_hfss3dlayout_parameterized_layout",
+        "operation": "lifecycle_finish",
+        "status": "ok",
+        "timestamp_epoch": 1797035707.917,
+        "elapsed_s": 17.953,
+        "total_elapsed_s": 17.953
+      }
+    ],
+    "event_log": ".simads\\sp8t\\extract_hfss3dlayout_parameterized_layout_events.jsonl"
+  }
+}
