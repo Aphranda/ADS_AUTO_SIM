@@ -122,3 +122,6 @@ $env:ANSYSEM_ROOT261="D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 > 结论连同出处记入 `docs/dsp_sim/OPEN_SOURCE_REFERENCES.md`；本轮"端口删不掉"就是没查资料的误判。
 > 停滞判据：`ansysedt` CPU 长期 < 10 s **且** `hf3d.exe` 不在/不增长、无 sNp；
 > 真正干活的是 `ENSCOMENGINE.exe` 拉起的 `hf3d.exe`，只看 `ansysedt` 会误判。
+
+| R89 | setup 里声明差分对 | **关闭**：builder 的 _define_differential_pairs 已声明，导出即混合模（Diff/Comm 端口） | build.json 的 differential_pairs + s4p 端口头 |
+| R92 | 打分器把混合模导出当单端再变换一次 | **关闭**：按端口名自动识别，历史数据已重算并更正 §11 | score_channel_mixed_mode.py 的 mixed-mode 分支 |
