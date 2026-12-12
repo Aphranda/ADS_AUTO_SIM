@@ -55,8 +55,16 @@ def main(argv=None) -> int:
     ap.add_argument("--variants", default="base:",
                     help="tag:section.key=value,... separated by ';' or newlines")
     ap.add_argument("--cores", type=int, default=0)
+    ap.add_argument("--preclean", action="store_true",
+                    help="kill stale ansysedt sessions first (each one holds a licence "
+                         "and steals solver cores; failed builds left five behind once)")
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
+
+    if args.preclean:
+        r = subprocess.run(["taskkill", "/F", "/IM", "ansysedt.exe"],
+                           capture_output=True, text=True)
+        print(f"preclean: taskkill rc={r.returncode}", flush=True)
 
     base = json.loads(args.spec.read_text(encoding="utf-8"))
     rows, started = [], time.time()
