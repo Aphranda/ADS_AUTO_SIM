@@ -113,14 +113,28 @@ def main(argv=None) -> int:
     else:
         check("evidence", "scorer G7 self-test", False, "no reference s4p", warn_only=True)
 
-    # 4d. handover doc: a session handover must exist and state the D-drive rule
+    # 4d. handover doc: a session handover must exist, state the D-drive rule and
+    # carry an intact residual table. Checking the three key facts alone let a
+    # handover through that was written by a PowerShell double-quoted string:
+    # there "`r"/"`n"/"`a" are control characters, so every `code span` starting
+    # with r, n or a silently turned into a line break / BEL and split table rows
+    # in half. The doc therefore also has to be free of stray control characters
+    # and every residual row has to start and end on the same line.
     ho = REPO / "docs/dsp_sim/HANDOVER.md"
     if ho.exists():
         ho_text = ho.read_text(encoding="utf-8")
-        ok = ("D:\\Work\\ADS_AUTO_SIM" in ho_text
-              and "TX1_2L.aedb" in ho_text
-              and "ValidateCircuit" in ho_text)
-        check("docs", "handover doc", ok, "missing key facts" if not ok else "ok")
+        facts = ("D:\\Work\\ADS_AUTO_SIM" in ho_text
+                 and "TX1_2L.aedb" in ho_text
+                 and "ValidateCircuit" in ho_text)
+        ctrl = sorted({hex(ord(ch)) for ch in ho_text
+                       if ord(ch) < 32 and ch not in "\t\r\n"})
+        rows = [ln for ln in ho_text.splitlines() if ln.startswith("| R")]
+        broken = [ln[:40] for ln in rows if not ln.rstrip().endswith("|")]
+        ok = facts and not ctrl and len(rows) >= 1 and not broken
+        detail = ("ok" if ok else
+                  f"facts={facts} control_chars={ctrl} broken_rows={broken[:3]} "
+                  f"residual_rows={len(rows)}")
+        check("docs", "handover doc", ok, detail)
     else:
         check("docs", "handover doc", False, "HANDOVER.md missing")
 
