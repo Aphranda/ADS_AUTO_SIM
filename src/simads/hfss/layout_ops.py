@@ -115,6 +115,37 @@ def open_layout(project: Path, design: str, version: str = "2026.1", lifecycle=N
 # --------------------------------------------------------------------------- #
 # stackup / geometry
 # --------------------------------------------------------------------------- #
+def verify_stackup_materials(app, stackup_path: Path) -> list[dict]:
+    """Read back the dielectric er of every layer material and compare with the config.
+
+    A silent mismatch is how a Dk sweep can produce unchanged results (ROUND_11).
+    """
+    from simads.config.stackups import load_stackup_config
+
+    cfg = load_stackup_config(Path(stackup_path))
+    rows = []
+    for layer in cfg.layers_bottom_to_top:
+        mat = cfg.materials.get(layer.material)
+        if not mat or mat.kind != "dielectric":
+            continue
+        want = float(mat.er) if mat.er is not None else None
+        got = None
+        for name in (mat.hfss_material, mat.name, mat.display_name):
+            if not name:
+                continue
+            try:
+                m = app.materials[name]
+                got = float(getattr(m, "permittivity", None))
+                if got:
+                    break
+            except Exception:
+                continue
+        rows.append({"layer": layer.name, "material": layer.material,
+                     "expected_er": want, "actual_er": got,
+                     "ok": (want is not None and got is not None and abs(want - got) < 0.02)})
+    return rows
+
+
 def apply_stackup(app, stackup_path: Path) -> str:
     from simads.config.stackups import load_stackup_config
     from simads.hfss.stackup import ensure_stackup_materials, reset_stackup_from_config
