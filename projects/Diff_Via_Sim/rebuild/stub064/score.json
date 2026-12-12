@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "channel_mixed_mode_score",
+  "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\stub064\\channel.s4p",
+  "pairs": "mixed-mode-export",
+  "port_header": [
+    "! Port[1] = Diff_port1",
+    "! Port[2] = Comm_port1",
+    "! Port[3] = Diff_port2",
+    "! Port[4] = Comm_port2"
+  ],
+  "points": 21,
+  "f_ghz": [
+    0.05,
+    30.0
+  ],
+  "length_mm": 20.0,
+  "metrics": {
+    "scheme": "mixed-mode-export",
+    "sdd11_worst_db": -7.58,
+    "sdd21_min_db": -1.74,
+    "sdd22_worst_db": -7.0,
+    "scd21_worst_db": -27.2,
+    "zdiff_mean_ohm": 84.45,
+    "zdiff_min_ohm": 41.93,
+    "sdd21_db_at_fcheck": -1.39
+  },
+  "gates": {
+    "G3": false,
+    "G4": false,
+    "G5": true
+  },
+  "verdict": "FAIL"
+}

@@ -569,6 +569,33 @@ def build_design(spec: Spec) -> Design:
     for plane in (f"plane_L{i}" for i in range(2, 6)):
         design.booleans.append({"op": "subtract", "target": plane, "tools": list(anti_tools)})
 
+    # when the bottom trace sits on an inner layer (bottom_layer 4/5) it shares that
+    # layer with a reference plane, so a clearance slot has to be cut out of that
+    # plane - otherwise AEDT reports "Parts plane_L4 and trace_L6_a intersect" and
+    # the solve aborts (R94).
+    if bot_layer in (2, 3, 4, 5):
+        clear = 0.1
+        for sign, tag in ((-1.0, "a"), (1.0, "b")):
+            cy = sign * pitch / 2.0
+            name = f"clear_L{bot_layer}_{tag}"
+            design.primitives.append(
+                Prim(
+                    name=name,
+                    kind="box",
+                    role="antipad",
+                    material="air",
+                    x0=via_x - design.pad_r_mm - clear,
+                    y0=cy - trace_half - clear,
+                    z0=cu_layers[bot_layer].z_bottom_mm,
+                    dx=bot_len + design.pad_r_mm + clear,
+                    dy=w + 2 * clear,
+                    dz=cu_t,
+                    layer=bot_layer,
+                )
+            )
+            design.booleans.append({"op": "subtract", "target": f"plane_L{bot_layer}",
+                                    "tools": [name]})
+
     # --- dielectric drill clearances --------------------------------------
     drill_tools = [p.name for p in design.primitives if p.role == "drill"]
     gnd_spec = spec.gnd
@@ -781,6 +808,7 @@ def design_variables(design: Design) -> dict[str, str]:
         "Port_w": "Pitch+Trace_w+2mm",
         "Se_m": f"{float(design.spec.ports.get('se_lateral_margin_mm', design.spec.ports['lateral_margin_mm']))}mm",
         "Bend_dy": f"{float((design.spec.raw.get('line') or {}).get('bend_mm', 0.0))}mm",
+        "Bd": f"{float(design.spec.via.get('backdrill_mm', 0.0))}mm",
         "Pad_l": f"{float((design.spec.raw.get('connector') or {}).get('pad_length_mm', 0.45))}mm",
         "Pad_w": f"{float((design.spec.raw.get('connector') or {}).get('pad_width_mm', design.trace_w_mm))}mm",
     }
@@ -831,6 +859,14 @@ def attach_expressions(design: Design) -> None:
             y0 = "-Pitch/2-Trace_w/2" if tag == "a" else "Pitch/2-Trace_w/2"
             p.expr = {"kind": "box", "origin": ["L_top-Trace_w/2", y0, "z1"],
                       "size": ["Trace_w", "Bend_dy+Trace_w", "Cu_t"]}
+        elif name.startswith("clear_L"):
+            # clearance slot cut into the plane that shares the bottom trace layer
+            p.expr = {
+                "kind": "box",
+                "origin": [f"{p.x_lo:.6f}mm", f"{p.y_lo:.6f}mm", f"{p.z_lo:.6f}mm"],
+                "size": [f"{p.x_hi - p.x_lo:.6f}mm", f"{p.y_hi - p.y_lo:.6f}mm",
+                         f"{p.z_hi - p.z_lo:.6f}mm"],
+            }
         elif name.startswith("connector_pad_"):
             tag = name.rsplit("_", 1)[1]
             y0 = "-Pitch/2-Pad_w/2" if tag == "a" else "Pitch/2-Pad_w/2"
@@ -841,9 +877,9 @@ def attach_expressions(design: Design) -> None:
             y = "-Pitch/2+Bend_dy" if tag == "a" else "Pitch/2+Bend_dy"
             p.expr = {
                 "kind": "cylinder",
-                "origin": ["Via_x", y, "z11"],
+                "origin": ["Via_x", y, "z11+Bd"],
                 "radius": "Via_r",
-                "height": "Board_t",
+                "height": "Board_t-Bd",
             }
         elif name.startswith("pad_L"):
             layer = int(name.split("_L")[1].split("_")[0])
