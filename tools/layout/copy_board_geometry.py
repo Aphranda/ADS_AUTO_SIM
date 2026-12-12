@@ -142,8 +142,10 @@ def main(argv=None) -> int:
             if len(pts_mm) < 3:
                 continue
             try:
-                area_edb = float(prim.area()) if callable(prim.area) else float(prim.area)
-                area_edb *= 1e6          # m^2 -> mm^2
+                # reference must be the POLYGON's own area: prim.area() can differ
+                # (it excludes overlaps/voids the geometry itself still contains)
+                pa = pd.area
+                area_edb = (float(pa()) if callable(pa) else float(pa)) * 1e6
             except Exception:
                 area_edb = None
             area_calc = shoelace_mm2(pts_mm)
