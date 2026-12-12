@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="4172.734008" viewBox="0 0 1200 4172.734008">
+  <rect x="0" y="0" width="1200" height="4172.734008" fill="#ffffff"/>
+  <rect x="74.092368" y="74.092368" width="1051.815263" height="4024.549271" fill="none" stroke="#64748b" stroke-width="1"><title>board_outline</title></rect>
+  <polygon points="357.629044,3796.937515 368.846629,3772.575945 368.876266,1490.768091 543.00815,1068.471227 673.677451,937.47592 746.628797,761.906644 746.510249,382.835268 742.52408,375.781674 768.263769,365.14201 774.36898,382.479625 774.235614,765.596444 696.942455,952.798222 567.369721,1081.956039 396.660904,1492.546308 396.690541,3772.724129 383.368733,3807.591998" fill="#334155" opacity="0.82"><title>trace_p_0</title></polygon>
+  <polygon points="387.428995,3735.944678 387.428995,3802.272166 353.553964,3802.272166 353.553964,3735.944678" fill="#334155" opacity="0.82"><title>trace_p_1</title></polygon>
+  <polygon points="446.539886,3807.488269 432.906891,3773.035317 432.832798,3677.871079 432.847617,1490.782909 588.35268,1113.637935 720.740924,980.568041 717.717955,985.043221 810.659422,761.595456 810.496419,382.553717 816.631267,365.127192 842.370956,375.796493 838.355149,382.90936 838.192146,765.833539 743.457644,995.697703 740.434675,1000.261793 612.595703,1127.359842 460.661892,1492.442578 460.67671,3677.871079 460.602618,3770.219807 472.264757,3796.818968" fill="#334155" opacity="0.82"><title>trace_n_0</title></polygon>
+  <polygon points="476.339837,3735.944678 476.339837,3802.153618 442.464806,3802.153618 442.464806,3735.944678" fill="#334155" opacity="0.82"><title>trace_n_1</title></polygon>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P1_P x=43.1162 y=9.448</title>
+  <line x1="370.491479" y1="3788.342801" x2="370.491479" y2="3816.201531" stroke="#111827" stroke-width="2"/>
+  <line x1="370.491479" y1="3802.272166" x2="354.491479" y2="3802.272166" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="370.491479" cy="3802.272166" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="360.491479" y="3794.272166" text-anchor="end" font-size="13" font-weight="700" fill="#111827">P1_P</text>
+</g>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P2_P x=45.7137 y=32.607</title>
+  <line x1="755.401334" y1="356.532477" x2="755.401334" y2="384.391208" stroke="#111827" stroke-width="2"/>
+  <line x1="755.401334" y1="370.461842" x2="739.401334" y2="370.461842" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="755.401334" cy="370.461842" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="745.401334" y="362.461842" text-anchor="end" font-size="13" font-weight="700" fill="#111827">P2_P</text>
+</g>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P1_N x=43.7162 y=9.4488</title>
+  <line x1="459.402322" y1="3788.224253" x2="459.402322" y2="3816.082983" stroke="#111827" stroke-width="2"/>
+  <line x1="459.402322" y1="3802.153618" x2="443.402322" y2="3802.153618" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="459.402322" cy="3802.153618" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="449.402322" y="3794.153618" text-anchor="end" font-size="13" font-weight="700" fill="#111827">P1_N</text>
+</g>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P2_N x=46.2138 y=32.607</title>
+  <line x1="829.508521" y1="356.532477" x2="829.508521" y2="384.391208" stroke="#111827" stroke-width="2"/>
+  <line x1="829.508521" y1="370.461842" x2="813.508521" y2="370.461842" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="829.508521" cy="370.461842" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="819.508521" y="362.461842" text-anchor="end" font-size="13" font-weight="700" fill="#111827">P2_N</text>
+</g>
+  <text x="16" y="24" font-family="Arial, sans-serif" font-size="16" fill="#111827">D1_TX1_IN_real</text>
+</svg>

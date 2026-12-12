@@ -1,0 +1,296 @@
+{
+  "units": "mm",
+  "layout_id": "D1_TX1_IN_real",
+  "shapes": [
+    {
+      "kind": "boundary",
+      "layer": "EM_BOUNDARY",
+      "name": "board_outline",
+      "x": 41.116,
+      "y": 7.448,
+      "w": 7.098,
+      "h": 27.159
+    },
+    {
+      "kind": "polygon",
+      "layer": "L4_ART",
+      "name": "trace_p_0",
+      "points": [
+        [
+          43.0294,
+          9.484
+        ],
+        [
+          43.1051,
+          9.6484
+        ],
+        [
+          43.1053,
+          25.0468
+        ],
+        [
+          44.2804,
+          27.8966
+        ],
+        [
+          45.1622,
+          28.7806
+        ],
+        [
+          45.6545,
+          29.9654
+        ],
+        [
+          45.6537,
+          32.5235
+        ],
+        [
+          45.6268,
+          32.5711
+        ],
+        [
+          45.8005,
+          32.6429
+        ],
+        [
+          45.8417,
+          32.5259
+        ],
+        [
+          45.8408,
+          29.9405
+        ],
+        [
+          45.3192,
+          28.6772
+        ],
+        [
+          44.4448,
+          27.8056
+        ],
+        [
+          43.2928,
+          25.0348
+        ],
+        [
+          43.293,
+          9.6474
+        ],
+        [
+          43.2031,
+          9.4121
+        ]
+      ]
+    },
+    {
+      "kind": "polygon",
+      "layer": "TOP",
+      "name": "trace_p_1",
+      "points": [
+        [
+          43.2305,
+          9.8956
+        ],
+        [
+          43.2305,
+          9.448
+        ],
+        [
+          43.0019,
+          9.448
+        ],
+        [
+          43.0019,
+          9.8956
+        ]
+      ]
+    },
+    {
+      "kind": "polygon",
+      "layer": "L4_ART",
+      "name": "trace_n_0",
+      "points": [
+        [
+          43.6294,
+          9.4128
+        ],
+        [
+          43.5374,
+          9.6453
+        ],
+        [
+          43.5369,
+          10.2875
+        ],
+        [
+          43.537,
+          25.0467
+        ],
+        [
+          44.5864,
+          27.5918
+        ],
+        [
+          45.4798,
+          28.4898
+        ],
+        [
+          45.4594,
+          28.4596
+        ],
+        [
+          46.0866,
+          29.9675
+        ],
+        [
+          46.0855,
+          32.5254
+        ],
+        [
+          46.1269,
+          32.643
+        ],
+        [
+          46.3006,
+          32.571
+        ],
+        [
+          46.2735,
+          32.523
+        ],
+        [
+          46.2724,
+          29.9389
+        ],
+        [
+          45.6331,
+          28.3877
+        ],
+        [
+          45.6127,
+          28.3569
+        ],
+        [
+          44.75,
+          27.4992
+        ],
+        [
+          43.7247,
+          25.0355
+        ],
+        [
+          43.7248,
+          10.2875
+        ],
+        [
+          43.7243,
+          9.6643
+        ],
+        [
+          43.803,
+          9.4848
+        ]
+      ]
+    },
+    {
+      "kind": "polygon",
+      "layer": "TOP",
+      "name": "trace_n_1",
+      "points": [
+        [
+          43.8305,
+          9.8956
+        ],
+        [
+          43.8305,
+          9.4488
+        ],
+        [
+          43.6019,
+          9.4488
+        ],
+        [
+          43.6019,
+          9.8956
+        ]
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "name": "P1_P",
+      "number": 1,
+      "x": 43.1162,
+      "y": 9.448,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 0.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "P"
+      }
+    },
+    {
+      "name": "P2_P",
+      "number": 2,
+      "x": 45.7137,
+      "y": 32.607,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 0.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "P"
+      }
+    },
+    {
+      "name": "P1_N",
+      "number": 3,
+      "x": 43.7162,
+      "y": 9.4488,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 0.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "N"
+      }
+    },
+    {
+      "name": "P2_N",
+      "number": 4,
+      "x": 46.2138,
+      "y": 32.607,
+      "width": 0.188,
+      "layer": "L4_ART",
+      "orientation_deg": 0.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "N"
+      }
+    }
+  ],
+  "metadata": {
+    "layout_id": "D1_TX1_IN_real",
+    "generator": "tools/layout/generate_pair_from_centerline.py",
+    "source": "EDB centre lines (real routing)",
+    "variant": "real",
+    "topology": "differential_pair_real_routing",
+    "nets": {
+      "p": "D1_TX1_IN-",
+      "n": "D1_TX1_IN+"
+    },
+    "layer_object_count": {
+      "L4_ART": 2,
+      "TOP": 2
+    },
+    "geometry_validation": {
+      "status": "passed",
+      "trace_polygons": 4
+    }
+  }
+}
