@@ -50,6 +50,12 @@ def main(argv=None) -> int:
                      "--out", str(EV / "diff_pairs_params.json")]),
         ("stats", [PY, str(REPO / "tools/extract/pairs_stats.py")]),
         ("schema", [PY, str(REPO / "tools/extract/params_to_layout.py")]),
+        ("dxf", [PY, str(REPO / "tools/extract/edb_to_dxf.py"), "--aedb", str(args.aedb),
+                  "--layers", "TOP,L4_ART", "--out", str(EV / "board.dxf")]),
+        ("svg_top", [PY, str(REPO / "tools/extract/render_dxf_svg.py"), "--dxf", str(EV / "board.dxf"),
+                      "--layers", "TOP", "--out", str(EV / "board_top.svg")]),
+        ("svg_l4", [PY, str(REPO / "tools/extract/render_dxf_svg.py"), "--dxf", str(EV / "board.dxf"),
+                     "--layers", "L4_ART", "--out", str(EV / "board_l4.svg")]),
     ]
     failed = None
     for name, cmd in chain:
@@ -69,11 +75,13 @@ def main(argv=None) -> int:
         except Exception:
             pairs = 0
 
-    verdict = "PASS" if (failed is None and pairs >= 10 and layout.exists()) else "FAIL"
+    svg_ok = (EV / "board_top.svg").exists() and (EV / "board_l4.svg").exists()
+    verdict = "PASS" if (failed is None and pairs >= 10 and layout.exists() and svg_ok) else "FAIL"
     payload = {"schema_version": "0.1.0", "kind": "board_intake", "aedb": str(args.aedb),
                "verdict": verdict, "failed_step": failed, "pair_count": pairs,
                "wall_s": round(time.time() - t0, 1), "steps": steps,
-               "artifacts": [str(params), str(EV / "diff_pairs_stats.json"), str(layout)]}
+               "artifacts": [str(params), str(EV / "diff_pairs_stats.json"), str(layout),
+                              str(EV / "board.dxf"), str(EV / "board_top.svg"), str(EV / "board_l4.svg")]}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"verdict: {verdict}  pairs={pairs}  -> {args.out}")

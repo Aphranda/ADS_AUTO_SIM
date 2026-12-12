@@ -168,3 +168,21 @@ docs/TOOL_REGISTRY + smoke  ─────────────────�
   **上轮用 `check_layout_contract.py` 是走错了**：该工具依赖 `config/pipelines/<id>.json`，
   而 diff_cpwg 项目从来没有这个配置，硬造一个只会得到 6 条伪失败；
 - 编排必须**复用既有校验**，不要另造配置。
+
+## W5 板卡参数化 + 可视化（已扩展，2026-12-12）
+
+`tools/workflows/run_board_intake.py` 现在是一条完整链路，六个阶段：
+
+| 阶段 | 脚本 | 产物 |
+|---|---|---|
+| extract | `tools/extract/extract_board_pairs.py` | `evidence/diff_pairs_params.json`（52 对） |
+| stats | `tools/extract/pairs_stats.py` | `evidence/diff_pairs_stats.json`（分层统计 + 异常剔除） |
+| schema | `tools/extract/params_to_layout.py` | `evidence/board_param_layout.json`（仓库 layout schema） |
+| dxf | `tools/extract/edb_to_dxf.py` | `evidence/board.dxf`（853 折线，中心线 + 线宽） |
+| svg_top | `tools/extract/render_dxf_svg.py --layers TOP` | `evidence/board_top.svg`（669 折线） |
+| svg_l4 | 同上 `--layers L4_ART` | `evidence/board_l4.svg`（142 折线） |
+
+**门禁**：`verdict == PASS` 且 `pair_count >= 10`，另外代码内要求 dxf 与两张 SVG 均生成。
+**入口**：`python tools/workflows/run_board_intake.py` 或 `run_workflow.py w5_board_intake`。
+**注意**：SVG 用 2–98 百分位自动取窗（少数退化图元带异常坐标），需要局部细节时用
+`render_dxf_svg.py --bbox xmin ymin xmax ymax`。
