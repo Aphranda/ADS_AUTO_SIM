@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.8.0",
+  "schema_version": "0.9.0",
   "note": "工作流清单：入口脚本 + 输入 + 产物 + 机读门禁（checks 由 run_workflow.py 求值，不满足即 FAIL）。",
   "env": {
     "PYTHONPATH_PREPEND": [
@@ -354,6 +354,32 @@
         }
       ],
       "timeout_s": 1800
+    },
+    "w10_lane_goldens": {
+      "title": "DSP 出线 golden：EDB 1:1 拷贝 + 严格约束门（8 条 lane）",
+      "entry": "tools/workflows/run_lane_goldens.py",
+      "args": [],
+      "inputs": [
+        "D:/Work/DSP/Data/800G_87803_1291434/800G_87803_1291434-24.1.aedb"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/lane_goldens.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/lane_goldens.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        },
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/lane_goldens.json",
+          "path": "lanes_ok",
+          "op": "ge",
+          "value": 8
+        }
+      ],
+      "timeout_s": 3600
     }
   },
   "w4_candidates": {
