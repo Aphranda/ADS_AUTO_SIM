@@ -26,7 +26,7 @@ TX3_D1_TX3_IN_golden_layout:   written: 8  failed: 0
 | 过孔写入 | 每条 4/4 | PASS |
 | 跨层 lane | TX2 在 TOP 也成功 | PASS |
 
-## 4. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 |
 |---|---|---|
@@ -34,7 +34,7 @@ TX3_D1_TX3_IN_golden_layout:   written: 8  failed: 0
 | R30 | 求解与校准 | OPEN |
 | — | 剩余 5 条 lane 未写（TX4–TX8） | 待批量 |
 
-## 5. 下一轮
+## 7. 下一步
 
 1. 写完剩余 5 条（预计同样零失败）；
 2. 端口写入：用 `layout_ops` 既有的 `add_edge_ports`/`add_pin_ports` 复用，不做新的猜测；
