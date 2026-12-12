@@ -28,7 +28,7 @@ errors: 13（其中 6 条为 P1_N/P2_N/P1_P/P2_P "failed to collect the port geo
   **能拿到真实 `[error]` 文本**（这是前几轮一直缺的能力）；
 - `app.odesign.ValidateCircuit()` 返回 0/1，与 baseline（1）对比可靠。
 
-## 3. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
@@ -36,7 +36,7 @@ errors: 13（其中 6 条为 P1_N/P2_N/P1_P/P2_P "failed to collect the port geo
 | 重建端口 | 新端口带 Reference | 未发生 |
 | 校验 | ValidateCircuit=1 | FAIL（0） |
 
-## 4. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 |
 |---|---|---|
