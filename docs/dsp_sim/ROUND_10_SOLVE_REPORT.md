@@ -38,7 +38,7 @@ errors: 0                 ← 无任何 [error]
 对比之前 AEDT 内建端口：`ValidateCircuit=0` + 4 条
 `failed to collect the port geometry` + `edge port geometry is no longer valid`。
 
-## 3. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
@@ -46,7 +46,7 @@ errors: 0                 ← 无任何 [error]
 | 消息无错 | errors == 0 | **PASS** |
 | 源数据只读 | 复制后操作 | PASS |
 
-## 4. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 |
 |---|---|---|
