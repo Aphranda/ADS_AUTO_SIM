@@ -46,14 +46,21 @@ def width_mil(prim) -> float | None:
 
 
 def length_mm(prim, w_mil: float | None) -> float:
+    """EDB stores geometry in metres; prefer the primitive's own length."""
     try:
-        area_mm2 = float(prim.area()) if callable(prim.area) else float(prim.area)
+        length = float(getattr(prim, "length"))
+        if length > 0:
+            return length * 1000.0
+    except Exception:
+        pass
+    try:
+        area_m2 = float(prim.area()) if callable(prim.area) else float(prim.area)
     except Exception:
         return 0.0
     if not w_mil:
         return 0.0
-    w_mm = w_mil / MIL_PER_MM
-    return area_mm2 / w_mm
+    w_m = w_mil * 0.0254e-3
+    return area_m2 / w_m * 1000.0
 
 
 def points_of(prim):
@@ -68,19 +75,35 @@ def points_of(prim):
                 return [(float(p.x), float(p.y)) for p in seq]
             if seq and isinstance(seq[0], (list, tuple)) and len(seq[0]) >= 2:
                 return [(float(p[0]), float(p[1])) for p in seq]
+            if seq and isinstance(seq[0], (int, float)):
+                flat = [float(v) for v in seq]
+                return list(zip(flat[0::2], flat[1::2]))
         except Exception:
             continue
     return []
 
 
+def _seg_dist(p, a, b) -> float:
+    import math as _m
+
+    (px, py), (ax, ay), (bx, by) = p, a, b
+    dx, dy = bx - ax, by - ay
+    if dx == 0 and dy == 0:
+        return _m.hypot(px - ax, py - ay)
+    t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)
+    t = max(0.0, min(1.0, t))
+    return _m.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
 def median_gap(pts_a, pts_b) -> float | None:
-    if not pts_a or not pts_b:
+    """Median point-to-polyline distance between the two traces, in metres."""
+    if len(pts_a) < 2 or len(pts_b) < 2:
         return None
-    a = pts_a[:: max(1, len(pts_a) // 25)]
-    b = pts_b[:: max(1, len(pts_b) // 25)]
-    dists = [min((abs(x - u) + abs(y - v)) for u, v in b) for x, y in a]
-    valid = [d for d in dists if d < 5.0]
-    return round(statistics.median(valid), 3) if valid else None
+    segs_b = list(zip(pts_b, pts_b[1:]))
+    a = pts_a[:: max(1, len(pts_a) // 40)]
+    dists = [min(_seg_dist(p, s0, s1) for s0, s1 in segs_b) for p in a]
+    valid = [d for d in dists if 0.0 < d < 0.01]      # ignore self-hits / far points
+    return statistics.median(valid) if valid else None
 
 
 def main(argv=None) -> int:
@@ -148,7 +171,7 @@ def main(argv=None) -> int:
                           "n": round(statistics.median(wb), 3) if wb else None},
             "length_p_mm": round(la, 2), "length_n_mm": round(lb, 2),
             "length_mismatch_mm": round(abs(la - lb), 2),
-            "gap_mil": (round(median_gap(pts_a, pts_b) * MIL_PER_MM, 2)
+            "gap_mil": (round(median_gap(pts_a, pts_b) * 1000.0 * MIL_PER_MM, 2)
                         if median_gap(pts_a, pts_b) else None),
             "segments": {"p": len(pa), "n": len(pb)},
             "vias": {"p": vias.get(a, 0), "n": vias.get(b, 0)},
