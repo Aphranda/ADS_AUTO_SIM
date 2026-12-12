@@ -110,6 +110,8 @@ $env:ANSYSEM_ROOT261="D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 | R30 | Zdiff 与参数化模型校准 | OPEN（准静态 **99.8 Ω**，比 95 Ω 高 5.1%） | ≥45 mm 或去嵌后的校准表 |
 | R81 | 实测 w=188.7 µm / gap=243.8 µm 与板级 8.2/8.8 mil 的分配差 ~10%（pitch 432.5 µm 与 17 mil 完全一致） | OPEN | 用 EDB 原生测量复核 w/gap |
 | R82 | Zdiff(f)/TDR 需要带宽 ≳13 GHz 才可分辨 23.4 mm 线；现有 0.95/3 GHz 数据不足 | OPEN（决策 D2：要曲线就跑 10 GHz 带） | 10 GHz 带 s4p + 可分辨 TDR |
+| R83 | 芯片 BCM87803 = 8×112G PAM-4 @ 56 GBaud → Nyquist 28 GHz，合规带 60–67 GHz；当前 3 GHz 只有 4.5% 带宽 | OPEN | 见 `docs/dsp_sim/CHIP_BAND_ANALYSIS.md` |
+| R84 | 8 层裁切（462 过孔）跑到 67 GHz 内存不可行；>30 GHz 必须波端口（DSP-T07） | OPEN | 67 GHz 用 ≤5 mm 局部或 2L 模型 + 波端口 |
 
 > 交接原则：**每一轮以证据（ValidateCircuit 输出 / s4p / Zdiff）收口**，不把 `analyze=True` 当成功。
 > 新增一条：**先过端口门禁再求解**——一个中段端口能让 22 分钟求解和 788 B s4p 全部变成废数据。
