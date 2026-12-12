@@ -97,6 +97,23 @@ def main() -> int:
                   "| 文件 | 说明 |", "|---|---|"]
         for lp in legacy_scores:
             lines.append(f"| {lp.name} | G7 之前的口径；保留作追溯 |")
+    # 6. workflow index (id / entry / checks / latest verdict)
+    try:
+        manifest = json.loads((REPO / "config/workflows.json").read_text(encoding="utf-8"))
+        lines += ["", "## 6. 工作流索引", "",
+                  "| 工作流 | 含义 | 入口 | checks | 最近判定 |", "|---|---|---|---|---|"]
+        for wid, wf in manifest.get("workflows", {}).items():
+            verdict = "-"
+            for rp in sorted(RUNS.glob(f"wf_{wid}_*.json"), key=lambda x: x.stat().st_mtime):
+                try:
+                    verdict = json.loads(rp.read_text(encoding="utf-8")).get("verdict", "-")
+                except Exception:
+                    pass
+            lines.append(f"| {wid} | {wf.get('title','')} | {wf.get('entry','')} | "
+                         f"{len(wf.get('checks') or [])} | {verdict} |")
+    except Exception as exc:
+        lines += ["", f"workflow index unavailable: {type(exc).__name__}"]
+
     lines += ["", "## 5. 不再引用的数据", "",
               "- 67 GHz 的 SDD21/SCD21（>30 GHz 受端口模型限制，见 ROUND_17 更正）",
               "- 早期 SE 结果中的损耗数字（当时端口参考错误，见 ROUND_21）",

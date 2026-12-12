@@ -30,7 +30,7 @@
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | rep2_score.json | rep2 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 
-## 3. 运行记录（runs/，共 72 个）
+## 3. 运行记录（runs/，共 73 个）
 
 只列最近 10 个；完整列表见目录。
 
@@ -65,6 +65,19 @@
 | diff_ds005_score.json | G7 之前的口径；保留作追溯 |
 | diff_e2e_score.json | G7 之前的口径；保留作追溯 |
 | launch_2mm_score.json | G7 之前的口径；保留作追溯 |
+
+## 6. 工作流索引
+
+| 工作流 | 含义 | 入口 | checks | 最近判定 |
+|---|---|---|---|---|
+| w0_contracts | 输入契约检查（不需要 AEDT） | tools/contracts/check_contracts.py | 2 | PASS |
+| w1_smoke | 工具门：HFSS 3D Layout 冒烟（五步全绿才算过） | tools/hfss/smoke_hfss3dlayout.py | 2 | PASS |
+| w2_build_solve_export | 建模 + 求解 + 导出（单端或差分） | tools/hfss/run_baseline_auto.py | 6 | FAIL |
+| w3_score | 评分：混合模 + TDR + 门禁 | tools/score_diff_cpwg_skrf.py | 2 | - |
+| w4_candidates | 候选扫描：对每个候选跑 W2+W3 并汇总 | tools/workflows/run_candidates.py | 1 | - |
+| w6_receipt | 收口：从证据生成 receipt（run+s4p+score+复核人） | tools/workflows/make_receipt.py | 1 | PASS |
+| w7_system_audit | 体系自检：六体系文件/工作流/凭证一致性 | tools/workflows/audit_system.py | 2 | PASS |
+| w5_board_intake | 板卡导入与参数化：EDB -> 差分对表 -> 统计 -> layout schema | tools/workflows/run_board_intake.py | 2 | - |
 
 ## 5. 不再引用的数据
 

@@ -9,6 +9,31 @@ Last updated: 2026-12-11
 > 每个工作流 = **输入 → 步骤 → 状态机 → 产物 → 门禁 → 失败处置**。
 > 脚本只是工作流的实现；工作流定义才是契约。改脚本不改定义，等于没改。
 
+## 0c. 工作流的含义与形式（本仓库的定义）
+
+**含义**：工作流 = 一个可复跑、可判定、可追责的“动作单元”。它不是一个脚本，而是
+**输入 → 步骤 → 状态机 → 产物 → 门禁 → 失败处置** 的完整契约；脚本只是它的实现。
+
+**形式**（`config/workflows.json` 的每个条目）：
+
+| 字段 | 作用 | 例 |
+|---|---|---|
+| `title` | 人读含义 | “建模 + 求解 + 导出” |
+| `entry` | 唯一入口脚本 | `tools/hfss/run_baseline_auto.py` |
+| `args` | 参数模板（`{mode}` `{s4p}` …） | 由调度器填充 |
+| `inputs` | 依赖的输入文件/数据 | 叠层配置、板卡 aedb |
+| `artifacts` | 必须产出的文件 | `results/*.s4p`、`runs/*.json` |
+| `checks` | **机读**门禁（eq/ge/le/in/len_eq/size_gt/policy_*） | `solve_s >= 30` |
+| `timeout_s` | 硬超时 | 2400 |
+| 运行记录 | 调度器写 `runs/wf_<id>_<stamp>.json` | 含 verdict、耗时、产物、失败项 |
+
+**状态机**：`starting → built → solved/exported`（W2）；`planned → running → scored`（W4）；
+任何一步失败即 FAIL 并保留现场。
+
+**门禁原则**：门禁必须“失败关闭”——没有证据（缺字段/缺文件）一律判 FAIL，不默认通过。
+
+**索引**：全部工作流自动登记在 `docs/dsp_sim/EVIDENCE_INDEX.md` §6（含义/入口/checks/最近判定）。
+
 ## 0. 每轮收口命令
 
 `powershell
