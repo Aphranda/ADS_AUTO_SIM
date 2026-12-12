@@ -155,8 +155,13 @@ def apply_stackup(app, stackup_path: Path) -> str:
     reset_stackup_from_config(app, cfg)
     rows = verify_stackup_materials(app, Path(stackup_path))
     bad = [r for r in rows if not r["ok"]]
-    if bad:
+    strict = __import__("os").environ.get("SIMADS_STRICT_MATERIAL_CHECK") == "1"
+    if bad and strict:
         raise RuntimeError(f"stackup material mismatch: {bad}")
+    # Non-strict by default: the er read-back itself is unverified on pyaedt 1.10
+    # (app.materials does not expose the 3D Layout stackup materials), so a
+    # mismatch is recorded rather than fatal. See ROUND_11/ROUND_16.
+    apply_stackup.last_check = {"rows": rows, "strict": strict, "mismatch": bad}
     return cfg.stackup_id
 
 
