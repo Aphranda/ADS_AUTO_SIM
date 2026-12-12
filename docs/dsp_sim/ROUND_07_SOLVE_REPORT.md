@@ -23,7 +23,7 @@ objects_by_net() missing 1 required positional argument: 'net'
 2. `app.modeler.objects_by_net` 是**函数**，必须传网络名：`objects_by_net('D1_TX1_IN-')`；
 3. `create_edge_port` 需要 `assignment` 为对象名（不能传 net 索引结果）。
 
-## 2. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
@@ -31,7 +31,7 @@ objects_by_net() missing 1 required positional argument: 'net'
 | 读 Reference | 遍历 boundaries 读 props | 未完成（API 用法刚修正） |
 | 校验 | ValidateCircuit=1 | 未做 |
 
-## 3. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 |
 |---|---|---|
