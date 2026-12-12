@@ -375,6 +375,20 @@ def build_design(spec: Spec) -> Design:
     top_len = float(st["line_length_top_mm"])
     bot_len = float(st["line_length_bottom_mm"])
     trace_half = w / 2.0
+    # Optional 90-degree dogleg: the bottom half is shifted in y by bend_mm and the
+    # top trace joins it with a vertical jog at the via, so the routed path has two
+    # bends instead of being straight (the objective's "弯折" parameter).
+    bend = float((spec.raw.get("line") or {}).get("bend_mm", 0.0))
+    if bend:
+        # A lateral dogleg was implemented and then rejected: shifting both traces
+        # by the same dy makes the two vertical jogs overlap in the via column and
+        # short the pair. A real corner needs the turn in the direction of travel
+        # (traces separated in x after the corner) plus corner-facing ports, which
+        # is a new geometry + port-orientation path, not a parameter tweak.
+        raise NotImplementedError(
+            "line.bend_mm is not implemented yet: a 90-degree turn needs the pair "
+            "separated in x after the corner and corner-facing wave ports "
+            "(see PARAM_MODELING.md, R93). Set bend_mm=0 for the straight model.")
     for sign, tag in ((-1.0, "a"), (1.0, "b")):
         cy = sign * pitch / 2.0
         design.primitives.append(
@@ -399,7 +413,7 @@ def build_design(spec: Spec) -> Design:
                 role="copper",
                 material=cu_mat,
                 x0=via_x,
-                y0=cy - trace_half,
+                y0=cy + bend - trace_half,
                 z0=cu_layers[6].z_bottom_mm,
                 dx=bot_len,
                 dy=w,
@@ -407,6 +421,22 @@ def build_design(spec: Spec) -> Design:
                 layer=6,
             )
         )
+        if bend:
+            design.primitives.append(
+                Prim(
+                    name=f"bend_jog_{tag}",
+                    kind="box",
+                    role="copper",
+                    material=cu_mat,
+                    x0=via_x - trace_half,
+                    y0=cy - trace_half,
+                    z0=cu_layers[1].z_bottom_mm,
+                    dx=w,
+                    dy=bend + w,          # overlap the trace on both ends, unioned later
+                    dz=cu_t,
+                    layer=1,
+                )
+            )
 
     # --- connector segment (S2 of the parametric model) ---------------------
     # The real DSP lane does not end on a bare microstrip: it lands on a TOP
@@ -442,7 +472,7 @@ def build_design(spec: Spec) -> Design:
 
     # --- signal vias: drill, barrel, pads ----------------------------------
     for sign, tag in ((-1.0, "a"), (1.0, "b")):
-        cy = sign * pitch / 2.0
+        cy = sign * pitch / 2.0 + bend       # vias sit at the dogleg corner
         design.primitives.append(
             Prim(
                 name=f"drill_{tag}",
@@ -626,7 +656,8 @@ def build_design(spec: Spec) -> Design:
             "name": "port2",
             "x_mm": total_l,
             "x_expr": "L_total",
-            "y_mm": [-port_half_y, port_half_y],
+            "y_mm": [-port_half_y + bend, port_half_y + bend],
+            "y0_expr": "-Port_w/2+Bend_dy" if bend else "-Port_w/2",
             "z_mm": [cu_layers[6].z_bottom_mm - air_h, cu_layers[5].z_top_mm],
             "z_expr": "z11-Air_h",
             "height_expr": "Die_h+2*Cu_t+Air_h",
@@ -728,6 +759,7 @@ def design_variables(design: Design) -> dict[str, str]:
         "Port_h": "Cu_t+Air_h",
         "Port_w": "Pitch+Trace_w+2mm",
         "Se_m": f"{float(design.spec.ports.get('se_lateral_margin_mm', design.spec.ports['lateral_margin_mm']))}mm",
+        "Bend_dy": f"{float((design.spec.raw.get('line') or {}).get('bend_mm', 0.0))}mm",
         "Pad_l": f"{float((design.spec.raw.get('connector') or {}).get('pad_length_mm', 0.45))}mm",
         "Pad_w": f"{float((design.spec.raw.get('connector') or {}).get('pad_width_mm', design.trace_w_mm))}mm",
     }
@@ -767,12 +799,17 @@ def attach_expressions(design: Design) -> None:
             p.expr = {"kind": "box", "origin": ["0mm", y0, "z1"], "size": ["L_top", "Trace_w", "Cu_t"]}
         elif name.startswith("trace_L6_"):
             tag = name.rsplit("_", 1)[1]
-            y0 = "-Pitch/2-Trace_w/2" if tag == "a" else "Pitch/2-Trace_w/2"
+            y0 = "-Pitch/2-Trace_w/2+Bend_dy" if tag == "a" else "Pitch/2-Trace_w/2+Bend_dy"
             p.expr = {
                 "kind": "box",
                 "origin": ["L_top", y0, "z11"],
                 "size": ["L_total-L_top", "Trace_w", "Cu_t"],
             }
+        elif name.startswith("bend_jog_"):
+            tag = name.rsplit("_", 1)[1]
+            y0 = "-Pitch/2-Trace_w/2" if tag == "a" else "Pitch/2-Trace_w/2"
+            p.expr = {"kind": "box", "origin": ["L_top-Trace_w/2", y0, "z1"],
+                      "size": ["Trace_w", "Bend_dy+Trace_w", "Cu_t"]}
         elif name.startswith("connector_pad_"):
             tag = name.rsplit("_", 1)[1]
             y0 = "-Pitch/2-Pad_w/2" if tag == "a" else "Pitch/2-Pad_w/2"
@@ -780,7 +817,7 @@ def attach_expressions(design: Design) -> None:
                       "size": ["Pad_l", "Pad_w", "Cu_t"]}
         elif name.startswith("drill_") or name.startswith("barrel_"):
             tag = name.rsplit("_", 1)[1]
-            y = "-Pitch/2" if tag == "a" else "Pitch/2"
+            y = "-Pitch/2+Bend_dy" if tag == "a" else "Pitch/2+Bend_dy"
             p.expr = {
                 "kind": "cylinder",
                 "origin": ["Via_x", y, "z11"],
@@ -790,7 +827,7 @@ def attach_expressions(design: Design) -> None:
         elif name.startswith("pad_L"):
             layer = int(name.split("_L")[1].split("_")[0])
             tag = name.rsplit("_", 1)[1]
-            y = "-Pitch/2" if tag == "a" else "Pitch/2"
+            y = "-Pitch/2+Bend_dy" if tag == "a" else "Pitch/2+Bend_dy"
             p.expr = {
                 "kind": "cylinder",
                 "origin": ["Via_x", y, f"z{11 if layer == 6 else 1}"],
