@@ -67,7 +67,7 @@ $begin 'AnsoftProject'
 	ReadVersion=12
 	$begin 'EDB'
 		Path=''
-		LastUpdateTimeStamp=1797080852
+		LastUpdateTimeStamp=1797083442
 	$end 'EDB'
 	$begin 'DesignMgrEnvironment'
 		CompInstCounter=1
@@ -5831,8 +5831,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 392, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -5866,8 +5866,8 @@ $begin 'AnsoftProject'
 				Terminal('12', '', 'A', false, 194, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -5891,8 +5891,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 368, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -5939,8 +5939,8 @@ $begin 'AnsoftProject'
 				Terminal('26', '', 'A', false, 24, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -5966,8 +5966,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 28, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -5991,8 +5991,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 410, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6030,8 +6030,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 44, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6055,8 +6055,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 65, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6087,8 +6087,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 53, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6112,8 +6112,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 434, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6137,8 +6137,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 57, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6162,8 +6162,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 75, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6187,8 +6187,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 97, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6212,8 +6212,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 218, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6237,8 +6237,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 59, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6262,8 +6262,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 103, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6287,8 +6287,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 55, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6313,8 +6313,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 197, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6338,8 +6338,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 61, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6363,8 +6363,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 166, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6388,8 +6388,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 63, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6413,8 +6413,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 157, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6438,8 +6438,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 71, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6463,8 +6463,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 67, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6488,8 +6488,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 101, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6513,8 +6513,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 69, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6540,8 +6540,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 201, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6565,8 +6565,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 73, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6590,8 +6590,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 77, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6615,8 +6615,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 123, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6640,8 +6640,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 79, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6665,8 +6665,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 81, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6690,8 +6690,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 344, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6715,8 +6715,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 143, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6740,8 +6740,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 83, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6765,8 +6765,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 153, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6790,8 +6790,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 85, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6815,8 +6815,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 119, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6840,8 +6840,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 87, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6865,8 +6865,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 89, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6890,8 +6890,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 91, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6915,8 +6915,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 93, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6940,8 +6940,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 141, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6965,8 +6965,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 386, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -6990,8 +6990,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 95, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7015,8 +7015,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 99, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7040,8 +7040,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 394, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7067,8 +7067,8 @@ $begin 'AnsoftProject'
 				Terminal('4', '', 'A', false, 209, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7092,8 +7092,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 105, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7117,8 +7117,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 107, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7142,8 +7142,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 109, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7167,8 +7167,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 111, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7192,8 +7192,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 113, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7217,8 +7217,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 115, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7242,8 +7242,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 117, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7267,8 +7267,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 348, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7292,8 +7292,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 121, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7317,8 +7317,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 125, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7342,8 +7342,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 127, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7367,8 +7367,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 340, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7392,8 +7392,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 129, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7417,8 +7417,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 131, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7442,8 +7442,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 133, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7467,8 +7467,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 135, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7492,8 +7492,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 137, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7519,8 +7519,8 @@ $begin 'AnsoftProject'
 				Terminal('3', '', 'A', false, 147, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7544,8 +7544,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 139, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7569,8 +7569,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 168, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7599,8 +7599,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 164, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7626,8 +7626,8 @@ $begin 'AnsoftProject'
 				Terminal('3', '', 'A', false, 151, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7651,8 +7651,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 396, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7678,8 +7678,8 @@ $begin 'AnsoftProject'
 				Terminal('4', '', 'A', false, 205, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7703,8 +7703,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 155, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7740,8 +7740,8 @@ $begin 'AnsoftProject'
 				Terminal('20', '', 'A', false, 182, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7768,8 +7768,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 214, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7793,8 +7793,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 216, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7818,8 +7818,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 220, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7843,8 +7843,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 222, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7868,8 +7868,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 426, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7893,8 +7893,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 224, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7918,8 +7918,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 226, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7943,8 +7943,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 228, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -7993,8 +7993,8 @@ $begin 'AnsoftProject'
 				Terminal('9', '', 'A', false, 255, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8043,8 +8043,8 @@ $begin 'AnsoftProject'
 				Terminal('9', '', 'A', false, 282, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8074,8 +8074,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 290, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8098,8 +8098,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 520, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8127,8 +8127,8 @@ $begin 'AnsoftProject'
 				Terminal('3', '', 'A', false, 296, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8174,8 +8174,8 @@ $begin 'AnsoftProject'
 				Terminal('24', '', 'A', false, 320, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8206,8 +8206,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 329, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8238,8 +8238,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 338, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8263,8 +8263,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 342, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8288,8 +8288,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 346, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8313,8 +8313,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 350, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8338,8 +8338,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 352, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8363,8 +8363,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 354, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8388,8 +8388,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 356, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8413,8 +8413,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 358, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8438,8 +8438,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 360, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8463,8 +8463,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 362, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8488,8 +8488,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 364, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8513,8 +8513,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 366, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8538,8 +8538,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 370, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8563,8 +8563,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 372, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8588,8 +8588,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 374, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8613,8 +8613,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 376, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8638,8 +8638,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 378, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8663,8 +8663,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 380, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8689,8 +8689,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 547, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8714,8 +8714,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 382, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8739,8 +8739,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 384, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8764,8 +8764,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 388, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8789,8 +8789,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 390, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8814,8 +8814,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 398, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8839,8 +8839,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 400, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8864,8 +8864,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 402, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8889,8 +8889,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 404, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8914,8 +8914,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 406, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8939,8 +8939,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 408, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8964,8 +8964,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 412, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -8989,8 +8989,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 422, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9014,8 +9014,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 414, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9039,8 +9039,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 416, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9064,8 +9064,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 418, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9089,8 +9089,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 420, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9114,8 +9114,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 424, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9139,8 +9139,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 428, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9164,8 +9164,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 430, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9189,8 +9189,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 432, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9220,8 +9220,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 442, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9257,8 +9257,8 @@ $begin 'AnsoftProject'
 				Terminal('2', '', 'A', false, 456, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9284,8 +9284,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 460, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9355,8 +9355,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 508, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9388,8 +9388,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 518, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9412,8 +9412,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 519, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9447,8 +9447,8 @@ $begin 'AnsoftProject'
 				Terminal('12', '', 'A', false, 532, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9482,8 +9482,8 @@ $begin 'AnsoftProject'
 				Terminal('12', '', 'A', false, 544, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9507,8 +9507,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 549, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9536,8 +9536,8 @@ $begin 'AnsoftProject'
 				Terminal('6', '', 'A', false, 555, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9561,8 +9561,8 @@ $begin 'AnsoftProject'
 				Terminal('1', '', 'A', false, 557, 1, '', 'Electrical', '0')
 				CompExtID=1
 				$begin 'Parameters'
-					MenuProp('CoSimulator', 'SD', '', 'DefaultNetlist', 0)
 					ButtonProp('CosimDefinition', 'SD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
 				$begin 'CosimDefinitions'
 					$begin 'CosimDefinition'
@@ -9587,12 +9587,25 @@ $begin 'AnsoftProject'
 				Terminal('P1_P', 'P1_P', 'A', false, 560, 1, '', 'Electrical', '0')
 				Terminal('P2_P', 'P2_P', 'A', false, 561, 1, '', 'Electrical', '0')
 				$begin 'Properties'
-					TextProp('Representation', 'D', '', '800G_87803_1291434-24.1')
+					TextProp('Representation', 'SD', '', '800G_87803_1291434-24.1')
 				$end 'Properties'
 				CompExtID=1
 				$begin 'Parameters'
 					VariableProp('dummy_len', 'UD', '', '1mm')
+					ButtonProp('CosimDefinition', 'D', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'D', '', 'DefaultNetlist', 0)
 				$end 'Parameters'
+				$begin 'CosimDefinitions'
+					$begin 'CosimDefinition'
+						CosimulatorType=4
+						CosimDefName='DefaultNetlist'
+						IsDefinition=true
+						Connect=true
+						Data()
+						GRef()
+					$end 'CosimDefinition'
+					DefaultCosim='DefaultNetlist'
+				$end 'CosimDefinitions'
 			$end '800G_87803_1291434-24.1'
 		$end 'Compdefs'
 	$end 'Definitions'
@@ -9701,6 +9714,12 @@ $begin 'AnsoftProject'
 				Smooth=true
 			$end 'HfssExportInfo'
 		$end 'Layout'
+		$begin 'Workflow'
+			WorkflowName=''
+			SpecName=''
+			TemplateName=''
+			LibLoc=7
+		$end 'Workflow'
 		$begin 'Port'
 			$begin 'Data'
 				$begin 'P1_N'
@@ -10051,6 +10070,215 @@ $begin 'AnsoftProject'
 		$end 'RadSetup'
 		$begin 'Setup'
 			$begin 'Data'
+				$begin 'ACC'
+					DataId='Setup1'
+					$begin 'Properties'
+						Enable='true'
+					$end 'Properties'
+					SimSetupID=15
+					AutoSetup=false
+					SliderType='Balanced'
+					ElementType='Tets'
+					SolveSetupType='HFSS'
+					SolveSetupGroupType='HFSS'
+					PercentRefinementPerPass=30
+					MinNumberOfPasses=1
+					MinNumberOfConvergedPasses=1
+					UseDefaultLambda=true
+					UseMaxRefinement=false
+					MaxRefinement=1000000
+					UseMeshRegion=false
+					MeshRegionName=''
+					UseParallelRefinement=false
+					UseMeshFusionForFlex=false
+					UseAutoMeshFusion=false
+					SaveAdaptiveCurrents=false
+					SaveLastAdaptiveRadFields=false
+					UseConvergenceMatrix=false
+					AllEntries=false
+					AllDiagEntries=false
+					AllOffDiagEntries=false
+					MagMinThreshold=0.01
+					ProdMajVerID=-1
+					ProjDesignSetup=''
+					ProdMinVerID=-1
+					Refine=false
+					Frequency='3GHz'
+					LambdaRefine=true
+					MeshSizeFactor=1.5
+					QualityRefine=true
+					MinAngle='15deg'
+					UniformityRefine=false
+					MaxRatio=2
+					Smooth=false
+					SmoothingPasses=5
+					UseEdgeMesh=false
+					UseEdgeMeshAbsLength=false
+					EdgeMeshRatio=0.1
+					EdgeMeshAbsLength='1000mm'
+					LayerProjectThickness='0meter'
+					UseDefeature=true
+					UseDefeatureAbsLength=false
+					DefeatureRatio=1e-06
+					DefeatureAbsLength='0mm'
+					InfArrayDimX=0
+					InfArrayDimY=0
+					InfArrayOrigX=0
+					InfArrayOrigY=0
+					InfArraySkew=0
+					ViaNumSides=6
+					ViaMaterial='copper'
+					Style25DVia='Mesh'
+					ViaMeshPlating=false
+					FastTXLines=false
+					Replace3DTriangles=true
+					LayerSnapTol='1e-05'
+					ViaDensity=0
+					HfssMesh=true
+					ElementType=0
+					Q3dPostProc=0
+					UnitFactor=1000
+					Verbose=false
+					NumberOfProcessors=0
+					SmallVoidArea='-2e-09'
+					SmallPlaneArea='0um2'
+					RemoveFloatingGeometry=false
+					UseMeshFusionForFlex=false
+					HealingOption=1
+					InclBBoxOption=1
+					ModelType=0
+					ICModeAuto=1
+					ICModeLength='50nm'
+					WriteOptions=0
+					ViaAreaCutoffCircElems=0
+					SimplifyStackupPwrGndLayers=0
+					$begin 'AuxBlock'
+					$end 'AuxBlock'
+					DoAdaptive=true
+					Color(R=0, G=0, B=0)
+					$begin 'AdvancedSettings'
+						AccuracyLevel=2
+						GapPortCalibration=true
+						ReferenceLengthRatio=0.25
+						RefineAreaRatio=4
+						DRCOn=false
+						FastSolverOn=false
+						StartFastSolverAt=3000
+						LoopTreeOn=true
+						SingularElementsOn=false
+						UseStaticPortSolver=false
+						UseThinMetalPortSolver=false
+						ComputeBothEvenAndOddCPWModes=false
+						ZeroMetalLayerThickness='0'
+						ThinDielectric=0
+						UseShellElements=false
+						ViaAreaCutoffCircElems='0um2'
+						SimplifyStackupPwrGndLayers=0
+						SVDHighCompression=false
+						NumProcessors=1
+						SolverType='Direct Solver'
+						UseHfssMUMPSSolver=true
+						RelativeResidual=1e-06
+						EnhancedLowFreqAccuracy=false
+						OrderBasis=-1
+						SolveInsideMetalBasis=0
+						MaxDeltaZo=2
+						UseRadBoundaryOnPorts=false
+						SetTrianglesForWavePort=false
+						MinTrianglesForWavePort=100
+						MaxTrianglesForWavePort=500
+						numprocessorsdistrib=1
+						CausalMaterials=true
+						enabledsoforopti=true
+						usehfsssolvelicense=false
+						CircuitSparamDefinition=false
+						CircuitIntegrationType='FFT'
+						DesignType='Generic'
+						MeshingMethod='Phi'
+						EnableDesignIntersectionCheck=true
+						UseAlternativeMeshMethodsAsFallBack=true
+						ModeOption='General mode'
+						BroadbandFreqOption='AutoMaxFreq'
+						BroadbandMaxNumFreq=5
+						SaveADP=true
+						UseAdvancedDCExtrap=false
+						PhiMesherDeltaZRatio=100000
+					$end 'AdvancedSettings'
+					$begin 'CurveApproximation'
+						ArcAngle='30deg'
+						StartAzimuth='0deg'
+						UseError=false
+						Error='0meter'
+						MaxPoints=8
+						UnionPolys=true
+						Replace3DTriangles=true
+					$end 'CurveApproximation'
+					$begin 'Q3D_DCSettings'
+						SolveResOnly=true
+						$begin 'Cond'
+							MaxPass=10
+							MinPass=1
+							MinConvPass=1
+							PerError=1
+							PerRefine=30
+						$end 'Cond'
+						$begin 'Mult'
+							MaxPass=1
+							MinPass=1
+							MinConvPass=1
+							PerError=1
+							PerRefine=30
+						$end 'Mult'
+						AccuracyLevel='Normal'
+					$end 'Q3D_DCSettings'
+					$begin 'Data'
+						$begin 'SwACC'
+							DataId='Sweep0'
+							$begin 'Properties'
+								Enable='true'
+							$end 'Properties'
+							Frequencies('0.05GHz', '0.41875GHz', '0.7875GHz', '1.15625GHz', '1.525GHz', '1.89375GHz', '2.2625GHz', '2.63125GHz', '3GHz')
+							$begin 'Sweeps'
+								Variable='SwACC'
+								Data='LINC 0.05GHz 3.0GHz 9'
+								OffsetF1=false
+								Synchronize=0
+							$end 'Sweeps'
+							SolutionID=19
+							GenerateSurfaceCurrent=false
+							SaveRadFieldsOnly=false
+							ZoSelected=false
+							SAbsError=0.005
+							ZoPercentError=1
+							GenerateStateSpace=false
+							EnforcePassivity=true
+							PassivityTolerance=0.0001
+							UseQ3DForDC=false
+							UseComputeDC=false
+							UseAdpSolutionForAllSweepFreq=false
+							ResimulateDC=false
+							MaxSolutions=250
+							InterpUseSMatrix=true
+							InterpUsePortImpedance=true
+							InterpUsePropConst=true
+							InterpUseFullBasis=true
+							AdvDCExtrapolation=false
+							MinSolvedFreq='0.01GHz'
+							AutoSMatOnlySolve=true
+							MinFreqSMatrixOnlySolve='1MHz'
+							CustomFrequencyString=''
+							AllEntries=false
+							AllDiagEntries=false
+							AllOffDiagEntries=false
+							MagMinThreshold=0.01
+							InterpMinSubranges=1
+							InterpMinSolutions=0
+							FreqSweepType='kInterpolating'
+						$end 'SwACC'
+					$end 'Data'
+					$begin 'MeshOps'
+					$end 'MeshOps'
+				$end 'ACC'
 				$begin 'LOW'
 					DataId='Setup0'
 					$begin 'Properties'
@@ -10213,6 +10441,49 @@ $begin 'AnsoftProject'
 						AccuracyLevel='Normal'
 					$end 'Q3D_DCSettings'
 					$begin 'Data'
+						$begin 'SwDENSE'
+							DataId='Sweep1'
+							$begin 'Properties'
+								Enable='true'
+							$end 'Properties'
+							Frequencies('0.05GHz', '0.41875GHz', '0.7875GHz', '1.15625GHz', '1.525GHz', '1.89375GHz', '2.2625GHz', '2.63125GHz', '3GHz')
+							$begin 'Sweeps'
+								Variable='SwDENSE'
+								Data='LINC 0.05GHz 3.0GHz 9'
+								OffsetF1=false
+								Synchronize=0
+							$end 'Sweeps'
+							SolutionID=9
+							GenerateSurfaceCurrent=false
+							SaveRadFieldsOnly=false
+							ZoSelected=false
+							SAbsError=0.005
+							ZoPercentError=1
+							GenerateStateSpace=false
+							EnforcePassivity=true
+							PassivityTolerance=0.0001
+							UseQ3DForDC=false
+							UseComputeDC=false
+							UseAdpSolutionForAllSweepFreq=false
+							ResimulateDC=false
+							MaxSolutions=250
+							InterpUseSMatrix=true
+							InterpUsePortImpedance=true
+							InterpUsePropConst=true
+							InterpUseFullBasis=true
+							AdvDCExtrapolation=false
+							MinSolvedFreq='0.01GHz'
+							AutoSMatOnlySolve=true
+							MinFreqSMatrixOnlySolve='1MHz'
+							CustomFrequencyString=''
+							AllEntries=false
+							AllDiagEntries=false
+							AllOffDiagEntries=false
+							MagMinThreshold=0.01
+							InterpMinSubranges=1
+							InterpMinSolutions=0
+							FreqSweepType='kInterpolating'
+						$end 'SwDENSE'
 						$begin 'SwLOW'
 							DataId='Sweep0'
 							$begin 'Properties'
@@ -10317,6 +10588,14 @@ $begin 'AnsoftProject'
 						Soln(N='Last Adaptive', I=1)
 						Soln(N='Adaptive Pass', I=2)
 						Soln(N='SwLOW', I=4)
+						Soln(N='SwDENSE', I=9)
+					$end 'Setup'
+					$begin 'Setup'
+						N='ACC'
+						I=15
+						Soln(N='Last Adaptive', I=16)
+						Soln(N='Adaptive Pass', I=17)
+						Soln(N='SwACC', I=19)
 					$end 'Setup'
 				$end 'ID Map'
 				$begin 'SimSetup'
@@ -10381,11 +10660,6 @@ $begin 'AnsoftProject'
 									Increment=0.0349065850398866
 									CreateIndexedSubsweepFlag=false
 								$end 'PostprocessSweep'
-								$begin 'Sweep'
-									Variable='dummy_len'
-									Column='1mm'
-									Units='mm'
-								$end 'Sweep'
 								$begin 'Sweep'
 									Variable='Freq'
 									Column='1GHz'
@@ -10452,11 +10726,6 @@ $begin 'AnsoftProject'
 									Increment=0.0349065850398866
 									CreateIndexedSubsweepFlag=false
 								$end 'PostprocessSweep'
-								$begin 'Sweep'
-									Variable='dummy_len'
-									Column='1mm'
-									Units='mm'
-								$end 'Sweep'
 								$begin 'Sweep'
 									Variable='Pass'
 									Column='1;2;3;4;5;6;7;8;9;10'
@@ -10528,18 +10797,13 @@ $begin 'AnsoftProject'
 									Increment=0.0349065850398866
 									CreateIndexedSubsweepFlag=false
 								$end 'PostprocessSweep'
-								$begin 'Sweep'
-									Variable='dummy_len'
-									Column='1mm'
-									Units='mm'
-								$end 'Sweep'
 								$begin 'PostprocessSweep'
 									Variable='Freq'
-									Column='0.05GHz;1GHz'
+									RegularSweep=1
 									Units='GHz'
 									Minimum=50000000
 									Maximum=1000000000
-									Increment=1000000000
+									Increment=950000000
 									CreateIndexedSubsweepFlag=false
 								$end 'PostprocessSweep'
 								$begin 'PostprocessSweep'
@@ -10554,6 +10818,321 @@ $begin 'AnsoftProject'
 							$end 'Sweeps'
 						$end 'SimDataExtractor'
 					$end 'Solution'
+					$begin 'Solution'
+						ID=9
+						Name='SwDENSE'
+						ImportedType=3
+						$begin 'SimDataExtractor'
+							$begin 'EnsSweeps'
+								$begin 'PhiSweep'
+									Variable='Phi'
+									RegularSweep=1
+									Units='deg'
+									Minimum=-3.14159265358979
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PhiSweep'
+								$begin 'ThetaSweep'
+									Variable='Theta'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'ThetaSweep'
+								$begin 'PhaseSweep'
+									Variable='Phase'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=2.96705972839036
+									Increment=0.174532925199433
+									CreateIndexedSubsweepFlag=false
+								$end 'PhaseSweep'
+							$end 'EnsSweeps'
+							$begin 'QuantityIDs'
+								NextUniqueID=0
+								MoveBackwards=false
+								IDMap()
+							$end 'QuantityIDs'
+							$begin 'Sweeps'
+								$begin 'PostprocessSweep'
+									Variable='Theta'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'PostprocessSweep'
+									Variable='Phi'
+									RegularSweep=1
+									Units='deg'
+									Minimum=-3.14159265358979
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'PostprocessSweep'
+									Variable='Freq'
+									RegularSweep=1
+									Units='GHz'
+									Minimum=50000000
+									Maximum=3000000000
+									Increment=368750000
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'PostprocessSweep'
+									Variable='Time'
+									RegularSweep=1
+									Units='ns'
+									Minimum=0
+									Maximum=1.33333333333333e-09
+									Increment=1.66666666666667e-10
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+							$end 'Sweeps'
+						$end 'SimDataExtractor'
+					$end 'Solution'
+				$end 'SimSetup'
+				$begin 'SimSetup'
+					TypeName='BaseSetup'
+					ID=15
+					Name='ACC'
+					$begin 'Solution'
+						ID=16
+						Name='Last Adaptive'
+						ImportedType=3
+						$begin 'SimDataExtractor'
+							$begin 'EnsSweeps'
+								$begin 'PhiSweep'
+									Variable='Phi'
+									RegularSweep=1
+									Units='deg'
+									Minimum=-3.14159265358979
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PhiSweep'
+								$begin 'ThetaSweep'
+									Variable='Theta'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'ThetaSweep'
+								$begin 'PhaseSweep'
+									Variable='Phase'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=2.96705972839036
+									Increment=0.174532925199433
+									CreateIndexedSubsweepFlag=false
+								$end 'PhaseSweep'
+							$end 'EnsSweeps'
+							$begin 'QuantityIDs'
+								NextUniqueID=0
+								MoveBackwards=false
+								IDMap()
+							$end 'QuantityIDs'
+							$begin 'Sweeps'
+								$begin 'PostprocessSweep'
+									Variable='Theta'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'PostprocessSweep'
+									Variable='Phi'
+									RegularSweep=1
+									Units='deg'
+									Minimum=-3.14159265358979
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'Sweep'
+									Variable='dummy_len'
+									Column='1mm'
+									Units='mm'
+								$end 'Sweep'
+								$begin 'Sweep'
+									Variable='Freq'
+									Column='3GHz'
+									Units='GHz'
+								$end 'Sweep'
+							$end 'Sweeps'
+						$end 'SimDataExtractor'
+					$end 'Solution'
+					$begin 'Solution'
+						ID=17
+						Name='Adaptive Pass'
+						ImportedType=3
+						$begin 'SimDataExtractor'
+							$begin 'EnsSweeps'
+								$begin 'PhiSweep'
+									Variable='Phi'
+									RegularSweep=1
+									Units='deg'
+									Minimum=-3.14159265358979
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PhiSweep'
+								$begin 'ThetaSweep'
+									Variable='Theta'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'ThetaSweep'
+								$begin 'PhaseSweep'
+									Variable='Phase'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=2.96705972839036
+									Increment=0.174532925199433
+									CreateIndexedSubsweepFlag=false
+								$end 'PhaseSweep'
+							$end 'EnsSweeps'
+							$begin 'QuantityIDs'
+								NextUniqueID=0
+								MoveBackwards=false
+								IDMap()
+							$end 'QuantityIDs'
+							$begin 'Sweeps'
+								$begin 'PostprocessSweep'
+									Variable='Theta'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'PostprocessSweep'
+									Variable='Phi'
+									RegularSweep=1
+									Units='deg'
+									Minimum=-3.14159265358979
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'Sweep'
+									Variable='dummy_len'
+									Column='1mm'
+									Units='mm'
+								$end 'Sweep'
+								$begin 'Sweep'
+									Variable='Pass'
+									Column='1;2;3;4;5;6;7;8;9;10;11;12'
+									Units=''
+								$end 'Sweep'
+								$begin 'Sweep'
+									Variable='Freq'
+									Column='3GHz'
+									Units='GHz'
+								$end 'Sweep'
+							$end 'Sweeps'
+						$end 'SimDataExtractor'
+					$end 'Solution'
+					$begin 'Solution'
+						ID=19
+						Name='SwACC'
+						ImportedType=3
+						$begin 'SimDataExtractor'
+							$begin 'EnsSweeps'
+								$begin 'PhiSweep'
+									Variable='Phi'
+									RegularSweep=1
+									Units='deg'
+									Minimum=-3.14159265358979
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PhiSweep'
+								$begin 'ThetaSweep'
+									Variable='Theta'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'ThetaSweep'
+								$begin 'PhaseSweep'
+									Variable='Phase'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=2.96705972839036
+									Increment=0.174532925199433
+									CreateIndexedSubsweepFlag=false
+								$end 'PhaseSweep'
+							$end 'EnsSweeps'
+							$begin 'QuantityIDs'
+								NextUniqueID=0
+								MoveBackwards=false
+								IDMap()
+							$end 'QuantityIDs'
+							$begin 'Sweeps'
+								$begin 'PostprocessSweep'
+									Variable='Theta'
+									RegularSweep=1
+									Units='deg'
+									Minimum=0
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'PostprocessSweep'
+									Variable='Phi'
+									RegularSweep=1
+									Units='deg'
+									Minimum=-3.14159265358979
+									Maximum=3.14159265358979
+									Increment=0.0349065850398866
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'Sweep'
+									Variable='dummy_len'
+									Column='1mm'
+									Units='mm'
+								$end 'Sweep'
+								$begin 'PostprocessSweep'
+									Variable='Freq'
+									Column='0.05GHz;0.41875GHz;0.7875GHz;1.15625GHz;1.525GHz;1.89375GHz;2.2625GHz;2.63125GHz;3GHz'
+									Units='GHz'
+									Minimum=50000000
+									Maximum=3000000000
+									Increment=3000000000
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+								$begin 'PostprocessSweep'
+									Variable='Time'
+									RegularSweep=1
+									Units='ns'
+									Minimum=0
+									Maximum=1.33333333333333e-09
+									Increment=1.66666666666667e-10
+									CreateIndexedSubsweepFlag=false
+								$end 'PostprocessSweep'
+							$end 'Sweeps'
+						$end 'SimDataExtractor'
+					$end 'Solution'
 				$end 'SimSetup'
 				$begin 'Version ID Map'
 					V=0
@@ -10563,6 +11142,14 @@ $begin 'AnsoftProject'
 						Soln(N='Last Adaptive', V=7)
 						Soln(N='Adaptive Pass', V=7)
 						Soln(N='SwLOW', V=7)
+						Soln(N='SwDENSE', V=0)
+					$end 'Setup'
+					$begin 'Setup'
+						N='ACC'
+						V=18
+						Soln(N='Last Adaptive', V=18)
+						Soln(N='Adaptive Pass', V=18)
+						Soln(N='SwACC', V=0)
 					$end 'Setup'
 				$end 'Version ID Map'
 			$end 'SimDataExtractors'
@@ -10649,6 +11236,10 @@ $begin 'AnsoftProject'
 				$begin 'Properties'
 					TextProp('ID', 'SRID', '', '0')
 				$end 'Properties'
+				$begin 'Parameters'
+					ButtonProp('CosimDefinition', 'OHD', '', 'Edit', 'Edit', 40501, ButtonPropClientData())
+					MenuProp('CoSimulator', 'OHD', '', 'DefaultNetlist', 0)
+				$end 'Parameters'
 			$end 'Compinst'
 		$end 'CompInstances'
 		$begin 'Instance'
@@ -10754,7 +11345,7 @@ $begin 'AnsoftProject'
 				$begin 'TextStyles'
 					TextStyle(N='<DefaultAnnotation>', F='Arial', Hght=12, Scale=false)
 					TextStyle(N='<DefaultPlotter>', Plot=true, F='RomanSimplex', Hght=5, HghtUnt='mm')
-					TextStyle(N='<DefaultMeasure>', F='Arial', Hght=12000, HghtUnt='mm')
+					TextStyle(N='<DefaultMeasure>', Plot=true, F='RomanSimplex', Hght=12000, HghtUnt='mm')
 				$end 'TextStyles'
 				$begin 'TraceStyles'
 					TraceStyle(name='Half Grid', size='5mil', bendStyle=0, capStyle=0, capStyle=0)
@@ -10786,6 +11377,7 @@ $begin 'AnsoftProject'
 				'rectangle description'=0
 				snaptoport=true
 				autoplacecomp=false
+				'sym footprint scaling'=32.9074174381807
 				AutoScale=true
 				'measure display digits'=3
 				'display measure units'=true
@@ -11984,6 +12576,14 @@ $begin 'AnsoftProject'
 					SODComponentList()
 				$end 'CosimDefinition'
 			$end 'XTAL-2_2_X-11_5X4_5-P4_88-DIP_X49SD25MSD2SC'
+			$begin '800G_87803_1291434-24.1'
+				$begin 'CosimDefinition'
+					CosimDefName='DefaultNetlist'
+					$begin 'SODInstanceMap'
+					$end 'SODInstanceMap'
+					SODComponentList()
+				$end 'CosimDefinition'
+			$end '800G_87803_1291434-24.1'
 		$end 'SODInfo'
 	$end 'DataInstances'
 	$begin 'WBSystemIDToDesignInstanceIDMap'
@@ -12013,8 +12613,8 @@ $begin 'ProjectPreview'
 		Notes=''
 		Factory='HFSS 3D Layout Design'
 		IsSolved=true
-		'Nominal Setups'[1: 'LOW']
-		'Nominal Setup Types'[1: 'HFSS']
+		'Nominal Setups'[2: 'LOW', 'ACC']
+		'Nominal Setup Types'[2: 'HFSS', 'HFSS']
 		'Optimetrics Setups'[0:]
 		'Optimetrics Experiment Types'[0:]
 		Image64=''
