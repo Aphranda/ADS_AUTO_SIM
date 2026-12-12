@@ -38,7 +38,7 @@ objects_by_net() missing 1 required positional argument: 'net'
 | R66 | 建端口后秒级回读 Reference | 通路已明确，未跑通 |
 | R64 | 带参考地的端口 | OPEN |
 
-## 4. 下一步（下一轮直接执行）
+## 7. 下一步
 
 ```python
 for b in app.boundaries:            # list，不是 dict
@@ -51,18 +51,18 @@ objs = app.modeler.objects_by_net('D1_TX1_IN-')   # 需要参数
 判据：`Reference` 非空 → 说明 pin port 可用；为空 → 改
 `create_edge_port(assignment=objs[0], edge_number=<端面边>, reference_primitive='gnd_l3')`。
 
-## 5. 提交与凭证
+## 6. 提交与凭证
 
 | 类型 | 路径 |
 |---|---|
 | 工具 | `tools/workflows/port_readback.py`（建端口 + 读回，含本轮 API 教训） |
 | 证据 | 本轮输出（TP1 创建成功、边界为 list、objects_by_net 需参数） |
 
-## 6. 下一步
+
 
 见 §4。
 
-## 7. 收口清单
+## 8. 收口清单
 
 - 端口的"创建"已验证可行（TP1）
 - 三个 API 用法错误被纠正并记录
