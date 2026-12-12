@@ -33,31 +33,33 @@
 | ppL_score.json | ppL | 1087.67 | -1.26 | -28.66 | 17.812 | FAIL |
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | rep2_score.json | rep2 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
+| TX1_diffport_40g_mm_score.json |  | 100.46 | -24.79 | -1.94 | None | PASS (旧口径，无 G7) |
 | TX1_diffport_40g_score.json | TX1_diffport_40g | 99.57 | -24.79 | -1.94 | 0.598 | FAIL |
 | TX1_wave_40g_score.json | TX1_wave_40g | 72.47 | -0.12 | -30.17 | 10.064 | FAIL |
 
-## 3. 运行记录（runs/，共 126 个）
+## 3. 运行记录（runs/，共 138 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w7_system_audit_20261212-210815.json | PASS | 3.1 |
-| wf_w7_system_audit_20261212-215133.json | FAIL | 3.4 |
-| wf_w7_system_audit_20261212-215155.json | PASS | 2.6 |
-| wf_w7_system_audit_20261212-215646.json | PASS | 3.1 |
-| wf_w7_system_audit_20261212-222603.json | PASS | 1.1 |
 | wf_w7_system_audit_20261212-224600.json | PASS | 1.5 |
+| wf_w7_system_audit_20261212-230855.json | PASS | 1.3 |
+| wf_w7_system_audit_20261212-231620.json | PASS | 1.9 |
+| wf_w7_system_audit_20261212-232101.json | FAIL | 2.1 |
+| wf_w7_system_audit_20261212-232139.json | PASS | 2.0 |
+| wf_w7_system_audit_20261212-232439.json | FAIL | 2.6 |
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |
 | wf_w9_core_pairs_20261212-125252.json | PASS | 12.2 |
 
-## 4. 收口凭证（receipts/，共 4 个）
+## 4. 收口凭证（receipts/，共 5 个）
 
 | 凭证 | 判定 | 复核人 |
 |---|---|---|
 | diff_67g_w8p5.receipt.json | PASS | cross-check:agent-2 |
+| TX1_diffport_40g_baseline.receipt.json | PASS | cross-check:lead (nominal baseline; G7 open as R87) |
 | w10_s10.5.receipt.json | PASS | self:round-16 |
 | w8.5_s10.5.receipt.json | PASS | self:round-16 |
 | w9_s10.5.receipt.json | PASS | self:round-16 |
@@ -82,12 +84,13 @@
 | w3_score | 评分：混合模 + TDR + 门禁 | tools/score_diff_cpwg_skrf.py | 2 | - |
 | w4_candidates | 候选扫描：对每个候选跑 W2+W3 并汇总 | tools/workflows/run_candidates.py | 1 | - |
 | w6_receipt | 收口：从证据生成 receipt（run+s4p+score+复核人） | tools/workflows/make_receipt.py | 1 | PASS |
-| w7_system_audit | 体系自检：六体系文件/工作流/凭证一致性 | tools/workflows/audit_system.py | 2 | PASS |
+| w7_system_audit | 体系自检：六体系文件/工作流/凭证一致性 | tools/workflows/audit_system.py | 2 | FAIL |
 | w5_board_intake | 板卡导入与参数化：EDB -> 差分对表 -> 统计 -> layout schema | tools/workflows/run_board_intake.py | 2 | PASS |
 | w8_layout_build | 参数化布局：参数 -> layout JSON -> 生成器自校验 -> DXF ->（可选）AEDT 建模 | tools/workflows/run_layout_build.py | 1 | PASS |
 | w9_core_pairs | DSP 出线（D1_TX1..8）：筛选 -> 参数化模型(layout JSON/DXF/SVG) -> 分类 | tools/workflows/run_core_pair_models.py | 1 | PASS |
 | w10_lane_goldens | DSP 出线 golden：EDB 1:1 拷贝 + 严格约束门（8 条 lane） | tools/workflows/run_lane_goldens.py | 2 | PASS |
 | w11_golden_solve | golden 求解：EDB 裁切 -> 带参考面的端口 -> 校验 -> 求解 -> Touchstone | tools/workflows/golden_solve.py | 1 | - |
+| w12_param_channel | 参数化重建：spec(线/过孔) -> HFSS 3D 模型(design variables) -> 求解 -> s4p -> 扫描表 | tools/workflows/run_param_channel.py | 1 | - |
 
 ## 5. 不再引用的数据
 
