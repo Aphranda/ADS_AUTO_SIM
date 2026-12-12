@@ -52,8 +52,11 @@ def ensure_stackup_materials(app: Any, stackup: StackupConfig) -> None:
         if material.er is None:
             raise ValueError(f"dielectric material {material.name} requires er")
         loss_tangent = float(material.loss_tangent if material.loss_tangent is not None else 0.0)
+        # layers reference hfss_material, so the material must be created under
+        # that name (otherwise a Dk change never reaches the model - ROUND_11)
+        mat_name = material.hfss_material or material.name
         created = app.materials.add_material(
-            material.name,
+            mat_name,
             properties={
                 "permittivity": float(material.er),
                 "dielectric_loss_tangent": loss_tangent,

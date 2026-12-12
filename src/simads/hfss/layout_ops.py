@@ -153,6 +153,10 @@ def apply_stackup(app, stackup_path: Path) -> str:
     cfg = load_stackup_config(Path(stackup_path))
     ensure_stackup_materials(app, cfg)
     reset_stackup_from_config(app, cfg)
+    rows = verify_stackup_materials(app, Path(stackup_path))
+    bad = [r for r in rows if not r["ok"]]
+    if bad:
+        raise RuntimeError(f"stackup material mismatch: {bad}")
     return cfg.stackup_id
 
 
