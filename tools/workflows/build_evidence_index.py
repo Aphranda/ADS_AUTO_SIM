@@ -27,6 +27,7 @@ CONCLUSIONS = [
     ("短线（20 mm）", "96.03 Ω（偏低 ~4%，launch 主导）", "DSP-T08：仅 ≥35 mm 可用于阻抗结论"),
     ("单端 10 mil（50 mm，20 GHz）", "50.4 Ω", "`results/se_10mil.s2p`（历史，早期端口）"),
     ("损耗（50 mm @10 GHz）", "实测 1.31 dB / 解析 1.27 dB（比值 1.04）", "G7 通过"),
+    ("Dk 口径（全波 vs 供应商表）", "Dk=3.07（SE 50 mm 得 50.4 Ω 反证生效）；全波比表高约 5%", "results/board_top_score.json、board_l4_score.json vs TU-933+ 表"),
     ("粗糙度影响（0.8 µm）", "较光滑铜 +0.7 dB @10 GHz", "模型为乐观下界"),
 ]
 
