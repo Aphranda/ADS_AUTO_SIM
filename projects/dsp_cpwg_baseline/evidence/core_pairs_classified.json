@@ -1,0 +1,151 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "core_pairs_classified",
+  "source_run": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\core_pair_models.json",
+  "rules": {
+    "layer": "copper layer of the routed run",
+    "family": "pair id prefix",
+    "length_band": "short<20, mid 20-30, long>=30 mm",
+    "gap_band": "tight<=10 mil else wide",
+    "target_ohm": "from 800G_V21 differential impedance table (net lookup)"
+  },
+  "summary": {
+    "count": 8,
+    "by_layer": {
+      "L4_ART": 7,
+      "TOP": 1
+    },
+    "by_family": {
+      "D1_TX": 1,
+      "D1_RX": 3,
+      "DIFFPAIR": 4
+    },
+    "by_length_band": {
+      "mid": 3,
+      "short": 1,
+      "long": 4
+    },
+    "by_gap_band": {
+      "tight": 5,
+      "wide": 3
+    },
+    "by_target": {
+      "95": 3,
+      "None": 5
+    }
+  },
+  "pairs": [
+    {
+      "pair_id": "D1_TX3_IN",
+      "layer": "L4_ART",
+      "family": "D1_TX",
+      "length_mm": 24.15,
+      "length_band": "mid",
+      "width_mil": 8.2,
+      "gap_mil": 8.8,
+      "gap_band": "tight",
+      "mismatch_mm": 0.0,
+      "target_ohm": 95,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_TX3_IN_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_TX3_IN_param.svg"
+    },
+    {
+      "pair_id": "D1_RX1_OUT",
+      "layer": "L4_ART",
+      "family": "D1_RX",
+      "length_mm": 25.36,
+      "length_band": "mid",
+      "width_mil": 7.2,
+      "gap_mil": 9.8,
+      "gap_band": "tight",
+      "mismatch_mm": 0.31,
+      "target_ohm": null,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX1_OUT_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX1_OUT_param.svg"
+    },
+    {
+      "pair_id": "D1_RX5_OUT",
+      "layer": "L4_ART",
+      "family": "D1_RX",
+      "length_mm": 24.07,
+      "length_band": "mid",
+      "width_mil": 8.1,
+      "gap_mil": 8.9,
+      "gap_band": "tight",
+      "mismatch_mm": 0.0,
+      "target_ohm": null,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX5_OUT_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX5_OUT_param.svg"
+    },
+    {
+      "pair_id": "D1_RX2_OUT",
+      "layer": "TOP",
+      "family": "D1_RX",
+      "length_mm": 19.18,
+      "length_band": "short",
+      "width_mil": 6.0,
+      "gap_mil": 12.89,
+      "gap_band": "wide",
+      "mismatch_mm": 0.3,
+      "target_ohm": null,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX2_OUT_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX2_OUT_param.svg"
+    },
+    {
+      "pair_id": "DIFFPAIR2",
+      "layer": "L4_ART",
+      "family": "DIFFPAIR",
+      "length_mm": 42.63,
+      "length_band": "long",
+      "width_mil": 7.47,
+      "gap_mil": 9.54,
+      "gap_band": "tight",
+      "mismatch_mm": 0.01,
+      "target_ohm": 95,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR2_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR2_param.svg"
+    },
+    {
+      "pair_id": "DIFFPAIR8",
+      "layer": "L4_ART",
+      "family": "DIFFPAIR",
+      "length_mm": 41.21,
+      "length_band": "long",
+      "width_mil": 7.47,
+      "gap_mil": 9.54,
+      "gap_band": "tight",
+      "mismatch_mm": 0.02,
+      "target_ohm": 95,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR8_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR8_param.svg"
+    },
+    {
+      "pair_id": "DIFFPAIR38",
+      "layer": "L4_ART",
+      "family": "DIFFPAIR",
+      "length_mm": 40.7,
+      "length_band": "long",
+      "width_mil": 7.37,
+      "gap_mil": 13.77,
+      "gap_band": "wide",
+      "mismatch_mm": 0.01,
+      "target_ohm": null,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR38_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR38_param.svg"
+    },
+    {
+      "pair_id": "DIFFPAIR30",
+      "layer": "L4_ART",
+      "family": "DIFFPAIR",
+      "length_mm": 39.33,
+      "length_band": "long",
+      "width_mil": 7.37,
+      "gap_mil": 14.52,
+      "gap_band": "wide",
+      "mismatch_mm": 0.0,
+      "target_ohm": null,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR30_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR30_param.svg"
+    }
+  ]
+}

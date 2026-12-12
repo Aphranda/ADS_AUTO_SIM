@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.7.0",
+  "schema_version": "0.8.0",
   "note": "工作流清单：入口脚本 + 输入 + 产物 + 机读门禁（checks 由 run_workflow.py 求值，不满足即 FAIL）。",
   "env": {
     "PYTHONPATH_PREPEND": [
@@ -328,6 +328,30 @@
         }
       ],
       "timeout_s": 2400
+    },
+    "w9_core_pairs": {
+      "title": "核心差分线：筛选 -> 参数化模型(layout JSON/DXF/SVG) -> 分类",
+      "entry": "tools/workflows/run_core_pair_models.py",
+      "args": [
+        "--top",
+        "8"
+      ],
+      "inputs": [
+        "projects/dsp_cpwg_baseline/evidence/diff_pairs_params.json",
+        "D:/Work/DSP/Data/800G_V21_差分阻抗匹配表.xlsx"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/core_pair_models.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/core_pair_models.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 1800
     }
   },
   "w4_candidates": {

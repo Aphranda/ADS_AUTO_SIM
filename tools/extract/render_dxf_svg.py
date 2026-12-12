@@ -28,14 +28,23 @@ def load(dxf: Path, layers: set[str] | None):
         layer = str(e.dxf.get("layer", "")).upper()
         if layers and layer not in layers:
             continue
-        if e.dxftype() != "LWPOLYLINE":
+        kind = e.dxftype()
+        if kind not in ("LWPOLYLINE", "LINE", "SOLID"):
             continue
         import math
-        pts = [(float(x), float(y)) for x, y, *_ in e.get_points()]
+        if kind == "LWPOLYLINE":
+            pts = [(float(x), float(y)) for x, y, *_ in e.get_points()]
+            w = float(e.dxf.get("const_width", 0) or 0)
+        elif kind == "LINE":
+            pts = [(float(e.dxf.start.x), float(e.dxf.start.y)),
+                   (float(e.dxf.end.x), float(e.dxf.end.y))]
+            w = 0.05
+        else:  # SOLID: filled quad -> outline polygon
+            pts = [(float(v[0]), float(v[1])) for v in (e.dxf.vtx0, e.dxf.vtx1, e.dxf.vtx3, e.dxf.vtx2)]
+            w = 0.05
         pts = [(x, y) for x, y in pts if math.isfinite(x) and math.isfinite(y)]
         if len(pts) < 2:
             continue
-        w = float(e.dxf.get("const_width", 0) or 0)
         items.append({"layer": layer, "pts": pts, "w": w})
     return items
 

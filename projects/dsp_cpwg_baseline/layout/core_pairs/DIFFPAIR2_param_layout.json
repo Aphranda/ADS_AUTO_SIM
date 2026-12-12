@@ -1,0 +1,172 @@
+{
+  "units": "mm",
+  "layout_id": "DIFFPAIR2_param",
+  "shapes": [
+    {
+      "kind": "boundary",
+      "layer": "EM_BOUNDARY",
+      "name": "board_outline",
+      "x": -2.0,
+      "y": -10.732,
+      "w": 46.63,
+      "h": 21.464
+    },
+    {
+      "kind": "reference_ground_plane",
+      "layer": "L2_GND",
+      "name": "reference_ground_plane",
+      "x": -1.0,
+      "y": -9.732,
+      "w": 44.63,
+      "h": 19.464
+    },
+    {
+      "kind": "rect",
+      "layer": "L4_ART",
+      "name": "gnd_coplanar_p",
+      "x": 0.0,
+      "y": 0.4608,
+      "w": 42.63,
+      "h": 2.0
+    },
+    {
+      "kind": "rect",
+      "layer": "L4_ART",
+      "name": "gnd_coplanar_n",
+      "x": 0.0,
+      "y": -2.4608,
+      "w": 42.63,
+      "h": 2.0
+    },
+    {
+      "kind": "rect",
+      "layer": "L4_ART",
+      "name": "trace_p",
+      "x": 0.0,
+      "y": 0.1211,
+      "w": 42.63,
+      "h": 0.1897
+    },
+    {
+      "kind": "rect",
+      "layer": "L4_ART",
+      "name": "trace_n",
+      "x": 0.0,
+      "y": -0.3109,
+      "w": 42.63,
+      "h": 0.1897
+    }
+  ],
+  "ports": [
+    {
+      "name": "P1_P",
+      "number": 1,
+      "x": 0.0,
+      "y": 0.216,
+      "width": 0.7588,
+      "layer": "L4_ART",
+      "orientation_deg": 180.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "P",
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_p"
+        }
+      }
+    },
+    {
+      "name": "P2_P",
+      "number": 2,
+      "x": 42.63,
+      "y": 0.216,
+      "width": 0.7588,
+      "layer": "L4_ART",
+      "orientation_deg": 0.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "P",
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_p"
+        }
+      }
+    },
+    {
+      "name": "P1_N",
+      "number": 3,
+      "x": 0.0,
+      "y": -0.216,
+      "width": 0.7588,
+      "layer": "L4_ART",
+      "orientation_deg": 180.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "N",
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_n"
+        }
+      }
+    },
+    {
+      "name": "P2_N",
+      "number": 4,
+      "x": 42.63,
+      "y": -0.216,
+      "width": 0.7588,
+      "layer": "L4_ART",
+      "orientation_deg": 0.0,
+      "reference": null,
+      "kind": "port",
+      "metadata": {
+        "net": "N",
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_n"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "layout_id": "DIFFPAIR2_param",
+    "stackup_id": null,
+    "generator": "tools/layout/generate_board_diff_layout.py",
+    "intended_use": "electromagnetic_simulation",
+    "variant": "straight",
+    "topology": "differential_pair_straight",
+    "params": {
+      "w_mm": 0.1897,
+      "gap_mm": 0.2423,
+      "length_mm": 42.63,
+      "layer": "L4_ART",
+      "ref_layer": "L2_GND",
+      "gnd_clearance_mm": 0.15,
+      "band_mm": 2.0,
+      "via_fence": false
+    },
+    "hfss": {
+      "differential_pairs": [
+        {
+          "name": "DIFF_P1",
+          "common_name": "COMMON_P1",
+          "positive": "P1_P",
+          "negative": "P1_N",
+          "differential_reference_ohm": 100,
+          "common_reference_ohm": 25
+        }
+      ]
+    },
+    "geometry_validation": {
+      "status": "passed",
+      "simple_polygon_count": 4,
+      "signal_pair_min_gap_mm": 0.2423,
+      "signal_ground_min_gap_mm": 0.15,
+      "ground_via_count": 0
+    },
+    "geometry_validation_scope": "planar geometry checks only; no RF solve implied"
+  }
+}
