@@ -1,308 +1,1500 @@
 {
-  "project": "D:\\Work\\DSP\\DSP.aedt",
+  "project": "DSP",
   "design": "DSP",
-  "api_contract": "AEDT/PyAEDT read-only; no direct .aedt/.aedb parsing or editing",
+  "schema_version": "0.1.0",
+  "generated_at": "2026-12-12T08:35:31+0800",
+  "source": {
+    "kind": "edb",
+    "path": "D:\\Work\\DSP\\Data\\800G_87803_1291434\\800G_87803_1291434-24.1.aedb",
+    "params": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\diff_pairs_params.json"
+  },
+  "api_contract": "simads.layout.param.v1",
+  "model_units": "mil",
   "layers_requested": [
+    "L2_GND",
+    "L4_ART",
     "TOP"
   ],
-  "signal_nets": [
-    "CL0_ON",
-    "CL0_OP",
-    "CL1_ON",
-    "CL1_OP"
-  ],
-  "aedt_startup": {
-    "PYAEDT_USE_PRE_GRPC_ARGS": "True",
-    "grpc_secure_mode_env": "False",
-    "HPEESOF_DIR": null,
-    "SIMADS_AEDT_WAIT_FOR_LICENSE": "True",
-    "SIMADS_AEDT_DESKTOP_TIMEOUT_S": "300",
-    "SIMADS_AEDT_HIDDEN_GRAPHICAL": null,
-    "ANSYS_DISABLE_DISPLAY": null,
-    "SIMADS_AEDT_USER_ROOT": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user",
-    "HOME": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user",
-    "USERPROFILE": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user",
-    "APPDATA": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user\\AppData\\Roaming",
-    "LOCALAPPDATA": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user\\AppData\\Local",
-    "TEMP": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_user\\Temp",
-    "settings.grpc_secure_mode": false,
-    "settings.grpc_local": true,
-    "settings.grpc_listen_all": false,
-    "settings.wait_for_license": true,
-    "settings.desktop_launch_timeout": 300,
-    "settings.enable_desktop_logs": false,
-    "settings.use_grpc_api": null,
-    "settings.number_of_grpc_api_retries": 6
-  },
-  "aedt_lock": {
-    "label": "extract_hfss3dlayout_parameterized_layout",
-    "pid": 20964,
-    "started_epoch": 1797035690.363,
-    "lock_path": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_automation.lock"
-  },
-  "project_lock": {
-    "project": "D:\\Work\\DSP\\DSP.aedt",
-    "lock_path": "D:\\Work\\DSP\\DSP.aedt.lock",
-    "exists": false,
-    "removed": false,
-    "action": "none"
-  },
-  "aedt_reaper": {
-    "started": true,
-    "label": "extract_hfss3dlayout_parameterized_layout",
-    "aedt_process_id": 18768,
-    "parent_pid": 20964,
-    "reaper_pid": 10016,
-    "execute": true,
-    "execute_requested": true,
-    "terminate_disabled": false,
-    "script_started": true,
-    "execute_block_reason": null,
-    "output": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_reaper\\extract_hfss3dlayout_parameterized_layout_20964_18768_run_log.json",
-    "event_log": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_reaper\\extract_hfss3dlayout_parameterized_layout_20964_18768_events.jsonl",
-    "owner_record": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_reaper\\extract_hfss3dlayout_parameterized_layout_20964_18768_owner.json",
-    "silent": true,
-    "helper_executable": "D:\\Aphranda\\Python\\pythonw.exe",
-    "target_create_time_epoch": 1797035690.5709243
-  },
-  "aedt_ready": {
-    "auto_open": {
-      "api": null,
-      "ok": false,
-      "result": "set_auto_open is unavailable for this AEDT app"
+  "objects": [
+    {
+      "name": "D1_RX1_OUT",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_RX1_OUT-",
+        "negative": "D1_RX1_OUT+"
+      },
+      "width_mil": 7.2,
+      "pitch_mil": 17.0,
+      "edge_gap_mil": 9.8,
+      "length_mm": {
+        "positive": 25.36,
+        "negative": 25.04,
+        "mismatch": 0.31
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 4,
+        "n": 3
+      }
     },
-    "timeout_s": 180.0,
-    "settle_s": 3.0,
-    "design_name": "DSP",
-    "project_name": "DSP",
-    "project_name_error": null,
-    "modeler_loaded": true,
-    "setup_names": []
-  },
-  "model_units": "mm",
-  "variables": {
-    "available": true,
-    "variables": {},
-    "project_variables": {},
-    "design_variables": {}
-  },
-  "ports": [],
-  "layers": {
-    "modeler.all_layers": [
-      "SIwave Regions",
-      "Rats",
-      "Errors",
-      "Symbols",
-      "Postprocessing",
-      "Outline"
-    ],
-    "modeler.layers": {
-      "0": {
-        "name": "SIwave Regions",
-        "type": "siwavehfsssolverregions",
-        "thickness": 0,
-        "elevation": null,
-        "material": "copper"
+    {
+      "name": "D1_RX2_OUT",
+      "kind": "differential_pair",
+      "layer": "L2_GND",
+      "layers": [
+        "L2_GND",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_RX2_OUT-",
+        "negative": "D1_RX2_OUT+"
       },
-      "1": {
-        "name": "Rats",
-        "type": "rat",
-        "thickness": 0,
-        "elevation": null,
-        "material": "copper"
+      "width_mil": 6.0,
+      "pitch_mil": 18.89,
+      "edge_gap_mil": 12.89,
+      "length_mm": {
+        "positive": 19.18,
+        "negative": 18.88,
+        "mismatch": 0.3
       },
-      "2": {
-        "name": "Errors",
-        "type": "error",
-        "thickness": 0,
-        "elevation": null,
-        "material": "copper"
+      "vias": {
+        "p": 0,
+        "n": 0
       },
-      "3": {
-        "name": "Symbols",
-        "type": "symbol",
-        "thickness": 0,
-        "elevation": null,
-        "material": "copper"
+      "segments": {
+        "p": 4,
+        "n": 2
+      }
+    },
+    {
+      "name": "D1_RX5_OUT",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_RX5_OUT-",
+        "negative": "D1_RX5_OUT+"
       },
-      "4": {
-        "name": "Postprocessing",
-        "type": "postprocessing",
-        "thickness": 0,
-        "elevation": null,
-        "material": "copper"
+      "width_mil": 8.1,
+      "pitch_mil": 17.0,
+      "edge_gap_mil": 8.9,
+      "length_mm": {
+        "positive": 24.07,
+        "negative": 24.07,
+        "mismatch": 0.0
       },
-      "5": {
-        "name": "Outline",
-        "type": "outline",
-        "thickness": 0,
-        "elevation": null,
-        "material": "copper"
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "D1_TX3_IN",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_TX3_IN-",
+        "negative": "D1_TX3_IN+"
+      },
+      "width_mil": 8.2,
+      "pitch_mil": 17.0,
+      "edge_gap_mil": 8.8,
+      "length_mm": {
+        "positive": 24.15,
+        "negative": 24.15,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR1",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "RCLKP",
+        "negative": "RCLK_1N"
+      },
+      "width_mil": 7.02,
+      "pitch_mil": null,
+      "edge_gap_mil": null,
+      "length_mm": {
+        "positive": 41.32,
+        "negative": 2.4,
+        "mismatch": 38.92
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR17",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_TX7_IN-",
+        "negative": "D1_TX7_IN+"
+      },
+      "width_mil": 8.2,
+      "pitch_mil": 17.0,
+      "edge_gap_mil": 8.8,
+      "length_mm": {
+        "positive": 24.0,
+        "negative": 24.0,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR19",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_TX5_IN-",
+        "negative": "D1_TX5_IN+"
+      },
+      "width_mil": 8.2,
+      "pitch_mil": 17.0,
+      "edge_gap_mil": 8.8,
+      "length_mm": {
+        "positive": 24.08,
+        "negative": 24.08,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR2",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART"
+      ],
+      "nets": {
+        "positive": "CL6_D_OP",
+        "negative": "CL6_D_ON"
+      },
+      "width_mil": 7.47,
+      "pitch_mil": 17.01,
+      "edge_gap_mil": 9.54,
+      "length_mm": {
+        "positive": 42.63,
+        "negative": 42.62,
+        "mismatch": 0.01
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR21",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "SET_N",
+        "negative": "SET_P"
+      },
+      "width_mil": 10.5,
+      "pitch_mil": 50.9,
+      "edge_gap_mil": 40.4,
+      "length_mm": {
+        "positive": 6.56,
+        "negative": 3.75,
+        "mismatch": 2.81
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 5,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR24",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "DP_MCU",
+        "negative": "DM_MCU"
+      },
+      "width_mil": 8.0,
+      "pitch_mil": 36.74,
+      "edge_gap_mil": 28.74,
+      "length_mm": {
+        "positive": 23.92,
+        "negative": 22.64,
+        "mismatch": 1.28
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR25",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "REF_CLK_N",
+        "negative": "REF_CLK_P"
+      },
+      "width_mil": 9.25,
+      "pitch_mil": 19.0,
+      "edge_gap_mil": 9.75,
+      "length_mm": {
+        "positive": 21.55,
+        "negative": 21.55,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR28",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART"
+      ],
+      "nets": {
+        "positive": "CL7_D_IN",
+        "negative": "CL7_D_IP"
+      },
+      "width_mil": 7.37,
+      "pitch_mil": 33.08,
+      "edge_gap_mil": 25.71,
+      "length_mm": {
+        "positive": 42.54,
+        "negative": 42.56,
+        "mismatch": 0.02
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR29",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL6_D_IN",
+        "negative": "CL6_D_IP"
+      },
+      "width_mil": 9.65,
+      "pitch_mil": 19.01,
+      "edge_gap_mil": 9.36,
+      "length_mm": {
+        "positive": 26.5,
+        "negative": 26.5,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR3",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL5_D_ON",
+        "negative": "CL5_D_OP"
+      },
+      "width_mil": 9.86,
+      "pitch_mil": 19.01,
+      "edge_gap_mil": 9.15,
+      "length_mm": {
+        "positive": 23.44,
+        "negative": 23.42,
+        "mismatch": 0.02
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR30",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART"
+      ],
+      "nets": {
+        "positive": "CL5_D_IN",
+        "negative": "CL5_D_IP"
+      },
+      "width_mil": 7.37,
+      "pitch_mil": 21.89,
+      "edge_gap_mil": 14.52,
+      "length_mm": {
+        "positive": 39.33,
+        "negative": 39.33,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR31",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL7_ON",
+        "negative": "CL7_OP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.35,
+        "negative": 5.35,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR32",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL4_D_IN",
+        "negative": "CL4_D_IP"
+      },
+      "width_mil": 9.65,
+      "pitch_mil": 19.01,
+      "edge_gap_mil": 9.36,
+      "length_mm": {
+        "positive": 23.33,
+        "negative": 23.31,
+        "mismatch": 0.01
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR33",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL6_ON",
+        "negative": "CL6_OP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.29,
+        "negative": 5.29,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR34",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART"
+      ],
+      "nets": {
+        "positive": "CL3_D_IN",
+        "negative": "CL3_D_IP"
+      },
+      "width_mil": 7.54,
+      "pitch_mil": 29.45,
+      "edge_gap_mil": 21.91,
+      "length_mm": {
+        "positive": 38.27,
+        "negative": 38.28,
+        "mismatch": 0.01
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 3,
+        "n": 3
+      }
+    },
+    {
+      "name": "DIFFPAIR35",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL5_ON",
+        "negative": "CL5_OP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.35,
+        "negative": 5.35,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR36",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL2_D_IN",
+        "negative": "CL2_D_IP"
+      },
+      "width_mil": 9.65,
+      "pitch_mil": 19.0,
+      "edge_gap_mil": 9.35,
+      "length_mm": {
+        "positive": 22.12,
+        "negative": 22.12,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR37",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL4_ON",
+        "negative": "CL4_OP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.29,
+        "negative": 5.29,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR38",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART"
+      ],
+      "nets": {
+        "positive": "CL1_D_IN",
+        "negative": "CL1_D_IP"
+      },
+      "width_mil": 7.37,
+      "pitch_mil": 21.14,
+      "edge_gap_mil": 13.77,
+      "length_mm": {
+        "positive": 40.7,
+        "negative": 40.69,
+        "mismatch": 0.01
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR39",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL3_ON",
+        "negative": "CL3_OP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.35,
+        "negative": 5.35,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR4",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART"
+      ],
+      "nets": {
+        "positive": "CL4_D_ON",
+        "negative": "CL4_D_OP"
+      },
+      "width_mil": 7.54,
+      "pitch_mil": 127.63,
+      "edge_gap_mil": 120.09,
+      "length_mm": {
+        "positive": 39.99,
+        "negative": 39.59,
+        "mismatch": 0.41
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 4,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR40",
+      "kind": "differential_pair",
+      "layer": "L2_GND",
+      "layers": [
+        "L2_GND",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL0_D_IN",
+        "negative": "CL0_D_IP"
+      },
+      "width_mil": 9.15,
+      "pitch_mil": 13.83,
+      "edge_gap_mil": 4.68,
+      "length_mm": {
+        "positive": 25.11,
+        "negative": 24.87,
+        "mismatch": 0.24
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 4,
+        "n": 3
+      }
+    },
+    {
+      "name": "DIFFPAIR41",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL2_ON",
+        "negative": "CL2_OP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.29,
+        "negative": 5.29,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR42",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL1_ON",
+        "negative": "CL1_OP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.34,
+        "negative": 5.34,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR43",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL0_ON",
+        "negative": "CL0_OP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.29,
+        "negative": 5.29,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR44",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL7_IN",
+        "negative": "CL7_IP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.33,
+        "negative": 5.33,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR45",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL6_IN",
+        "negative": "CL6_IP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.28,
+        "negative": 5.28,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR46",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL5_IN",
+        "negative": "CL5_IP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.33,
+        "negative": 5.33,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR47",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL4_IN",
+        "negative": "CL4_IP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.28,
+        "negative": 5.28,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR48",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL3_IN",
+        "negative": "CL3_IP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.33,
+        "negative": 5.33,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR49",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL2_IN",
+        "negative": "CL2_IP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.28,
+        "negative": 5.28,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR5",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL3_D_ON",
+        "negative": "CL3_D_OP"
+      },
+      "width_mil": 9.86,
+      "pitch_mil": 19.0,
+      "edge_gap_mil": 9.14,
+      "length_mm": {
+        "positive": 22.66,
+        "negative": 22.66,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR50",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL1_IN",
+        "negative": "CL1_IP"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.33,
+        "negative": 5.33,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR51",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL0_IP",
+        "negative": "CL0_IN"
+      },
+      "width_mil": 10.0,
+      "pitch_mil": 157.48,
+      "edge_gap_mil": 147.48,
+      "length_mm": {
+        "positive": 5.28,
+        "negative": 5.28,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR53",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL7_D_ON",
+        "negative": "CL7_D_OP"
+      },
+      "width_mil": 9.86,
+      "pitch_mil": 19.01,
+      "edge_gap_mil": 9.15,
+      "length_mm": {
+        "positive": 26.52,
+        "negative": 26.52,
+        "mismatch": 0.01
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR54",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_RX8_OUT-",
+        "negative": "D1_RX8_OUT+"
+      },
+      "width_mil": 9.3,
+      "pitch_mil": 19.0,
+      "edge_gap_mil": 9.7,
+      "length_mm": {
+        "positive": 17.91,
+        "negative": 17.91,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR55",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART"
+      ],
+      "nets": {
+        "positive": "D1_RX7_OUT-",
+        "negative": "D1_RX7_OUT+"
+      },
+      "width_mil": 7.2,
+      "pitch_mil": 17.0,
+      "edge_gap_mil": 9.8,
+      "length_mm": {
+        "positive": 23.39,
+        "negative": 23.39,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR56",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_RX6_OUT-",
+        "negative": "D1_RX6_OUT+"
+      },
+      "width_mil": 9.3,
+      "pitch_mil": 19.0,
+      "edge_gap_mil": 9.7,
+      "length_mm": {
+        "positive": 17.99,
+        "negative": 17.99,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR57",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_RX4_OUT-",
+        "negative": "D1_RX4_OUT+"
+      },
+      "width_mil": 9.3,
+      "pitch_mil": 19.0,
+      "edge_gap_mil": 9.7,
+      "length_mm": {
+        "positive": 18.09,
+        "negative": 18.08,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR58",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_RX3_OUT-",
+        "negative": "D1_RX3_OUT+"
+      },
+      "width_mil": 8.1,
+      "pitch_mil": 17.0,
+      "edge_gap_mil": 8.9,
+      "length_mm": {
+        "positive": 24.15,
+        "negative": 24.15,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR59",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_TX6_IN-",
+        "negative": "D1_TX6_IN+"
+      },
+      "width_mil": 9.72,
+      "pitch_mil": 19.0,
+      "edge_gap_mil": 9.28,
+      "length_mm": {
+        "positive": 18.0,
+        "negative": 18.0,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR6",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART"
+      ],
+      "nets": {
+        "positive": "CL2_D_ON",
+        "negative": "CL2_D_OP"
+      },
+      "width_mil": 7.47,
+      "pitch_mil": 17.01,
+      "edge_gap_mil": 9.54,
+      "length_mm": {
+        "positive": 38.83,
+        "negative": 38.84,
+        "mismatch": 0.01
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "DIFFPAIR60",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_TX4_IN-",
+        "negative": "D1_TX4_IN+"
+      },
+      "width_mil": 9.72,
+      "pitch_mil": 19.0,
+      "edge_gap_mil": 9.28,
+      "length_mm": {
+        "positive": 18.08,
+        "negative": 18.08,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
+      }
+    },
+    {
+      "name": "DIFFPAIR7",
+      "kind": "differential_pair",
+      "layer": "L2_GND",
+      "layers": [
+        "L2_GND",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "CL1_D_ON",
+        "negative": "CL1_D_OP"
+      },
+      "width_mil": 9.72,
+      "pitch_mil": 18.84,
+      "edge_gap_mil": 9.12,
+      "length_mm": {
+        "positive": 25.35,
+        "negative": 25.62,
+        "mismatch": 0.27
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 3,
+        "n": 4
+      }
+    },
+    {
+      "name": "DIFFPAIR8",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART"
+      ],
+      "nets": {
+        "positive": "CL0_D_ON",
+        "negative": "CL0_D_OP"
+      },
+      "width_mil": 7.47,
+      "pitch_mil": 17.01,
+      "edge_gap_mil": 9.54,
+      "length_mm": {
+        "positive": 41.21,
+        "negative": 41.23,
+        "mismatch": 0.02
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "HTX1",
+      "kind": "differential_pair",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_TX1_IN-",
+        "negative": "D1_TX1_IN+"
+      },
+      "width_mil": 8.2,
+      "pitch_mil": 17.0,
+      "edge_gap_mil": 8.8,
+      "length_mm": {
+        "positive": 24.86,
+        "negative": 24.86,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "HTX2",
+      "kind": "differential_pair",
+      "layer": "L2_GND",
+      "layers": [
+        "L2_GND",
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_TX2_IN-",
+        "negative": "D1_TX2_IN+"
+      },
+      "width_mil": 7.86,
+      "pitch_mil": 16.56,
+      "edge_gap_mil": 8.7,
+      "length_mm": {
+        "positive": 18.9,
+        "negative": 18.91,
+        "mismatch": 0.02
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 2,
+        "n": 2
+      }
+    },
+    {
+      "name": "HTX8",
+      "kind": "differential_pair",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "nets": {
+        "positive": "D1_TX8_IN-",
+        "negative": "D1_TX8_IN+"
+      },
+      "width_mil": 9.72,
+      "pitch_mil": 19.0,
+      "edge_gap_mil": 9.28,
+      "length_mm": {
+        "positive": 17.92,
+        "negative": 17.92,
+        "mismatch": 0.0
+      },
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "segments": {
+        "p": 1,
+        "n": 1
       }
     }
-  },
-  "names_by_layer": {
-    "TOP": []
-  },
-  "objects": [],
-  "modeler_components": {},
-  "components_by_name": {},
-  "components": {},
+  ],
   "api_limits": [
-    "No primitive point/bbox geometry was exposed by the current 3D Layout gRPC API for selected objects."
+    "Geometry came from pyedb primitives (length/width/centre-line), not from the 3D Layout gRPC extractor, which exposes no primitive geometry on AEDT 2026.1.",
+    "edge_gap_mil is derived as pitch - width; it assumes symmetric parallel routing."
   ],
   "distilled": {
-    "project": "D:\\Work\\DSP\\DSP.aedt",
-    "design": "DSP",
-    "ports": [],
-    "signal_nets": [
-      "CL0_ON",
-      "CL0_OP",
-      "CL1_ON",
-      "CL1_OP"
-    ],
-    "signal_object_count": 0,
-    "signal_bbox_mm": null,
-    "signal_bbox_size_mm": null,
-    "void_object_count": 0,
-    "void_bbox_mm": null,
-    "gnd_via_count": 0,
-    "components": {},
-    "signal_objects": [],
-    "void_objects": [],
-    "nearby_gnd_via_candidates": [],
-    "api_limits": [
-      "No primitive point/bbox geometry was exposed by the current 3D Layout gRPC API for selected objects."
+    "pair_count": 52,
+    "layers": [
+      "L2_GND",
+      "L4_ART",
+      "TOP"
     ]
-  },
-  "lifecycle": {
-    "label": "extract_hfss3dlayout_parameterized_layout",
-    "status": "ok",
-    "started_epoch": 1797035689.967,
-    "elapsed_s": 17.953,
-    "event_count": 16,
-    "events": [
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "lifecycle_start",
-        "status": "running",
-        "timestamp_epoch": 1797035689.967,
-        "elapsed_s": 0.0
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "apply_pyaedt_settings",
-        "status": "running",
-        "timestamp_epoch": 1797035690.363,
-        "elapsed_s": 0.39
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "apply_pyaedt_settings",
-        "status": "ok",
-        "timestamp_epoch": 1797035690.363,
-        "elapsed_s": 0.39,
-        "duration_s": 0.0
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "acquire_aedt_automation_lock",
-        "status": "running",
-        "timestamp_epoch": 1797035690.363,
-        "elapsed_s": 0.39
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "acquire_aedt_automation_lock",
-        "status": "ok",
-        "timestamp_epoch": 1797035690.363,
-        "elapsed_s": 0.39,
-        "duration_s": 0.0
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "prepare_aedt_project_lock",
-        "status": "running",
-        "timestamp_epoch": 1797035690.366,
-        "elapsed_s": 0.406
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "prepare_aedt_project_lock",
-        "status": "ok",
-        "timestamp_epoch": 1797035690.366,
-        "elapsed_s": 0.406,
-        "duration_s": 0.0
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "start_hfss3dlayout",
-        "status": "running",
-        "timestamp_epoch": 1797035690.367,
-        "elapsed_s": 0.406
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "start_hfss3dlayout",
-        "status": "ok",
-        "timestamp_epoch": 1797035697.42,
-        "elapsed_s": 7.453,
-        "duration_s": 7.047
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "wait_for_hfss3dlayout_ready",
-        "status": "running",
-        "timestamp_epoch": 1797035697.432,
-        "elapsed_s": 7.468
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "wait_for_hfss3dlayout_ready",
-        "status": "ok",
-        "timestamp_epoch": 1797035700.442,
-        "elapsed_s": 10.468,
-        "duration_s": 3.0
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "release_desktop",
-        "status": "running",
-        "timestamp_epoch": 1797035701.923,
-        "elapsed_s": 11.953
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "release_desktop",
-        "status": "ok",
-        "timestamp_epoch": 1797035707.916,
-        "elapsed_s": 17.953,
-        "duration_s": 6.0
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "release_aedt_automation_lock",
-        "status": "running",
-        "timestamp_epoch": 1797035707.917,
-        "elapsed_s": 17.953
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "release_aedt_automation_lock",
-        "status": "ok",
-        "timestamp_epoch": 1797035707.917,
-        "elapsed_s": 17.953,
-        "duration_s": 0.0
-      },
-      {
-        "label": "extract_hfss3dlayout_parameterized_layout",
-        "operation": "lifecycle_finish",
-        "status": "ok",
-        "timestamp_epoch": 1797035707.917,
-        "elapsed_s": 17.953,
-        "total_elapsed_s": 17.953
-      }
-    ],
-    "event_log": ".simads\\sp8t\\extract_hfss3dlayout_parameterized_layout_events.jsonl"
   }
 }
