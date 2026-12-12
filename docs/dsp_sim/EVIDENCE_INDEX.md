@@ -37,18 +37,18 @@
 | TX1_diffport_40g_score.json | TX1_diffport_40g | 99.57 | -24.79 | -1.94 | 0.598 | FAIL |
 | TX1_wave_40g_score.json | TX1_wave_40g | 72.47 | -0.12 | -30.17 | 10.064 | FAIL |
 
-## 3. 运行记录（runs/，共 138 个）
+## 3. 运行记录（runs/，共 156 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w7_system_audit_20261212-224600.json | PASS | 1.5 |
-| wf_w7_system_audit_20261212-230855.json | PASS | 1.3 |
-| wf_w7_system_audit_20261212-231620.json | PASS | 1.9 |
-| wf_w7_system_audit_20261212-232101.json | FAIL | 2.1 |
-| wf_w7_system_audit_20261212-232139.json | PASS | 2.0 |
-| wf_w7_system_audit_20261212-232439.json | FAIL | 2.6 |
+| wf_w7_system_audit_20261212-233347.json | PASS | 3.4 |
+| wf_w7_system_audit_20261212-234242.json | PASS | 4.3 |
+| wf_w7_system_audit_20261212-235128.json | PASS | 1.2 |
+| wf_w7_system_audit_20261212-235426.json | PASS | 1.1 |
+| wf_w7_system_audit_20261213-001624.json | PASS | 5.6 |
+| wf_w7_system_audit_20261213-003148.json | PASS | 1.2 |
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |
@@ -84,7 +84,7 @@
 | w3_score | 评分：混合模 + TDR + 门禁 | tools/score_diff_cpwg_skrf.py | 2 | - |
 | w4_candidates | 候选扫描：对每个候选跑 W2+W3 并汇总 | tools/workflows/run_candidates.py | 1 | - |
 | w6_receipt | 收口：从证据生成 receipt（run+s4p+score+复核人） | tools/workflows/make_receipt.py | 1 | PASS |
-| w7_system_audit | 体系自检：六体系文件/工作流/凭证一致性 | tools/workflows/audit_system.py | 2 | FAIL |
+| w7_system_audit | 体系自检：六体系文件/工作流/凭证一致性 | tools/workflows/audit_system.py | 2 | PASS |
 | w5_board_intake | 板卡导入与参数化：EDB -> 差分对表 -> 统计 -> layout schema | tools/workflows/run_board_intake.py | 2 | PASS |
 | w8_layout_build | 参数化布局：参数 -> layout JSON -> 生成器自校验 -> DXF ->（可选）AEDT 建模 | tools/workflows/run_layout_build.py | 1 | PASS |
 | w9_core_pairs | DSP 出线（D1_TX1..8）：筛选 -> 参数化模型(layout JSON/DXF/SVG) -> 分类 | tools/workflows/run_core_pair_models.py | 1 | PASS |

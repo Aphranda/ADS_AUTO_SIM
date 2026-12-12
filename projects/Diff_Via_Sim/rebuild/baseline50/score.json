@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "channel_mixed_mode_score",
+  "s4p": "projects\\Diff_Via_Sim\\rebuild\\baseline50\\channel.s4p",
+  "pairs": "mixed-mode-export",
+  "port_header": [
+    "! Port[1] = Diff_port1",
+    "! Port[2] = Comm_port1",
+    "! Port[3] = Diff_port2",
+    "! Port[4] = Comm_port2"
+  ],
+  "points": 41,
+  "f_ghz": [
+    0.05,
+    20.0
+  ],
+  "length_mm": 50.0,
+  "metrics": {
+    "scheme": "mixed-mode-export",
+    "sdd11_worst_db": -17.95,
+    "sdd21_min_db": -0.99,
+    "sdd22_worst_db": -18.03,
+    "scd21_worst_db": -45.3,
+    "zdiff_mean_ohm": 97.59,
+    "zdiff_min_ohm": 77.54,
+    "sdd21_db_at_fcheck": -0.99
+  },
+  "gates": {
+    "G3": true,
+    "G4": true,
+    "G5": true
+  },
+  "verdict": "PASS"
+}

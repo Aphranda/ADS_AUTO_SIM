@@ -186,15 +186,16 @@ Douglas-Peucker 多段直线去拟合——这会凭空造出拐点。做法改�
 
 ## 9. 打通闭环（20 mm S1 快跑）
 
-ebuild/quick/（2x10 mm、0-10 GHz/21 点、6 passes、ds 0.005、36 变量）：
+
+ebuild/quick/（2x10 mm、0-10 GHz/21 点、6 passes、ds 0.005、36 变量）：
 **build ok + validation True -> 求解 123 s -> s4p 16 553 B -> 混合模打分**。
 
 | 指标 | 值 | 门 |
 |---|---|---|
-| Zdiff 均值 / 最小 | 101.55 / 85.26 ohm | G3 PASS |
-| SDD11 最差 | -11.75 dB | G4 **FAIL**（要 <= -15） |
-| SDD21 @10 GHz | -1.51 dB | G4 边界 |
-| SCD21 最差 | -9.68 dB | G5 **FAIL**（要 <= -22） |
+| Zdiff 均值 / 最小 | 95.67 / 81.82 ohm | G3 PASS |
+| SDD11 最差 | -19.87 dB | G4 **PASS** |
+| SDD21 @10 GHz | -0.23 dB | G4 **PASS** |
+| SCD21 最差 | -63.83 dB | G5 **PASS** |
 
 判读：20 mm 短线 + L1->L6 过孔过渡，回损与模式转换都压在门限上；SCD21 -9.7 dB 说明
 **过孔过渡不对称**（地孔只连 L2-L5、两条线分处 L1/L6），是 S1 快跑模型的固有缺陷，
@@ -215,9 +216,9 @@ Douglas-Peucker 多段直线去拟合——这会凭空造出拐点。做法改�
 
 | 变体 | 覆盖 | Zdiff 均值 (Ω) | Zdiff 最小 (Ω) | SDD11 (dB) | SDD21@10 GHz (dB) | SCD21 (dB) |
 |---|---|---|---|---|---|---|
-| base | 标称 | 101.55 | 85.26 | -11.75 | -1.51 | -9.68 |
-| anti32 | 反焊盘 28.5→32 mil | 101.04 | 81.65 | -10.77 | -1.62 | -9.77 |
-| pitch35 | 对间距 29.8→35 mil | 100.14 | 78.98 | -11.84 | -1.36 | -10.25 |
+| base | 标称 | 95.67 | 81.82 | -19.87 | -0.23 | -63.83 |
+| anti32 | 反焊盘 28.5→32 mil | 96.12 | 78.85 | -18.42 | -0.24 | -56.95 |
+| pitch35 | 对间距 29.8→35 mil | 96.23 | 75.93 | -17.07 | -0.26 | -62.75 |
 
 图：`results/fig_corner_table.svg`（红色虚线为门限）。
 
@@ -245,6 +246,38 @@ Douglas-Peucker 多段直线去拟合——这会凭空造出拐点。做法改�
 - 60 mm 模型的 0–38 GHz/401 点扫频由 hydra_pmi_proxy 拉起 **6 个 hf3d 进程**（"按频率分布"），
   每进程 ~4 GB → 合计 ~24 GB；本机 32 GB，已被压到边界，求解变慢、更容易在导出阶段失败。
 - 之前 base 模型"求解 14 m 49 s 后导出失败"，除了实体相交，还有这一层内存压力。
-- 处置：un_param_channel.py 新增 --preclean（先 	askkill ansysedt.exe，清掉失败构建残留的
+- 处置：
+un_param_channel.py 新增 --preclean（先 	askkill ansysedt.exe，清掉失败构建残留的
   AEDT 会话——曾经一次留下 5 个，每个都占许可和核）；后续在 32 GB 机器上把扫频点降到 ≤41 或
   限制 MPI 并行度，避免 6×4 GB 的峰值。
+
+
+## 11. 更正：混合模导出被当成单端端子算了（R92）
+
+上一轮 §9/§10 的数字（SDD11 -11.75 dB、SCD21 -9.68 dB）是**口径错误**，不是模型差。
+原因：builder 在 setup 里**已经声明了差分对**（`_define_differential_pairs`），AEDT 导出的
+Touchstone 头就是混合模端口：
+
+```
+! Port[1] = Diff_port1   ! Port[2] = Comm_port1
+! Port[3] = Diff_port2   ! Port[4] = Comm_port2
+```
+
+我把这个文件当成"terminal 数据"，又套了一遍 terminal->mixed-mode 变换，等于把已混合模的数据
+再混合一次。正确读法：`SDD11 = S(Diff1,Diff1)`、`SDD21 = S(Diff2,Diff1)`、`SCD21 = S(Comm2,Diff1)`。
+
+打分器现在会自动识别（端口名含 Diff/Comm 就走直接读取），并按新口径重算了所有历史数据：
+
+| 数据 | Zdiff 均值 | SDD11 | SDD21 | SCD21 | 判定 |
+|---|---|---|---|---|---|
+| 20 mm base | 95.67 Ω | -19.87 dB | -0.23 dB | -63.83 dB | **PASS** |
+| 20 mm anti32 | 96.12 Ω | -18.42 dB | -0.24 dB | -56.95 dB | **PASS** |
+| 20 mm pitch35 | 96.23 Ω | -17.07 dB | -0.26 dB | -62.75 dB | **PASS** |
+| **50 mm baseline** | **97.59 Ω** | **-17.95 dB** | **-0.99 dB @20 GHz** | **-45.30 dB** | **PASS** |
+
+结论随之改变：**S1 参数化通道本身就满足 G3/G4/G5**，之前"G4/G5 不过是因为过孔不对称"的判断是错的。
+角点趋势仍成立：Zdiff 最小值随反焊盘/对间距变大而下降（81.8 → 78.9 → 75.9 Ω）。
+
+50 mm 基线（`rebuild/baseline50/`，0.05–20 GHz、41 点、8 passes、δs 0.005、求解 195 s）：
+Zdiff 97.59 Ω、SDD11 -17.95 dB、SDD21 -0.99 dB @20 GHz、
+SCD21 -45.3 dB —— 满足 DSP-T08（≥45 mm），可作为可引用基线。
