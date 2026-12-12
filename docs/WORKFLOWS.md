@@ -144,3 +144,27 @@ W5(板卡事实) ─┐
 config/*  ────┘                                   ▲
 docs/TOOL_REGISTRY + smoke  ──────────────────────┘（工具门前置）
 ```
+
+## W8 参数化布局建模（新增，2026-12-12）
+
+**含义**：把仓库里原本散落的"参数化布局"脚本串成一条可判定链路，而不是只靠 `run_baseline_auto` 的矩形直段。
+
+**能力清单（全部是既有代码，本轮只是编排）**
+
+| 阶段 | 脚本 | 作用 |
+|---|---|---|
+| 1 generate | `tools/layout/generate_diff_cpwg_layout.py` | 参数 → layout JSON（多边形轨迹 `trace_polygon` + 过孔围栏 + 端口），内置 `geometry_validation` |
+| 2 validation | 同上产物的 `metadata.geometry_validation` | 平面几何自检（多边形数、最小间距、过孔围栏） |
+| 3 dxf | `tools/layout/export_layout_dxf.py` | layout JSON → DXF（mm） |
+| 4（可选）build | `tools/hfss/build_diff_cpwg_hfss_layout.py` | layout JSON + 叠层 → AEDT 3D Layout 工程 |
+
+**入口**：`tools/workflows/run_layout_build.py`
+**产物**：`runs/layout_build.json`（verdict / 各阶段 / 失败点）
+**机读 checks**：`verdict == PASS`
+
+**关键点（本轮教训）**
+
+- 生成器自带 `geometry_validation`（`status: passed`、`simple_polygon_count`、最小间距、过孔数），
+  **上轮用 `check_layout_contract.py` 是走错了**：该工具依赖 `config/pipelines/<id>.json`，
+  而 diff_cpwg 项目从来没有这个配置，硬造一个只会得到 6 条伪失败；
+- 编排必须**复用既有校验**，不要另造配置。

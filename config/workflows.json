@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.6.0",
+  "schema_version": "0.7.0",
   "note": "工作流清单：入口脚本 + 输入 + 产物 + 机读门禁（checks 由 run_workflow.py 求值，不满足即 FAIL）。",
   "env": {
     "PYTHONPATH_PREPEND": [
@@ -307,6 +307,27 @@
         }
       ],
       "timeout_s": 1800
+    },
+    "w8_layout_build": {
+      "title": "参数化布局：参数 -> layout JSON -> 生成器自校验 -> DXF ->（可选）AEDT 建模",
+      "entry": "tools/workflows/run_layout_build.py",
+      "args": [],
+      "inputs": [
+        "config/pipelines/*.json (仅当使用 check_layout_contract)",
+        "tools/layout/generate_diff_cpwg_layout.py"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/layout_build.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/layout_build.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 2400
     }
   },
   "w4_candidates": {
