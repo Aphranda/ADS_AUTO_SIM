@@ -101,9 +101,8 @@ def main(argv=None) -> int:
             continue
         rc_dxf, out_dxf = run([PY, str(REPO / "tools/layout/export_layout_dxf.py"),
                                str(layout), "--out-dir", str(OUT_DIR)])
-        rc_svg, out_svg = run([PY, str(REPO / "tools/extract/render_dxf_svg.py"),
-                               "--dxf", str(layout.with_suffix(".dxf")),
-                               "--layers", f"{pair['layer']},L2_GND,EM_BOUNDARY",
+        rc_svg, out_svg = run([PY, str(REPO / "tools/layout/render_layout_svg.py"),
+                               "--layout", str(layout),
                                "--out", str(OUT_DIR / f"{name}_param.svg")])
         val = (json.loads(layout.read_text(encoding="utf-8")).get("metadata") or {}).get("geometry_validation") or {}
         built.append({**pair, "status": "ok" if (rc_dxf == 0 and rc_svg == 0) else "PARTIAL",

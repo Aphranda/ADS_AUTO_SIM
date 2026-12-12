@@ -1,13 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1378.0" viewBox="0 0 1400 1378.0">
-<rect width="1400" height="1378.0" fill="#0d1117"/>
-<polyline points="20.00,1357.99 1380.00,1357.99" fill="none" stroke="#8b949e" stroke-width="3.10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-<polyline points="1380.00,1357.99 1380.00,20.00" fill="none" stroke="#8b949e" stroke-width="3.10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-<polyline points="1380.00,20.00 20.00,20.00" fill="none" stroke="#8b949e" stroke-width="3.10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-<polyline points="20.00,20.00 20.00,1357.99" fill="none" stroke="#8b949e" stroke-width="3.10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-<polyline points="82.04,1295.94 1317.96,1295.94 82.04,82.04 1317.96,82.04" fill="none" stroke="#c9a227" stroke-width="3.10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-<polyline points="144.09,657.05 1255.91,657.05 144.09,532.97 1255.91,532.97" fill="none" stroke="#c0392b" stroke-width="3.10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-<polyline points="144.09,845.02 1255.91,845.02 144.09,720.93 1255.91,720.93" fill="none" stroke="#c0392b" stroke-width="3.10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-<polyline points="144.09,681.68 1255.91,681.68 144.09,666.36 1255.91,666.36" fill="none" stroke="#c0392b" stroke-width="3.10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-<polyline points="144.09,711.63 1255.91,711.63 144.09,696.31 1255.91,696.31" fill="none" stroke="#c0392b" stroke-width="3.10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-<text x="20" y="1370.0" fill="#8b949e" font-size="14" font-family="monospace">EM_BOUNDARY: 4  L2_GND: 1  TOP: 4   window -2.00,-10.78 .. 19.92,10.78 mm</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1181.424084" viewBox="0 0 1200 1181.424084">
+  <rect x="0" y="0" width="1200" height="1181.424084" fill="#ffffff"/>
+  <rect x="26.17801" y="26.17801" width="1147.643979" height="1129.068063" fill="none" stroke="#64748b" stroke-width="1"><title>board_outline</title></rect>
+  <rect x="78.534031" y="78.534031" width="1042.931937" height="1024.356021" fill="#334155" opacity="0.82"><title>reference_ground_plane</title></rect>
+  <rect x="130.890052" y="459.04712" width="938.219895" height="104.712042" fill="#334155" opacity="0.82"><title>gnd_coplanar_p</title></rect>
+  <rect x="130.890052" y="617.664921" width="938.219895" height="104.712042" fill="#334155" opacity="0.82"><title>gnd_coplanar_n</title></rect>
+  <rect x="130.890052" y="571.612565" width="938.219895" height="12.926702" fill="#334155" opacity="0.82"><title>trace_p</title></rect>
+  <rect x="130.890052" y="596.884817" width="938.219895" height="12.926702" fill="#334155" opacity="0.82"><title>trace_n</title></rect>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P1_P x=0 y=0.2413</title>
+  <line x1="130.890052" y1="552.225131" x2="130.890052" y2="603.931937" stroke="#111827" stroke-width="2"/>
+  <line x1="130.890052" y1="578.078534" x2="146.890052" y2="578.078534" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="130.890052" cy="578.078534" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="140.890052" y="570.078534" text-anchor="start" font-size="13" font-weight="700" fill="#111827">P1_P</text>
+</g>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P2_P x=17.92 y=0.2413</title>
+  <line x1="1069.109948" y1="552.225131" x2="1069.109948" y2="603.931937" stroke="#111827" stroke-width="2"/>
+  <line x1="1069.109948" y1="578.078534" x2="1053.109948" y2="578.078534" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="1069.109948" cy="578.078534" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="1059.109948" y="570.078534" text-anchor="end" font-size="13" font-weight="700" fill="#111827">P2_P</text>
+</g>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P1_N x=0 y=-0.2413</title>
+  <line x1="130.890052" y1="577.492147" x2="130.890052" y2="629.198953" stroke="#111827" stroke-width="2"/>
+  <line x1="130.890052" y1="603.34555" x2="146.890052" y2="603.34555" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="130.890052" cy="603.34555" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="140.890052" y="595.34555" text-anchor="start" font-size="13" font-weight="700" fill="#111827">P1_N</text>
+</g>
+  <g class="port-marker" font-family="Arial, sans-serif">
+  <title>P2_N x=17.92 y=-0.2413</title>
+  <line x1="1069.109948" y1="577.492147" x2="1069.109948" y2="629.198953" stroke="#111827" stroke-width="2"/>
+  <line x1="1069.109948" y1="603.34555" x2="1053.109948" y2="603.34555" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="1069.109948" cy="603.34555" r="4.5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="1059.109948" y="595.34555" text-anchor="end" font-size="13" font-weight="700" fill="#111827">P2_N</text>
+</g>
+  <text x="16" y="24" font-family="Arial, sans-serif" font-size="16" fill="#111827">HTX8_param</text>
 </svg>
