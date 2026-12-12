@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.9.0",
+  "schema_version": "0.10.0",
   "note": "工作流清单：入口脚本 + 输入 + 产物 + 机读门禁（checks 由 run_workflow.py 求值，不满足即 FAIL）。",
   "env": {
     "PYTHONPATH_PREPEND": [
@@ -377,6 +377,35 @@
           "path": "lanes_ok",
           "op": "ge",
           "value": 8
+        }
+      ],
+      "timeout_s": 3600
+    },
+    "w11_golden_solve": {
+      "title": "golden 求解：EDB 裁切 -> 带参考面的端口 -> 校验 -> 求解 -> Touchstone",
+      "entry": "tools/workflows/golden_solve.py",
+      "args": [
+        "--lane",
+        "TX1",
+        "--nets",
+        "D1_TX1_IN-,D1_TX1_IN+",
+        "--fmax",
+        "5",
+        "--points",
+        "3"
+      ],
+      "inputs": [
+        "D:/Work/DSP/Data/800G_87803_1291434/800G_87803_1291434-24.1.aedb"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/golden_solve.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/golden_solve.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
         }
       ],
       "timeout_s": 3600
