@@ -46,15 +46,35 @@ def tessellate_polygon(pd, chord_mm: float = 0.005) -> list[tuple[float, float]]
             r = float(a.radius) * 1000
             a0 = _m.atan2(sy - cy, sx - cx)
             a1 = _m.atan2(ey - cy, ex - cx)
-            ccw = bool(a.is_ccw)
-            if ccw and a1 <= a0:
-                a1 += 2 * _m.pi
-            elif (not ccw) and a1 >= a0:
-                a1 -= 2 * _m.pi
-            span = abs(a1 - a0)
+            # disambiguate direction with the arc midpoint (start/end alone lose
+            # the quadrant and can send the sweep the long way round for big pours)
+            try:
+                mx, my = float(a.midpoint[0]) * 1000, float(a.midpoint[1]) * 1000
+                am = _m.atan2(my - cy, mx - cx)
+            except Exception:
+                am = None
+            cand = None
+            for sign in (1, -1):
+                d1 = a1 - a0
+                d1 = d1 + 2 * _m.pi * sign if (sign > 0 and d1 < 0) else d1
+                d1 = d1 - 2 * _m.pi if (sign < 0 and d1 > 0) else d1
+                if am is None:
+                    cand = (d1, sign); break
+                frac = ((am - a0) % (2 * _m.pi)) / (2 * _m.pi) if d1 > 0 else \
+                       ((a0 - am) % (2 * _m.pi)) / (2 * _m.pi)
+                sweep = abs(d1)
+                if frac <= (sweep / (2 * _m.pi)) + 1e-6:
+                    cand = (d1, sign); break
+            if cand is None:
+                d1 = a1 - a0
+                if d1 <= 0:
+                    d1 += 2 * _m.pi
+            else:
+                d1 = cand[0]
+            span = abs(d1)
             n = max(2, int(_m.ceil(r * span / max(chord_mm, 1e-4))))
             for k in range(n + 1):
-                ang = a0 + (a1 - a0) * k / n
+                ang = a0 + d1 * k / n
                 pts.append((round(cx + r * _m.cos(ang), 4), round(cy + r * _m.sin(ang), 4)))
         except Exception:
             continue
