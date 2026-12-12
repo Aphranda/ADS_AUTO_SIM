@@ -125,3 +125,21 @@ $env:ANSYSEM_ROOT261="D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 
 | R89 | setup 里声明差分对 | **关闭**：builder 的 _define_differential_pairs 已声明，导出即混合模（Diff/Comm 端口） | build.json 的 differential_pairs + s4p 端口头 |
 | R92 | 打分器把混合模导出当单端再变换一次 | **关闭**：按端口名自动识别，历史数据已重算并更正 §11 | score_channel_mixed_mode.py 的 mixed-mode 分支 |
+
+## 参数化通道目标 — 收尾状态（第 10 轮）
+
+**已交付（产物级证据）**：spec→37 变量重建、20 mm/50 mm 求解+导出+混合模打分（均 PASS）、
+参数扫描 3 变体 + 残桩/背钻 2 变体（均 PASS）、W12 工作流注册、审计 193 项、
+50 mm 可引用基线（Zdiff 97.6 Ω / SDD11 -18 dB / SDD21 -1.0 dB / SCD21 -45.3 dB）、
+残桩参数（0.64→0.04 mm，SCD21 -27.2→-41.3 dB）。
+
+**未完成（唯一）**：line 的**弯折**（R93）。两次实现均被证伪并留档：
+1. 侧向 dogleg → 两网络 jog 在过孔列重叠（短路）；
+2. 现成 un_param_pair.py 45° 折线 → 导出 SDD11≈0 dB、SDD21 -74 dB（端口与走线未连上）。
+
+**下一步（R93 的实现清单，按序）**：
+1. 转角几何：a/b 在 x 方向分开 ±pitch/2，各自 90° 转 +y（先不做过孔，纯走线验证端口）；
+2. 端口朝向参数化：_build_ports 支持 orientation="XZ"（法向 +y），参考面跟随；
+3. 残桩/背钻那轮的经验直接复用：平面开槽（clear_L*）、表达式与数值一致（Bd 的教训）；
+4. 验收：ValidateCircuit 通过 + 转角处两网络最小间距 > 0 + SDD21 ≥ -1 dB @10 GHz、SCD21 ≤ -22 dB；
+5. 然后才是转角+过孔组合（R93 的完整形态）。
