@@ -127,9 +127,22 @@ def main(argv=None) -> int:
             except Exception:
                 area_edb = None
             area_calc = shoelace_mm2(pts_mm)
+            hole_area = 0.0
+            hole_count = 0
+            try:
+                for hole in (pd.holes or []):
+                    hp = tessellate_polygon(hole, args.arc_chord_mm)
+                    hp = [(x, y) for x, y in hp if abs(x) < 1e4 and abs(y) < 1e4]
+                    if len(hp) >= 3:
+                        hole_area += shoelace_mm2(hp)
+                        hole_count += 1
+            except Exception:
+                pass
+            area_calc -= hole_area
             if area_edb is not None and area_edb > 0:
                 rel = abs(area_calc - area_edb) / area_edb
                 checks.append({"net": net, "layer": str(prim.layer_name),
+                               "holes": hole_count, "hole_area_mm2": round(hole_area, 6),
                                "area_edb_mm2": round(area_edb, 6),
                                "area_polygon_mm2": round(area_calc, 6),
                                "rel_error": round(rel, 6), "ok": rel <= args.area_tol})
