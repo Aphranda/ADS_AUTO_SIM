@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "channel_mixed_mode_score",
+  "s4p": "projects\\Diff_Via_Sim\\rebuild\\bend45\\bend45.s4p",
+  "pairs": "1,2;3,4",
+  "port_header": [
+    "! Port[1] = P_end_n",
+    "! Port[2] = P_end_p",
+    "! Port[3] = P_start_n",
+    "! Port[4] = P_start_p"
+  ],
+  "points": 11,
+  "f_ghz": [
+    0.05,
+    10.0
+  ],
+  "length_mm": 20.24,
+  "metrics": {
+    "scheme": "diff-diff",
+    "sdd11_worst_db": -0.0,
+    "sdd21_min_db": -125.99,
+    "sdd22_worst_db": -0.0,
+    "scd21_worst_db": -58.06,
+    "zdiff_mean_ohm": 1.46,
+    "zdiff_min_ohm": 0.84,
+    "sdd21_db_at_fcheck": -73.87
+  },
+  "gates": {
+    "G3": false,
+    "G4": false,
+    "G5": true
+  },
+  "verdict": "FAIL",
+  "notes": "terminal->mixed-mode transform; header lines recorded so the pairing is auditable"
+}

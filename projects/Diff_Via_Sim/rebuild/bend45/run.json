@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "param_pair",
+  "segments": [
+    [
+      8.0,
+      0.0
+    ],
+    [
+      6.0,
+      45.0
+    ],
+    [
+      8.0,
+      0.0
+    ]
+  ],
+  "geometry_mil": {
+    "w": 8.2,
+    "s": 8.8,
+    "g": 10.0
+  },
+  "delta_s": 0.01,
+  "fmax_ghz": 10.0,
+  "port_type": "pin",
+  "status": "solved",
+  "started_at": "2026-12-13T00:33:42+0800",
+  "stackup": "TU933P_2L_TOP",
+  "bbox": {
+    "x": [
+      0.0,
+      20.242640687119284
+    ],
+    "y": [
+      0.0,
+      4.242640687119286
+    ]
+  },
+  "ports": [
+    {
+      "port": "P_start_p",
+      "x": 0.0,
+      "y": 0.21589999999999998,
+      "ok": true,
+      "reference": "L2_GND:GND:gnd_l2",
+      "error": null
+    },
+    {
+      "port": "P_start_n",
+      "x": 0.0,
+      "y": -0.21589999999999998,
+      "ok": true,
+      "reference": "L2_GND:GND:gnd_l2",
+      "error": null
+    },
+    {
+      "port": "P_end_p",
+      "x": 20.242640687119284,
+      "y": 4.458540687119285,
+      "ok": true,
+      "reference": "L2_GND:GND:gnd_l2",
+      "error": null
+    },
+    {
+      "port": "P_end_n",
+      "x": 20.242640687119284,
+      "y": 4.026740687119286,
+      "ok": true,
+      "reference": "L2_GND:GND:gnd_l2",
+      "error": null
+    }
+  ],
+  "port_list": [
+    "P_end_n",
+    "P_end_p",
+    "P_start_n",
+    "P_start_p"
+  ],
+  "analyze": true,
+  "solve_s": 94.2,
+  "attempts": 1,
+  "suspect_short": false,
+  "timeout": false,
+  "exported": "projects/Diff_Via_Sim/rebuild/bend45/bend45.s4p",
+  "exists": true,
+  "path": "projects\\Diff_Via_Sim\\rebuild\\bend45\\bend45.s4p",
+  "size": 8357,
+  "s4p": "projects\\Diff_Via_Sim\\rebuild\\bend45\\bend45.s4p"
+}
