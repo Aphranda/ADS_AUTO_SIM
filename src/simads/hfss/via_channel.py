@@ -245,6 +245,8 @@ class Design:
     stage: str = "S1"
     connector: dict[str, Any] = field(default_factory=dict)
     removed_primitives: list[str] = field(default_factory=list)
+    stub_mm: float = 0.0
+    bottom_layer: int = 6
 
     # derived echoes --------------------------------------------------------
     @property
@@ -325,6 +327,7 @@ def build_design(spec: Spec) -> Design:
 
     design = Design(spec=spec, layers=layers, trace_w_mm=w, trace_gap_mm=gap)
     design.stage = stage
+    design.stub_mm = 0.0
 
     board_w = float(st["board_width_mm"])
     half_w = board_w / 2.0
@@ -379,6 +382,20 @@ def build_design(spec: Spec) -> Design:
     # top trace joins it with a vertical jog at the via, so the routed path has two
     # bends instead of being straight (the objective's "弯折" parameter).
     bend = float((spec.raw.get("line") or {}).get("bend_mm", 0.0))
+    # bottom trace layer: 6 = the normal through transition (stub = 0), 4 = the
+    # trace ends on L4 so the barrel from L4 to L6 is an unused stub, shortened
+    # from the bottom by via.backdrill_mm (a real back-drill).
+    bot_layer = int((spec.raw.get("line") or {}).get("bottom_layer", 6))
+    if bot_layer not in (4, 5, 6):
+        raise ValueError(f"line.bottom_layer must be 4, 5 or 6 (got {bot_layer})")
+    backdrill = float(spec.via.get("backdrill_mm", 0.0))
+    # z grows upward, so the stub (L4 -> L6) is bot_layer_bottom - L6_bottom
+    stub_mm = (cu_layers[bot_layer].z_bottom_mm - cu_layers[6].z_bottom_mm) - backdrill
+    if stub_mm < -1e-9:
+        raise ValueError(f"backdrill {backdrill} mm exceeds the stub length {stub_mm} mm")
+    design.stub_mm = round(stub_mm, 6)
+    design.bottom_layer = bot_layer
+    design.connector = dict(design.connector or {})
     if bend:
         # A lateral dogleg was implemented and then rejected: shifting both traces
         # by the same dy makes the two vertical jogs overlap in the via column and
@@ -414,11 +431,11 @@ def build_design(spec: Spec) -> Design:
                 material=cu_mat,
                 x0=via_x,
                 y0=cy + bend - trace_half,
-                z0=cu_layers[6].z_bottom_mm,
+                z0=cu_layers[bot_layer].z_bottom_mm,
                 dx=bot_len,
                 dy=w,
                 dz=cu_t,
-                layer=6,
+                layer=bot_layer,
             )
         )
         if bend:
@@ -481,9 +498,9 @@ def build_design(spec: Spec) -> Design:
                 material="air",
                 cx=via_x,
                 cy=cy,
-                z0=-board_t,
+                z0=-board_t + backdrill,
                 radius=design.via_r_mm,
-                height=board_t,
+                height=board_t - backdrill,
             )
         )
         design.primitives.append(
@@ -494,12 +511,12 @@ def build_design(spec: Spec) -> Design:
                 material=cu_mat,
                 cx=via_x,
                 cy=cy,
-                z0=-board_t,
+                z0=-board_t + backdrill,
                 radius=design.via_r_mm,
-                height=board_t,
+                height=board_t - backdrill,
             )
         )
-        for layer_idx in (1, 6):
+        for layer_idx in (1, bot_layer):
             design.primitives.append(
                 Prim(
                     name=f"pad_L{layer_idx}_{tag}",
@@ -658,9 +675,12 @@ def build_design(spec: Spec) -> Design:
             "x_expr": "L_total",
             "y_mm": [-port_half_y + bend, port_half_y + bend],
             "y0_expr": "-Port_w/2+Bend_dy" if bend else "-Port_w/2",
-            "z_mm": [cu_layers[6].z_bottom_mm - air_h, cu_layers[5].z_top_mm],
-            "z_expr": "z11-Air_h",
-            "height_expr": "Die_h+2*Cu_t+Air_h",
+            "z_mm": [cu_layers[bot_layer].z_bottom_mm - air_h,
+                     cu_layers[bot_layer - 1].z_top_mm],
+            "z_expr": "z11-Air_h" if bot_layer == 6 else
+                      f"{cu_layers[bot_layer].z_bottom_mm - air_h:.6f}mm",
+            "height_expr": "Die_h+2*Cu_t+Air_h" if bot_layer == 6 else
+                           f"{cu_layers[bot_layer - 1].z_top_mm - cu_layers[bot_layer].z_bottom_mm + air_h:.6f}mm",
             "terminals": ["trace_L6_a", "trace_L6_b"],
             "references": ["plane_L5"],
         }
@@ -718,7 +738,8 @@ def build_design(spec: Spec) -> Design:
 
     for tag in ("a", "b"):
         _unite([f"trace_L1_{tag}", f"trace_L6_{tag}", f"barrel_{tag}",
-                f"pad_L1_{tag}", f"pad_L6_{tag}", f"connector_pad_{tag}"])
+                f"pad_L1_{tag}", f"pad_L{design.bottom_layer}_{tag}",
+                f"connector_pad_{tag}"])
     _unite([f"plane_L2", f"plane_L3", f"plane_L4", f"plane_L5"]
            + [f"gnd_barrel_{s}" for s in ("mm", "mp", "pm", "pp")]
            + [f"gnd_pad_L{i}_{s}" for s in ("mm", "mp", "pm", "pp") for i in (2, 3, 4, 5)])
@@ -802,7 +823,7 @@ def attach_expressions(design: Design) -> None:
             y0 = "-Pitch/2-Trace_w/2+Bend_dy" if tag == "a" else "Pitch/2-Trace_w/2+Bend_dy"
             p.expr = {
                 "kind": "box",
-                "origin": ["L_top", y0, "z11"],
+                "origin": ["L_top", y0, f"z{2 * design.bottom_layer - 1}"],
                 "size": ["L_total-L_top", "Trace_w", "Cu_t"],
             }
         elif name.startswith("bend_jog_"):
@@ -830,7 +851,7 @@ def attach_expressions(design: Design) -> None:
             y = "-Pitch/2+Bend_dy" if tag == "a" else "Pitch/2+Bend_dy"
             p.expr = {
                 "kind": "cylinder",
-                "origin": ["Via_x", y, f"z{11 if layer == 6 else 1}"],
+                "origin": ["Via_x", y, f"z{2 * layer - 1}"],
                 "radius": "Pad_r",
                 "height": "Cu_t",
             }

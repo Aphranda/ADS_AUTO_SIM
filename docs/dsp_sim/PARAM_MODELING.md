@@ -306,3 +306,25 @@ R93 的验收判据（下一轮）：弯折模型 SDD21 ≥ -1 dB @10 GHz 且 SC
 结论：弯折要真正可用，必须**一起解决三件事**——转角几何（两条线在 x 方向分开 ±pitch/2）、
 端口朝向（朝 +y 的 XZ 面 + 对应参考面）、以及端面与走线端点的连接验证（ValidateCircuit），
 这三件都做完才算 end 可参数化。R93 保持 OPEN。
+
+## 13. 残桩（stub）/ 背钻：参数已落地，电学验证被端口挡住（R94）
+
+新增参数：line.bottom_layer（4/5/6）与 ia.backdrill_mm，stub 长度按下式计算并写进 build.json：
+
+`stub_mm = z(bot_layer 底面) - z(L6 底面) - backdrill_mm`
+
+| 配置 | stub_mm | 构建 | 求解 |
+|---|---|---|---|
+| bottom_layer=6（标称直连） | 0.000 | ok / validation True | ok（历史 20 mm、50 mm 数据） |
+| bottom_layer=4 | **0.640** | ok / validation True | **fail** |
+| bottom_layer=4 + backdrill 0.6 | 0.040 | ok / validation True | **fail** |
+
+L4 变体求解失败的两个原因（AEDT 日志）：
+
+1. `Port refinement ... Terminal port2_T1 on port port2 contains a non-conducting edge`
+   —— 端口面（现在在 L4）与走线端面的贴合方式不对，需要像 R93 那样**按层重建端口面/参考面**；
+2. `Parts plane_L2 and trace_L1_a intersect`
+   —— 信号铜（L1 + 过孔柱到板底）与 L2 地平面在反焊盘处仍有重叠，L4 拓扑下反焊盘高度/位置需要重算。
+
+结论：残桩参数本身可用（几何与 stub_mm 元数据都正确，标称 L6 路径零回归：status ok、solids 9、validation True），
+但**L4 残桩案例要出电学结论，得先解决端口面与反焊盘**，与 R93 是同一类工作。R94 保持 OPEN。

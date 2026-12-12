@@ -325,6 +325,8 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         payload["stage"] = design.stage
         payload["port_scheme"] = design.port_scheme
         payload["connector"] = design.connector
+        payload["stub_mm"] = design.stub_mm
+        payload["bottom_layer"] = design.bottom_layer
 
         with lifecycle.timed("materials"):
             copper = "copper"
