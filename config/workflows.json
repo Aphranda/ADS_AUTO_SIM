@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.5.0",
+  "schema_version": "0.6.0",
   "note": "工作流清单：入口脚本 + 输入 + 产物 + 机读门禁（checks 由 run_workflow.py 求值，不满足即 FAIL）。",
   "env": {
     "PYTHONPATH_PREPEND": [
@@ -279,6 +279,34 @@
         }
       ],
       "timeout_s": 300
+    },
+    "w5_board_intake": {
+      "title": "板卡导入与参数化：EDB -> 差分对表 -> 统计 -> layout schema",
+      "entry": "tools/workflows/run_board_intake.py",
+      "args": [],
+      "inputs": [
+        "D:/Work/DSP/Data/800G_87803_1291434/800G_87803_1291434-24.1.aedb"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/board_intake.json",
+        "projects/dsp_cpwg_baseline/evidence/diff_pairs_params.json",
+        "projects/dsp_cpwg_baseline/evidence/board_param_layout.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/board_intake.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        },
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/board_intake.json",
+          "path": "pair_count",
+          "op": "ge",
+          "value": 10
+        }
+      ],
+      "timeout_s": 1800
     }
   },
   "w4_candidates": {
