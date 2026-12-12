@@ -57,3 +57,18 @@ $env:ANSYSEM_ROOT261="D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 & D:\Aphranda\Python\python.exe -u runs_solve_with_var.py   # 先试原模型
 # 再把 runs_solve_with_var.py 里的 PROJ 改成 ...\cutout\TX1_2L.aedb
 ```
+
+## 6. 残余编号（与 ROUND 报告一致）
+
+| ID | 内容 | 状态 | 复验判据 |
+|---|---|---|---|
+| R72 | AEDT 会话/许可卡死 | **关闭**（重启 + 许可改绑 WLAN 后冒烟 108 s PASS） | 
+uns/smoke.json verdict=PASS |
+| **R73** | cutout 模型求解停滞（非环境） | OPEN | 
+esults/golden_TX1.s4p 字节 > 0 |
+| R71 | 裁切模型求解出数 | OPEN（依赖 R73） | 同上 |
+| R70 | 整层导出缺过孔 | **关闭** | cutout_TX1_both_layout.json 含 354 vias |
+| R30 | Zdiff 与参数化模型校准 | OPEN | score.json 中 Zdiff 与 95 Ω 对照 |
+
+> 交接原则：**每一轮以证据（ValidateCircuit 输出 / s4p / Zdiff）收口**，
+> 不把 nalyze=True 当作成功；停滞判据是 nsysedt CPU 长期 < 10 s 且无 s4p。

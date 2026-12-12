@@ -113,6 +113,17 @@ def main(argv=None) -> int:
     else:
         check("evidence", "scorer G7 self-test", False, "no reference s4p", warn_only=True)
 
+    # 4d. handover doc: a session handover must exist and state the D-drive rule
+    ho = REPO / "docs/dsp_sim/HANDOVER.md"
+    if ho.exists():
+        ho_text = ho.read_text(encoding="utf-8")
+        ok = ("D:\\Work\\ADS_AUTO_SIM" in ho_text
+              and "TX1_2L.aedb" in ho_text
+              and "ValidateCircuit" in ho_text)
+        check("docs", "handover doc", ok, "missing key facts" if not ok else "ok")
+    else:
+        check("docs", "handover doc", False, "HANDOVER.md missing")
+
     # 4c. evidence index coverage: every score.json must be listed in the index,
     # otherwise the "current conclusions" page silently drifts from the data.
     index_path = REPO / "docs/dsp_sim/EVIDENCE_INDEX.md"
