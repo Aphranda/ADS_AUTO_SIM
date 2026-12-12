@@ -23,7 +23,7 @@ get_solution_data('S(P1_P,P1_P)', 'GOLD')  -> No Data Available
 `analyze_setup` 返回 True、`odesign.Analyze` 调用无异常，可是**求解器没有产出任何解**——
 说明分析被"跳过"了（例如设计处于未就绪状态、或求解调用只在图形模式下异步启动而我们没等它跑完）。
 
-## 3. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
@@ -31,7 +31,7 @@ get_solution_data('S(P1_P,P1_P)', 'GOLD')  -> No Data Available
 | setup/扫频 | GOLD + SwGOLD | PASS |
 | 解数据 | 可取 | **FAIL**（无任何解） |
 
-## 4. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 |
 |---|---|---|
