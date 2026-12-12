@@ -30,7 +30,7 @@ reference_primitive=<地对象>, reference_edge_number=0)` 显式建端口：
 - `reference_primitive` = 地对象名（`gnd_l3` 或 `gnd_l2`）；
 - `edge_number` 需要选到**走线端面所在的那条边**。
 
-## 3. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
@@ -38,7 +38,7 @@ reference_primitive=<地对象>, reference_edge_number=0)` 显式建端口：
 | 重建端口 | 新端口带 Reference | FAIL（本方式不适用） |
 | 校验 | ValidateCircuit=1 | FAIL（0，No excitations） |
 
-## 4. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 |
 |---|---|---|
