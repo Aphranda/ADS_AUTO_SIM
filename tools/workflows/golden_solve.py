@@ -37,6 +37,8 @@ def main(argv=None) -> int:
     ap.add_argument("--fmax", type=float, default=5.0)
     ap.add_argument("--points", type=int, default=3)
     ap.add_argument("--delta-s", type=float, default=0.01)
+    ap.add_argument("--extent-type", default="BoundingBox")
+    ap.add_argument("--expansion", type=float, default=0.002)
     ap.add_argument("--out", type=Path, default=RUN)
     args = ap.parse_args(argv)
 
@@ -57,8 +59,8 @@ def main(argv=None) -> int:
         shutil.rmtree(cut, ignore_errors=True)
     e = Edb(str(AEDB_SRC), version="2026.1", isreadonly=True)
     try:
-        e.cutout(signal_nets=nets, reference_nets=[args.ref_net], extent_type="ConvexHull",
-                 expansion_size=0.005, output_aedb_path=cut, open_cutout_at_end=False)
+        e.cutout(signal_nets=nets, reference_nets=[args.ref_net], extent_type=args.extent_type,
+                 expansion_size=args.expansion, output_aedb_path=cut, open_cutout_at_end=False)
         steps.append({"stage": "cutout", "ok": cut.exists()})
     finally:
         e.close()
