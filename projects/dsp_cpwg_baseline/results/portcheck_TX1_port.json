@@ -1,0 +1,57 @@
+{
+  "aedb": "projects\\dsp_cpwg_baseline\\golden\\run\\TX1_port.aedb",
+  "ports": [
+    {
+      "port": "P1_N",
+      "net": "P1_N",
+      "reference_net": "",
+      "edge_info_error": "AttributeError: 'PadstackInstanceTerminal' object has no attribute 'edges'",
+      "reference": {
+        "type": "bool"
+      },
+      "style": "component_or_wave_port",
+      "trace_found": false,
+      "point_found": false
+    },
+    {
+      "port": "P2_N",
+      "net": "P2_N",
+      "reference_net": "",
+      "edge_info_error": "AttributeError: 'PadstackInstanceTerminal' object has no attribute 'edges'",
+      "reference": {
+        "type": "bool"
+      },
+      "style": "component_or_wave_port",
+      "trace_found": false,
+      "point_found": false
+    },
+    {
+      "port": "P1_P",
+      "net": "P1_P",
+      "reference_net": "",
+      "edge_info_error": "AttributeError: 'PadstackInstanceTerminal' object has no attribute 'edges'",
+      "reference": {
+        "type": "bool"
+      },
+      "style": "component_or_wave_port",
+      "trace_found": false,
+      "point_found": false
+    },
+    {
+      "port": "P2_P",
+      "net": "P2_P",
+      "reference_net": "",
+      "edge_info_error": "AttributeError: 'PadstackInstanceTerminal' object has no attribute 'edges'",
+      "reference": {
+        "type": "bool"
+      },
+      "style": "component_or_wave_port",
+      "trace_found": false,
+      "point_found": false
+    }
+  ],
+  "problems": [],
+  "evaluated": 0,
+  "session_error": null,
+  "verdict": "INCONCLUSIVE"
+}
