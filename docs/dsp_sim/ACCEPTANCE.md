@@ -129,3 +129,17 @@ python tools/workflows/check_all.py    # W0 + W1 + W7，约 75 s
 | R30 | 弯折（L 形）参数化模型 | pyaedt 3D Layout 无多边形接口；EDB 多边形或 DXF 需另行接入 |
 | R33 | DXF 提取 | 需从 GUI/Allegro 导出 DXF（脚本导出不可用） |
 | R32 | 短线去嵌 | ABCD 病态，需时域拟合 |
+
+---
+
+## 11. 参数化重建验收（长期目标：线 + 过孔参数化）
+
+| 要求 | 产物 | 证据 | 状态 |
+|---|---|---|---|
+| spec 参数表（线/过孔/地孔/叠层） | `projects/Diff_Via_Sim/model/diff_via_channel_spec.json` | 33 项参数 | PASS |
+| 由参数重建 HFSS 3D 模型（design variables） | `tools/hfss/build_diff_via_channel.py` | `rebuild/base/build.json`（status ok、33 变量、18 s） | PASS |
+| 求解 + 导出 s4p（0–38 GHz，δs 0.005，波端口） | `tools/hfss/solve_param_channel.py` | `rebuild/base/run.json`、`channel.s4p` | 进行中 |
+| 参数扫描工作流 | `config/workflows.json` 的 `w12_param_channel` + `tools/workflows/run_param_channel.py` | `runs/param_channel_sweep.json` | PASS（已注册） |
+| 审计覆盖 | 新增 "parametric model" 检查 | `runs/system_audit.json`（193 项全绿） | PASS |
+| **差分转单端（diff-se）端口方案** | 待实现（R88） | 4 端口 s4p + SCD21/单端 S11 | OPEN |
+| 扫描结果可视化 | 待做（按变体画 Zdiff / SCD21） | `results/fig_param_*.svg` | OPEN |

@@ -409,6 +409,33 @@
         }
       ],
       "timeout_s": 3600
+    },
+    "w12_param_channel": {
+      "title": "参数化重建：spec(线/过孔) -> HFSS 3D 模型(design variables) -> 求解 -> s4p -> 扫描表",
+      "entry": "tools/workflows/run_param_channel.py",
+      "args": [
+        "--variants",
+        "base:",
+        "--cores",
+        "10"
+      ],
+      "inputs": [
+        "projects/Diff_Via_Sim/model/diff_via_channel_spec.json",
+        "tools/hfss/build_diff_via_channel.py",
+        "tools/hfss/solve_param_channel.py"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/param_channel_sweep.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/param_channel_sweep.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 21600
     }
   },
   "w4_candidates": {

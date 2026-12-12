@@ -138,6 +138,22 @@ def main(argv=None) -> int:
     else:
         check("docs", "handover doc", False, "HANDOVER.md missing")
 
+    # 4e. parametric model: the differential via channel must be rebuilt FROM
+    # DESIGN VARIABLES (w/s/length/via drill / pad / anti-pad / pitch / ground
+    # vias), not from fixed geometry. The gate only asks for the rebuild record:
+    # status ok and at least 30 design variables.
+    pm = REPO / "projects/Diff_Via_Sim/rebuild/base/build.json"
+    if pm.exists():
+        b = json.loads(pm.read_text(encoding="utf-8"))
+        # the builder writes the variable page under "variables" (ROUND_26-era
+        # build.json) while newer records may use "design_variables"
+        nvars = len(b.get("design_variables") or b.get("variables") or {})
+        ok = b.get("status") == "ok" and nvars >= 30
+        check("workflows", "parametric model", ok,
+              f"status={b.get('status')} variables={nvars}")
+    else:
+        check("workflows", "parametric model", False, "rebuild/build.json missing")
+
     # 4c. evidence index coverage: every score.json must be listed in the index,
     # otherwise the "current conclusions" page silently drifts from the data.
     index_path = REPO / "docs/dsp_sim/EVIDENCE_INDEX.md"
