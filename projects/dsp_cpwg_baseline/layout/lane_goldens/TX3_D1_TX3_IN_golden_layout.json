@@ -22754,6 +22754,46 @@
           9.8956
         ]
       ]
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_D1_TX3_IN-_0",
+      "x": 47.2138,
+      "y": 32.1071,
+      "diameter": 0.3,
+      "diameter_source": "default",
+      "net": "D1_TX3_IN-"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_D1_TX3_IN-_1",
+      "x": 44.9163,
+      "y": 9.4483,
+      "diameter": 0.3,
+      "diameter_source": "default",
+      "net": "D1_TX3_IN-"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_D1_TX3_IN+_2",
+      "x": 47.7136,
+      "y": 32.1071,
+      "diameter": 0.3,
+      "diameter_source": "default",
+      "net": "D1_TX3_IN+"
+    },
+    {
+      "kind": "via",
+      "layer": "pcvia1",
+      "name": "via_D1_TX3_IN+_3",
+      "x": 45.5163,
+      "y": 9.4483,
+      "diameter": 0.3,
+      "diameter_source": "default",
+      "net": "D1_TX3_IN+"
     }
   ],
   "ports": [],
@@ -22770,7 +22810,7 @@
     "geometry_validation": {
       "status": "passed",
       "polygon_count": 4,
-      "via_count": 0,
+      "via_count": 4,
       "area_tolerance": 0.005,
       "area_checks": [
         {

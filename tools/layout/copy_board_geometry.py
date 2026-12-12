@@ -171,6 +171,44 @@ def main(argv=None) -> int:
             shapes.append({"kind": "polygon", "layer": str(prim.layer_name),
                            "name": f"{net}_{len(shapes)}", "net": net,
                            "points": [[x, y] for x, y in pts_mm]})
+
+        # vias live in padstack instances, not primitives (R38)
+        try:
+            ps = edb.padstacks
+            for net in wanted:
+                try:
+                    insts = ps.get_via_instance_from_net(net) or []
+                except Exception:
+                    insts = []
+                for inst in insts:
+                    try:
+                        pos = getattr(inst, "position", None)
+                        if pos is None:
+                            continue
+                        x_mm = float(pos[0]) * 1000.0
+                        y_mm = float(pos[1]) * 1000.0
+                        diam = None
+                        try:
+                            defn = str(getattr(inst, "padstack_definition", "") or "")
+                            pads = (ps.definitions or {}).get(defn)
+                            if pads is not None:
+                                d0 = getattr(pads, "pads", None)
+                                if d0:
+                                    first = list(d0)[0] if not isinstance(d0, dict) else list(d0.values())[0]
+                                    diam = float(getattr(first, "diameter", 0) or 0) * 1000.0
+                        except Exception:
+                            diam = None
+                        vias.append({"kind": "via", "layer": "pcvia1",
+                                     "name": f"via_{net}_{len(vias)}",
+                                     "x": round(x_mm, 4), "y": round(y_mm, 4),
+                                     "diameter": round(diam, 4) if diam else 0.3,
+                                     "diameter_source": "padstack" if diam else "default",
+                                     "net": net})
+                    except Exception:
+                        continue
+        except Exception:
+            pass
+
     finally:
         edb.close()
 
