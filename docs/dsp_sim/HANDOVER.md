@@ -40,14 +40,18 @@
 
 ## 3. 下一步（按顺序做）
 
-1. **重建无端口母版**：`layout/cutout_TX1_both_layout.json`（13 多边形 + 354 过孔）
-   + `config/stackups/TU933P_8L.json` → 新工程（沿用 `tools/hfss/replace_hfss3dlayout_layout_primitives.py`）。
-2. **在母版上建 4 个端面端口**（近端一对、远端一对），用
+1. **先试最省的一条**：用 AEDT GUI 打开 `cutout/TX1.aedb`，手动删掉 `P_plus`/`P_minus`
+   再存成 `TX1_portfree.aedb`（GUI 能删，API 不能）。这一步只需一次人工操作，之后所有脚本都能接手。
+2. **备选：重新裁切**（没有无端口母版时）：源板卡 EDB → AEDT 自带 cutout → 得无端口 body；
+   pyedb 没有 cutout API，只能走 AEDT 的裁切功能。
+3. **JSON 重铺这条已试过，卡住**：`layout/cutout_TX1_both_layout.json` 的 1:1 多边形点数过大
+   （4438/5425 点）且 net 被映射成 `SIG`，`CreatePolygon` 直接报错（见 R78）。
+4. **在母版上建 4 个端面端口**（近端一对、远端一对），用
    `edb.excitation_manager.create_edge_port_vertical(prim_id, point_on_edge, reference_layer="L3_GND")`
    （要求点在边上、不在两端），近端取 TOP 焊盘外缘、远端取 L4_ART 走线切面。
-3. **先过端口门禁再求解**：`tools/hfss/check_port_placement.py` 必须 PASS（否则 20 分钟的求解白跑）；
+5. **先过端口门禁再求解**：`tools/hfss/check_port_placement.py` 必须 PASS（否则 20 分钟的求解白跑）；
    同一门禁也用来复查 `TX1_2L.aedb` 减层后的端口。
-4. `ValidateCircuit=1` → 1 GHz 求解 → `score_diff_cpwg_skrf.py` → Zdiff 对 95 Ω。
+6. `ValidateCircuit=1` → 1 GHz 求解 → `score_diff_cpwg_skrf.py` → Zdiff 对 95 Ω。
 
 ## 4. 关键文件索引
 
@@ -91,6 +95,7 @@ $env:ANSYSEM_ROOT261="D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 | R75 | 裁切模型端口不合格：`P_plus` 在走线中段 t=0.79，且缺远端一对 | **OPEN（首要）** | 端口门禁 PASS + 4 端口 |
 | R76 | 已建端口删不掉（pyedb/pyaedt 均无 API） | OPEN（只能重建无端口母版） | 母版 `.aedb` 端口数=0 且可建 4 端口 |
 | R77 | 端口位置无门禁（`ValidateCircuit` 查不出中段端口） | **关闭**（新增 `check_port_placement.py`） | TX1 判 FAIL、端面端口模型判 PASS |
+| R78 | 从 layout JSON 重铺工程失败（`CreatePolygon`，GND 多边形 4438/5425 点、net 映射成 `SIG`） | OPEN（重建改走 GUI 删端口或 AEDT cutout） | 新工程端口数=0 且 `ValidateCircuit=1` |
 
 > 交接原则：**每一轮以证据（ValidateCircuit 输出 / s4p / Zdiff）收口**，不把 `analyze=True` 当成功。
 > 新增一条：**先过端口门禁再求解**——一个中段端口能让 22 分钟求解和 788 B s4p 全部变成废数据。

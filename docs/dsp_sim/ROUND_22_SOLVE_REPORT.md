@@ -16,6 +16,7 @@
 | `TX1_port.aedb`（4 端口参数化）求解 | FAIL：`ValidateCircuit=0`，4 个端口 `failed to collect the port geometry needed for meshing` |
 | 全部 golden/baseline EDB 盘点（56 个） | 有地铜的只有 `cutout/TX1`(2 端口)、`solve/TX1`(2 端口)；`PP_*/BL_*` 是 component/wave 4 端口，结构不同；`TX1_port/TX1_gui/TX1_ports2` 4 端口但**零地铜** |
 | 删端口尝试（副本上，逐个 API） | pyedb：`EdgeTerminal` 无 `delete`，`Modeler/Layout` 无 `delete`；pyaedt/AEDT gRPC：无 `DeleteExcitations/DeleteObjects/Delete/ ClearExcitations` |
+| 从 layout JSON 重铺无端口母版 | FAIL：`CreatePolygon` 报错（`GND_0` 164 点起，最大的 GND 多边形 4438/5425 点；net 被映射成 `SIG`） |
 
 ## 2. 判读
 
@@ -53,6 +54,7 @@
 | **R75** | 裁切模型端口不合格：`P_plus` 中段 t=0.79，缺远端一对 | OPEN（首要） |
 | **R76** | 已建端口删不掉（无 API） | OPEN（须重建无端口母版） |
 | R77 | 端口位置无门禁 | **关闭**（新增 `check_port_placement.py`） |
+| R78 | 从 layout JSON 重铺工程失败（`CreatePolygon`） | OPEN（改走 GUI 删端口 / AEDT cutout） |
 | R71 | 裁切模型出 sNp | **重开**（文件有了但不是通道测量） |
 | R74 | 3 层精简模型端口失效 | OPEN |
 | R73/R72/R70 | 见上一轮 | 关闭 |
@@ -69,6 +71,8 @@
 ## 7. 下一步
 
 1. 用布局 JSON + TU933P_8L 叠层重建无端口母版（带地铜、354 过孔）；
+   **注**：这条已试，`CreatePolygon` 失败（多边形点数过大、net 映射错误），改用
+   "AEDT GUI 删掉现有 2 个端口 → 存成无端口母版"或"AEDT 自带 cutout 重新裁切"。
 2. 建 4 个端面端口（近端 TOP 焊盘外缘、远端 L4_ART 切面），`create_edge_port_vertical` 的
    `point_on_edge` 取在边上、不在两端；
 3. 端口门禁 PASS → `ValidateCircuit=1` → 1 GHz 求解 → 打分出 Zdiff。
