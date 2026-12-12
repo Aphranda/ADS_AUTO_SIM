@@ -25,7 +25,7 @@ export failed: TypeError object of type 'NoneType' has no len()
 - 因此"能解"目前只到"求解器未报错"，尚未到"有 S 参数"；
 - R53（非图形模式回报不可靠）仍成立，但现在多了一层：**图形模式下 True 也不等于有结果**。
 
-## 3. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
@@ -33,7 +33,7 @@ export failed: TypeError object of type 'NoneType' has no len()
 | 有解数据 | 导出成功 | **FAIL**（空解） |
 | s4p | 文件生成 | FAIL |
 
-## 4. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 |
 |---|---|---|
