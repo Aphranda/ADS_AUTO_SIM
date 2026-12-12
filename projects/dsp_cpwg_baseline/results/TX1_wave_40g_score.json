@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "score_profile_id": "diff_cpwg_launch_v1",
+  "candidate_id": "TX1_wave_40g",
+  "s4p": "projects\\dsp_cpwg_baseline\\results\\TX1_wave_40g.s4p",
+  "engine": "scikit-rf 2.3.0",
+  "band_ghz": [
+    0.1,
+    40.0
+  ],
+  "metrics": {
+    "power_sum_max": 0.983,
+    "zdiff_mean_ohm": 72.47,
+    "zdiff_min_ohm": 63.53,
+    "sdd11_worst_db": -0.12,
+    "sdd21_min_db": -30.17,
+    "se_s11_worst_db": -4.23,
+    "scd21_worst_db": -36.99,
+    "skew_ps": null,
+    "loss_ratio": 10.064,
+    "loss_ref_ghz": 10.0,
+    "short_line_bias": false,
+    "tdr_window_ns": [
+      0.083,
+      0.25
+    ]
+  },
+  "gates": {
+    "G3": "fail",
+    "G4": "fail",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "fail"
+  },
+  "verdict": "FAIL",
+  "notes": [],
+  "generated_at": "2026-12-12T22:25:36+0800"
+}

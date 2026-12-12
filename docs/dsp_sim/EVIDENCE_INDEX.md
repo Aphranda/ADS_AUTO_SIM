@@ -33,19 +33,20 @@
 | ppL_score.json | ppL | 1087.67 | -1.26 | -28.66 | 17.812 | FAIL |
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | rep2_score.json | rep2 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
+| TX1_wave_40g_score.json | TX1_wave_40g | 72.47 | -0.12 | -30.17 | 10.064 | FAIL |
 
-## 3. 运行记录（runs/，共 111 个）
+## 3. 运行记录（runs/，共 121 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w7_system_audit_20261212-022239.json | PASS | 1.1 |
-| wf_w7_system_audit_20261212-022438.json | PASS | 1.1 |
-| wf_w7_system_audit_20261212-084041.json | PASS | 1.6 |
 | wf_w7_system_audit_20261212-202919.json | PASS | 2.8 |
 | wf_w7_system_audit_20261212-204451.json | PASS | 1.2 |
 | wf_w7_system_audit_20261212-210815.json | PASS | 3.1 |
+| wf_w7_system_audit_20261212-215133.json | FAIL | 3.4 |
+| wf_w7_system_audit_20261212-215155.json | PASS | 2.6 |
+| wf_w7_system_audit_20261212-215646.json | PASS | 3.1 |
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |
