@@ -108,3 +108,24 @@ python tools/workflows/check_all.py    # W0 + W1 + W7，约 75 s
 ```
 
 预期输出：三项全 `PASS`，`verdict: PASS`，写入 `projects/dsp_cpwg_baseline/runs/check_all.json`。
+---
+
+## 10. 参数化阶段验收（长期目标第二轮）
+
+| 要求 | 产物 | 证据 | 状态 |
+|---|---|---|---|
+| 板卡真实几何 → 参数表 | `tools/extract/extract_board_pairs.py` → `evidence/diff_pairs_params.json` | 52 对（层/线宽/中心距/正负线长/不等长/过孔） | PASS |
+| 分层统计与异常剔除 | `tools/extract/pairs_stats.py` → `evidence/diff_pairs_stats.json` | TOP 9.65/19、L4 7.47/17；剔除 19 个异常对 | PASS |
+| 参数表 → 仓库 layout schema | `tools/extract/params_to_layout.py` → `evidence/board_param_layout.json` | 52 对，含 edge_gap = pitch − width | PASS |
+| 提取链路工作流化 | `config/workflows.json` 的 `w5_board_intake` | `runs/board_intake.json`（verdict PASS，pairs=52） | PASS |
+| 真实参数入模 | TOP 9.65/9.35 → **99.81 Ω**；L4 7.47/9.53 → **99.74 Ω** | `results/board_top_score.json`、`board_l4_score.json` | PASS |
+| 与板卡/供应商表一致性 | 板卡按 95 Ω 表设计；全波同几何高约 **5%（口径差）** | `EVIDENCE_INDEX` 结论行、DSP-T05 | PASS（差异已定性） |
+| 收口命令 | `check_all.py` | W0 0.4 s / W1 77.5 s / W7 1.6 s，verdict PASS | PASS |
+
+**未完成（明确挂起，不影响本阶段验收）**
+
+| ID | 内容 | 原因 |
+|---|---|---|
+| R30 | 弯折（L 形）参数化模型 | pyaedt 3D Layout 无多边形接口；EDB 多边形或 DXF 需另行接入 |
+| R33 | DXF 提取 | 需从 GUI/Allegro 导出 DXF（脚本导出不可用） |
+| R32 | 短线去嵌 | ABCD 病态，需时域拟合 |
