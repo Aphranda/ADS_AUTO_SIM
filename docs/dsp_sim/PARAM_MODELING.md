@@ -350,3 +350,25 @@ L4 变体之前解不出来的两个原因都已修掉：
 
 判读：**背钻 0.6 mm 把 SCD21 改善 14.1 dB（-27.2 → -41.3）**，SDD21 改善 0.26 dB，
 代价是 Zdiff 从 84.5 掉到 78.7 Ω（残桩原本在做过孔阻抗补偿）。这条曲线正是"残桩参数"应有的样子。
+
+## 15. 目标状态矩阵（	ools/workflows/param_objective_status.py，从磁盘产物读，不靠文档）
+
+``
+requirement                            ok   evidence
+spec -> design variables               PASS 37 variables, 49 solids
+solve+export straight 20 mm            PASS 123.3 s, 16553 B
+solve+export near-50 mm baseline       PASS 194.8 s, 30817 B
+solve+export stub 0.64 mm (L4)         PASS 165.6 s, 16392 B
+solve+export back-drilled 0.04 mm      PASS 157.6 s, 16453 B
+score 50 mm                            PASS SDD11 -17.95 / SDD21 -0.99 / SCD21 -45.3 / Zdiff 97.59
+score 20 mm                            PASS SDD11 -19.87 / SDD21 -0.23 / SCD21 -63.8 / Zdiff 95.67
+sweep anti-pad/pitch                   PASS 3/3 solved
+sweep stub/backdrill                   PASS 2/2 solved
+workflow registered                    PASS config/workflows.json (w12_param_channel)
+audit gate                             PASS 193 checks
+bend (90 deg corner)                   OPEN R93：转角几何 + 转角端口面
+stub / back-drill                      PASS 0.64 -> 0.04 mm，SCD21 -27.2 -> -41.3 dB
+``
+
+除"弯折"外全部有产物级证据；弯折两次尝试都失败并已写入 §12（侧向 dogleg 短路、现成折线工具开路），
+R93 的验收条件已列明。
