@@ -330,11 +330,13 @@
       "timeout_s": 2400
     },
     "w9_core_pairs": {
-      "title": "核心差分线：筛选 -> 参数化模型(layout JSON/DXF/SVG) -> 分类",
+      "title": "DSP 出线（D1_TX1..8）：筛选 -> 参数化模型(layout JSON/DXF/SVG) -> 分类",
       "entry": "tools/workflows/run_core_pair_models.py",
       "args": [
+        "--net-pattern",
+        "D1_TX[0-9]+_IN",
         "--top",
-        "8"
+        "12"
       ],
       "inputs": [
         "projects/dsp_cpwg_baseline/evidence/diff_pairs_params.json",

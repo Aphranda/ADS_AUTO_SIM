@@ -12,31 +12,43 @@
   "summary": {
     "count": 8,
     "by_layer": {
-      "L4_ART": 7,
-      "TOP": 1
+      "L4_ART": 4,
+      "TOP": 4
     },
     "by_family": {
       "D1_TX": 1,
-      "D1_RX": 3,
+      "other": 3,
       "DIFFPAIR": 4
     },
     "by_length_band": {
-      "mid": 3,
-      "short": 1,
-      "long": 4
+      "mid": 4,
+      "short": 4
     },
     "by_gap_band": {
-      "tight": 5,
-      "wide": 3
+      "tight": 8
     },
     "by_target": {
-      "95": 3,
-      "None": 5
-    }
+      "95": 8
+    },
+    "by_direction": {
+      "chip_tx": 8
+    },
+    "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
   },
   "pairs": [
     {
       "pair_id": "D1_TX3_IN",
+      "lane": 3,
+      "direction": "chip_tx",
       "layer": "L4_ART",
       "family": "D1_TX",
       "length_mm": 24.15,
@@ -50,102 +62,116 @@
       "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_TX3_IN_param.svg"
     },
     {
-      "pair_id": "D1_RX1_OUT",
+      "pair_id": "HTX1",
+      "lane": 1,
+      "direction": "chip_tx",
       "layer": "L4_ART",
-      "family": "D1_RX",
-      "length_mm": 25.36,
+      "family": "other",
+      "length_mm": 24.86,
       "length_band": "mid",
-      "width_mil": 7.2,
-      "gap_mil": 9.8,
-      "gap_band": "tight",
-      "mismatch_mm": 0.31,
-      "target_ohm": null,
-      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX1_OUT_param_layout.json",
-      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX1_OUT_param.svg"
-    },
-    {
-      "pair_id": "D1_RX5_OUT",
-      "layer": "L4_ART",
-      "family": "D1_RX",
-      "length_mm": 24.07,
-      "length_band": "mid",
-      "width_mil": 8.1,
-      "gap_mil": 8.9,
+      "width_mil": 8.2,
+      "gap_mil": 8.8,
       "gap_band": "tight",
       "mismatch_mm": 0.0,
-      "target_ohm": null,
-      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX5_OUT_param_layout.json",
-      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX5_OUT_param.svg"
-    },
-    {
-      "pair_id": "D1_RX2_OUT",
-      "layer": "TOP",
-      "family": "D1_RX",
-      "length_mm": 19.18,
-      "length_band": "short",
-      "width_mil": 6.0,
-      "gap_mil": 12.89,
-      "gap_band": "wide",
-      "mismatch_mm": 0.3,
-      "target_ohm": null,
-      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX2_OUT_param_layout.json",
-      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_RX2_OUT_param.svg"
-    },
-    {
-      "pair_id": "DIFFPAIR2",
-      "layer": "L4_ART",
-      "family": "DIFFPAIR",
-      "length_mm": 42.63,
-      "length_band": "long",
-      "width_mil": 7.47,
-      "gap_mil": 9.54,
-      "gap_band": "tight",
-      "mismatch_mm": 0.01,
       "target_ohm": 95,
-      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR2_param_layout.json",
-      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR2_param.svg"
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX1_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX1_param.svg"
     },
     {
-      "pair_id": "DIFFPAIR8",
+      "pair_id": "DIFFPAIR19",
+      "lane": 5,
+      "direction": "chip_tx",
       "layer": "L4_ART",
       "family": "DIFFPAIR",
-      "length_mm": 41.21,
-      "length_band": "long",
-      "width_mil": 7.47,
-      "gap_mil": 9.54,
+      "length_mm": 24.08,
+      "length_band": "mid",
+      "width_mil": 8.2,
+      "gap_mil": 8.8,
+      "gap_band": "tight",
+      "mismatch_mm": 0.0,
+      "target_ohm": 95,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR19_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR19_param.svg"
+    },
+    {
+      "pair_id": "DIFFPAIR17",
+      "lane": 7,
+      "direction": "chip_tx",
+      "layer": "L4_ART",
+      "family": "DIFFPAIR",
+      "length_mm": 24.0,
+      "length_band": "mid",
+      "width_mil": 8.2,
+      "gap_mil": 8.8,
+      "gap_band": "tight",
+      "mismatch_mm": 0.0,
+      "target_ohm": 95,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR17_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR17_param.svg"
+    },
+    {
+      "pair_id": "HTX2",
+      "lane": 2,
+      "direction": "chip_tx",
+      "layer": "TOP",
+      "family": "other",
+      "length_mm": 18.9,
+      "length_band": "short",
+      "width_mil": 7.86,
+      "gap_mil": 8.7,
       "gap_band": "tight",
       "mismatch_mm": 0.02,
       "target_ohm": 95,
-      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR8_param_layout.json",
-      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR8_param.svg"
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX2_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX2_param.svg"
     },
     {
-      "pair_id": "DIFFPAIR38",
-      "layer": "L4_ART",
+      "pair_id": "DIFFPAIR60",
+      "lane": 4,
+      "direction": "chip_tx",
+      "layer": "TOP",
       "family": "DIFFPAIR",
-      "length_mm": 40.7,
-      "length_band": "long",
-      "width_mil": 7.37,
-      "gap_mil": 13.77,
-      "gap_band": "wide",
-      "mismatch_mm": 0.01,
-      "target_ohm": null,
-      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR38_param_layout.json",
-      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR38_param.svg"
-    },
-    {
-      "pair_id": "DIFFPAIR30",
-      "layer": "L4_ART",
-      "family": "DIFFPAIR",
-      "length_mm": 39.33,
-      "length_band": "long",
-      "width_mil": 7.37,
-      "gap_mil": 14.52,
-      "gap_band": "wide",
+      "length_mm": 18.08,
+      "length_band": "short",
+      "width_mil": 9.72,
+      "gap_mil": 9.28,
+      "gap_band": "tight",
       "mismatch_mm": 0.0,
-      "target_ohm": null,
-      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR30_param_layout.json",
-      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR30_param.svg"
+      "target_ohm": 95,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR60_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR60_param.svg"
+    },
+    {
+      "pair_id": "DIFFPAIR59",
+      "lane": 6,
+      "direction": "chip_tx",
+      "layer": "TOP",
+      "family": "DIFFPAIR",
+      "length_mm": 18.0,
+      "length_band": "short",
+      "width_mil": 9.72,
+      "gap_mil": 9.28,
+      "gap_band": "tight",
+      "mismatch_mm": 0.0,
+      "target_ohm": 95,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR59_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR59_param.svg"
+    },
+    {
+      "pair_id": "HTX8",
+      "lane": 8,
+      "direction": "chip_tx",
+      "layer": "TOP",
+      "family": "other",
+      "length_mm": 17.92,
+      "length_band": "short",
+      "width_mil": 9.72,
+      "gap_mil": 9.28,
+      "gap_band": "tight",
+      "mismatch_mm": 0.0,
+      "target_ohm": 95,
+      "model": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX8_param_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX8_param.svg"
     }
   ]
 }

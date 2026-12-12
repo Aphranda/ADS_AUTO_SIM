@@ -31,13 +31,12 @@
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | rep2_score.json | rep2 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 
-## 3. 运行记录（runs/，共 83 个）
+## 3. 运行记录（runs/，共 84 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w5_board_intake_20261212-111637.json | PASS | 15.2 |
 | wf_w6_receipt_20261212-003139.json | PASS | 0.1 |
 | wf_w7_system_audit_20261212-003224.json | PASS | 0.1 |
 | wf_w7_system_audit_20261212-005440.json | PASS | 0.1 |
@@ -47,6 +46,7 @@
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |
+| wf_w9_core_pairs_20261212-125252.json | PASS | 12.2 |
 
 ## 4. 收口凭证（receipts/，共 4 个）
 
@@ -80,7 +80,7 @@
 | w7_system_audit | 体系自检：六体系文件/工作流/凭证一致性 | tools/workflows/audit_system.py | 2 | PASS |
 | w5_board_intake | 板卡导入与参数化：EDB -> 差分对表 -> 统计 -> layout schema | tools/workflows/run_board_intake.py | 2 | PASS |
 | w8_layout_build | 参数化布局：参数 -> layout JSON -> 生成器自校验 -> DXF ->（可选）AEDT 建模 | tools/workflows/run_layout_build.py | 1 | PASS |
-| w9_core_pairs | 核心差分线：筛选 -> 参数化模型(layout JSON/DXF/SVG) -> 分类 | tools/workflows/run_core_pair_models.py | 1 | PASS |
+| w9_core_pairs | DSP 出线（D1_TX1..8）：筛选 -> 参数化模型(layout JSON/DXF/SVG) -> 分类 | tools/workflows/run_core_pair_models.py | 1 | PASS |
 
 ## 5. 不再引用的数据
 

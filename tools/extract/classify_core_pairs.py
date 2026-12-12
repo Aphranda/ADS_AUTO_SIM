@@ -60,6 +60,8 @@ def main(argv=None) -> int:
     nets = {p["pair_id"]: (p.get("p_net"), p.get("n_net")) for p in params.get("pairs") or []}
     targets = load_targets()
 
+    import re
+    lane_rx = re.compile(r"D1_TX(\d+)_IN")
     rows = []
     for b in run.get("built") or []:
         pid = b["pair_id"]
@@ -71,8 +73,13 @@ def main(argv=None) -> int:
                 break
         length = float(b["length_mm"])
         gap = float(b["gap_mil"])
+        nets_str = f"{p_net} {n_net}"
+        m = lane_rx.search(nets_str)
+        lane = int(m.group(1)) if m else None
         rows.append({
             "pair_id": pid,
+            "lane": lane,
+            "direction": "chip_tx" if lane is not None else "other",
             "layer": b["layer"],
             "family": family_of(pid),
             "length_mm": round(length, 2),
@@ -93,6 +100,8 @@ def main(argv=None) -> int:
         "by_length_band": dict(Counter(r["length_band"] for r in rows)),
         "by_gap_band": dict(Counter(r["gap_band"] for r in rows)),
         "by_target": dict(Counter(str(r["target_ohm"]) for r in rows)),
+        "by_direction": dict(Counter(r["direction"] for r in rows)),
+        "lanes": sorted(r["lane"] for r in rows if r["lane"] is not None),
     }
     payload = {"schema_version": "0.1.0", "kind": "core_pairs_classified",
                "source_run": str(args.run), "rules": {

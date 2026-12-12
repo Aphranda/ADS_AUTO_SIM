@@ -29,7 +29,9 @@ OUT_DIR = REPO / "projects/dsp_cpwg_baseline/layout/core_pairs"
 RUN = REPO / "projects/dsp_cpwg_baseline/runs/core_pair_models.json"
 
 
-def select(pairs: list[dict], top: int) -> list[dict]:
+def select(pairs: list[dict], top: int, net_pattern: str | None = None) -> list[dict]:
+    import re
+    rx = re.compile(net_pattern) if net_pattern else None
     ok = []
     for p in pairs:
         layers = [l for l in (p.get("layers") or []) if l in ("TOP", "L4_ART")]
@@ -39,9 +41,13 @@ def select(pairs: list[dict], top: int) -> list[dict]:
         mismatch = p.get("length_mismatch_mm")
         if not layers or width is None or pitch is None or length is None:
             continue
-        if not (14.0 <= pitch <= 22.0) or not (6.0 <= width <= 11.0):
+        if rx is not None:
+            names = ' '.join(str(x) for x in (p.get("p_net"), p.get("n_net")))
+            if not rx.search(names):
+                continue
+        if rx is None and (not (14.0 <= pitch <= 22.0) or not (6.0 <= width <= 11.0)):
             continue
-        if mismatch is None or abs(mismatch) > 0.5:
+        if rx is None and (mismatch is None or abs(mismatch) > 0.5):
             continue
         if length < 15.0:
             continue
@@ -68,13 +74,15 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--params", type=Path, default=EV / "diff_pairs_params.json")
     ap.add_argument("--top", type=int, default=6)
+    ap.add_argument("--net-pattern", default=None,
+                    help="select pairs whose net matches this regex, e.g. D1_TX\\d+_IN")
     ap.add_argument("--ref-layer", default="L2_GND")
     ap.add_argument("--via-fence", action="store_true")
     ap.add_argument("--out", type=Path, default=RUN)
     args = ap.parse_args(argv)
 
     data = json.loads(args.params.read_text(encoding="utf-8"))
-    core = select(data.get("pairs") or [], args.top)
+    core = select(data.get("pairs") or [], args.top, args.net_pattern)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     built = []
