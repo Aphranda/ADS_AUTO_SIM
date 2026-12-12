@@ -65,6 +65,18 @@
 
 ### 2.3 其他已查证
 
+### 2.4 端口序 / 混合模配对（本轮踩过的坑，有文献）
+
+| 项 | 结论 | 出处 |
+|---|---|---|
+| 插入损耗可能是 S31 | "In this labeling scheme, the insertion loss of the first line is actually the S31 matrix element, and the near-end crosstalk is S21." | [Teledyne LeCroy: Avoid a common S-parameter problem](https://de.teledynelecroy.com/doc/avoid-a-common-sparameter-problem) |
+| 低频谱大小反推端口序 | "If S31 looks like an insertion loss and has a nearly 0 dB value at low frequency, then the port assignments were labeled as in case B." | [BitifEye/信号完整性白皮书](https://www.signalintegrityjournal.com/ext/resources/White-papers-App-notes/2024/December2024/BitifEye_WP2_TR12_ApproachingPerfectReceiverToleranceTests_Pathak_v2.pdf) |
+| 混合模默认配对 | `s2sdd` 默认 1,2 = 正端、3,4 = 负端；若实际是 1,3 与 2,4，必须先重排 | [MathWorks 问答](https://kr.mathworks.com/matlabcentral/answers/1894865-how-can-i-plot-s-parameter-of-differential-signal-sdd21-on-matlab) |
+| 低频串扰本来就大 | "即使在低频段，相邻两传输线之间的串扰大小也和被干扰传输线是哪个端口有关…S31 不等于 S41"；数值大说明耦合很紧 | [利用 S 参数描述串扰（EEPW）](https://www.eepw.com.cn/article/259760.htm) |
+
+**规则（写进流程）**：读任何 sNp 之前，先读文件头 `! Port[n] = ...` 并写下配对；
+配对不确定时，用"低频 |S_trans| ≈ 1 的那一对就是直通"来反推，再算混合模。
+
 | 主题 | 结论 | 出处 |
 |---|---|---|
 | 3D Layout 自适应频率位置 | `properties/AdaptiveSettings/SingleFrequencyDataList/AdaptiveFrequencyData/AdaptiveFrequency`（默认 5 GHz），`Frequency` 只是扫描范围 | 工程 `.aedt` 的 `SolveSetup` 段 + `pyedb` 读回的 `setup.props` |
