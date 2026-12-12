@@ -28,14 +28,14 @@ _primitives -> TypeError: object of type 'Modeler3DLayout' has no len()
 
 这样每轮验证成本从"分钟级求解"降到"秒级回读"。
 
-## 3. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
 | API 摸清 | 有可用的对象索引 | PASS（objects_by_net 等） |
 | 建端口 | Reference 非空 | 未验证 |
 
-## 4. 偏差与残余
+## 5. 偏差与残余
 
 | # | 残余 | 状态 |
 |---|---|---|
