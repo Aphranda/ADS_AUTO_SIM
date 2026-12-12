@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="660" font-family="Segoe UI, Arial">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="34" font-size="17" fill="#111">8 层实物裁切模型叠层（TU933P_8L，自上而下）</text>
+<text x="40" y="56" font-size="11" fill="#666">TU-933+ eight-layer 800G board (DSP_SIM 87803)  ·  modelled 1.562 mm  ·  8 copper / 7 dielectric</text>
+<rect x="150" y="88.0" width="460" height="5.4" fill="#b87333" fill-opacity="1" stroke="#7a4a1d" stroke-width="0.8"/>
+<text x="138" y="92.0" font-size="10" fill="#888" text-anchor="end">z=1.562</text>
+<rect x="150" y="93.4" width="460" height="38.2" fill="#9ecfe0" fill-opacity="0.55" stroke="#5c93a8" stroke-width="0.8"/>
+<rect x="150" y="131.6" width="460" height="10.5" fill="#b87333" fill-opacity="1" stroke="#7a4a1d" stroke-width="0.8"/>
+<text x="138" y="135.6" font-size="10" fill="#888" text-anchor="end">z=1.417</text>
+<rect x="150" y="142.2" width="460" height="60.2" fill="#9ecfe0" fill-opacity="0.55" stroke="#5c93a8" stroke-width="0.8"/>
+<rect x="150" y="202.3" width="460" height="10.5" fill="#b87333" fill-opacity="1" stroke="#7a4a1d" stroke-width="0.8"/>
+<text x="138" y="206.3" font-size="10" fill="#888" text-anchor="end">z=1.182</text>
+<rect x="150" y="212.9" width="460" height="38.2" fill="#9ecfe0" fill-opacity="0.55" stroke="#5c93a8" stroke-width="0.8"/>
+<rect x="150" y="251.1" width="460" height="10.5" fill="#b87333" fill-opacity="1" stroke="#7a4a1d" stroke-width="0.8"/>
+<text x="138" y="255.1" font-size="10" fill="#888" text-anchor="end">z=1.020</text>
+<rect x="150" y="261.6" width="460" height="122.8" fill="#9ecfe0" fill-opacity="0.55" stroke="#5c93a8" stroke-width="0.8"/>
+<rect x="150" y="384.4" width="460" height="10.5" fill="#b87333" fill-opacity="1" stroke="#7a4a1d" stroke-width="0.8"/>
+<text x="138" y="388.4" font-size="10" fill="#888" text-anchor="end">z=0.577</text>
+<rect x="150" y="394.9" width="460" height="38.2" fill="#9ecfe0" fill-opacity="0.55" stroke="#5c93a8" stroke-width="0.8"/>
+<rect x="150" y="433.1" width="460" height="10.5" fill="#b87333" fill-opacity="1" stroke="#7a4a1d" stroke-width="0.8"/>
+<text x="138" y="437.1" font-size="10" fill="#888" text-anchor="end">z=0.415</text>
+<rect x="150" y="443.7" width="460" height="60.2" fill="#9ecfe0" fill-opacity="0.55" stroke="#5c93a8" stroke-width="0.8"/>
+<rect x="150" y="503.8" width="460" height="10.5" fill="#b87333" fill-opacity="1" stroke="#7a4a1d" stroke-width="0.8"/>
+<text x="138" y="507.8" font-size="10" fill="#888" text-anchor="end">z=0.180</text>
+<rect x="150" y="514.4" width="460" height="38.2" fill="#9ecfe0" fill-opacity="0.55" stroke="#5c93a8" stroke-width="0.8"/>
+<rect x="150" y="552.6" width="460" height="5.4" fill="#b87333" fill-opacity="1" stroke="#7a4a1d" stroke-width="0.8"/>
+<text x="138" y="556.6" font-size="10" fill="#888" text-anchor="end">z=0.018</text>
+<text x="138" y="562.0" font-size="10" fill="#888" text-anchor="end">z=0.000</text>
+<line x1="610" y1="90.7" x2="634" y2="99.7" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="101.7" font-size="12" fill="#123">TOP  <tspan fill="#667" font-size="10.5">signal · COPPER</tspan></text>
+<text x="640" y="114.7" font-size="10.5" fill="#667">t = 18 um</text>
+<line x1="610" y1="112.5" x2="634" y2="131.0" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="133.0" font-size="12" fill="#123">PP_L1_L2  <tspan fill="#667" font-size="10.5">dielectric · PP_2116</tspan></text>
+<text x="640" y="146.0" font-size="10.5" fill="#667">t = 127 um  ·  Dk 3.07  ·  Df 0.003</text>
+<line x1="610" y1="136.9" x2="634" y2="162.3" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="164.3" font-size="12" fill="#123">L2_GND  <tspan fill="#667" font-size="10.5">reference_ground · COPPER</tspan></text>
+<text x="640" y="177.3" font-size="10.5" fill="#667">t = 35 um</text>
+<line x1="610" y1="172.3" x2="634" y2="193.7" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="195.7" font-size="12" fill="#123">CORE_TOP  <tspan fill="#667" font-size="10.5">dielectric · CORE_020</tspan></text>
+<text x="640" y="208.7" font-size="10.5" fill="#667">t = 200 um  ·  Dk 3.24  ·  Df 0.003</text>
+<line x1="610" y1="207.6" x2="634" y2="225.0" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="227.0" font-size="12" fill="#123">L3_GND  <tspan fill="#667" font-size="10.5">reference_ground · COPPER</tspan></text>
+<text x="640" y="240.0" font-size="10.5" fill="#667">t = 35 um</text>
+<line x1="610" y1="232.0" x2="634" y2="256.3" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="258.3" font-size="12" fill="#123">PP_TOP_2116  <tspan fill="#667" font-size="10.5">dielectric · PP_2116</tspan></text>
+<text x="640" y="271.3" font-size="10.5" fill="#667">t = 127 um  ·  Dk 3.07  ·  Df 0.003</text>
+<line x1="610" y1="256.4" x2="634" y2="287.7" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="289.7" font-size="12" fill="#123">L4_ART  <tspan fill="#667" font-size="10.5">signal · COPPER</tspan></text>
+<text x="640" y="302.7" font-size="10.5" fill="#667">t = 35 um</text>
+<line x1="610" y1="323.0" x2="634" y2="319.0" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="321.0" font-size="12" fill="#123">PP_THICK_1078  <tspan fill="#667" font-size="10.5">dielectric · PP_1078</tspan></text>
+<text x="640" y="334.0" font-size="10.5" fill="#667">t = 408 um  ·  Dk 3.07  ·  Df 0.003</text>
+<line x1="610" y1="389.6" x2="634" y2="350.3" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="352.3" font-size="12" fill="#123">L5_GND  <tspan fill="#667" font-size="10.5">reference_ground · COPPER</tspan></text>
+<text x="640" y="365.3" font-size="10.5" fill="#667">t = 35 um</text>
+<line x1="610" y1="414.0" x2="634" y2="381.7" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="383.7" font-size="12" fill="#123">PP_MID_2116  <tspan fill="#667" font-size="10.5">dielectric · PP_2116</tspan></text>
+<text x="640" y="396.7" font-size="10.5" fill="#667">t = 127 um  ·  Dk 3.07  ·  Df 0.003</text>
+<line x1="610" y1="438.4" x2="634" y2="413.0" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="415.0" font-size="12" fill="#123">L6_SIG  <tspan fill="#667" font-size="10.5">signal · COPPER</tspan></text>
+<text x="640" y="428.0" font-size="10.5" fill="#667">t = 35 um</text>
+<line x1="610" y1="473.7" x2="634" y2="444.3" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="446.3" font-size="12" fill="#123">CORE_BOT  <tspan fill="#667" font-size="10.5">dielectric · CORE_020</tspan></text>
+<text x="640" y="459.3" font-size="10.5" fill="#667">t = 200 um  ·  Dk 3.24  ·  Df 0.003</text>
+<line x1="610" y1="509.1" x2="634" y2="475.7" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="477.7" font-size="12" fill="#123">L7_GND  <tspan fill="#667" font-size="10.5">reference_ground · COPPER</tspan></text>
+<text x="640" y="490.7" font-size="10.5" fill="#667">t = 35 um</text>
+<line x1="610" y1="533.5" x2="634" y2="507.0" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="509.0" font-size="12" fill="#123">PP_BOT_2116  <tspan fill="#667" font-size="10.5">dielectric · PP_2116</tspan></text>
+<text x="640" y="522.0" font-size="10.5" fill="#667">t = 127 um  ·  Dk 3.07  ·  Df 0.003</text>
+<line x1="610" y1="555.3" x2="634" y2="538.3" stroke="#bbb" stroke-width="0.7"/>
+<text x="640" y="540.3" font-size="12" fill="#123">L8_BOTTOM  <tspan fill="#667" font-size="10.5">signal · COPPER</tspan></text>
+<text x="640" y="553.3" font-size="10.5" fill="#667">t = 18 um</text>
+<rect x="334.0" y="88.0" width="92" height="5.4" fill="#f2c14e" stroke="#9a6b00" stroke-width="0.8"/>
+<text x="434.0" y="100.0" font-size="11" fill="#7a5a00">trace</text>
+<rect x="334.0" y="131.6" width="92" height="10.5" fill="#555" stroke="#222" stroke-width="0.8"/>
+<text x="434.0" y="143.6" font-size="11" fill="#333">reference</text>
+<line x1="368.0" y1="88.0" x2="368.0" y2="131.6" stroke="#c0392b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="362.0" y="109.8" font-size="11" fill="#c0392b" text-anchor="end">wave port</text>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+<text x="40" y="638" font-size="11" fill="#666">纵向按真实厚度比例绘制（1 mm = 301 px）；信号层与参考层同时给出，红箭头为竖直波端口方向。</text>
+</svg>
