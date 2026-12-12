@@ -143,3 +143,4 @@ python tools/workflows/check_all.py    # W0 + W1 + W7，约 75 s
 | 审计覆盖 | 新增 "parametric model" 检查 | `runs/system_audit.json`（193 项全绿） | PASS |
 | **差分转单端（diff-se）端口方案** | 待实现（R88） | 4 端口 s4p + SCD21/单端 S11 | OPEN |
 | 扫描结果可视化 | 待做（按变体画 Zdiff / SCD21） | `results/fig_param_*.svg` | OPEN |
+| **分级口径**：S1 = 基线参数化建模（直线差分/单端，已完成）；S2 = 真实参数建模（连接器段 + 路径/拐点） | 见 `PARAM_MODELING.md` §8 | `evidence/lane_*_params.json` 已提取 8 条 lane 的真实参数（均单段直线、每 net 2 个连接器过孔） | S1 PASS / **S2 OPEN（R90）** |

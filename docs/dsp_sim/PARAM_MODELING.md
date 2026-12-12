@@ -134,3 +134,28 @@ python tools\workflows\run_param_channel.py `
 | `tools/hfss/build_diff_via_pcb.py` | `projects/Diff_Via_Sim/pcb/*` | 6 层 PCB 版（另一套过孔/反焊盘参数） |
 | `projects/diff_cpwg_tlf50/` | `config/projects/diff_cpwg_tlf50.json` | 差分→2×50 Ω 单端 + 连接器的端口/判据范例 |
 | `projects/TX_band1_RO4350/`、`bfp_*`、`pixel_qr_*`、`hfss_sma_connector/` | `config/pipelines/*.json` | 参数扫描 + 候选打分 + 汇总的成熟套路（结构不同，流程可抄） |
+
+## 8. 分级：现在只是"基线建模"（S1），离"真实线路参数"还有一段
+
+**结论先说**：当前差分线与单端线模型都只能算 **S1 基线建模**——参数化是真的，但几何是理想化的
+（直线、无连接器段、无反焊盘细节）。要成为"完整真实参数"的 S2，还差连接器段与路径/拐点。
+
+| 阶段 | 内容 | 状态 |
+|---|---|---|
+| **S1 基线建模** | 直线差分对 / 单端对，参数化（w、s、长度、钻孔/焊盘/反焊盘/对间距/地孔），可重建、可求解、可打分 | ✅ 已完成（`rebuild/base`、`rebuild/diff_se`） |
+| **S2 真实参数建模** | 用板卡真实参数：连接器段（TOP 焊盘 + 4 个连接器过孔）+ 实际路径（段长/朝向/拐点）+ 反焊盘/回流孔 | ⛔ 待实现（R90） |
+
+### 8.1 已经提取到的"真实参数"（S2 的输入）
+
+`tools/extract/extract_lane_params.py` 从 1:1 板卡副本（`layout/lane_goldens/*_golden_layout.json`）
+直接读：端口位置与朝向、走线多边形、TOP 焊盘、连接器过孔。
+
+| lane | nets | 走线段数 | 线宽 |
+|---|---|---|---|
+| TX1_HTX1 | 2 | 1（直线，83.6°/83.84°） | 0.188 mm |
+| TX2_HTX2 / TX4 / TX6 / TX8 | 2 | 1 | 0.2469 mm |
+| TX3 / TX5 / TX7 | 2 | 1 | 0.188 mm |
+
+**8 条 lane 全是单段直线（无拐点）**，每个 net 2 个连接器过孔（共 4 个），
+所以对这批 lane 来说"拐点"不是问题，**连接器段才是 S2 的主要缺口**。
+证据：`evidence/lane_*_params.json`（每 lane 一份，含 `path_segments`、`bend_points`、`pad_bbox_mm`、`vias`）。
