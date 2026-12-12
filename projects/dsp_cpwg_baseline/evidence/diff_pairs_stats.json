@@ -1,0 +1,168 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "diff_pairs_stats",
+  "source": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\diff_pairs_params.json",
+  "total_pairs": 52,
+  "clean_pairs": 33,
+  "dropped": [
+    {
+      "pair": "DIFFPAIR1",
+      "reason": "mismatch=38.92"
+    },
+    {
+      "pair": "DIFFPAIR21",
+      "reason": "pitch=50.9"
+    },
+    {
+      "pair": "DIFFPAIR31",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR33",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR35",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR37",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR39",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR4",
+      "reason": "pitch=127.63"
+    },
+    {
+      "pair": "DIFFPAIR41",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR42",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR43",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR44",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR45",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR46",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR47",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR48",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR49",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR50",
+      "reason": "pitch=157.48"
+    },
+    {
+      "pair": "DIFFPAIR51",
+      "reason": "pitch=157.48"
+    }
+  ],
+  "by_layer": {
+    "TOP": {
+      "width_mil": {
+        "n": 18,
+        "median": 9.65,
+        "p10": 8.0,
+        "p90": 9.86,
+        "min": 6.0,
+        "max": 9.86
+      },
+      "pitch_mil": {
+        "n": 18,
+        "median": 19.0,
+        "p10": 18.84,
+        "p90": 19.01,
+        "min": 13.83,
+        "max": 36.74
+      },
+      "length_mm": {
+        "n": 18,
+        "median": 21.84,
+        "p10": 17.99,
+        "p90": 25.35,
+        "min": 17.91,
+        "max": 26.52
+      },
+      "mismatch_mm": {
+        "n": 18,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.27,
+        "min": 0.0,
+        "max": 1.28
+      }
+    },
+    "L4_ART": {
+      "width_mil": {
+        "n": 15,
+        "median": 7.47,
+        "p10": 7.2,
+        "p90": 8.2,
+        "min": 7.2,
+        "max": 8.2
+      },
+      "pitch_mil": {
+        "n": 15,
+        "median": 17.0,
+        "p10": 17.0,
+        "p90": 29.45,
+        "min": 17.0,
+        "max": 33.08
+      },
+      "length_mm": {
+        "n": 15,
+        "median": 25.36,
+        "p10": 24.0,
+        "p90": 42.54,
+        "min": 23.39,
+        "max": 42.63
+      },
+      "mismatch_mm": {
+        "n": 15,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.02,
+        "min": 0.0,
+        "max": 0.31
+      }
+    }
+  },
+  "impedance_table": {
+    "path": "D:\\Work\\DSP\\Data\\800G_V21_差分阻抗匹配表.xlsx",
+    "sheets": [
+      "Sheet1"
+    ]
+  },
+  "impedance_targets": {
+    "rows": 102,
+    "93ohm": 48,
+    "95ohm": 48,
+    "100ohm": 6,
+    "note": "board net-level targets from 800G_V21_差分阻抗匹配表.xlsx"
+  }
+}
