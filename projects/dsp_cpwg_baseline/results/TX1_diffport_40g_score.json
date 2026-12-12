@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "score_profile_id": "diff_cpwg_launch_v1",
+  "candidate_id": "TX1_diffport_40g",
+  "s4p": "projects\\dsp_cpwg_baseline\\results\\TX1_diffport_40g.s4p",
+  "engine": "scikit-rf 2.3.0",
+  "band_ghz": [
+    0.1,
+    40.0
+  ],
+  "metrics": {
+    "power_sum_max": 0.962,
+    "zdiff_mean_ohm": 99.57,
+    "zdiff_min_ohm": 98.49,
+    "sdd11_worst_db": -24.79,
+    "sdd21_min_db": -1.94,
+    "se_s11_worst_db": -12.34,
+    "scd21_worst_db": -35.62,
+    "skew_ps": null,
+    "loss_ratio": 0.598,
+    "loss_ref_ghz": 10.0,
+    "short_line_bias": false,
+    "tdr_window_ns": [
+      0.083,
+      0.25
+    ]
+  },
+  "gates": {
+    "G3": "pass",
+    "G4": "pass",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "fail"
+  },
+  "verdict": "FAIL",
+  "notes": [],
+  "generated_at": "2026-12-12T23:08:37+0800"
+}

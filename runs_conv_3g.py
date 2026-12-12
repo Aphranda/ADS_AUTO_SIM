@@ -14,6 +14,7 @@ Usage: python runs_conv_3g.py [aedb] [adaptive_ghz] [fmax_ghz] [points] [s4p]
 import sys
 import threading
 import time
+import os
 from copy import deepcopy
 from pathlib import Path
 
@@ -33,7 +34,10 @@ ADAPT = float(ARGV[1]) if len(ARGV) > 1 else 3.0
 FMAX = float(ARGV[2]) if len(ARGV) > 2 else 3.0
 POINTS = int(ARGV[3]) if len(ARGV) > 3 else 9
 S4P = Path(ARGV[4]) if len(ARGV) > 4 else REPO / "projects/dsp_cpwg_baseline/results/golden_TX1_4p_acc3g.s4p"
-SETUP, SWEEP = "ACC", "SwACC"
+# Sweep name must encode the band: an old 3-point 1 GHz sweep would otherwise be
+# reused silently and the export would contain the wrong band (hit in ROUND_26).
+SETUP = "ACC"
+SWEEP = f"Sw{int(FMAX)}G{POINTS}"
 DELTA_S = 0.005
 
 settings.aedt_log_file = str(REPO / "projects/dsp_cpwg_baseline/runs/conv3g.aedt.log")
@@ -57,11 +61,17 @@ try:
     adaptive["SingleFrequencyDataList"]["AdaptiveFrequencyData"]["MaxDelta"] = f"{DELTA_S}"
     adaptive["SingleFrequencyDataList"]["AdaptiveFrequencyData"]["MaxPasses"] = 12
     props["AdaptiveSettings"] = adaptive
+    # Solver core count: 0 = "auto" (AEDT picks 4 by default). Each core costs one
+    # HPC unit; this licence file carries anshpc/hfsshpc 500, so 8 is allowed.
+    # Tools > Options > HPC and Analysis Options sets the same value in the GUI.
+    cores = int(os.environ.get("SIMADS_CORES", "0"))
+    props["NumberOfProcessors"] = cores
     setup.props = props
     setup.update()
     readback = setup.props["AdaptiveSettings"]["SingleFrequencyDataList"]["AdaptiveFrequencyData"]
     print("adaptive readback:", readback.get("AdaptiveFrequency"), "maxdelta",
           readback.get("MaxDelta"), "maxpasses", readback.get("MaxPasses"), flush=True)
+    print("NumberOfProcessors:", setup.props.get("NumberOfProcessors"), flush=True)
 
     if SWEEP not in list(app.get_sweeps(SETUP)):
         app.create_linear_count_sweep(setup=SETUP, unit="GHz", start_frequency=0.05,

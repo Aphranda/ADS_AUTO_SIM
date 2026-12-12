@@ -112,8 +112,9 @@ $env:ANSYSEM_ROOT261="D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 | R82 | Zdiff(f)/TDR 需要带宽 ≳13 GHz 才可分辨 23.4 mm 线；现有 0.95/3 GHz 数据不足 | OPEN（决策 D2：要曲线就跑 10 GHz 带） | 10 GHz 带 s4p + 可分辨 TDR |
 | R83 | 芯片 BCM87803 = 8×112G PAM-4 @ 56 GBaud → Nyquist 28 GHz，合规带 60–67 GHz；当前 3 GHz 只有 4.5% 带宽 | OPEN | 见 `docs/dsp_sim/CHIP_BAND_ANALYSIS.md` |
 | R84 | 8 层裁切（462 过孔）跑到 67 GHz 内存不可行；>30 GHz 必须波端口（DSP-T07） | OPEN | 67 GHz 用 ≤5 mm 局部或 2L 模型 + 波端口 |
-| R85 | 逐线波端口几何不成立（端口面过宽 → 失配；"S31=0.995"实为插入损耗，非短接） | **进行中**：改用差分波端口，0.05–1 GHz 已 SDD11 -49～-35 dB，40 GHz 全带求解中 | 40 GHz s4p 的 SDD11 < -12 dB |
+| R85 | 逐线波端口几何不成立（端口面过宽 → 失配；"S31=0.995"实为插入损耗，非短接） | **关闭**：差分波端口已跑通 0.05–40 GHz，Zdiff 99.57 Ω、SDD11 -24.8 dB | `results/TX1_diffport_40g.s4p` |
 | R86 | 打分器/分析脚本默认端口配对 (1,2)(3,4)，遇到 (1,3)(2,4) 会把插入损耗当串扰 | 部分关闭：`tools/plot_sdd_svg.py` 支持 `--pairs`；打分器仍只认一种 | 打分前先读 `! Port[n]` 并显式给配对 |
+| R87 | 损耗预算比实测高 40%（G7 loss_ratio 0.598） | OPEN | ratio 回到 0.8–1.4 |
 
 > 交接原则：**每一轮以证据（ValidateCircuit 输出 / s4p / Zdiff）收口**，不把 `analyze=True` 当成功。
 > 新增一条：**先过端口门禁再求解**——一个中段端口能让 22 分钟求解和 788 B s4p 全部变成废数据。
