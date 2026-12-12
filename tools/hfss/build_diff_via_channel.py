@@ -203,6 +203,9 @@ def _define_differential_pairs(hfss: Any, terminals: dict[str, list[str]]) -> li
 def _readback(hfss: Any, design: Design) -> list[dict[str, Any]]:
     """Read every solid back from AEDT and compare with the analytic plan."""
     rows: list[dict[str, Any]] = []
+    # a united solid keeps only the first name, so its bbox no longer matches a
+    # single plan primitive - mark it instead of reporting a false mismatch
+    united = {op["objects"][0] for op in design.booleans if op.get("op") == "unite"}
     for obj in hfss.modeler.object_list:
         name = obj.name
         if name.endswith("_sheet"):
@@ -217,6 +220,10 @@ def _readback(hfss: Any, design: Design) -> list[dict[str, Any]]:
             "volume_mm3": round(float(obj.volume), 6) if obj.volume is not None else None,
             "bbox_mm": [[round(v, 5) for v in p] for p in bb] if bb else None,
         }
+        if name in united:
+            row["united"] = True
+            rows.append(row)
+            continue
         try:
             plan = design.by_name(name)
             row["plan_bbox_mm"] = [
@@ -345,6 +352,11 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
                         op["target"], op["tools"], keep_originals=True
                     )
                     done.append({"op": "subtract", "target": op["target"], "ok": bool(ok)})
+                elif op["op"] == "unite":
+                    # copper that shares volume must be one solid, otherwise
+                    # AEDT reports "Parts ... intersect" and the sweep/export fails
+                    ok = hfss.modeler.unite(op["objects"])
+                    done.append({"op": "unite", "objects": op["objects"], "ok": bool(ok)})
             # the drill/anti-pad tool solids must not survive into the solved model
             tool_names = [p.name for p in design.primitives if p.role in ("drill", "antipad")]
             removed = hfss.modeler.delete(tool_names)

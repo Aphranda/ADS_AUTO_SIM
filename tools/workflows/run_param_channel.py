@@ -108,6 +108,22 @@ def main(argv=None) -> int:
                        s4p_bytes=r.get("s4p_bytes"), wall_s=r.get("wall_s"))
         else:
             row.update(status="solve_no_record", detail=out[-300:])
+        # mixed-mode score: the corner table is Zdiff / SCD21 per variant, not a
+        # bare s4p path. Pairs come from the spec's port scheme.
+        s4p = row.get("s4p")
+        if row.get("status") == "solved" and s4p and Path(s4p).exists():
+            pairs = "1,2;3;4" if spec["ports"].get("scheme") == "diff-se" else "1,2;3,4"
+            score = work / "score.json"
+            run([PY, str(REPO / "tools/score_channel_mixed_mode.py"),
+                 "--s4p", str(s4p), "--pairs", pairs, "--out", str(score),
+                 "--fcheck", str(min(20.0, float(spec["solve"]["sweep"]["stop_ghz"]))),
+                 "--length-mm", str(float(spec["stackup"]["line_length_top_mm"])
+                                    + float(spec["stackup"]["line_length_bottom_mm"]))])
+            if score.exists():
+                sc = json.loads(score.read_text(encoding="utf-8"))
+                m = sc.get("metrics") or {}
+                row.update(pairs=pairs, score=str(score), metrics=m,
+                           gates=sc.get("gates"), score_verdict=sc.get("verdict"))
         rows.append(row)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({"spec": str(args.spec), "cores": args.cores,

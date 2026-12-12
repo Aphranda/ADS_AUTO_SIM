@@ -244,6 +244,7 @@ class Design:
     port_scheme: str = "diff-diff"
     stage: str = "S1"
     connector: dict[str, Any] = field(default_factory=dict)
+    removed_primitives: list[str] = field(default_factory=list)
 
     # derived echoes --------------------------------------------------------
     @property
@@ -663,6 +664,38 @@ def build_design(spec: Spec) -> Design:
                     "single_ended": True,
                 }
             )
+
+    # --- union the touching copper ----------------------------------------
+    # HFSS reports "Parts X and Y intersect" for solids that share volume without
+    # a boolean history (ground barrels through planes, trace and its pad,
+    # connector pad on the trace) and the sweep/export step then fails. One unite
+    # per conductor group; the first name survives in AEDT. Runs last, after the
+    # anti-pad subtractions have been planned, otherwise Subtract targets a plane
+    # that was already consumed by a union.
+    existing = {p.name for p in design.primitives}
+    survivor: dict[str, str] = {}
+
+    def _unite(names: list[str]) -> None:
+        objs = [n for n in names if n in existing]
+        if len(objs) < 2:
+            return
+        design.booleans.append({"op": "unite", "objects": objs})
+        for name in objs[1:]:
+            existing.discard(name)
+            survivor[name] = objs[0]
+        design.removed_primitives.extend(objs[1:])
+
+    for tag in ("a", "b"):
+        _unite([f"trace_L1_{tag}", f"trace_L6_{tag}", f"barrel_{tag}",
+                f"pad_L1_{tag}", f"pad_L6_{tag}", f"connector_pad_{tag}"])
+    _unite([f"plane_L2", f"plane_L3", f"plane_L4", f"plane_L5"]
+           + [f"gnd_barrel_{s}" for s in ("mm", "mp", "pm", "pp")]
+           + [f"gnd_pad_L{i}_{s}" for s in ("mm", "mp", "pm", "pp") for i in (2, 3, 4, 5)])
+
+    # port references must follow the surviving solid names, otherwise AEDT fails
+    # with "Failed to create boundary AutoIdentify portN"
+    for port in design.ports:
+        port["references"] = [survivor.get(r, r) for r in port["references"]]
 
     design.findings = audit(design)
     attach_expressions(design)

@@ -183,3 +183,27 @@ Douglas-Peucker 多段直线去拟合——这会凭空造出拐点。做法改�
 线+弧总长 23.4 mm（与 23.3 mm 一致），但分解出的元素呈"弧-直线-弧-直线-弧"
 而非期望的单段 83.6° 直线——说明该多边形**不是等宽纯 stroke**（末端有 fan-out 加宽），
 需要先剔除焊盘/扇出区再做拟合。记为 R91。
+
+## 9. 打通闭环（20 mm S1 快跑）
+
+ebuild/quick/（2x10 mm、0-10 GHz/21 点、6 passes、ds 0.005、36 变量）：
+**build ok + validation True -> 求解 123 s -> s4p 16 553 B -> 混合模打分**。
+
+| 指标 | 值 | 门 |
+|---|---|---|
+| Zdiff 均值 / 最小 | 101.55 / 85.26 ohm | G3 PASS |
+| SDD11 最差 | -11.75 dB | G4 **FAIL**（要 <= -15） |
+| SDD21 @10 GHz | -1.51 dB | G4 边界 |
+| SCD21 最差 | -9.68 dB | G5 **FAIL**（要 <= -22） |
+
+判读：20 mm 短线 + L1->L6 过孔过渡，回损与模式转换都压在门限上；SCD21 -9.7 dB 说明
+**过孔过渡不对称**（地孔只连 L2-L5、两条线分处 L1/L6），是 S1 快跑模型的固有缺陷，
+不是打分器配对问题（配对换成 1,4;2,3 结果不变）。
+
+### 9.1 必须先修的一个建模缺陷：实体相交
+
+首轮 base 模型求解 14 m 49 s 后**导出失败**，AEDT 日志给出根因：
+`Parts plane_L3 and gnd_barrel_mp intersect`、`Parts trace_L6_b and pad_L6_b intersect` 等 10 条，
+导致扫频/导出不可用。修法：布尔阶段按"导体组"做 **unite**（信号：trace + barrel + pads + connector pad；
+地：4 个 plane + 4 个地孔 + 地盘），并把端口参考面名字重映射到 unite 后幸存的实体名
+（否则 `AutoIdentify portN` 失败）。修完后 20 mm 模型 validation_check = True、相交告警 0 条、导出正常。

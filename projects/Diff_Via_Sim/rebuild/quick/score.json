@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "channel_mixed_mode_score",
+  "s4p": "projects\\Diff_Via_Sim\\rebuild\\quick\\channel.s4p",
+  "pairs": "1,2;3,4",
+  "port_header": [
+    "! Port[1] = Diff_port1",
+    "! Port[2] = Comm_port1",
+    "! Port[3] = Diff_port2",
+    "! Port[4] = Comm_port2"
+  ],
+  "points": 21,
+  "f_ghz": [
+    0.0,
+    10.0
+  ],
+  "length_mm": 20.0,
+  "metrics": {
+    "scheme": "diff-diff",
+    "sdd11_worst_db": -11.75,
+    "sdd21_min_db": -1.51,
+    "sdd22_worst_db": -11.72,
+    "scd21_worst_db": -9.68,
+    "zdiff_mean_ohm": 101.55,
+    "zdiff_min_ohm": 85.26,
+    "sdd21_db_at_fcheck": -1.51
+  },
+  "gates": {
+    "G3": true,
+    "G4": false,
+    "G5": false
+  },
+  "verdict": "FAIL",
+  "notes": "terminal->mixed-mode transform; header lines recorded so the pairing is auditable"
+}
