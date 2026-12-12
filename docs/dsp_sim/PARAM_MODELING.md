@@ -159,3 +159,27 @@ python tools\workflows\run_param_channel.py `
 **8 条 lane 全是单段直线（无拐点）**，每个 net 2 个连接器过孔（共 4 个），
 所以对这批 lane 来说"拐点"不是问题，**连接器段才是 S2 的主要缺口**。
 证据：`evidence/lane_*_params.json`（每 lane 一份，含 `path_segments`、`bend_points`、`pad_bbox_mm`、`vias`）。
+
+### 8.2 线条是"光滑"的，不是多段直线拼接（已犯过的错）
+
+板上的走线是**连续光滑曲线**（圆弧过渡 / 圆角 45°），不能当"多段直线"建模，也不能用
+Douglas-Peucker 多段直线去拟合——这会凭空造出拐点。做法改成 **line + arc 元素**：
+
+`tools/extract/trace_centerline.py` 用"栅格化 → 距离变换 → 主轴分箱取质心 → 曲率分段 →
+直线/圆弧拟合（Kasa 圆拟合）"提取中心线，输出
+`elements_line_arc = [{"type":"line","length_mm":...,"heading_deg":...},
+{"type":"arc","radius_mm":...,"angle_deg":...,"arc_length_mm":...}]`。
+
+**自检（先证明算法对，再用于板卡数据）**：用已知几何的合成线条测试——
+直 188 µm@83.6°、直 200 µm@90°、line-arc(R=1.0 mm)-line 90°：
+
+| 用例 | 恢复宽度 | 恢复朝向 | 结论 |
+|---|---|---|---|
+| 直 188 µm @83.6° | 197 µm | 83.6° | PASS |
+| 直 200 µm @90° | 200 µm | 90.0° | PASS |
+| line-arc(R1.0)-line 90° | 201 µm | 89.7°，检出 arc R=1.07 mm | PASS |
+
+跑板卡 TX1 真实多边形：宽度 200 µm（面积/长度法 188.7 µm，偏高 6%），
+线+弧总长 23.4 mm（与 23.3 mm 一致），但分解出的元素呈"弧-直线-弧-直线-弧"
+而非期望的单段 83.6° 直线——说明该多边形**不是等宽纯 stroke**（末端有 fan-out 加宽），
+需要先剔除焊盘/扇出区再做拟合。记为 R91。

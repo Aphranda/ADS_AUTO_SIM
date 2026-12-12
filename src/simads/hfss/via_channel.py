@@ -242,6 +242,8 @@ class Design:
     ports: list[dict[str, Any]] = field(default_factory=list)
     findings: list[dict[str, Any]] = field(default_factory=list)
     port_scheme: str = "diff-diff"
+    stage: str = "S1"
+    connector: dict[str, Any] = field(default_factory=dict)
 
     # derived echoes --------------------------------------------------------
     @property
@@ -282,8 +284,32 @@ class Design:
         raise KeyError(name)
 
 
+PORT_SCHEMES = ("diff-diff", "diff-se")
+STAGES = ("S1", "S2")
+
+
 def build_design(spec: Spec) -> Design:
+    """Build the parameter plan.
+
+    Two semantics are normative and validated here so they cannot drift
+    (docs/dsp_sim/PARAM_MODELING.md §0):
+      stage  S1 = ideal baseline parametric model (straight pair, no connector);
+             S2 = real-parameter model (connector segment present, real path).
+      scheme diff-diff = one diff wave port per end;
+             diff-se   = diff wave port at the near end + 2 single-ended 50 ohm
+                         wave ports at the far end.
+    """
     st = spec.stackup
+    # Normative semantics, validated here so they cannot drift (PARAM_MODELING §0).
+    stage = str(spec.raw.get("stage", "S1"))
+    scheme = str(spec.ports.get("scheme", "diff-diff"))
+    if stage not in STAGES:
+        raise ValueError(f"unknown stage {stage!r}; allowed {STAGES}")
+    if scheme not in PORT_SCHEMES:
+        raise ValueError(f"unknown ports.scheme {scheme!r}; allowed {PORT_SCHEMES}")
+    if stage == "S2" and not (spec.raw.get("connector") or {}).get("enabled"):
+        raise ValueError("stage S2 requires connector.enabled=true (real connector "
+                         "segment); use stage S1 for the ideal baseline model")
     layers = build_stackup(spec)
     cu_layers = {l.index: l for l in layers if l.kind == "copper"}
     diel_layers = {l.index: l for l in layers if l.kind == "dielectric"}
@@ -297,6 +323,7 @@ def build_design(spec: Spec) -> Design:
     gap = pitch - w
 
     design = Design(spec=spec, layers=layers, trace_w_mm=w, trace_gap_mm=gap)
+    design.stage = stage
 
     board_w = float(st["board_width_mm"])
     half_w = board_w / 2.0
@@ -379,6 +406,38 @@ def build_design(spec: Spec) -> Design:
                 layer=6,
             )
         )
+
+    # --- connector segment (S2 of the parametric model) ---------------------
+    # The real DSP lane does not end on a bare microstrip: it lands on a TOP
+    # connector pad of pad_length_mm x pad_width_mm before going down the vias
+    # (evidence/lane_TX1_params.json: pad_bbox 0.188 x 0.45 mm, 2 vias per net).
+    # Parameterised, so a corner study can vary the pad without touching geometry.
+    conn = spec.raw.get("connector") or {}
+    if conn.get("enabled"):
+        pad_l = float(conn.get("pad_length_mm", 0.45))
+        pad_w = float(conn.get("pad_width_mm", w))
+        if pad_w > (pitch - w):
+            raise ValueError(f"connector pad_width {pad_w} mm overlaps the other trace "
+                             f"(pitch {pitch:.3f} mm, trace {w:.3f} mm)")
+        for sign, tag in ((-1.0, "a"), (1.0, "b")):
+            cy = sign * pitch / 2.0
+            design.primitives.append(
+                Prim(
+                    name=f"connector_pad_{tag}",
+                    kind="box",
+                    role="copper",
+                    material=cu_mat,
+                    x0=0.0,
+                    y0=cy - pad_w / 2.0,
+                    z0=cu_layers[1].z_bottom_mm,
+                    dx=pad_l,
+                    dy=pad_w,
+                    dz=cu_t,
+                    layer=1,
+                )
+            )
+        design.connector = {"pad_length_mm": pad_l, "pad_width_mm": pad_w,
+                            "vias_per_net": int(conn.get("vias_per_net", 0))}
 
     # --- signal vias: drill, barrel, pads ----------------------------------
     for sign, tag in ((-1.0, "a"), (1.0, "b")):
@@ -636,6 +695,8 @@ def design_variables(design: Design) -> dict[str, str]:
         "Port_h": "Cu_t+Air_h",
         "Port_w": "Pitch+Trace_w+2mm",
         "Se_m": f"{float(design.spec.ports.get('se_lateral_margin_mm', design.spec.ports['lateral_margin_mm']))}mm",
+        "Pad_l": f"{float((design.spec.raw.get('connector') or {}).get('pad_length_mm', 0.45))}mm",
+        "Pad_w": f"{float((design.spec.raw.get('connector') or {}).get('pad_width_mm', design.trace_w_mm))}mm",
     }
     # z build-up boundaries z0..z11 (z0 = top of L1, z11 = bottom of L6)
     out["z0"] = "0mm"
@@ -679,6 +740,11 @@ def attach_expressions(design: Design) -> None:
                 "origin": ["L_top", y0, "z11"],
                 "size": ["L_total-L_top", "Trace_w", "Cu_t"],
             }
+        elif name.startswith("connector_pad_"):
+            tag = name.rsplit("_", 1)[1]
+            y0 = "-Pitch/2-Pad_w/2" if tag == "a" else "Pitch/2-Pad_w/2"
+            p.expr = {"kind": "box", "origin": ["0mm", y0, "z1"],
+                      "size": ["Pad_l", "Pad_w", "Cu_t"]}
         elif name.startswith("drill_") or name.startswith("barrel_"):
             tag = name.rsplit("_", 1)[1]
             y = "-Pitch/2" if tag == "a" else "Pitch/2"

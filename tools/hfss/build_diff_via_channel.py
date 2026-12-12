@@ -314,6 +314,10 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
             )
         hfss.modeler.model_units = "mm"
         payload["solution_type"] = hfss.solution_type
+        # normative semantics travel with every build record
+        payload["stage"] = design.stage
+        payload["port_scheme"] = design.port_scheme
+        payload["connector"] = design.connector
 
         with lifecycle.timed("materials"):
             copper = "copper"
