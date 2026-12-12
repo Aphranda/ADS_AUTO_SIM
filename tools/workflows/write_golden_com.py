@@ -64,6 +64,20 @@ def main(argv=None) -> int:
                     made += 1
                 except Exception as exc:
                     failed.append((s["name"], type(exc).__name__, str(exc)[:120]))
+            # ports: reuse the repo helper (pin ports between the port layer and its ref)
+            by_layer = {}
+            for pt in ports:
+                by_layer.setdefault(str(pt.get("layer", "TOP")), []).append(
+                    (str(pt.get("name", "P"))[:30], float(pt["x"]), float(pt["y"])))
+            ref = {"L4_ART": "L3_GND", "TOP": "L2_GND"}
+            port_made = 0
+            for layer, plist in by_layer.items():
+                try:
+                    made_ports = layout_ops.add_pin_ports(app, plist, top=layer, bottom=ref.get(layer, "L2_GND"))
+                    port_made += len(made_ports or [])
+                except Exception as exc:
+                    failed.append((f"ports:{layer}", type(exc).__name__, str(exc)[:120]))
+            print(f"ports written: {port_made}")
             app.save_project()
     finally:
         try:
