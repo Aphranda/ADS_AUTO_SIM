@@ -33,7 +33,7 @@ CreateRectangle(vArg1)  -> GrpcApiError
 2. 先由叠层工具创建同名地平面，再让建模器只写走线；
 3. 改用 `--element-policy` 跳过地平面元素。
 
-## 3. 质量门
+## 4. 质量门
 
 | 门 | 判据 | 结论 |
 |---|---|---|
