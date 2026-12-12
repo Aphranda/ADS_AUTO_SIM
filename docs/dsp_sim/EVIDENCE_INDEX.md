@@ -26,23 +26,24 @@
 | d35_score.json | d35 | 100.56 | -18.37 | -1.18 | 1.335 | PASS |
 | d50iso_score.json | d50iso | 99.11 | -19.04 | -1.31 | 1.039 | PASS |
 | dk33_score.json | dk33 | 100.44 | -19.08 | -1.1 | 1.624 | FAIL |
+| golden_TX1_4p_score.json | golden_TX1_4p | 92.27 | -13.95 | -0.42 | 2.715 | FAIL |
 | ppL2_score.json | ppL2 | 18.35 | -0.27 | -93.86 | 31.522 | FAIL |
 | ppL_score.json | ppL | 1087.67 | -1.26 | -28.66 | 17.812 | FAIL |
 | rep1_score.json | rep1 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 | rep2_score.json | rep2 | 96.03 | -17.81 | -0.46 | 0.899 | PASS |
 
-## 3. 运行记录（runs/，共 84 个）
+## 3. 运行记录（runs/，共 109 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w6_receipt_20261212-003139.json | PASS | 0.1 |
-| wf_w7_system_audit_20261212-003224.json | PASS | 0.1 |
 | wf_w7_system_audit_20261212-005440.json | PASS | 0.1 |
 | wf_w7_system_audit_20261212-022239.json | PASS | 1.1 |
 | wf_w7_system_audit_20261212-022438.json | PASS | 1.1 |
 | wf_w7_system_audit_20261212-084041.json | PASS | 1.6 |
+| wf_w7_system_audit_20261212-202919.json | PASS | 2.8 |
+| wf_w7_system_audit_20261212-204451.json | PASS | 1.2 |
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |
@@ -81,6 +82,8 @@
 | w5_board_intake | 板卡导入与参数化：EDB -> 差分对表 -> 统计 -> layout schema | tools/workflows/run_board_intake.py | 2 | PASS |
 | w8_layout_build | 参数化布局：参数 -> layout JSON -> 生成器自校验 -> DXF ->（可选）AEDT 建模 | tools/workflows/run_layout_build.py | 1 | PASS |
 | w9_core_pairs | DSP 出线（D1_TX1..8）：筛选 -> 参数化模型(layout JSON/DXF/SVG) -> 分类 | tools/workflows/run_core_pair_models.py | 1 | PASS |
+| w10_lane_goldens | DSP 出线 golden：EDB 1:1 拷贝 + 严格约束门（8 条 lane） | tools/workflows/run_lane_goldens.py | 2 | PASS |
+| w11_golden_solve | golden 求解：EDB 裁切 -> 带参考面的端口 -> 校验 -> 求解 -> Touchstone | tools/workflows/golden_solve.py | 1 | - |
 
 ## 5. 不再引用的数据
 

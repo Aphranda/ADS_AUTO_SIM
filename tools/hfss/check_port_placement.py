@@ -50,7 +50,11 @@ def axis_position(trace: np.ndarray, point: np.ndarray) -> tuple[float, float]:
 
 
 def inspect_port(name, port, by_net, metal_layers, em) -> dict:
-    row = {"port": name, "net": port.net_name, "reference_net": port.reference_net_name,
+    try:
+        ref_net = port.reference_net_name
+    except Exception:  # noqa: BLE001 - vertical edge ports have no reference net
+        ref_net = None
+    row = {"port": name, "net": port.net_name, "reference_net": ref_net,
            "_problems": []}
     info = {}
     try:
@@ -65,10 +69,26 @@ def inspect_port(name, port, by_net, metal_layers, em) -> dict:
         if cands:
             trace = max(cands, key=lambda p: len(p.polygon_data.points))
 
-    ref = getattr(port, "reference_object", None)
-    if ref is None:
+    # Reference of a port can come from a polygon (gap port created on a polygon) or
+    # from a layer name (vertical edge port created with reference_layer=...); the
+    # latter raises AttributeError on reference_object instead of returning None.
+    try:
+        ref = port.reference_object
+    except Exception:  # noqa: BLE001
+        ref = None
+    try:
+        ref_layer = port.reference_layer
+    except Exception:  # noqa: BLE001
+        ref_layer = None
+    if ref is None and ref_layer:
+        row["reference"] = {"layer": str(ref_layer)}
+        row["style"] = "vertical_edge_port"
+        if str(ref_layer) not in metal_layers:
+            row["_problems"].append(
+                f"{name}: reference layer {ref_layer} is not a metal layer")
+    elif ref is None:
         row["reference"] = "none"
-        row["_problems"].append(f"{name}: NO_REFERENCE_POLYGON")
+        row["_problems"].append(f"{name}: NO_REFERENCE")
     elif not hasattr(ref, "layer_name"):
         row["reference"] = {"type": type(ref).__name__}
         row["style"] = "component_or_wave_port"

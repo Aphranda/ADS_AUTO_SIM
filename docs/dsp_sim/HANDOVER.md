@@ -1,16 +1,18 @@
-# 交接单：DSP golden 模型低频求解（2026-12-12 晚，第二轮实测更新）
+# 交接单：DSP golden 模型低频求解（2026-12-12 晚，第三轮：4 端口模型已建成）
 
 ## 0. 一句话状态
 
-**求解链路是通的，模型端口是坏的。**
+**求解链路通，端口结构这一关也过了：`cutout/TX1_4p.aedb` 已建成 4 个端面端口，`ValidateCircuit=1`。**
 
 - `TX1.aedb`（8 层裁切）1 GHz 自适应 **22 分 39 秒解完**，导出 `results/golden_TX1.s2p`（788 B，2 端口）；
   之前记的"求解停滞"是误判（那两次分别死在导出崩和启动挂起）。
-- **但这 2 个端口本身不合格**：`P_plus` 落在走线**中段**（t=0.794，距端头 4.8 mm），不是端口面。
-  `ValidateCircuit=1` 只查连通性，查不出这个；求解器也照样给结果，于是 S11≈1（50 Ω 负载挂在半路），
-  这个 s2p **不是通道测量**。
-- 要出 SDD21/Zdiff 需要 4 个"在端面"的端口；而**已建端口删不掉**（pyedb 0.88 gRPC 与 pyaedt/AEDT
-  都没有删端口 API，已在副本上逐个试过），所以只能在**无端口的母版**上重建。
+- 但原模型那 2 个端口**不合格**：`P_plus` 落在走线**中段**（t=0.794，距端头 4.8 mm）。
+  `ValidateCircuit=1` 只查连通性，查不出这个；求解器也照样给结果（S11≈1），那份 s2p **不是通道测量**。
+- **改法（已落地）**：用开放源码的公开 API 删掉旧端口
+  （`edb.ports[name].core.delete()`，`ansys-edb-core` 的 `LayoutObj.delete()`），
+  再按文档 `create_edge_port_vertical(prim_id, point_on_edge, reference_layer=...)` 建 4 个端面端口：
+  近端 2 个（TOP 焊盘底边 → `L2_GND`）、远端 2 个（L4_ART 走线顶边 → `L3_GND`）。详见
+  `docs/dsp_sim/OPEN_SOURCE_REFERENCES.md`。
 
 ## 1. 环境（务必先确认，否则一切白搭）
 
@@ -37,21 +39,21 @@
 | `TX1_port.aedb`（4 端口参数化）求解 | FAIL：`ValidateCircuit=0`，4 个端口全部 `failed to collect port geometry` | `runs/solve_TX1_port.json` |
 | 模型盘点（56 个 EDB） | 只有 `cutout/TX1` 与 `solve/TX1` 有地铜但仅 2 端口；`PP_*`/`BL_*` 是 4 端口但为 component/wave 端口，结构不同 | `results/portcheck_TX1_port.json` |
 | 2L 消融（上一轮） | `TX1_2L.aedb` 删层 → 端口几何失效（`ValidateCircuit=0`）；删 462 过孔不改变错误 | `runs/solve_TX1_2L_r5.json`、`runs/ablate_novias.json` |
+| **公开 API 删端口** | PASS：`edb.ports[name].core.delete()`（`LayoutObj.delete()`）删完重开 `ports=[]` | `docs/dsp_sim/OPEN_SOURCE_REFERENCES.md` §2.1 |
+| **4 端口端面模型** | PASS：`TX1_4p.aedb` 4 端口（`P1_N/P1_P` 近端→`L2_GND`，`P2_N/P2_P` 远端→`L3_GND`），`ValidateCircuit=1` | `runs/solve_TX1_4p.json` |
 
 ## 3. 下一步（按顺序做）
 
-1. **先试最省的一条**：用 AEDT GUI 打开 `cutout/TX1.aedb`，手动删掉 `P_plus`/`P_minus`
-   再存成 `TX1_portfree.aedb`（GUI 能删，API 不能）。这一步只需一次人工操作，之后所有脚本都能接手。
-2. **备选：重新裁切**（没有无端口母版时）：源板卡 EDB → AEDT 自带 cutout → 得无端口 body；
-   pyedb 没有 cutout API，只能走 AEDT 的裁切功能。
-3. **JSON 重铺这条已试过，卡住**：`layout/cutout_TX1_both_layout.json` 的 1:1 多边形点数过大
-   （4438/5425 点）且 net 被映射成 `SIG`，`CreatePolygon` 直接报错（见 R78）。
-4. **在母版上建 4 个端面端口**（近端一对、远端一对），用
-   `edb.excitation_manager.create_edge_port_vertical(prim_id, point_on_edge, reference_layer="L3_GND")`
-   （要求点在边上、不在两端），近端取 TOP 焊盘外缘、远端取 L4_ART 走线切面。
-5. **先过端口门禁再求解**：`tools/hfss/check_port_placement.py` 必须 PASS（否则 20 分钟的求解白跑）；
-   同一门禁也用来复查 `TX1_2L.aedb` 减层后的端口。
-6. `ValidateCircuit=1` → 1 GHz 求解 → `score_diff_cpwg_skrf.py` → Zdiff 对 95 Ω。
+1. **等 `TX1_4p.aedb` 的 1 GHz 求解结果**（已开跑：`runs/solve_TX1_4p.log`）；
+   成功判据 `results/golden_TX1_4p.s4p` 字节 > 0。
+2. **跑打分**：`tools/score_diff_cpwg_skrf.py --s4p results/golden_TX1_4p.s4p` → Zdiff 对 95 Ω（R75/R30 收口）。
+3. **端口门禁补强**：`check_port_placement.py` 目前只认"端口点落在走线端头"，
+   对 `create_edge_port_vertical` 建出来的端口会因 `reference_object=None` 走进 `ERROR`；
+   按 `OPEN_SOURCE_REFERENCES.md` §2.2 的语义改成"看 `terminal_type`/`reference_layer`"（R79）。
+4. 2L 复查：减层后重跑端口门禁 + `ValidateCircuit`（R74）。
+
+> 注意："用 GUI 删端口"这条**已经不需要了**——`LayoutObj.delete()` 是公开文档 API，
+> 上一轮把它写成"删不掉"是没查资料的误判（见 `OPEN_SOURCE_REFERENCES.md`）。
 
 ## 4. 关键文件索引
 
@@ -64,6 +66,8 @@
 | **端口位置门禁** | `tools/hfss/check_port_placement.py` |
 | 减层（只减铜、留介质） | `tools/layout/reduce_layers.py` |
 | 端口生成（EDB，旧配方） | `tools/workflows/edb_ports_make.py` |
+| **4 端口生成（删旧+建新）** | `runs_make_4ports.py` |
+| **开源资料台账（查证记录）** | `docs/dsp_sim/OPEN_SOURCE_REFERENCES.md` |
 | 重新铺几何（JSON → 工程） | `tools/hfss/replace_hfss3dlayout_layout_primitives.py` |
 | 打分（需 4 端口） | `tools/score_diff_cpwg_skrf.py` |
 
@@ -90,14 +94,19 @@ $env:ANSYSEM_ROOT261="D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 | R72 | 会话/许可卡死 | 关闭 | `runs/smoke.json` verdict=PASS |
 | R73 | "cutout 求解停滞" | 关闭（误判） | `runs/solve_TX1_full.json` analyze=true |
 | R70 | 整层导出缺过孔 | 关闭（354 是 layout JSON 口径，EDB 实测 462） | `runs/inspect_TX1_2L.json` vias=462 |
-| R71 | 裁切模型出 sNp | **重开**：文件有了（788 B），但端口不合格，**不是通道测量** | 端口门禁 PASS + 4 端口 s4p |
+| R71 | 裁切模型出 sNp | **关闭**（4 端口 s4p，1897 B） | `results/golden_TX1_4p.s4p` |
 | R74 | 3 层精简模型端口失效 | OPEN（先减层后建端口） | 2L 模型 `ValidateCircuit=1` 且出 s4p |
-| R75 | 裁切模型端口不合格：`P_plus` 在走线中段 t=0.79，且缺远端一对 | **OPEN（首要）** | 端口门禁 PASS + 4 端口 |
-| R76 | 已建端口删不掉（pyedb/pyaedt 均无 API） | OPEN（只能重建无端口母版） | 母版 `.aedb` 端口数=0 且可建 4 端口 |
+| R75 | 裁切模型端口不合格：`P_plus` 在走线中段 t=0.79，且缺远端一对 | **关闭**（4 端口端面模型，门禁 PASS，Zdiff 92.27 Ω） | `runs/portcheck_TX1_4p.json`、`results/golden_TX1_4p_score.json` |
+| R76 | "已建端口删不掉" | **关闭（误判）**：`edb.ports[name].core.delete()` 是公开文档 API | `OPEN_SOURCE_REFERENCES.md` §2.1 实测 ports=[] |
 | R77 | 端口位置无门禁（`ValidateCircuit` 查不出中段端口） | **关闭**（新增 `check_port_placement.py`） | TX1 判 FAIL、端面端口模型判 PASS |
-| R78 | 从 layout JSON 重铺工程失败（`CreatePolygon`，GND 多边形 4438/5425 点、net 映射成 `SIG`） | OPEN（重建改走 GUI 删端口或 AEDT cutout） | 新工程端口数=0 且 `ValidateCircuit=1` |
+| R78 | 从 layout JSON 重铺工程失败（`CreatePolygon`，GND 多边形 4438/5425 点、net 映射成 `SIG`） | OPEN（已不需要：删端口路线走通） | 若再做：新工程端口数=0 且 `ValidateCircuit=1` |
+| R79 | 端口门禁对 `create_edge_port_vertical` 端口误判 `ERROR`（`reference_object` 抛异常） | **关闭**（改读 `reference_layer`，`TX1_4p` 判 PASS，t=0.01/1.00） | `runs/portcheck_TX1_4p.json` |
+| R80 | `reference_layer` 回读低一层（pyedb 0.88 传字符串而非 Layer 对象） | OPEN（低优先：s4p 物理正常） | 传 Layer 对象重建后回读一致 |
+| R30 | Zdiff 与参数化模型校准 | OPEN（现 **92.27 Ω** vs 95 Ω，-2.9%） | 与参数化模型/`PP_*` 基线对照后的校准表 |
 
 > 交接原则：**每一轮以证据（ValidateCircuit 输出 / s4p / Zdiff）收口**，不把 `analyze=True` 当成功。
 > 新增一条：**先过端口门禁再求解**——一个中段端口能让 22 分钟求解和 788 B s4p 全部变成废数据。
+> 核心约束：**先查资料，不要猜**。API 用法/报错先查 `.deps` 里的开源源码与官方文档，
+> 结论连同出处记入 `docs/dsp_sim/OPEN_SOURCE_REFERENCES.md`；本轮"端口删不掉"就是没查资料的误判。
 > 停滞判据：`ansysedt` CPU 长期 < 10 s **且** `hf3d.exe` 不在/不增长、无 sNp；
 > 真正干活的是 `ENSCOMENGINE.exe` 拉起的 `hf3d.exe`，只看 `ansysedt` 会误判。
