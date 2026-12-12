@@ -64,6 +64,23 @@ def main(argv=None) -> int:
                     made += 1
                 except Exception as exc:
                     failed.append((s["name"], type(exc).__name__, str(exc)[:120]))
+            # reference ground planes: a pin port needs a reference conductor
+            if polys:
+                xs = [pt[0] for s in polys for pt in s["points"]]
+                ys = [pt[1] for s in polys for pt in s["points"]]
+                x0, x1, y0, y1 = min(xs) - 2.0, max(xs) + 2.0, min(ys) - 3.0, max(ys) + 3.0
+                for srclayer, reflayer, nm in (("L4_ART", "L3_GND", "gnd_l3"),
+                                               ("TOP", "L2_GND", "gnd_l2")):
+                    if not any(str(s.get("layer")) == srclayer for s in polys):
+                        continue
+                    try:
+                        app.modeler.create_rectangle(layer=reflayer, origin=[x0, y0],
+                                                     sizes=[x1 - x0, y1 - y0],
+                                                     name=nm, net="GND")
+                        made += 1
+                    except Exception as exc:
+                        failed.append((nm, type(exc).__name__, str(exc)[:120]))
+
             # ports: reuse the repo helper (pin ports between the port layer and its ref)
             by_layer = {}
             for pt in ports:
