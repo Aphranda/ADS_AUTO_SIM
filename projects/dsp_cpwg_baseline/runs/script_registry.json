@@ -1,15 +1,17 @@
 {
   "schema_version": "0.1.0",
   "kind": "script_registry_check",
-  "generated_at": "2026-12-13T20:48:05",
-  "checked": 304,
-  "registered": 304,
-  "unregistered": [],
+  "generated_at": "2026-12-13T20:51:18",
+  "checked": 306,
+  "registered": 305,
+  "unregistered": [
+    "tools/layout/extract_vias_parametric.py"
+  ],
   "stale": [],
   "bad_values": [],
   "root_round_era": [],
   "root_missing_docstring": [],
   "repo_root_scripts": [],
-  "verdict": "PASS",
-  "failed": 0
+  "verdict": "FAIL",
+  "failed": 1
 }
