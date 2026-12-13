@@ -186,3 +186,11 @@ docs/TOOL_REGISTRY + smoke  ─────────────────�
 **入口**：`python tools/workflows/run_board_intake.py` 或 `run_workflow.py w5_board_intake`。
 **注意**：SVG 用 2–98 百分位自动取窗（少数退化图元带异常坐标），需要局部细节时用
 `render_dxf_svg.py --bbox xmin ymin xmax ymax`。
+## W13 日志规范门（新增，2026-12-13）
+
+- **入口**：	ools/workflows/check_log_conventions.py（config/workflows.json 里 id 为 w13_log_conventions）
+- **输入**：docs/dsp_sim/LOG_CONVENTIONS.md、LOG_INDEX.md、PARAM_ATTEMPT_LOG.md、MANUAL_INTERVENTION_LOG.md、uns/*.json
+- **产物**：projects/dsp_cpwg_baseline/runs/log_conventions.json
+- **门禁**：erdict == PASS 且 ailed == 0；已接进 check_all.py（--no-smoke 也会跑）
+- **检查项**：四份日志文档存在且头部 5 键齐全；新运行记录带 schema_version/kind/verdict；证据索引引用不失效；尝试日志列与"别再做"清单；介入日志字段；旧报告/旧记录按 D-LOG-01 祖父级 WARN
+- **失败处置**：缺文档或新记录缺字段直接 FAIL；旧档案只 WARN，不重写历史

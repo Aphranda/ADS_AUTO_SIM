@@ -4,6 +4,8 @@ Status: Active
 Domain: DSP_SIM / PARAM
 Canonical: `docs/dsp_sim/PARAM_ATTEMPT_LOG.md`
 Related: `docs/dsp_sim/PARAM_MODELING.md`、`docs/dsp_sim/HANDOVER.md`、`docs/dsp_sim/OPEN_SOURCE_REFERENCES.md`
+Last updated: 2026-12-13
+Owner: DSP_SIM
 
 > 规矩：**每一次探究/尝试都要留下"做了什么、结果、证据文件、结论"**，失败也要记录。
 > 结论进 `PARAM_MODELING.md`（可读的当前状态），过程进本文件（时间顺序，不删）。

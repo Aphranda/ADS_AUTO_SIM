@@ -28,6 +28,9 @@ REQUIRED_DOCS = [
     "docs/dsp_sim/PROJECT_SYSTEM.md",
     "docs/dsp_sim/PARAM_EXTRACTION.md",
     "docs/dsp_sim/PARAM_ATTEMPT_LOG.md",
+    "docs/dsp_sim/LOG_CONVENTIONS.md",
+    "docs/dsp_sim/LOG_INDEX.md",
+    "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md",
 ]
 REQUIRED_SKILLS = [
     "docs/skills/roi-next-step.md",

@@ -436,6 +436,39 @@
         }
       ],
       "timeout_s": 21600
+    },
+    "w13_log_conventions": {
+      "title": "日志规范门：五类日志存在、字段齐全、旧记录祖父级豁免",
+      "entry": "tools/workflows/check_log_conventions.py",
+      "args": [
+        "--json",
+        "projects/dsp_cpwg_baseline/runs/log_conventions.json"
+      ],
+      "inputs": [
+        "docs/dsp_sim/LOG_CONVENTIONS.md",
+        "docs/dsp_sim/LOG_INDEX.md",
+        "docs/dsp_sim/PARAM_ATTEMPT_LOG.md",
+        "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md",
+        "projects/dsp_cpwg_baseline/runs/*.json"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/log_conventions.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/log_conventions.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        },
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/log_conventions.json",
+          "path": "failed",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "timeout_s": 120
     }
   },
   "w4_candidates": {

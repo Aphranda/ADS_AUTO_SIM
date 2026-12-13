@@ -37,6 +37,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     steps = [("w0_contracts", "契约门")]
+    steps.append(("w13_log_conventions", "日志规范门"))
     if not args.no_smoke:
         steps.append(("w1_smoke", "冒烟门（启 AEDT）"))
     steps.append(("w7_system_audit", "体系自检"))

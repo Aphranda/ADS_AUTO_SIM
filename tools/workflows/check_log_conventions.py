@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""W0: log-convention conformance (docs/dsp_sim/LOG_CONVENTIONS.md).
+
+Checks, in the order of the conventions document:
+
+1. the conventions/index docs exist and carry the 5 header keys;
+2. every run record JSON under projects/*/runs/ has schema_version, kind and
+   (verdict or status) - the fields a log needs to be quotable;
+3. every score/receipt file referenced by EVIDENCE_INDEX.md exists;
+4. PARAM_ATTEMPT_LOG.md has the timeline table with the 6 required columns and
+   the "don't do this" list;
+5. MANUAL_INTERVENTION_LOG.md exists and each row has the required fields;
+6. round reports: only reports created after the cut-off (D-LOG-01) are enforced;
+   older ones are reported as grandfathered WARN, never FAIL.
+
+Legacy files are never rewritten by this tool.
+
+Usage:
+    python tools/workflows/check_log_conventions.py [--json out.json]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+REPO = Path(r"D:\Work\ADS_AUTO_SIM")
+DOCS = REPO / "docs/dsp_sim"
+HEADER_KEYS = ["Status:", "Domain:", "Canonical:", "Related:", "Last updated:"]
+ROUND_CUTOFF = 43          # D-LOG-01: reports below this number are grandfathered
+REQUIRED_ROUND_SECTIONS = ["## 1.", "## 2.", "## 3.", "## 4.", "## 5.", "## 6."]
+ATTEMPT_COLUMNS = ["#", "时间", "尝试", "结果", "证据", "结论"]
+
+
+def load(p: Path):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json", type=Path, default=None)
+    args = ap.parse_args(argv)
+
+    checks: list[dict] = []
+
+    def check(name: str, ok: bool, detail: str = "", warn_only: bool = False):
+        checks.append({"check": name, "ok": bool(ok), "warn_only": bool(warn_only),
+                       "detail": str(detail)[:300]})
+
+    # 1. canonical docs + header keys
+    for rel in ("docs/dsp_sim/LOG_CONVENTIONS.md", "docs/dsp_sim/LOG_INDEX.md",
+                "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md", "docs/dsp_sim/PARAM_ATTEMPT_LOG.md"):
+        p = REPO / rel
+        if not p.exists():
+            check(f"doc {rel}", False, "missing")
+            continue
+        text = p.read_text(encoding="utf-8")
+        missing = [k for k in HEADER_KEYS if k not in text]
+        check(f"doc {rel}", not missing, f"missing header keys={missing}")
+
+    # 2. run records. Enforce strictly on the artefacts the CURRENT workflows
+    # write (their names are stable); everything else predates the convention and
+    # is grandfathered (D-LOG-01). mtime is useless here - a git checkout bumps it.
+    run_dir = REPO / "projects/dsp_cpwg_baseline/runs"
+    STRICT = ("param_channel_", "contracts.json", "system_audit.json", "log_conventions.json",
+              "check_all.json", "smoke.json")
+    bad_runs, legacy_runs = [], []
+    for p in sorted(run_dir.glob("*.json")):
+        d = load(p)
+        if not isinstance(d, dict):
+            bad_runs.append(f"{p.name}: not an object")
+            continue
+        missing = [k for k in ("schema_version", "kind") if k not in d]
+        if "verdict" not in d and "status" not in d:
+            missing.append("verdict|status")
+        if missing:
+            strict = any(p.name.startswith(s) or p.name == s for s in STRICT)
+            (bad_runs if strict else legacy_runs).append(f"{p.name}: {missing}")
+    check("run records (new)", not bad_runs, f"{len(bad_runs)} incomplete: {bad_runs[:3]}")
+    check("run records (legacy grandfathered)", True,
+          f"{len(legacy_runs)} records predate the convention", warn_only=True)
+
+    # 3. evidence index coverage
+    index = DOCS / "EVIDENCE_INDEX.md"
+    if index.exists():
+        text = index.read_text(encoding="utf-8")
+        import re
+        refs = set(re.findall(r"(?:projects/[\w./-]+/)?(?:runs|results)/[\w./-]+\.(?:json|s4p|svg)",
+                              text))
+        missing = []
+        for rel in sorted(refs):
+            cand = (REPO / rel) if rel.startswith("projects/") else \
+                   (REPO / "projects/dsp_cpwg_baseline" / rel)
+            if not cand.exists():
+                missing.append(rel)
+        check("evidence index targets", not missing, f"missing={missing[:5]} ({len(missing)})")
+    else:
+        check("evidence index targets", False, "EVIDENCE_INDEX.md missing")
+
+    # 4. attempt log columns
+    al = DOCS / "PARAM_ATTEMPT_LOG.md"
+    if al.exists():
+        text = al.read_text(encoding="utf-8")
+        header = next((ln for ln in text.splitlines() if ln.startswith("| # |")), "")
+        missing = [c for c in ATTEMPT_COLUMNS if c not in header]
+        check("attempt log columns", not missing, f"missing={missing}")
+        check("attempt log negative list", "别再做" in text, "missing 负面清单")
+    else:
+        check("attempt log", False, "PARAM_ATTEMPT_LOG.md missing")
+
+    # 5. intervention log fields
+    mi = DOCS / "MANUAL_INTERVENTION_LOG.md"
+    if mi.exists():
+        text = mi.read_text(encoding="utf-8")
+        needed = ["intervention_id", "level", "action", "reason", "reproducibility_impact"]
+        missing = [k for k in needed if k not in text]
+        check("intervention log fields", not missing, f"missing={missing}")
+    else:
+        check("intervention log", False, "MANUAL_INTERVENTION_LOG.md missing")
+
+    # 6. round reports (grandfathered below the cut-off)
+    legacy, new_bad = [], []
+    for p in sorted(DOCS.glob("ROUND_*_REPORT.md")):
+        num = p.name.split("_")[1]
+        try:
+            n = int(num)
+        except ValueError:
+            continue
+        text = p.read_text(encoding="utf-8")
+        missing = [s for s in REQUIRED_ROUND_SECTIONS if s not in text]
+        missing_h = [k for k in HEADER_KEYS if k not in text]
+        if missing or missing_h:
+            (new_bad if n >= ROUND_CUTOFF else legacy).append(p.name)
+    check("round reports (new)", not new_bad, f"{len(new_bad)} non-conformant: {new_bad[:3]}")
+    check("round reports (legacy grandfathered)", True,
+          f"{len(legacy)} legacy reports below ROUND_{ROUND_CUTOFF:02d}", warn_only=True)
+
+    failed = [c for c in checks if not c["ok"] and not c["warn_only"]]
+    payload = {"schema_version": "0.1.0", "kind": "log_conventions",
+               "generated_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+               "checked": len(checks), "failed": len(failed),
+               "verdict": "PASS" if not failed else "FAIL",
+               "warnings": [c["detail"] for c in checks if c["warn_only"]],
+               "results": checks}
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({"verdict": payload["verdict"], "failed": len(failed),
+                      "warnings": payload["warnings"]}, ensure_ascii=False, indent=2))
+    for c in checks:
+        if not c["ok"]:
+            print(f"  {'WARN' if c['warn_only'] else 'FAIL'} {c['check']}: {c['detail']}")
+    return 0 if not failed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
