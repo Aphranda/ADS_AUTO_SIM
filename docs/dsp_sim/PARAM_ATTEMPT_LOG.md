@@ -131,3 +131,5 @@ Owner: DSP_SIM
 | 51 | 12-13 16:00 | DSP 整板 SVG（只核心差分线） | 新增 `tools/layout/render_edb_core_pairs_svg.py`：从 DSP 原始板 EDB（`D:\Work\DSP\Data\800G_87803_1291434`，8 层、1252 图元，pyedb 只读、不启 AEDT）按 `core_pairs_classified.json` 的 8 对核心差分（16 个 net）过滤，画整板 100×222 mm + 差分线局部放大；P 实线 / N 虚线、图例带层名（4 对 L4_ART、4 对 TOP） | `projects/dsp_cpwg_baseline/evidence/board_core_diff_only.{svg,png}` | 26 个图元命中 8 对；其余网络（GND/电源/普通信号）全部隐藏 |
 
 | 52 | 12-13 16:15 | DSP 整板 SVG 扩到**全部差分线**（DSP→连接器） | `--core-pairs` 改为可选：省略时取 `board_param_layout.json` 里全部 52 对（104 net）→ 命中 179 图元，画整板（板框 100×222 mm、浅灰底）+ 52 对：TOP 35 对（蓝）、L4_ART 17 对（橙），P 实线 / N 虚线；对数 >12 时自动关掉放大框、改按层配色 | `evidence/board_all_diff_pairs.{svg,png}` | 8 对 core 版本仍保留（`board_core_diff_only.*`） |
+
+| 53 | 12-13 16:10 | DSP 整板 SVG 去掉非核心碎片 | 新增 `--exclude-pairs`（默认空）与 `--drop-detached`（默认关）；按用户红框定位到 4 个非核心对：**DIFFPAIR1**（板中横向 S 弯 + 小尾巴）、**DIFFPAIR21**（左上 3×3 mm 碎片）、**DIFFPAIR24**（右上 y≈130–150 的一段）、**DIFFPAIR25**（右侧横向段）→ 排除后 **48 对 / 161 图元**（TOP 32、L4_ART 16），图上只剩 DSP→连接器主干 | `evidence/board_all_diff_pairs.{svg,png}` | 聚类自动判据不可靠（会误删底部 bank），改为显式排除 |

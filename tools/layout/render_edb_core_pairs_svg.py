@@ -47,6 +47,50 @@ def color_map(items: list[dict[str, Any]], pairs: list[str]) -> tuple[dict[str, 
     return out, False
 
 
+def drop_detached_pairs(items: list[dict[str, Any]], gap_mm: float = 2.0) -> tuple[list[dict[str, Any]], list[str]]:
+    """Keep only the spatially connected cluster (the chip-to-connector run).
+
+    A few nets have an isolated fragment somewhere else on the panel (test
+    structures, stubs, coupling caps). They are not part of the chip-to-connector
+    differential run, so pairs whose bounding box does not touch the main cluster
+    (gap > ``gap_mm``) are dropped and reported.
+    """
+    boxes: dict[str, list[float]] = {}
+    for it in items:
+        pts = it.get("points") or []
+        if pts:
+            xs = [p[0] * 1e3 for p in pts]
+            ys = [p[1] * 1e3 for p in pts]
+            bb = [min(xs), min(ys), max(xs), max(ys)]
+        else:
+            b = it.get("bbox") or [0, 0, 0, 0]
+            bb = [b[0] * 1e3, b[1] * 1e3, b[2] * 1e3, b[3] * 1e3]
+        cur = boxes.get(it["pair"])
+        boxes[it["pair"]] = bb if cur is None else [min(cur[0], bb[0]), min(cur[1], bb[1]),
+                                                    max(cur[2], bb[2]), max(cur[3], bb[3])]
+    pairs = list(boxes)
+
+    def near(a: list[float], b: list[float]) -> bool:
+        dx = max(a[0] - b[2], b[0] - a[2], 0.0)
+        dy = max(a[1] - b[3], b[1] - a[3], 0.0)
+        return max(dx, dy) <= gap_mm
+
+    # union-find-ish chaining from the biggest pair
+    biggest = max(pairs, key=lambda p: (boxes[p][2] - boxes[p][0]) * (boxes[p][3] - boxes[p][1]))
+    keep = {biggest}
+    changed = True
+    while changed:
+        changed = False
+        for p in pairs:
+            if p in keep:
+                continue
+            if any(near(boxes[p], boxes[q]) for q in keep):
+                keep.add(p)
+                changed = True
+    dropped = sorted(set(pairs) - keep)
+    return [it for it in items if it["pair"] in keep], dropped
+
+
 def load_core_nets(params_path: Path, core_path: Path | None) -> dict[str, dict[str, str]]:
     """pair_id -> {positive net, negative net}, from the parameterised board.
 
@@ -311,10 +355,26 @@ def main(argv=None) -> int:
     ap.add_argument("--svg", type=Path, required=True)
     ap.add_argument("--png", type=Path, default=None)
     ap.add_argument("--title", default=None)
+    ap.add_argument("--drop-detached", action="store_true",
+                    help="opt in to dropping pairs whose copper sits away from the main run")
+    ap.add_argument("--cluster-gap-mm", type=float, default=2.0,
+                    help="max gap (mm) for a pair to count as connected to the main run")
+    ap.add_argument("--exclude-pairs", default="",
+                    help="comma separated pair ids to leave out, e.g. 'DIFFPAIR1,DIFFPAIR24'")
     args = ap.parse_args(argv)
 
     pair_nets = load_core_nets(args.params, args.core_pairs)
     items, frame = collect(args.aedb, pair_nets)
+    if args.exclude_pairs:
+        excluded = {n.strip() for n in args.exclude_pairs.split(",") if n.strip()}
+        before = len(items)
+        items = [it for it in items if it["pair"] not in excluded]
+        print(f"excluded {before - len(items)} primitives from {sorted(excluded)}")
+    if args.drop_detached:
+        items, dropped = drop_detached_pairs(items, gap_mm=args.cluster_gap_mm)
+        if dropped:
+            print(f"dropped {len(dropped)} detached pairs (not on the chip-to-connector run): "
+                  f"{', '.join(dropped)}")
     if frame is None:
         raise SystemExit("no geometry found in the EDB")
     pairs = [pid for pid in pair_nets if any(it["pair"] == pid for it in items)]
