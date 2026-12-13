@@ -145,20 +145,22 @@ def scan_centerline(points_mm: list[list[float]], grid_mm: float = 0.02,
         if m.sum() < 3:
             continue
         us.append(float(u[m].mean()))
-        vs.append(float(v[m].mean()))
-        ws.append(float(m.sum()) * grid_mm)
+        # two-rail midline: midpoint of the copper span across the trace, not the
+        # area centroid (an asymmetric copper shape biases the centroid sideways)
+        vs.append(0.5 * (float(v[m].min()) + float(v[m].max())))
+        ws.append(float(v[m].max() - v[m].min()) + grid_mm)
     if len(us) < 2:
         return None, None
     pts = np.column_stack([us, vs]) @ np.vstack([axis_u, axis_v]) + centre
     # PM-02/PM-03: keep it piecewise (lines joined at the scanned corners) instead of
     # smoothing the whole run with one spline; corners are preserved by a small
     # simplification tolerance (w/10), which is what a routed trace looks like.
-    line = _LineString([tuple(map(float, q)) for q in pts]).simplify(max(width * 0.1, grid_mm))
-    coords = list(line.coords) if hasattr(line, "coords") else []
     # drop the first/last 10% of slices: they are covered by the padstack and bias
     # the width high (PM-10: width must come from the routed body, not the pad zone)
     body = ws[int(len(ws) * 0.1): int(len(ws) * 0.9) + 1] if len(ws) >= 10 else ws
     width = float(np.median(body)) if body else 0.0
+    line = _LineString([tuple(map(float, q)) for q in pts]).simplify(max(width * 0.1, grid_mm))
+    coords = list(line.coords) if hasattr(line, "coords") else []
     if len(coords) < 2:
         return [[float(a), float(b)] for a, b in pts], width
     return [[round(float(x), 6), round(float(y), 6)] for x, y in coords], width

@@ -1,5 +1,8 @@
 {
   "kind": "param_vs_snapshot",
+  "param_sha256": "9703f59d414e58f3",
+  "param_age_min": 0.2,
+  "stale": false,
   "verdict": "FAIL",
   "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_top_lanes_parametric.json",
   "curve": "polyline",
@@ -14,77 +17,77 @@
     "skipped_degenerate": 0,
     "skipped_mismatch": 0,
     "skipped_pour": 0,
-    "max_dev_mm": 0.122075,
-    "p50_dev_mm": 0.061875,
-    "p90_dev_mm": 0.067623,
-    "p99_dev_mm": 0.121846,
-    "p50_area_err": 0.023889,
-    "p99_area_err": 0.230084
+    "max_dev_mm": 0.117542,
+    "p50_dev_mm": 0.063654,
+    "p90_dev_mm": 0.068693,
+    "p99_dev_mm": 0.116985,
+    "p50_area_err": 0.023882,
+    "p99_area_err": 0.229252
   },
   "worst": [
     {
-      "pair": "DIFFPAIR7",
+      "pair": "DIFFPAIR40",
       "side": "P",
-      "width_mm": 0.246888,
-      "max_dev_mm": 0.122075,
-      "area_err": 0.007245,
-      "segments_points": 178
+      "width_mm": 0.23622,
+      "max_dev_mm": 0.117542,
+      "area_err": 0.015794,
+      "segments_points": 13
     },
     {
       "pair": "DIFFPAIR7",
-      "side": "N",
+      "side": "P",
       "width_mm": 0.246888,
-      "max_dev_mm": 0.121834,
-      "area_err": 0.011679,
-      "segments_points": 179
+      "max_dev_mm": 0.116956,
+      "area_err": 0.010358,
+      "segments_points": 12
     },
     {
       "pair": "DIFFPAIR40",
       "side": "N",
       "width_mm": 0.23622,
-      "max_dev_mm": 0.114285,
-      "area_err": 0.018484,
-      "segments_points": 172
+      "max_dev_mm": 0.116853,
+      "area_err": 0.023875,
+      "segments_points": 15
     },
     {
-      "pair": "DIFFPAIR40",
+      "pair": "DIFFPAIR7",
+      "side": "N",
+      "width_mm": 0.246888,
+      "max_dev_mm": 0.11681,
+      "area_err": 0.015676,
+      "segments_points": 14
+    },
+    {
+      "pair": "DIFFPAIR36",
       "side": "P",
       "width_mm": 0.23622,
-      "max_dev_mm": 0.112862,
-      "area_err": 0.012303,
-      "segments_points": 173
+      "max_dev_mm": 0.070832,
+      "area_err": 0.00287,
+      "segments_points": 12
     },
     {
       "pair": "DIFFPAIR40",
       "side": "P",
       "width_mm": 0.2286,
       "max_dev_mm": 0.070012,
-      "area_err": 0.718995,
-      "segments_points": 3
+      "area_err": 0.718994,
+      "segments_points": 2
     },
     {
-      "pair": "DIFFPAIR53",
-      "side": "N",
-      "width_mm": 0.254,
-      "max_dev_mm": 0.068434,
-      "area_err": 0.032031,
-      "segments_points": 39
-    },
-    {
-      "pair": "DIFFPAIR32",
-      "side": "N",
-      "width_mm": 0.254,
-      "max_dev_mm": 0.068305,
-      "area_err": 0.031357,
-      "segments_points": 39
+      "pair": "DIFFPAIR5",
+      "side": "P",
+      "width_mm": 0.246888,
+      "max_dev_mm": 0.069551,
+      "area_err": 0.003252,
+      "segments_points": 12
     },
     {
       "pair": "DIFFPAIR29",
       "side": "N",
       "width_mm": 0.254,
-      "max_dev_mm": 0.068182,
-      "area_err": 0.032136,
-      "segments_points": 38
+      "max_dev_mm": 0.06894,
+      "area_err": 0.028964,
+      "segments_points": 5
     }
   ]
 }

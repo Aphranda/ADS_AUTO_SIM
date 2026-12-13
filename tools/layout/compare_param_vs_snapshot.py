@@ -84,6 +84,8 @@ def main(argv=None) -> int:
                     help="ignore boundary within this distance of the segment ends (padstack zone)")
     ap.add_argument("--p99-mm", type=float, default=0.01)
     ap.add_argument("--max-mm", type=float, default=0.02)
+    ap.add_argument("--max-age-min", type=float, default=30.0,
+                    help="fail when the parameter file is older than this (catches stale snapshots)")
     args = ap.parse_args(argv)
 
     param = json.loads(args.param.read_text(encoding="utf-8"))
@@ -154,9 +156,17 @@ def main(argv=None) -> int:
     }
     ok = (stats["p99_dev_mm"] is not None and stats["max_dev_mm"] is not None
           and stats["p99_dev_mm"] <= args.p99_mm and stats["max_dev_mm"] <= args.max_mm)
+    import hashlib
+    import time as _time
+    raw = args.param.read_bytes()
+    age_min = (_time.time() - args.param.stat().st_mtime) / 60.0
+    stale = age_min > args.max_age_min
     report = {
         "kind": "param_vs_snapshot",
-        "verdict": "PASS" if ok else "FAIL",
+        "param_sha256": hashlib.sha256(raw).hexdigest()[:16],
+        "param_age_min": round(age_min, 1),
+        "stale": stale,
+        "verdict": "PASS" if (ok and not stale) else "FAIL",
         "param": str(args.param),
         "curve": args.curve,
         "skip_ends_mm": args.skip_ends_mm,
