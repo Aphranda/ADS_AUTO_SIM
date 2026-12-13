@@ -551,6 +551,29 @@
         }
       ],
       "timeout_s": 120
+    },
+    "w17_param_constraints": {
+      "title": "参数化建模约束审查（PM-01…PM-14）",
+      "entry": "tools/workflows/check_param_model_constraints.py",
+      "args": [
+        "--json",
+        "projects/dsp_cpwg_baseline/runs/param_model_constraints.json"
+      ],
+      "inputs": [
+        "docs/arch/PARAMETRIC_MODELING_CONSTRAINTS.md"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/param_model_constraints.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/param_model_constraints.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 120
     }
   },
   "w4_candidates": {

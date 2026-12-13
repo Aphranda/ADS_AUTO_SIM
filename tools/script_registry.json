@@ -1805,6 +1805,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "compare the parametric model against the snapshot geometry: per-segment max deviation + area error, p50/p90/p99, PASS/FAIL against convergence criteria"
+    },
+    "tools/workflows/check_param_model_constraints.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "gate: check the parametric-model constraints PM-01..PM-14 on the param artifacts"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

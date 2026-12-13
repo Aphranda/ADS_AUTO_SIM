@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "kind": "system_audit",
-  "checked": 214,
+  "checked": 216,
   "failed": 0,
   "sections": [
     "docs",
@@ -400,6 +400,20 @@
     {
       "system": "workflows",
       "check": "w16_param_semantics: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w17_param_constraints: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/check_param_model_constraints.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w17_param_constraints: has machine checks",
       "ok": true,
       "warn_only": false,
       "detail": "1 checks"
