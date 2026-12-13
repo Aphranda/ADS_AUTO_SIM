@@ -93,3 +93,5 @@ Owner: DSP_SIM
 | 32 | 12-13 12:40 | 版图代码化约束（LAYOUT-CODE-01）落地 + 违规检查 | 新增 `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`（允许/禁止/例外/验证）；扫描出 **13 个文件**仍在 HFSS 内做模型操作：3 个 src 库（layout.py/ports.py/layout_ops.py，根因）、10 个工具（6 个已在例外表 L-01..L-09，新增 L-10 create_gcpw_ports_edges、L-11 run_param_pair）；审计新增 "layout-code-01 exceptions" 检查 | `tools/script_registry.json`（10 条 `mutates_hfss_model:true`）、审计 208 项 | 例外到期未迁移即降级 maintenance |
 
 | 33 | 12-13 12:55 | 修正约束口径（用户澄清：**端口在 HFSS 里生成**） | 约束改为"版图（几何/叠层）代码化 + 端口在 HFSS 内生成"；违规清单从 13 缩减为**几何类 5 个**：`src/simads/hfss/layout.py`（根因）、`layout_ops.py` 的几何部分、`build_diff_via_channel.py`、`run_param_pair.py`、`write_golden_com.py`（maintenance）；端口类（ports.py、create_gcpw_ports_edges、run_baseline_3dlayout、build_diff_via_pcb、golden_solve 等）判定为**合规** | `ARCH_LAYOUT_CODE_CONSTRAINT.md` §2/§5、审计几何类检查 | 审计 209 项 |
+
+| 34 | 12-13 13:05 | 约束再澄清：**端口类型多样，端口不是对版图的操作** | 审计的几何判定改为**登记驱动**（`creates_layout_geometry` 标志），API 扫描降为辅助；受约束对象只剩 3 个生产脚本 + 2 个库/维护脚本；端口类工具（含 wave/edge/lumped/differential/circuit）一律合规 | `script_registry.json`（3 条几何标志）、审计 209 项 | 例外表只剩 L-01/L-11/L-12/L-14 |

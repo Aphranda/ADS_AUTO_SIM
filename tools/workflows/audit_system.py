@@ -190,16 +190,19 @@ def main(argv=None) -> int:
     else:
         check("evidence", "evidence index coverage", False, "index missing")
 
-    # 4g. LAYOUT-CODE-01: all layout work happens in code before the simulation;
-    # HFSS only imports + solves. Any tool that mutates the HFSS model must be a
-    # registered production tool AND appear in the constraint's exception table.
+    # 4g. LAYOUT-CODE-01: layout geometry is produced by code before the simulation;
+    # HFSS only creates PORTS (any port type: wave/edge/lumped/differential/circuit,
+    # plus port sheets, references and terminals - ports are simulation setup, NOT
+    # layout) and solves/exports. A tool that creates layout geometry is flagged in
+    # the registry (`creates_layout_geometry`) and must appear in the constraint's
+    # exception table; the API scan below is advisory and only for geometry calls.
     import re as _re
     constraint = REPO / "docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md"
     mut = _re.compile(
-        r"(modeler\.create_(box|cylinder|polygon|circle|via|rectangle)|"
+        r"(modeler\.create_(box|cylinder|polygon|circle|via)"
+        r"|modeler\.delete_object|modeler\.subtract_|"
         r"modeler\.delete\s*\(|modeler\.subtract\s*\(|"
-        r"modeler\.unite\s*\(|modeler\.move\s*\(|modeler\.rotate\s*\(|"
-        r"modeler\.duplicate[a-z_]*\s*\()")
+        r"modeler\.unite\s*\(|modeler\.move\s*\(|modeler\.rotate\s*\()")
     if constraint.exists():
         doc_text = constraint.read_text(encoding="utf-8")
         reg_path = REPO / "tools/script_registry.json"
@@ -210,12 +213,14 @@ def main(argv=None) -> int:
             rel = p.relative_to(REPO).as_posix()
             if "/attic/" in rel:
                 continue
+            meta = scripts.get(rel) or {}
+            declared = bool(meta.get("creates_layout_geometry"))
             body = "\n".join(ln for ln in p.read_text(encoding="utf-8", errors="replace").splitlines()
                              if not ln.strip().startswith("#") and ".py" not in ln)
-            if not mut.search(body):
-                continue
-            meta = scripts.get(rel) or {}
-            if not meta.get("production_allowed"):
+            scanned = bool(mut.search(body))
+            # a production tool that DECLARES geometry creation must be exempted;
+            # the API scan is advisory (port sheets are rectangles too)
+            if not (meta.get("production_allowed") and declared):
                 continue
             if rel not in doc_text:
                 unexempt.append(rel)

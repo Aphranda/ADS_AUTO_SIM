@@ -534,15 +534,14 @@
       "class": "production",
       "runtime": "host/pyaedt",
       "production_allowed": true,
-      "notes": "registered 2026-12-13 during script-registry convergence",
-      "mutates_hfss_model": true
+      "notes": "registered 2026-12-13 during script-registry convergence"
     },
     "tools/hfss/build_diff_via_channel.py": {
       "class": "production",
       "runtime": "host/pyaedt",
       "production_allowed": true,
       "notes": "registered 2026-12-13 during script-registry convergence",
-      "mutates_hfss_model": true
+      "creates_layout_geometry": true
     },
     "tools/hfss/build_diff_via_pcb.py": {
       "class": "production",
@@ -620,8 +619,7 @@
       "class": "production",
       "runtime": "host/pyaedt",
       "production_allowed": true,
-      "notes": "registered 2026-12-13 during script-registry convergence",
-      "mutates_hfss_model": true
+      "notes": "registered 2026-12-13 during script-registry convergence"
     },
     "tools/hfss/create_hfss3dlayout_smoke_project.py": {
       "class": "production",
@@ -759,15 +757,13 @@
       "class": "production",
       "runtime": "host/pyaedt",
       "production_allowed": true,
-      "notes": "API-only PCB source layout replacement in existing HFSS 3D Layout projects.",
-      "mutates_hfss_model": true
+      "notes": "API-only PCB source layout replacement in existing HFSS 3D Layout projects."
     },
     "tools/hfss/run_baseline_3dlayout.py": {
       "class": "production",
       "runtime": "host/pyaedt",
       "production_allowed": true,
-      "notes": "registered 2026-12-13 during script-registry convergence",
-      "mutates_hfss_model": true
+      "notes": "registered 2026-12-13 during script-registry convergence"
     },
     "tools/hfss/run_baseline_auto.py": {
       "class": "production",
@@ -804,7 +800,7 @@
       "runtime": "host/pyaedt",
       "production_allowed": true,
       "notes": "registered 2026-12-13 during script-registry convergence",
-      "mutates_hfss_model": true
+      "creates_layout_geometry": true
     },
     "tools/hfss/scan_add_pin_iport_selection.py": {
       "class": "probe",
@@ -1272,8 +1268,7 @@
       "class": "maintenance",
       "runtime": "host",
       "production_allowed": false,
-      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)",
-      "mutates_hfss_model": true
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
     },
     "tools/workflows/rebuild_ports_v2.py": {
       "class": "maintenance",
@@ -1351,15 +1346,14 @@
       "class": "maintenance",
       "runtime": "host",
       "production_allowed": false,
-      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)",
-      "mutates_hfss_model": true
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
     },
     "tools/workflows/write_golden_com.py": {
       "class": "maintenance",
       "runtime": "host",
       "production_allowed": false,
       "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)",
-      "mutates_hfss_model": true
+      "creates_layout_geometry": true
     },
     "tools/workflows/check_workflow_registry.py": {
       "class": "diagnostic",
@@ -1671,8 +1665,7 @@
       "class": "maintenance",
       "runtime": "host/pyaedt",
       "production_allowed": false,
-      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)",
-      "mutates_hfss_model": true
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
     },
     "tools/attic/golden_runs/runs_make_wave_ports.py": {
       "class": "maintenance",

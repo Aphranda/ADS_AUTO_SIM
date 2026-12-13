@@ -13,6 +13,10 @@ Owner: HFSS Automation
 >
 > 分界：**版图** = 铜/介质/过孔/焊盘/叠层/平面形状；**端口** = 激励与边界（wave/edge/lumped port、
 > port sheet、参考面、terminal 分配）。**端口就在 HFSS 里生成**（API 或 GUI 均可），它不算"改版图"。
+>
+> **端口不是版图操作**：HFSS 的端口类型（wave / edge / lumped / differential / circuit）都是**仿真构造**，
+> 各自的 port sheet、参考面、terminal 分配都随端口类型而定，天然属于"进 HFSS 之后"的设置。
+> 因此"建端口/改端口"**不**受本约束限制；受限制的只有**几何**（走线、过孔、焊盘、平面、介质、叠层）。
 
 这条是硬约束：它决定"模型从哪来"只有一个答案——**代码生成的版图文件**。
 HFSS 工程里的几何因此永远是"某个版图文件 + 某次导入"的产物，可重建、可对比、可审计。
@@ -35,7 +39,7 @@ HFSS 工程里的几何因此永远是"某个版图文件 + 某次导入"的产�
 | 代码设置求解 setup / sweep / 端口**属性**（不新增几何） | ✅ 允许 | 属于求解配置 |
 | 求解、导出 Touchstone、后处理 | ✅ 允许 | HFSS 的本职 |
 | 在已存在的 HFSS 工程里用 `modeler.create_*` 增删改**几何实体** | ❌ 禁止 | 版图必须来自代码生成的文件 |
-| **在 HFSS 里生成仿真端口**：`create_edge_port` / `create_wave_port` / `create_lumped_port` / `create_differential_wave_port`、port sheet、参考面、terminal 分配、端口属性 | ✅ **允许（本来就这么做）** | 端口属于仿真设置，不属于版图 |
+| **在 HFSS 里生成任意仿真端口**：`create_edge_port` / `create_wave_port` / `create_lumped_port` / `create_differential_wave_port` / circuit port、port sheet、参考面、terminal 分配、端口属性 | ✅ **允许（本来就这么做）** | 端口属于仿真设置，不属于版图；不同端口类型的几何要求不同，只有 HFSS 里才知道 |
 | 改叠层（stackup） | ❌ 禁止 | 叠层是版图的一部分，必须来自代码生成的文件 |
 | 手工 GUI 操作（拖拽、画图、改属性后保存） | ❌ 禁止 | 见 `MANUAL_INTERVENTION_LOG.md` §适用场景 |
 | 用脚本"修"一个已经建好的工程（recreate/prev fix 之类） | ❌ 禁止 | 正确做法是修生成器，重新生成 + 重新导入 |
