@@ -361,8 +361,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002687
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002687,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.003872
     },
     {
       "pair": "DIFFPAIR2",
@@ -785,8 +787,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.00275
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.00275,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001689
     },
     {
       "pair": "DIFFPAIR4",
@@ -1557,14 +1561,16 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.00428
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.00428,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.0
     },
     {
       "pair": "DIFFPAIR4",
       "side": "P",
       "net": "CL4_D_ON",
-      "width_mm": 0.19304,
+      "width_mm": 0.16256,
       "centerline": [
         [
           65.459804,
@@ -1937,14 +1943,16 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.2032,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.004462
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.004462,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.009803
     },
     {
       "pair": "DIFFPAIR4",
       "side": "P",
       "net": "CL4_D_ON",
-      "width_mm": 0.191516,
+      "width_mm": 0.153213,
       "centerline": [
         [
           63.076608,
@@ -2173,8 +2181,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.017995
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.017995,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.006658
     },
     {
       "pair": "DIFFPAIR4",
@@ -2481,8 +2491,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.000749
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.000749,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002753
     },
     {
       "pair": "DIFFPAIR4",
@@ -2865,8 +2877,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.00299
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.00299,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001961
     },
     {
       "pair": "DIFFPAIR4",
@@ -3213,8 +3227,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002603
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002603,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.00519
     },
     {
       "pair": "DIFFPAIR6",
@@ -3893,8 +3909,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001183
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001183,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002768
     },
     {
       "pair": "DIFFPAIR6",
@@ -4617,8 +4635,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.00433
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.00433,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.0
     },
     {
       "pair": "DIFFPAIR6",
@@ -5165,8 +5185,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.000228
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.000228,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001998
     },
     {
       "pair": "DIFFPAIR6",
@@ -5805,8 +5827,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002861
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002861,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.003317
     },
     {
       "pair": "DIFFPAIR8",
@@ -6137,8 +6161,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.016304
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.016304,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.007647
     },
     {
       "pair": "DIFFPAIR8",
@@ -6381,8 +6407,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.003442
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.003442,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.005072
     },
     {
       "pair": "DIFFPAIR8",
@@ -7085,8 +7113,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.003332
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.003332,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.003502
     },
     {
       "pair": "DIFFPAIR8",
@@ -7573,8 +7603,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.00776
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.00776,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.007591
     },
     {
       "pair": "DIFFPAIR55",
@@ -7985,8 +8017,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001528
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001528,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002289
     },
     {
       "pair": "DIFFPAIR55",
@@ -8461,8 +8495,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001244
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001244,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.003475
     },
     {
       "pair": "D1_RX5_OUT",
@@ -8841,8 +8877,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001659
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001659,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002639
     },
     {
       "pair": "D1_RX5_OUT",
@@ -9253,8 +9291,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001619
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001619,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.003277
     },
     {
       "pair": "DIFFPAIR58",
@@ -9665,8 +9705,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001727
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001727,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.00275
     },
     {
       "pair": "DIFFPAIR58",
@@ -10133,8 +10175,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001476
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001476,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002196
     },
     {
       "pair": "D1_RX1_OUT",
@@ -10457,14 +10501,16 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002343
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002343,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.003621
     },
     {
       "pair": "D1_RX1_OUT",
       "side": "P",
       "net": "D1_RX1_OUT-",
-      "width_mm": 0.18288,
+      "width_mm": 0.164592,
       "centerline": [
         [
           56.688107,
@@ -10713,14 +10759,16 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.010422
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.010422,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.009689
     },
     {
       "pair": "D1_RX1_OUT",
       "side": "P",
       "net": "D1_RX1_OUT-",
-      "width_mm": 0.155448,
+      "width_mm": 0.128016,
       "centerline": [
         [
           56.6882,
@@ -10805,8 +10853,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.016184
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.016184,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.009671
     },
     {
       "pair": "DIFFPAIR17",
@@ -11209,8 +11259,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001797
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001797,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001603
     },
     {
       "pair": "DIFFPAIR17",
@@ -11621,8 +11673,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001515
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001515,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002452
     },
     {
       "pair": "DIFFPAIR19",
@@ -12001,8 +12055,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001776
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001776,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002008
     },
     {
       "pair": "DIFFPAIR19",
@@ -12405,8 +12461,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001573
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001573,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001567
     },
     {
       "pair": "D1_TX3_IN",
@@ -12821,8 +12879,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001979
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001979,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002213
     },
     {
       "pair": "D1_TX3_IN",
@@ -13237,8 +13297,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001745
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001745,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.00229
     },
     {
       "pair": "HTX1",
@@ -13661,8 +13723,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001776
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001776,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002126
     },
     {
       "pair": "HTX1",
@@ -14125,8 +14189,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001504
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001504,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001866
     },
     {
       "pair": "DIFFPAIR28",
@@ -14997,8 +15063,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.003029
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.003029,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002296
     },
     {
       "pair": "DIFFPAIR28",
@@ -15313,8 +15381,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001058
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001058,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001859
     },
     {
       "pair": "DIFFPAIR28",
@@ -16277,8 +16347,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.003071
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.003071,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.005257
     },
     {
       "pair": "DIFFPAIR28",
@@ -16641,8 +16713,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001916
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001916,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002629
     },
     {
       "pair": "DIFFPAIR30",
@@ -16945,8 +17019,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002205
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002205,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002565
     },
     {
       "pair": "DIFFPAIR30",
@@ -17381,8 +17457,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002978
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002978,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002013
     },
     {
       "pair": "DIFFPAIR30",
@@ -18213,8 +18291,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.003095
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.003095,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.004836
     },
     {
       "pair": "DIFFPAIR30",
@@ -18521,8 +18601,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002877
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002877,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001134
     },
     {
       "pair": "DIFFPAIR34",
@@ -19349,14 +19431,16 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.003352
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.003352,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001227
     },
     {
       "pair": "DIFFPAIR34",
       "side": "P",
       "net": "CL3_D_IN",
-      "width_mm": 0.16256,
+      "width_mm": 0.14224,
       "centerline": [
         [
           34.721987,
@@ -19441,8 +19525,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.2032,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.03937
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.03937,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.010352
     },
     {
       "pair": "DIFFPAIR34",
@@ -19909,8 +19995,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.000969
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.000969,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.00293
     },
     {
       "pair": "DIFFPAIR34",
@@ -20737,14 +20825,16 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002839
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002839,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.004204
     },
     {
       "pair": "DIFFPAIR34",
       "side": "N",
       "net": "CL3_D_IP",
-      "width_mm": 0.18288,
+      "width_mm": 0.16256,
       "centerline": [
         [
           35.301544,
@@ -20901,8 +20991,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.2032,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.028941
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.028941,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.008206
     },
     {
       "pair": "DIFFPAIR34",
@@ -21565,8 +21657,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002502
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002502,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001832
     },
     {
       "pair": "DIFFPAIR38",
@@ -21973,8 +22067,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.015371
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.015371,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.008462
     },
     {
       "pair": "DIFFPAIR38",
@@ -22365,8 +22461,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.003058
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.003058,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.005173
     },
     {
       "pair": "DIFFPAIR38",
@@ -23257,8 +23355,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002823
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002823,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.003598
     },
     {
       "pair": "DIFFPAIR38",
@@ -23649,8 +23749,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.007359
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.007359,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.004993
     },
     {
       "pair": "D1_RX1_OUT",
@@ -23917,8 +24019,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.007088
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.007088,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002453
     },
     {
       "pair": "D1_RX1_OUT",
@@ -24145,8 +24249,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.001263
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.001263,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.003427
     },
     {
       "pair": "DIFFPAIR2",
@@ -25117,8 +25223,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002934
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002934,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.001638
     },
     {
       "pair": "DIFFPAIR2",
@@ -25493,8 +25601,10 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
-      "width_fit_dev_mm": 0.002304
+      "width_source": "joint_fit",
+      "width_fit_dev_mm": 0.002304,
+      "offset_mm": 0.0,
+      "fit_mean_dist_mm": 0.002671
     }
   ],
   "pads": [],
