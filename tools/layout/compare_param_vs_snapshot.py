@@ -96,6 +96,8 @@ def main(argv=None) -> int:
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--curve", choices=["polyline", "spline"], default="spline")
     ap.add_argument("--join", choices=["round", "mitre"], default="round")
+    ap.add_argument("--fillet-mm", type=float, default=0.0,
+                    help="replace sharp corners with arcs of this radius before buffering (PM-15)")
     ap.add_argument("--skip-ends-mm", type=float, default=0.0,
                     help="ignore boundary within this distance of the segment ends (padstack zone)")
     ap.add_argument("--p99-mm", type=float, default=0.01)
@@ -150,7 +152,10 @@ def main(argv=None) -> int:
             ln = pm.polyline_length(seg["centerline"])
             if ln > 0:
                 w_model = pm.polygon_area(base) / ln
-        poly = pm.offset_polygon(seg["centerline"], w_model, curve=args.curve, join=args.join)
+        cl_model = seg["centerline"]
+        if args.fillet_mm > 0:
+            cl_model = pm.fillet_corners(cl_model, args.fillet_mm)
+        poly = pm.offset_polygon(cl_model, w_model, curve=args.curve, join=args.join)
         if len(poly) < 3:
             continue
         # distance-based sanity: most baseline points must sit close to the
