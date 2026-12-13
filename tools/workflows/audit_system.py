@@ -34,6 +34,7 @@ REQUIRED_DOCS = [
     "docs/dsp_sim/ENV_LOG.md",
     "docs/dsp_sim/ROUND_INDEX.md",
     "docs/dsp_sim/TODO.md",
+    "docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md",
 ]
 REQUIRED_SKILLS = [
     "docs/skills/roi-next-step.md",
@@ -188,6 +189,43 @@ def main(argv=None) -> int:
         check("evidence", "evidence index coverage", not missing, f"missing={missing[:5]} ({len(missing)})")
     else:
         check("evidence", "evidence index coverage", False, "index missing")
+
+    # 4g. LAYOUT-CODE-01: all layout work happens in code before the simulation;
+    # HFSS only imports + solves. Any tool that mutates the HFSS model must be a
+    # registered production tool AND appear in the constraint's exception table.
+    import re as _re
+    constraint = REPO / "docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md"
+    mut = _re.compile(
+        r"(modeler\.create_[a-z_]+|modeler\.delete\s*\(|modeler\.subtract\s*\(|"
+        r"modeler\.unite\s*\(|modeler\.move\s*\(|modeler\.rotate\s*\(|"
+        r"modeler\.duplicate[a-z_]*\s*\(|modeler\.oeditor\.(Create|Delete|AddRefPort)\s*\(|"
+        r"oeditor\.CreateEdgePort\s*\(|\.create_edge_port\s*\(|\.create_wave_port\s*\(|"
+        r"\.create_lumped_port\s*\(|\.create_differential_[a-z_]+\s*\(|"
+        r"\.set_boundary\s*\(|\.assign_[a-z_]*boundary\s*\()")
+    if constraint.exists():
+        doc_text = constraint.read_text(encoding="utf-8")
+        reg_path = REPO / "tools/script_registry.json"
+        registry = json.loads(reg_path.read_text(encoding="utf-8")) if reg_path.exists() else {}
+        scripts = registry.get("scripts") or {}
+        unexempt = []
+        for p in sorted((REPO / "tools").rglob("*.py")):
+            rel = p.relative_to(REPO).as_posix()
+            if "/attic/" in rel:
+                continue
+            body = "\n".join(ln for ln in p.read_text(encoding="utf-8", errors="replace").splitlines()
+                             if not ln.strip().startswith("#") and ".py" not in ln)
+            if not mut.search(body):
+                continue
+            meta = scripts.get(rel) or {}
+            if not meta.get("production_allowed"):
+                continue
+            if rel not in doc_text:
+                unexempt.append(rel)
+        check("layout-code-01 exceptions", not unexempt,
+              f"{len(unexempt)} production tools mutate the HFSS model without an exception: "
+              f"{unexempt[:3]}")
+    else:
+        check("layout-code-01 exceptions", False, "ARCH_LAYOUT_CODE_CONSTRAINT.md missing")
 
     # 5. reports: every ROUND_*_REPORT has the six-section skeleton
     reports = sorted((REPO / "docs/dsp_sim").glob("ROUND_*_REPORT.md"))

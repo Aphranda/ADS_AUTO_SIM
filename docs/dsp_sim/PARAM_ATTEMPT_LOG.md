@@ -89,3 +89,5 @@ Owner: DSP_SIM
 | 30 | 12-13 10:30 | 仓库根目录清零（`*.py` → attic） | 根目录 14 个 `runs_*.py`（golden 探针）`git mv` 到 `tools/attic/golden_runs/` 并附路径映射 README；W14 新增"根目录禁止 `*.py`"规则 | `tools/attic/golden_runs/README.md`、`check_script_registry.py` | 全仓 283 脚本 = tools 根 70 + 子目录 156 + attic 57；根目录 0 |
 
 | 31 | 12-13 10:45 | HFSS 运行过程文件清理 | 34 个 `.aedt/.asol` 取消 Git 跟踪并加忽略；`clean_aedt_runtime.py` 清掉 746 MB（锁 5、.simads 10、baseline 47、golden 21），保留 `BL_1797086470` 与 `rebuild/**` | `runs/aedt_cleanup*.json`、`.gitignore` | 剩余 14 个 rebuild 结果目录（774 MB），TODO T4 决定是否清 |
+
+| 32 | 12-13 12:40 | 版图代码化约束（LAYOUT-CODE-01）落地 + 违规检查 | 新增 `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`（允许/禁止/例外/验证）；扫描出 **13 个文件**仍在 HFSS 内做模型操作：3 个 src 库（layout.py/ports.py/layout_ops.py，根因）、10 个工具（6 个已在例外表 L-01..L-09，新增 L-10 create_gcpw_ports_edges、L-11 run_param_pair）；审计新增 "layout-code-01 exceptions" 检查 | `tools/script_registry.json`（10 条 `mutates_hfss_model:true`）、审计 208 项 | 例外到期未迁移即降级 maintenance |

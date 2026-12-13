@@ -1,11 +1,12 @@
 {
   "schema_version": "0.1.0",
   "kind": "system_audit",
-  "checked": 207,
+  "checked": 209,
   "failed": 0,
   "sections": [
     "docs",
     "evidence",
+    "layout-code-01 exceptions",
     "skills",
     "workflows"
   ],
@@ -101,6 +102,13 @@
       "ok": true,
       "warn_only": false,
       "detail": "docs/dsp_sim/TODO.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md"
     },
     {
       "system": "skills",
@@ -542,6 +550,13 @@
       "ok": true,
       "warn_only": false,
       "detail": "missing=[] (0)"
+    },
+    {
+      "system": "layout-code-01 exceptions",
+      "check": true,
+      "ok": true,
+      "warn_only": false,
+      "detail": ""
     },
     {
       "system": "docs",
