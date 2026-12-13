@@ -1,16 +1,12 @@
 {
   "schema_version": "0.1.0",
   "kind": "workflow_registry_check",
-  "generated_at": "2026-12-13T17:27:03",
-  "workflows": 16,
-  "problems": {
-    "__orphans__": [
-      "tools/workflows/audit_param_semantics.py"
-    ]
-  },
-  "failed": 1,
+  "generated_at": "2026-12-13T17:28:19",
+  "workflows": 17,
+  "problems": {},
+  "failed": 0,
   "warnings": [
     "w11_golden_solve: artifact never produced (workflow unexercised): ['projects/dsp_cpwg_baseline/runs/golden_solve.json']"
   ],
-  "verdict": "FAIL"
+  "verdict": "PASS"
 }

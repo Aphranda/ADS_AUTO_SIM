@@ -528,6 +528,29 @@
         }
       ],
       "timeout_s": 120
+    },
+    "w16_param_semantics": {
+      "title": "参数化/基线语义审查",
+      "entry": "tools/workflows/audit_param_semantics.py",
+      "args": [
+        "--json",
+        "projects/dsp_cpwg_baseline/runs/param_semantics.json"
+      ],
+      "inputs": [
+        "docs/arch/PARAM_VS_BASELINE_SEMANTICS.md"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/param_semantics.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/param_semantics.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 120
     }
   },
   "w4_candidates": {
