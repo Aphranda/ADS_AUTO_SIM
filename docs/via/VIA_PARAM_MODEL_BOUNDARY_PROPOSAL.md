@@ -177,6 +177,21 @@ HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
 
 **下一轮**：修导出（或改用 `--export-only` 重试）+ 检查 8 s 求解是否有效；随后用 4 端口数据算 SDD/SCD 并做对照。
 
+**阶段 B 进展（2026-12-13，第三轮）：定位到"求解无效"的真正原因**
+
+| 诊断 | 结果 | 证据 |
+|---|---|---|
+| 打开 `dv_3dl_bound.aedt` | `ports: []` → AEDT 认为**没有激励**，求解 8 s 即报 `No excitations are defined` | `.simads/diag_solve.py` 输出 |
+| 检查 EDB | 用 `excitation_manager.create_edge_port_on_polygon` 建的端口**保存后消失**（`edb.ports` 为空） | 重新只读打开 `dv_3dl_bound.aedb` |
+| 端口网络重绑 | `EdgeTerminal.net` 无 setter，无法把端口改挂到 `SIG_A/SIG_B` | `.simads/assign_port_net.py` |
+| 边编号 | 仓库约定 `RECT_EDGE_BY_SIDE = {top:0,left:1,bottom:2,right:3}`，我们用的 1/3（left/right）是**对的**，不是编号问题 | `src/simads/hfss/ports.py` |
+
+**结论**：app 级端口能被 AEDT 识别（第一轮那 4 个端口），但模型电气上仍是开路；pyedb 建的"双绑定"端口不持久。
+下一步（阻塞项）：
+
+1. 用**已知良好的简化结构**（例：同一 layout 契约下的 2 层 50 Ω 微带）跑通"导入→端口→求解→S 参数合理"，隔离问题在"导入链路"还是"我们的 6 层通道布局"；
+2. 若链路没问题，再查通道的过孔/焊盘连接（L1 焊盘 vs 过孔柱 vs L6 焊盘）。
+
 ### 阶段 C：切换 W12 与角点表
 
 - W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；

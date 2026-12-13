@@ -113,3 +113,5 @@ Owner: DSP_SIM
 | 42 | 12-13 13:00 | 阶段 B 求解尝试与根因定位 | 4 次配置（edge-gap/wave/gnd-ref/拆网）都能建成并求解，但导出 **4 端口数据被命名成 .s2p**（自带 trace.csv 按 2 端口解析 → 读数不可用）；EDB 检查发现端口网络（P1_T1..）与走线网络（SIG_A/SIG_B）分离 → 端口悬空，S11≈0 dB | `layout/quick/{solve,solve_wave,solve_gndref,solve_nets}.log`、`run_nets/channel.s4p` | 下一轮：建端口时绑定走线图元到端口网络 + 导出改 .s4p |
 
 | 43 | 12-13 13:20 | 阶段 B 端口绑定成功 | 新增 `tools/hfss/bind_layout_ports_edb.py`（EDB 双绑定：走线 + 参考平面）；4 个端口 `created=true` 且网络从 `P1_T1…` 变为 **SIG_A/SIG_B**；几何 `--skip-ports` 建成 41 图元；求解 8 s 返回 solved，但导出 ExportNetworkData 失败 | `layout/quick/port_bind.json`、`solve_bound.log` | 审计的脚本登记检查改读全局 `tools/script_registry.json`（递归含 attic） |
+
+| 44 | 12-13 13:40 | 阶段 B 诊断：求解无效的根因 | 打开已建工程发现 `ports: []`（AEDT 无激励）；pyedb 建的"双绑定"端口**保存后消失**；`EdgeTerminal.net` 无 setter 无法重绑；仓库边编号约定 top0/left1/bottom2/right3，我们用的 1/3 正确 | `.simads/diag_solve.py` 输出、`dv_3dl_bound.aedb` 只读检查 | 下一步：用 2 层微带验证"导入→端口→求解"链路，再查通道过孔/焊盘 |
