@@ -134,12 +134,6 @@
       "production_allowed": true,
       "notes": "auto-classified by check_script_registry --emit; review before use"
     },
-    "tools/analyze_filter_optimization_metrics.py": {
-      "class": "production",
-      "runtime": "host",
-      "production_allowed": true,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
     "tools/analyze_filter_s2p.py": {
       "class": "production",
       "runtime": "host",
@@ -225,12 +219,6 @@
       "notes": "auto-classified by check_script_registry --emit; review before use"
     },
     "tools/compare_ads_hfss_sparams.py": {
-      "class": "production",
-      "runtime": "host",
-      "production_allowed": true,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/compare_filter_measurement_simulation.py": {
       "class": "production",
       "runtime": "host",
       "production_allowed": true,
@@ -344,18 +332,6 @@
       "production_allowed": true,
       "notes": "auto-classified by check_script_registry --emit; review before use"
     },
-    "tools/extract_filter_features.py": {
-      "class": "production",
-      "runtime": "host",
-      "production_allowed": true,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/freeze_i7_fr4_baselines.py": {
-      "class": "production",
-      "runtime": "host",
-      "production_allowed": true,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
     "tools/generate_filter_sweep.py": {
       "class": "production",
       "runtime": "host",
@@ -393,12 +369,6 @@
       "notes": "auto-classified by check_script_registry --emit; review before use"
     },
     "tools/generate_stub_bpf_layout.py": {
-      "class": "production",
-      "runtime": "host",
-      "production_allowed": true,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/generate_tx_band1_mcfil_best_layout.py": {
       "class": "production",
       "runtime": "host",
       "production_allowed": true,
@@ -992,187 +962,7 @@
       "production_allowed": true,
       "notes": "auto-classified by check_script_registry --emit; review before use"
     },
-    "tools/make_filter_round2_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_filter_round3_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_filter_round3_l600_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_i7_fr4_r8_refined_nn_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_i7_fr4_r9_asym_gap_nn_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_i7_fr4_round2_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_i7_fr4_round3_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_i7_fr4_round4_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_i7_fr4_round5_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_i7_fr4_round6_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
     "tools/make_next_filter_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r10_second_weak_via_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r11_ultra_weak_via_feed_recovery_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r12_weak_metal_notch_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r13_remote_shorted_pad_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r14_floating_stub_slit_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r15_d0p22_feed_path_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r16_d0p22_continuous_tune_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r17_local_continuous_tune_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r18_overfill_tune_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r19_local_pixel_guard_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r20_subcell_loading_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r21_subcell_combo_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r2_arch_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r3_pixel_mutation_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r4_notch_combo_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r5_via_notch_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r6_via_tune_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r7_via_metal_trim_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r8_lower_shoulder_via_refine_candidates.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/make_pixel_qr_r9_feed_overlap_comp_candidates.py": {
       "class": "maintenance",
       "runtime": "host",
       "production_allowed": false,
@@ -1184,19 +974,7 @@
       "production_allowed": false,
       "notes": "auto-classified by check_script_registry --emit; review before use"
     },
-    "tools/make_tx_band_mcfil_iteration.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
     "tools/patch_ads_substrate_pcvia.py": {
-      "class": "maintenance",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/patch_roughness_schema.py": {
       "class": "maintenance",
       "runtime": "host",
       "production_allowed": false,
@@ -1268,12 +1046,6 @@
       "production_allowed": false,
       "notes": "auto-classified by check_script_registry --emit; review before use"
     },
-    "tools/plot_sp10t_measured_svg.py": {
-      "class": "diagnostic",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
     "tools/plot_sp8t_sparams_svg.py": {
       "class": "diagnostic",
       "runtime": "host",
@@ -1288,24 +1060,6 @@
     },
     "tools/plot_stub_compare_svg.py": {
       "class": "diagnostic",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/plot_tx_band1_mcfil_score_trend_svg.py": {
-      "class": "diagnostic",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/plot_tx_band_filter_s_curves_svg.py": {
-      "class": "diagnostic",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/probe_isolated_solve.py": {
-      "class": "probe",
       "runtime": "host",
       "production_allowed": false,
       "notes": "auto-classified by check_script_registry --emit; review before use"
@@ -1346,12 +1100,6 @@
       "production_allowed": true,
       "notes": "auto-classified by check_script_registry --emit; review before use"
     },
-    "tools/render_mcfil_dxf_summary_svg.py": {
-      "class": "diagnostic",
-      "runtime": "host",
-      "production_allowed": false,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
     "tools/reports/build_report_manifest.py": {
       "class": "production",
       "runtime": "host",
@@ -1389,12 +1137,6 @@
       "notes": "auto-classified by check_script_registry --emit; review before use"
     },
     "tools/run_tx_band_mcfil_boardband_candidate.py": {
-      "class": "production",
-      "runtime": "host",
-      "production_allowed": true,
-      "notes": "auto-classified by check_script_registry --emit; review before use"
-    },
-    "tools/run_tx_band_mcfil_long_optimization.py": {
       "class": "production",
       "runtime": "host",
       "production_allowed": true,
@@ -1615,6 +1357,270 @@
       "runtime": "host",
       "production_allowed": false,
       "notes": "standalone: not a workflow entry (gate for config/workflows.json)"
+    },
+    "tools/attic/analyze_filter_optimization_metrics.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/compare_filter_measurement_simulation.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/extract_filter_features.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/freeze_i7_fr4_baselines.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/generate_tx_band1_mcfil_best_layout.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/make_i7_fr4_r9_asym_gap_nn_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/make_tx_band_mcfil_iteration.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/patch_roughness_schema.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/plot_sp10t_measured_svg.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/plot_tx_band1_mcfil_score_trend_svg.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/plot_tx_band_filter_s_curves_svg.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/probe_isolated_solve.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/render_mcfil_dxf_summary_svg.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/attic/run_tx_band_mcfil_long_optimization.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | retired to tools/attic 2026-12-13 (zero references)"
+    },
+    "tools/workflows/build_tools_index.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: generates tools/README.md"
+    },
+    "tools/attic/round_candidates/make_filter_round2_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_filter_round3_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_filter_round3_l600_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_i7_fr4_r8_refined_nn_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_i7_fr4_round2_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_i7_fr4_round3_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_i7_fr4_round4_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_i7_fr4_round5_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_i7_fr4_round6_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r10_second_weak_via_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r11_ultra_weak_via_feed_recovery_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r12_weak_metal_notch_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r13_remote_shorted_pad_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r14_floating_stub_slit_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r15_d0p22_feed_path_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r16_d0p22_continuous_tune_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r17_local_continuous_tune_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r18_overfill_tune_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r19_local_pixel_guard_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r20_subcell_loading_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r21_subcell_combo_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r2_arch_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r3_pixel_mutation_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r4_notch_combo_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r5_via_notch_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r6_via_tune_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r7_via_metal_trim_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r8_lower_shoulder_via_refine_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/round_candidates/make_pixel_qr_r9_feed_overlap_comp_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

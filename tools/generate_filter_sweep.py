@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Generate a batch of interdigital filter DXF candidates from a CSV plan."""
 
 from __future__ import annotations

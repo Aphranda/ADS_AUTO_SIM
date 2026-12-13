@@ -49,8 +49,9 @@ CLI 编排流程。
 | `build_i7_fr4_optimization_dataset.py` | host | candidate | I7 FR4 训练集构建 | 参数字段配置化。 |
 | `propose_i7_fr4_surrogate_candidates.py` | host | candidate | 代理模型候选生成 | 抽成 optimizer。 |
 | `propose_filter_candidates.py` | host | candidate | 统一候选生成入口，当前支持 deterministic variants 配置迁移探针 | 后续承接 deterministic/surrogate 多策略入口。 |
-| `make_filter_round*.py` | host | deprecated | 历史候选生成 | 收敛为 optimizer 配置。 |
-| `make_i7_fr4_round*.py` | host | deprecated | 历史候选生成 | 收敛为 optimizer 配置。 |
+| `tools/attic/round_candidates/make_filter_round*.py` | host | **archived** | 历史候选生成 | 2026-12-13 迁入 attic，`production_allowed=false`；能力收敛为 optimizer 配置。 |
+| `tools/attic/round_candidates/make_i7_fr4_round*.py` | host | **archived** | 历史候选生成 | 同上。 |
+| `tools/attic/round_candidates/make_pixel_qr_r*_candidates.py`（21 个） | host | **archived** | 历史候选生成 | 同上。 |
 | `make_next_filter_candidates.py` | host | experimental | 下一轮候选生成 | 与 optimizer 合并。 |
 | `patch_ads_substrate_pcvia.py` | ads | maintenance | substrate/via 修补 | 默认禁用，保留审计日志。 |
 | `tools/layout/generate_microstrip_connector_layout.py` | host | stable | 生成 50R CPWG、单端/双端 SMA launch、L2 cutout、L3 reference plane 的连接器候选版图 | 支持 `--project-config` + `--layout-candidate` 从 `config/projects/hfss_sma_connector.json` 读取候选参数；当前单端优化必须让 `fixture_type=microstrip_single_connector_50r` 从配置或 params 继承，避免 CLI 漏参退回双端。 |
@@ -242,3 +243,26 @@ ADS Python check_ads_python_env.py --profile home 通过，keysight.ads.de/ael/d
 | round 时代一次性 | `ablate_golden`、`build_golden_model`、`edb_ports_make`、`fix_ports_solve`、`port_readback`、`rebuild_ports_v2`、`rebuild_ports_validate`、`solve_golden_gui`、`solve_golden_wait`、`write_golden_com`、`try_edge_port` | `production_allowed=false` + notes 指向 `TODO.md` 的 S1 |
 
 **遗留**：`w11_golden_solve` 声明的 `runs/golden_solve.json` 从未产生（WARN，见 TODO W1）。
+
+### 3.4 2026-12-13 根目录收敛（tools/ 只放跨域 CLI）
+
+**问题**：`tools/` 根目录 113 个脚本，其中 round 时代候选生成器（`make_*_r<NN>_*`、`make_*_round*`）29 个、
+项目专用一次性脚本 14 个，全部堆在根目录。
+
+**处置**：
+
+| 动作 | 数量 | 去向 |
+|---|---|---|
+| 退役（零引用、项目专用） | 14 | `tools/attic/`，`production_allowed=false` |
+| 归档（round 时代候选生成，已被 optimizer 配置取代） | 29 | `tools/attic/round_candidates/` |
+| 保留在根目录（跨域 CLI：评分/绘图/契约检查/环境/候选策略） | 70 | 不变，见 `tools/README.md` |
+
+**新增规则（W14 脚本登记门强制）**：
+
+1. 根目录不允许 `make_*_r<digits>_*` / `make_*round*` 这类 round 时代脚本；
+2. 根目录每个脚本必须有模块 docstring（顺带修掉 5 个带 UTF-8 BOM、`ast.parse` 会报
+   "invalid non-printable character U+FEFF" 的文件）；
+3. 退役脚本一律 `git mv` 进 `tools/attic/` 并标 `maintenance` + `production_allowed=false`；
+4. 地图由 `tools/workflows/build_tools_index.py` 生成到 `tools/README.md`（勿手改）。
+
+**当前结构**：全仓 269 个脚本 = 根目录 70 + 子目录 156 + attic 43。

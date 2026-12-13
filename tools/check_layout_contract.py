@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Validate generated layout JSON files against a standard pipeline contract."""
 
 from __future__ import annotations

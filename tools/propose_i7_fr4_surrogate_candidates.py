@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Propose FR4 7th-order interdigital candidates with a trust-region surrogate.
 
 This is intentionally dependency-light: only numpy is required. The model is a

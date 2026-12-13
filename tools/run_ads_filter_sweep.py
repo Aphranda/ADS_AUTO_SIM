@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Run the generated ADS/FEM closed loop for a CSV sweep plan."""
 
 from __future__ import annotations

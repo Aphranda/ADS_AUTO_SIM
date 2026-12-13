@@ -87,14 +87,41 @@ def main(argv=None) -> int:
                   if v.get("class") not in CLASSES or "runtime" not in v
                   or "production_allowed" not in v]
     unknown_class = [p for p, v in scripts.items() if v.get("class") not in CLASSES]
+
+    # root policy: tools/ root is for cross-domain CLIs only.
+    #  - no round-era candidate generators (they belong in attic/ or an optimizer config)
+    #  - every root script must carry a module docstring
+    import re as _re
+    round_era = _re.compile(r"^(make_.*_r\d+|make_.*round)")
+    root_bad, root_nodoc = [], []
+    for rel in disk:
+        if rel.count("/") != 1 or not rel.startswith("tools/"):
+            continue
+        name = Path(rel).name
+        if round_era.match(name):
+            root_bad.append(rel)
+        try:
+            import ast
+            # a UTF-8 BOM makes ast.parse fail ("invalid non-printable character
+            # U+FEFF") even though the file runs fine under CPython's tokenizer
+            src = (REPO / rel).read_text(encoding="utf-8", errors="replace").lstrip("\ufeff")
+            tree = ast.parse(src)
+            if not ast.get_docstring(tree):
+                root_nodoc.append(rel)
+        except Exception:  # noqa: BLE001
+            root_nodoc.append(rel)
+
     failed = bool(missing or stale or unknown_class)
+    failed = failed or bool(root_bad) or bool(root_nodoc)
     payload = {
         "schema_version": "0.1.0", "kind": "script_registry_check",
         "generated_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
         "checked": len(disk), "registered": len(scripts),
         "unregistered": missing, "stale": stale, "bad_values": bad_values,
+        "root_round_era": root_bad, "root_missing_docstring": root_nodoc,
         "verdict": "PASS" if not failed else "FAIL",
-        "failed": (len(missing) + len(stale) + len(unknown_class)),
+        "failed": (len(missing) + len(stale) + len(unknown_class)
+                   + len(root_bad) + len(root_nodoc)),
     }
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
@@ -105,6 +132,10 @@ def main(argv=None) -> int:
         print(f"  unregistered ({len(missing)}): {missing[:5]}")
     if stale:
         print(f"  stale ({len(stale)}): {stale[:5]}")
+    if root_bad:
+        print(f"  round-era script at tools/ root ({len(root_bad)}): {root_bad[:5]}")
+    if root_nodoc:
+        print(f"  root script without docstring ({len(root_nodoc)}): {root_nodoc[:5]}")
     return 0 if not failed else 1
 
 

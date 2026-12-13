@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Build a joined optimization dataset for the FR4 7th-order interdigital BPF."""
 
 from __future__ import annotations

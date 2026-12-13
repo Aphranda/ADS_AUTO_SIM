@@ -23,7 +23,7 @@ Owner: DSP_SIM
 | # | 待办 | 现状 | 判据 | 状态 |
 |---|---|---|---|---|
 | S1 | 11 个"round 时代"一次性脚本：折叠进工作流或删除 | `tools/workflows/` 下 `ablate_golden.py`、`build_golden_model.py`、`edb_ports_make.py`、`fix_ports_solve.py`、`port_readback.py`、`rebuild_ports_v2.py`、`rebuild_ports_validate.py`、`solve_golden_gui.py`、`solve_golden_wait.py`、`write_golden_com.py`、`try_edge_port.py`（登记表里已标 `production_allowed=false`） | 删除或改造成 W 系列入口；脚本登记表无 leftover | ☐ |
-| S2 | `tools/` 根目录 113 个脚本按职责分流（布局/提取/可视化/评分） | 全仓 267 个脚本，根目录占 113 | 分目录后 `script_registry` 路径更新，`check_all` 仍 PASS | ☐ |
+| S2 | ~~`tools/` 根目录脚本分流~~ | 已从 113 降到 **70**：14 个项目专用脚本 → `tools/attic/`，29 个 round 时代候选生成器 → `tools/attic/round_candidates/`；地图见 `tools/README.md` | 剩余 70 个按域再分流（可选） | ☑ 部分完成 |
 | S3 | 脚本登记表的启发式分类需要人工复核（267 条里 `production_allowed=true` 的一批可能含一次性脚本） | 本轮用 `check_script_registry --emit` 生成 | 逐个目录复核后 `notes` 写清用途 | ☐ |
 
 ## 3. 工作流收敛（本轮新增）
