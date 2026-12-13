@@ -1798,6 +1798,13 @@
       "production_allowed": true,
       "creates_layout_geometry": true,
       "notes": "L2 parametric lane model: snapshot (centerline+width from EDB), generate (offset to copper, width scaling), regress (max deviation vs baseline edges)"
+    },
+    "tools/layout/compare_param_vs_snapshot.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "compare the parametric model against the snapshot geometry: per-segment max deviation + area error, p50/p90/p99, PASS/FAIL against convergence criteria"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
