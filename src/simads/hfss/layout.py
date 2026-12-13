@@ -77,6 +77,24 @@ def _resolve_layer(layer: Any, geometry: GeometryBuildOptions) -> str:
     return name
 
 
+def _shape_layer(shape: dict[str, Any], geometry: GeometryBuildOptions) -> str:
+    """Layer for one shape, honouring an explicit per-shape copper layer.
+
+    Multi-signal-layer boards (e.g. a channel whose trace runs on L1 and L6 with
+    vias through the whole stack) cannot express their layer in the generic
+    ``cond`` layer. The layout generator therefore records the physical layer in
+    ``metadata.copper_layer``; when present and not generic it wins over the
+    single ``signal_layer`` fallback.
+    """
+    metadata = shape.get("metadata")
+    explicit = ""
+    if isinstance(metadata, dict):
+        explicit = str(metadata.get("copper_layer") or "").strip()
+    if explicit and explicit.lower() not in ("", "cond", "none"):
+        return explicit
+    return _resolve_layer(shape.get("layer"), geometry)
+
+
 def _create_reference_ground_plane(app: Any, shape: dict[str, Any], geometry: GeometryBuildOptions) -> Any:
     layer = _target_ground_layer(shape, geometry)
     name = shape.get("name")
@@ -150,7 +168,7 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
         name = shape.get("name")
         if kind == "rect" and layer:
             obj = app.modeler.create_rectangle(
-                _resolve_layer(layer, geometry),
+                _shape_layer(shape, geometry),
                 [_mm(shape["x"]), _mm(shape["y"])],
                 [_mm(shape["w"]), _mm(shape["h"])],
                 name=name,
@@ -159,10 +177,10 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
             if obj:
                 names.append(obj.name)
             else:
-                failed.append(f"{name}@{layer}")
+                failed.append(f"{name}@{_shape_layer(shape, geometry)}")
         elif kind == "polygon" and layer:
             obj = app.modeler.create_polygon(
-                _resolve_layer(layer, geometry),
+                _shape_layer(shape, geometry),
                 [[float(x), float(y)] for x, y in shape["points"]],
                 units="mm",
                 name=name,
@@ -171,12 +189,16 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
             if obj:
                 names.append(obj.name)
             else:
-                failed.append(f"{name}@{layer}")
+                failed.append(f"{name}@{_shape_layer(shape, geometry)}")
         elif kind == "via":
             pad_d = float(shape.get("pad_diameter") or shape.get("diameter"))
             via_d = float(shape.get("diameter") or pad_d)
+            via_meta = shape.get("metadata") if isinstance(shape.get("metadata"), dict) else {}
+            pad_layer = str(via_meta.get("copper_layer") or geometry.signal_layer)
+            top_layer = str(via_meta.get("via_top_layer") or geometry.via_top_layer)
+            bot_layer = str(via_meta.get("via_bottom_layer") or geometry.via_bottom_layer)
             pad = app.modeler.create_circle(
-                geometry.signal_layer,
+                pad_layer,
                 _mm(shape["x"]),
                 _mm(shape["y"]),
                 _mm(pad_d / 2.0),
@@ -187,19 +209,19 @@ def create_geometry(app: Any, layout: dict[str, Any], options: GeometryBuildOpti
                 x=_mm(shape["x"]),
                 y=_mm(shape["y"]),
                 hole_diam=_mm(via_d),
-                top_layer=geometry.via_top_layer,
-                bot_layer=geometry.via_bottom_layer,
+                top_layer=top_layer,
+                bot_layer=bot_layer,
                 name=name,
                 net=_shape_net(shape, name),
             )
             if pad:
                 names.append(pad.name)
             else:
-                failed.append(f"{name}_pad@{geometry.signal_layer}")
+                failed.append(f"{name}_pad@{pad_layer}")
             if via:
                 names.append(via.name)
             else:
-                failed.append(f"{name}@{geometry.via_top_layer}:{geometry.via_bottom_layer}")
+                failed.append(f"{name}@{top_layer}:{bot_layer}")
     if isinstance(layout, dict):
         layout["_create_geometry_failures"] = failed
     return names

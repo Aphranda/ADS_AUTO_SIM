@@ -98,10 +98,10 @@
     {
       "kind": "rect",
       "layer": "cond",
-      "name": "plane_L2",
+      "name": "plane_L2_w",
       "x": 0.0,
       "y": -3.0,
-      "w": 20.0,
+      "w": 9.2761,
       "h": 6.0,
       "metadata": {
         "net": "GND",
@@ -112,10 +112,52 @@
     {
       "kind": "rect",
       "layer": "cond",
-      "name": "plane_L3",
+      "name": "plane_L2_e",
+      "x": 10.7239,
+      "y": -3.0,
+      "w": 9.2761,
+      "h": 6.0,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L2"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L2_s",
+      "x": 9.2761,
+      "y": -3.0,
+      "w": 1.4478,
+      "h": 2.62154,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L2"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L2_n",
+      "x": 9.2761,
+      "y": 0.37846,
+      "w": 1.4478,
+      "h": 2.62154,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L2"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L3_w",
       "x": 0.0,
       "y": -3.0,
-      "w": 20.0,
+      "w": 9.2761,
       "h": 6.0,
       "metadata": {
         "net": "GND",
@@ -126,10 +168,52 @@
     {
       "kind": "rect",
       "layer": "cond",
-      "name": "plane_L4",
+      "name": "plane_L3_e",
+      "x": 10.7239,
+      "y": -3.0,
+      "w": 9.2761,
+      "h": 6.0,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L3"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L3_s",
+      "x": 9.2761,
+      "y": -3.0,
+      "w": 1.4478,
+      "h": 2.62154,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L3"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L3_n",
+      "x": 9.2761,
+      "y": 0.37846,
+      "w": 1.4478,
+      "h": 2.62154,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L3"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L4_w",
       "x": 0.0,
       "y": -3.0,
-      "w": 20.0,
+      "w": 9.2761,
       "h": 6.0,
       "metadata": {
         "net": "GND",
@@ -140,11 +224,95 @@
     {
       "kind": "rect",
       "layer": "cond",
-      "name": "plane_L5",
+      "name": "plane_L4_e",
+      "x": 10.7239,
+      "y": -3.0,
+      "w": 9.2761,
+      "h": 6.0,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L4"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L4_s",
+      "x": 9.2761,
+      "y": -3.0,
+      "w": 1.4478,
+      "h": 2.62154,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L4"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L4_n",
+      "x": 9.2761,
+      "y": 0.37846,
+      "w": 1.4478,
+      "h": 2.62154,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L4"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L5_w",
       "x": 0.0,
       "y": -3.0,
-      "w": 20.0,
+      "w": 9.2761,
       "h": 6.0,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L5"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L5_e",
+      "x": 10.7239,
+      "y": -3.0,
+      "w": 9.2761,
+      "h": 6.0,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L5"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L5_s",
+      "x": 9.2761,
+      "y": -3.0,
+      "w": 1.4478,
+      "h": 2.62154,
+      "metadata": {
+        "net": "GND",
+        "role": "copper",
+        "copper_layer": "L5"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "plane_L5_n",
+      "x": 9.2761,
+      "y": 0.37846,
+      "w": 1.4478,
+      "h": 2.62154,
       "metadata": {
         "net": "GND",
         "role": "copper",
@@ -217,8 +385,10 @@
       "pad_diameter": 0.254,
       "metadata": {
         "net": "SIG",
-        "copper_layer": "cond",
-        "role": "barrel"
+        "role": "barrel",
+        "copper_layer": "L1",
+        "via_top_layer": "L1",
+        "via_bottom_layer": "L6"
       }
     },
     {
@@ -449,8 +619,10 @@
       "pad_diameter": 0.254,
       "metadata": {
         "net": "SIG",
-        "copper_layer": "cond",
-        "role": "barrel"
+        "role": "barrel",
+        "copper_layer": "L1",
+        "via_top_layer": "L1",
+        "via_bottom_layer": "L6"
       }
     },
     {
@@ -681,8 +853,10 @@
       "pad_diameter": 0.254,
       "metadata": {
         "net": "GND",
-        "copper_layer": "cond",
-        "role": "barrel"
+        "role": "barrel",
+        "copper_layer": "L2",
+        "via_top_layer": "L2",
+        "via_bottom_layer": "L5"
       }
     },
     {
@@ -695,8 +869,10 @@
       "pad_diameter": 0.254,
       "metadata": {
         "net": "GND",
-        "copper_layer": "cond",
-        "role": "barrel"
+        "role": "barrel",
+        "copper_layer": "L2",
+        "via_top_layer": "L2",
+        "via_bottom_layer": "L5"
       }
     },
     {
@@ -709,8 +885,10 @@
       "pad_diameter": 0.254,
       "metadata": {
         "net": "GND",
-        "copper_layer": "cond",
-        "role": "barrel"
+        "role": "barrel",
+        "copper_layer": "L2",
+        "via_top_layer": "L2",
+        "via_bottom_layer": "L5"
       }
     },
     {
@@ -723,8 +901,10 @@
       "pad_diameter": 0.254,
       "metadata": {
         "net": "GND",
-        "copper_layer": "cond",
-        "role": "barrel"
+        "role": "barrel",
+        "copper_layer": "L2",
+        "via_top_layer": "L2",
+        "via_bottom_layer": "L5"
       }
     },
     {
@@ -732,7 +912,7 @@
       "name": "P1_T1",
       "number": 1,
       "x": 0.0,
-      "y": -0.804962,
+      "y": -0.37846,
       "width": 0.462926,
       "layer": "cond",
       "orientation_deg": 180.0,
@@ -741,40 +921,20 @@
         "group": "P1",
         "terminal": "T1",
         "hfss": {
-          "differential_pairs": [
-            {
-              "name": "DIFF_P1",
-              "common_name": "COMM_P1",
-              "positive": "P1_T1",
-              "negative": "P1_T2",
-              "differential_reference_ohm": 100.0,
-              "common_reference_ohm": 25.0
-            }
-          ]
+          "type": "edge-gap",
+          "primitive": "trace_L1_a",
+          "edge": 1,
+          "signal_layer": "L1",
+          "reference_layer": "L2"
         }
       }
     },
     {
       "kind": "port",
-      "name": "P1_T2",
-      "number": 2,
-      "x": 0.0,
-      "y": 0.804962,
-      "width": 0.462926,
-      "layer": "cond",
-      "orientation_deg": 180.0,
-      "reference": null,
-      "metadata": {
-        "group": "P1",
-        "terminal": "T2"
-      }
-    },
-    {
-      "kind": "port",
       "name": "P2_T1",
-      "number": 3,
+      "number": 2,
       "x": 20.0,
-      "y": -0.804962,
+      "y": -0.37846,
       "width": 0.462926,
       "layer": "cond",
       "orientation_deg": 0.0,
@@ -783,16 +943,33 @@
         "group": "P2",
         "terminal": "T1",
         "hfss": {
-          "differential_pairs": [
-            {
-              "name": "DIFF_P2",
-              "common_name": "COMM_P2",
-              "positive": "P2_T1",
-              "negative": "P2_T2",
-              "differential_reference_ohm": 100.0,
-              "common_reference_ohm": 25.0
-            }
-          ]
+          "type": "edge-gap",
+          "primitive": "trace_L6_a",
+          "edge": 3,
+          "signal_layer": "L6",
+          "reference_layer": "L5"
+        }
+      }
+    },
+    {
+      "kind": "port",
+      "name": "P1_T2",
+      "number": 3,
+      "x": 0.0,
+      "y": 0.37846,
+      "width": 0.462926,
+      "layer": "cond",
+      "orientation_deg": 180.0,
+      "reference": null,
+      "metadata": {
+        "group": "P1",
+        "terminal": "T2",
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_L1_b",
+          "edge": 1,
+          "signal_layer": "L1",
+          "reference_layer": "L2"
         }
       }
     },
@@ -801,14 +978,21 @@
       "name": "P2_T2",
       "number": 4,
       "x": 20.0,
-      "y": 0.804962,
+      "y": 0.37846,
       "width": 0.462926,
       "layer": "cond",
       "orientation_deg": 0.0,
       "reference": null,
       "metadata": {
         "group": "P2",
-        "terminal": "T2"
+        "terminal": "T2",
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_L6_b",
+          "edge": 3,
+          "signal_layer": "L6",
+          "reference_layer": "L5"
+        }
       }
     }
   ],
@@ -818,7 +1002,7 @@
       "name": "P1_T1",
       "number": 1,
       "x": 0.0,
-      "y": -0.804962,
+      "y": -0.37846,
       "width": 0.462926,
       "layer": "cond",
       "orientation_deg": 180.0,
@@ -827,40 +1011,20 @@
         "group": "P1",
         "terminal": "T1",
         "hfss": {
-          "differential_pairs": [
-            {
-              "name": "DIFF_P1",
-              "common_name": "COMM_P1",
-              "positive": "P1_T1",
-              "negative": "P1_T2",
-              "differential_reference_ohm": 100.0,
-              "common_reference_ohm": 25.0
-            }
-          ]
+          "type": "edge-gap",
+          "primitive": "trace_L1_a",
+          "edge": 1,
+          "signal_layer": "L1",
+          "reference_layer": "L2"
         }
       }
     },
     {
       "kind": "port",
-      "name": "P1_T2",
-      "number": 2,
-      "x": 0.0,
-      "y": 0.804962,
-      "width": 0.462926,
-      "layer": "cond",
-      "orientation_deg": 180.0,
-      "reference": null,
-      "metadata": {
-        "group": "P1",
-        "terminal": "T2"
-      }
-    },
-    {
-      "kind": "port",
       "name": "P2_T1",
-      "number": 3,
+      "number": 2,
       "x": 20.0,
-      "y": -0.804962,
+      "y": -0.37846,
       "width": 0.462926,
       "layer": "cond",
       "orientation_deg": 0.0,
@@ -869,16 +1033,33 @@
         "group": "P2",
         "terminal": "T1",
         "hfss": {
-          "differential_pairs": [
-            {
-              "name": "DIFF_P2",
-              "common_name": "COMM_P2",
-              "positive": "P2_T1",
-              "negative": "P2_T2",
-              "differential_reference_ohm": 100.0,
-              "common_reference_ohm": 25.0
-            }
-          ]
+          "type": "edge-gap",
+          "primitive": "trace_L6_a",
+          "edge": 3,
+          "signal_layer": "L6",
+          "reference_layer": "L5"
+        }
+      }
+    },
+    {
+      "kind": "port",
+      "name": "P1_T2",
+      "number": 3,
+      "x": 0.0,
+      "y": 0.37846,
+      "width": 0.462926,
+      "layer": "cond",
+      "orientation_deg": 180.0,
+      "reference": null,
+      "metadata": {
+        "group": "P1",
+        "terminal": "T2",
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_L1_b",
+          "edge": 1,
+          "signal_layer": "L1",
+          "reference_layer": "L2"
         }
       }
     },
@@ -887,14 +1068,21 @@
       "name": "P2_T2",
       "number": 4,
       "x": 20.0,
-      "y": 0.804962,
+      "y": 0.37846,
       "width": 0.462926,
       "layer": "cond",
       "orientation_deg": 0.0,
       "reference": null,
       "metadata": {
         "group": "P2",
-        "terminal": "T2"
+        "terminal": "T2",
+        "hfss": {
+          "type": "edge-gap",
+          "primitive": "trace_L6_b",
+          "edge": 3,
+          "signal_layer": "L6",
+          "reference_layer": "L5"
+        }
       }
     }
   ],
@@ -956,15 +1144,35 @@
       "L6": "signal"
     },
     "layer_map_version": "profile-default-v1",
+    "hfss": {
+      "differential_pairs": [
+        {
+          "name": "DIFF_P1",
+          "common_name": "COMM_P1",
+          "positive": "P1_T1",
+          "negative": "P1_T2",
+          "differential_reference_ohm": 100.0,
+          "common_reference_ohm": 25.0
+        },
+        {
+          "name": "DIFF_P2",
+          "common_name": "COMM_P2",
+          "positive": "P2_T1",
+          "negative": "P2_T2",
+          "differential_reference_ohm": 100.0,
+          "common_reference_ohm": 25.0
+        }
+      ]
+    },
     "geometry_validation": {
       "counts": {
-        "rect": 13,
+        "rect": 25,
         "via": 6,
         "polygon": 4,
         "signal_vias": 2,
         "ground_vias": 4
       },
-      "copper_area_mm2": 1098.517,
+      "copper_area_mm2": 1094.1336,
       "bbox_mm": [
         [
           0.0,

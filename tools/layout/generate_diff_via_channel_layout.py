@@ -60,6 +60,7 @@ def prim_to_shape(p) -> dict | None:
         # barrels are the actual through vias (contract: layer must be "pcvia1");
         # the round pads are copper disks on a copper layer -> polygon approximation
         if p.name.startswith(("barrel_", "gnd_barrel_")):
+            is_gnd = p.name.startswith("gnd_")
             return {
                 "kind": "via",
                 "layer": "pcvia1",
@@ -68,8 +69,15 @@ def prim_to_shape(p) -> dict | None:
                 "y": round(p.cy, 6),
                 "diameter": round(2 * p.radius, 6),
                 "pad_diameter": round(2 * getattr(p, "radius", p.radius), 6),
-                "metadata": {"net": "GND" if p.name.startswith("gnd_") else "SIG",
-                             "copper_layer": copper_layer_name(p.layer), "role": "barrel"},
+                "metadata": {
+                    "net": "GND" if is_gnd else "SIG",
+                    "role": "barrel",
+                    # signal barrels run L1 -> L6; ground barrels tie the inner
+                    # planes L2 -> L5 (multi-layer: the span is per-via)
+                    "copper_layer": "L2" if is_gnd else "L1",
+                    "via_top_layer": "L2" if is_gnd else "L1",
+                    "via_bottom_layer": "L5" if is_gnd else "L6",
+                },
             }
         return None
     return {
@@ -110,6 +118,90 @@ def port_shapes(design) -> list[dict]:
     ``metadata.hfss.differential_pairs``; the actual port creation happens in
     HFSS (LAYOUT-CODE-01: ports are simulation setup, not layout).
     """
+    out = []
+    # Port numbers follow the 2-port convention the existing importer expects:
+    # #1 = near end, #2 = far end (used to derive the reference-ground span),
+    # #3/#4 = the second terminal of each end. The differential pairing is kept
+    # in metadata.hfss.differential_pairs.
+    number = 1
+    pitch_half = (float(design.trace_w_mm) + float(design.trace_gap_mm)) / 2.0
+    # the importer attaches an edge-gap/wave port to a *shape edge*:
+    #   near end (x=0)   -> trace_L1_<tag>, edge 1 (left)
+    #   far end  (x=L)   -> trace_L6_<tag>, edge 3 (right)
+    trace_name = {1: {("T1"): "trace_L1_a", ("T2"): "trace_L1_b"},
+                  2: {("T1"): "trace_L6_a", ("T2"): "trace_L6_b"}}
+    layer_of = {1: ("L1", "L2"), 2: ("L6", "L5")}
+    for tag, sign in (("T1", -1.0), ("T2", 1.0)):
+        for i, port in enumerate(design.ports, start=1):
+            y0, y1 = port["y_mm"]
+            cy = (y0 + y1) / 2.0
+            width = float(design.trace_w_mm)
+            sig_layer, ref_layer = layer_of[i]
+            out.append({
+                "kind": "port",
+                "name": f"P{i}_{tag}",
+                "number": number,
+                "x": round(port["x_mm"], 6),
+                "y": round(cy + sign * pitch_half, 6),
+                "width": round(width, 6),
+                "layer": "cond",
+                "orientation_deg": 180.0 if i == 1 else 0.0,
+                "reference": None,
+                "metadata": {
+                    "group": f"P{i}", "terminal": tag,
+                    "hfss": {
+                        "type": "edge-gap",
+                        "primitive": trace_name[i][tag],
+                        "edge": 1 if i == 1 else 3,
+                        "signal_layer": sig_layer,
+                        "reference_layer": ref_layer,
+                    },
+                },
+            })
+            number += 1
+
+    return out
+
+
+def split_planes_around_clearances(shapes: list[dict], cutouts: list[tuple]) -> list[dict]:
+    """Cut the anti-pad clearance out of every plane rectangle.
+
+    3D Layout has no "void" primitive in this schema, so a plane with a clearance
+    is materialised as up to four rectangles around the clearance window. Without
+    this the signal via barrel touches the inner planes and AEDT reports
+    "ambiguous net assignment ... may result from a short".
+    """
+    out: list[dict] = []
+    for s in shapes:
+        if s["kind"] != "rect" or not str(s.get("name", "")).startswith("plane_"):
+            out.append(s)
+            continue
+        x0, y0 = float(s["x"]), float(s["y"])
+        x1, y1 = x0 + float(s["w"]), y0 + float(s["h"])
+        for (cx0, cy0, cx1, cy1) in cutouts:
+            if cx1 <= x0 or cx0 >= x1 or cy1 <= y0 or cy0 >= y1:
+                continue
+            ix0, iy0 = max(x0, cx0), max(y0, cy0)
+            ix1, iy1 = min(x1, cx1), min(y1, cy1)
+            base = s["name"]
+            pieces = {
+                f"{base}_w": (x0, y0, ix0, y1),
+                f"{base}_e": (ix1, y0, x1, y1),
+                f"{base}_s": (ix0, y0, ix1, iy0),
+                f"{base}_n": (ix0, iy1, ix1, y1),
+            }
+            for nm, (px0, py0, px1, py1) in pieces.items():
+                if px1 - px0 > 1e-9 and py1 - py0 > 1e-9:
+                    out.append({**s, "name": nm, "x": round(px0, 6), "y": round(py0, 6),
+                                "w": round(px1 - px0, 6), "h": round(py1 - py0, 6)})
+            break
+        else:
+            out.append(s)
+    return out
+
+
+def _unused_port_shapes(design) -> list[dict]:
+    """Kept for reference: the previous per-end loop (2 ports, both terminals)."""
     out = []
     number = 1
     for i, port in enumerate(design.ports, start=1):
@@ -195,6 +287,12 @@ def main(argv=None) -> int:
         s = prim_to_shape(p)
         if s:
             shapes.append(s)
+    # plane clearances: every anti-pad box (role=antipad) becomes a rectangular
+    # window cut out of the planes it overlaps
+    cutouts = [(float(p.x0), float(p.y0), p.x0 + float(p.dx), p.y0 + float(p.dy))
+               for p in design.primitives if p.role == "antipad" and p.kind == "box"]
+    if cutouts:
+        shapes = split_planes_around_clearances(shapes, cutouts)
     ports = port_shapes(design)
     check = geometry_check(shapes, design)
 
@@ -232,6 +330,16 @@ def main(argv=None) -> int:
             "layer_map": {f"L{i}": "signal" if i in (1, 6) else "reference_ground"
                           for i in range(1, 7)},
             "layer_map_version": "profile-default-v1",
+            "hfss": {
+                "differential_pairs": [
+                    {"name": "DIFF_P1", "common_name": "COMM_P1",
+                     "positive": "P1_T1", "negative": "P1_T2",
+                     "differential_reference_ohm": 100.0, "common_reference_ohm": 25.0},
+                    {"name": "DIFF_P2", "common_name": "COMM_P2",
+                     "positive": "P2_T1", "negative": "P2_T2",
+                     "differential_reference_ohm": 100.0, "common_reference_ohm": 25.0},
+                ],
+            },
             "geometry_validation": check,
             "suppress_default_reference_ground_plane": True,
             "note": "geometry only; ports are created in HFSS from ports[].metadata.hfss",

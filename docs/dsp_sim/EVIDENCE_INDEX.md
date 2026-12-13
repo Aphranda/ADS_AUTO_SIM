@@ -44,17 +44,17 @@ Owner: DSP_SIM
 | TX1_diffport_40g_score.json | TX1_diffport_40g | 99.57 | -24.79 | -1.94 | 0.598 | FAIL |
 | TX1_wave_40g_score.json | TX1_wave_40g | 72.47 | -0.12 | -30.17 | 10.064 | FAIL |
 
-## 3. 运行记录（runs/，共 275 个）
+## 3. 运行记录（runs/，共 326 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w7_system_audit_20261213-101222.json | PASS | 1.4 |
-| wf_w7_system_audit_20261213-101407.json | PASS | 17.9 |
-| wf_w7_system_audit_20261213-122810.json | PASS | 1.6 |
-| wf_w7_system_audit_20261213-123047.json | PASS | 1.5 |
-| wf_w7_system_audit_20261213-123056.json | PASS | 1.4 |
+| wf_w7_system_audit_20261213-123923.json | PASS | 1.8 |
+| wf_w7_system_audit_20261213-124020.json | PASS | 1.6 |
+| wf_w7_system_audit_20261213-124108.json | PASS | 1.5 |
+| wf_w7_system_audit_20261213-124458.json | PASS | 1.4 |
+| wf_w7_system_audit_20261213-125441.json | PASS | 1.6 |
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |

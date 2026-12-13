@@ -107,3 +107,5 @@ Owner: DSP_SIM
 | 39 | 12-13 13:55 | 方案改为"**参数化建模边界改造方案**" | 用户明确指的是建模边界：`VIA_LAYOUT_CODE_PROPOSAL.md` → **`docs/via/VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md`**，新增 §0 边界定义表（参数/几何/端口/仿真设置/交付物，现状 vs 改造后），并重申端口与仿真设置**不挪**；README/域索引/约束文档/审计全部改引用 | 方案文件 + 212 项审计 | 该方案是 LAYOUT-CODE-01 的实施；弯折/端口方案仍是独立子方案 |
 
 | 40 | 12-13 14:20 | **边界改造 阶段 A 实施 + 验证（当前项目）** | 新增生成器 `tools/layout/generate_diff_via_channel_layout.py`（spec→layout JSON，纯计算不启 AEDT）与叠层 `config/stackups/DIFF_VIA_6L_1P6358.json`；quick/baseline50 两份 layout JSON **契约 28/28 PASS**、`layout_io` 解析 41 shapes/6 layers 正常；契约发现：端口须按 terminal 落点（4 个 P1_T1/P1_T2/P2_T1/P2_T2）+ `layer_map_version` | `projects/Diff_Via_Sim/layout/{quick,baseline50}/layout.json`、契约检查输出 | 阶段 A 完成；阶段 B 发现现有 3D Layout 导入只支持单信号层 |
+
+| 41 | 12-13 12:55 | **边界改造 阶段 B 打通（多信号层导入）** | 扩展 `simads.hfss.layout`：认可 `metadata.copper_layer` 逐实体落层 + 逐 via 的 top/bottom；生成器把反焊盘切成平面矩形；4 个 edge-gap 端口带 primitive/edge/信号层/参考层声明。导入 `--build-only --port-type layout` **exit 0**，geometry_count=41，`validation.passed=true`、`aedt_status=1` | `layout/quick/import_ports2.log`、`src/simads/hfss/layout.py` | 遗留：diel_2..5 ambiguous net 告警（求解前查清） |

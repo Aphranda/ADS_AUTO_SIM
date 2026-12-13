@@ -144,6 +144,16 @@ HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
   3. 与现有 modeler 模型同 spec 对比：`|ΔSDD21| ≤ 1 dB`、`|ΔZdiff| ≤ 3 Ω`、`|ΔSCD21| ≤ 6 dB`；
   4. 求解时间与现有路径同量级（base 20 mm/0–10 GHz ≤ 300 s）。
 
+**阶段 B 进展（2026-12-13）——多信号层导入已打通（build-only）**：
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 扩展点 | `simads.hfss.layout._shape_layer`：认可 shape 的 `metadata.copper_layer`，逐实体落到 L1..L6；via 支持逐实体 `via_top_layer/via_bottom_layer` | `src/simads/hfss/layout.py` |
+| 平面反焊盘 | 生成器把反焊盘窗切成平面矩形（`plane_L2_w/_e/_s/_n` 等），避免信号过孔与内层平面短路 | `layout/quick/layout.json`（35 shapes / 25 rects） |
+| 端口 | 4 个 edge-gap 端口（`P1_T1/P2_T1/P1_T2/P2_T2`），`metadata.hfss` 指明 primitive/edge/信号层/参考层；差分对在 `metadata.hfss.differential_pairs` | 同上 |
+| 导入 | `run_hfss3dlayout_filter_verdict.py --build-only --port-type layout` **exit 0**，`geometry_count=41`，`validation.passed=true`，`aedt_status=1`（ValidateCircuit 通过），工程已保存 | `layout/quick/import_ports2.log` |
+| 遗留告警 | `diel_2..diel_5 ambiguous net assignment`（可能 SIG/GND 短接）——不影响 ValidateCircuit，但求解前必须查清 | 同上 |
+
 ### 阶段 C：切换 W12 与角点表
 
 - W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；
