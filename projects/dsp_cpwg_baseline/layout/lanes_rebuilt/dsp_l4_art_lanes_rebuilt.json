@@ -1,5 +1,8 @@
 {
   "units": "mm",
+  "kind": "baseline",
+  "source": "D:\\Work\\DSP\\Data\\800G_87803_1291434\\800G_87803_1291434-24.1.aedb",
+  "extracted_at": "2026-12-13T09:28:52+00:00",
   "layout_id": "dsp_l4_art_lanes_rebuilt",
   "layers": [
     {
@@ -21801,6 +21804,7 @@
   ],
   "ports": [],
   "metadata": {
+    "kind": "baseline",
     "stackup_id": null,
     "generator": "tools/layout/rebuild_lane_reference_layout.py",
     "signal_layer": "L4_ART",

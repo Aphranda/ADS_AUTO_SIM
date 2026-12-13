@@ -145,3 +145,5 @@ Owner: DSP_SIM
 | 59 | 12-13 17:25 | **用户确认：1:1 参数化口径** | 新增 `docs/dsp_sim/LANE_PARAM_MODEL.md`：把"精确轮廓 + 实测线宽/间距/长度 + 按层重建参考"定为正式参数化口径，含工具链与两层结果；写入下一步（改线宽自动重建轮廓、参数集→HFSS 求解） | `docs/dsp_sim/LANE_PARAM_MODEL.md` | 口径固化，后续都按此执行 |
 
 | 60 | 12-13 17:35 | 稳定"参数化/基线"语义 + 按语义审查脚本 | 新增 `docs/arch/PARAM_VS_BASELINE_SEMANTICS.md`（基线 / **可复现快照** / 真参数化 三类定义 + P-01..P-05 不变量 + 命名与元数据约定 + 祖父级豁免）；新增 `tools/workflows/audit_param_semantics.py` 按语义给 39 个 layout/extract 脚本分类（parametric_generate 8、baseline_extract 12、render_only 12、unknown 6、mixed 1 已登记例外），并检查工件 kind/来源/自由度 → **violations=0** | `runs/param_semantics.json` | 结论：`lanes_param/*.json` 属"可复现快照"（已完成）；真参数化（width/gap→新几何）尚待实现 |
+
+| 61 | 12-13 17:40 | 按语义**完善脚本** | 1) `generate_board_diff_layout.py` 产物补 `kind: parametric` + `degrees_of_freedom`（w/gap/length/layer/references…）；2) `rebuild_lane_reference_layout.py` 产物补 `kind: baseline` + `source` + `extracted_at`；3) 语义审查挂进门禁链（`config/workflows.json` 新增 `w16_param_semantics`），审查结果 violations=0 | `runs/param_semantics.json`、`layout/lanes_rebuilt/*.json` | 生成器/提取器/渲染器三类元数据齐备 |

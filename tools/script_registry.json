@@ -1790,7 +1790,7 @@
       "runtime": "host",
       "production_allowed": true,
       "creates_layout_geometry": false,
-      "notes": "audit layout scripts/artifacts against the parametric-vs-baseline semantics (P-01..P-05)"
+      "notes": "audit layout scripts/artifacts against the parametric-vs-baseline semantics P-01..P-05"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

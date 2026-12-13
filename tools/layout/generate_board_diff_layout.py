@@ -116,6 +116,9 @@ def main(argv=None) -> int:
 
     layout = {
         "units": "mm",
+        "kind": "parametric",
+        "degrees_of_freedom": ["w_mm", "gap_mm", "length_mm", "layer", "references",
+                               "gnd_clearance_mm", "band_mm"],
         "layout_id": f"{args.name}_param",
         "shapes": shapes,
         "ports": ports,

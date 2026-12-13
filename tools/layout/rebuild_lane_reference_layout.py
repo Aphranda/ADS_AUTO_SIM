@@ -20,6 +20,7 @@ import argparse
 import importlib.util
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -45,7 +46,8 @@ rp = _helper("rp", _HERE / "render_edb_core_pairs_svg.py")
 
 
 def build_layer_layout(layer: str, items: list[dict[str, Any]], margin_mm: float,
-                       stackup_id: str | None = None) -> dict[str, Any]:
+                       stackup_id: str | None = None,
+                       aedb_source: str | None = None) -> dict[str, Any]:
     """Layout JSON: the real trace polygons of one layer + rebuilt reference planes."""
     shapes: list[dict[str, Any]] = []
     xs: list[float] = []
@@ -91,12 +93,16 @@ def build_layer_layout(layer: str, items: list[dict[str, Any]], margin_mm: float
         })
     return {
         "units": "mm",
+        "kind": "baseline",
+        "source": str(aedb_source) if aedb_source else None,
+        "extracted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "layout_id": f"dsp_{layer.lower()}_lanes_rebuilt",
         "layers": [{"name": "cond", "purpose": "metal"},
                    {"name": "EM_BOUNDARY", "purpose": "drawing"}],
         "shapes": shapes,
         "ports": [],
         "metadata": {
+            "kind": "baseline",
             "stackup_id": stackup_id,
             "generator": "tools/layout/rebuild_lane_reference_layout.py",
             "signal_layer": layer,
@@ -139,7 +145,8 @@ def main(argv=None) -> int:
         if layer not in REFERENCE_MAP:
             print(f"skip {layer}: not a signal layer in REFERENCE_MAP")
             continue
-        layout = build_layer_layout(layer, layer_items, args.margin_mm)
+        layout = build_layer_layout(layer, layer_items, args.margin_mm,
+                                    aedb_source=str(args.aedb))
         if not layout:
             continue
         path = args.out_dir / f"{layout['layout_id']}.json"
