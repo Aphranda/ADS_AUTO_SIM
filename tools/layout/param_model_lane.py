@@ -656,6 +656,22 @@ def cmd_generate(args) -> int:
             "metadata": {"net": seg["net"], "role": "trace", "width_mm": round(w, 6),
                          "copper_layer": param["signal_layer"]},
         })
+    if args.with_references:
+        xs = [p[0] for sh in shapes for p in sh["points"]]
+        ys = [p[1] for sh in shapes for p in sh["points"]]
+        m = args.margin_mm
+        x0, y0 = min(xs) - m, min(ys) - m
+        w0, h0 = (max(xs) - min(xs)) + 2 * m, (max(ys) - min(ys)) + 2 * m
+        shapes.insert(0, {"kind": "boundary", "layer": "EM_BOUNDARY", "name": "board_outline",
+                          "x": round(x0 - 1.0, 6), "y": round(y0 - 1.0, 6),
+                          "w": round(w0 + 2.0, 6), "h": round(h0 + 2.0, 6)})
+        for ref in param.get("reference_layers", []):
+            shapes.append({"kind": "reference_ground_plane", "layer": ref,
+                           "name": f"reference_ground_plane_{ref.lower()}",
+                           "x": round(x0, 6), "y": round(y0, 6),
+                           "w": round(w0, 6), "h": round(h0, 6),
+                           "metadata": {"net": "GND", "role": "reference_plane",
+                                        "copper_layer": ref, "built_from": "params"}})
     layout = {
         "units": "mm", "kind": "generated",
         "generator": "tools/layout/param_model_lane.py generate",
@@ -683,9 +699,18 @@ def render(layout: dict[str, Any], out_svg: Path, out_png: Path | None) -> None:
     from matplotlib.patches import Polygon
 
     fig, ax = plt.subplots(figsize=(9, 8), dpi=160)
+    for sh in layout["shapes"]:
+        if sh.get("kind") == "reference_ground_plane":
+            ax.add_patch(plt.Rectangle((sh["x"], sh["y"]), sh["w"], sh["h"],
+                                       facecolor="#dfe3e8", edgecolor="#8f959c",
+                                       lw=0.9, alpha=0.75, zorder=0))
+            ax.text(sh["x"] + sh["w"] / 2, sh["y"] + sh["h"] / 2, sh["layer"],
+                    ha="center", va="center", fontsize=9, color="#4a4f55", zorder=1)
     xs: list[float] = []
     ys: list[float] = []
     for s in layout["shapes"]:
+        if s.get("kind") == "reference_ground_plane" or "points" not in s:
+            continue
         side = str(s["name"]).rsplit("_", 1)[-1]
         color = "#d62728" if side == "N" else "#1f77b4"
         for p in s["points"]:
@@ -775,6 +800,10 @@ def main(argv=None) -> int:
     g.add_argument("--out-svg", type=Path, default=None)
     g.add_argument("--out-png", type=Path, default=None)
     g.add_argument("--width-scale", type=float, default=1.0)
+    g.add_argument("--with-references", action="store_true",
+                   help="add the reference planes (from param.reference_layers) to the layout")
+    g.add_argument("--margin-mm", type=float, default=1.5,
+                   help="plane extent = copper bbox + this margin")
     g.add_argument("--curve", choices=["polyline", "spline"], default="spline",
                    help="centerline representation used to build the copper")
     g.set_defaults(func=cmd_generate)

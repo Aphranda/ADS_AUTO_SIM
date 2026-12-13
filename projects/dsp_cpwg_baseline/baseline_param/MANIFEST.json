@@ -50,6 +50,36 @@
       "file": "report_l4_art_profile.json",
       "from": "runs/param_vs_snapshot_l4_art_profile.json",
       "sha256": "4bb70d9bdbf72a13"
+    },
+    {
+      "file": "board_diff_pairs_l4_art_with_refs.png",
+      "from": "baseline_param",
+      "sha256": "551233725d595f50"
+    },
+    {
+      "file": "board_diff_pairs_l4_art_with_refs.svg",
+      "from": "baseline_param",
+      "sha256": "6966c0dbcca730b9"
+    },
+    {
+      "file": "board_diff_pairs_top_with_refs.png",
+      "from": "baseline_param",
+      "sha256": "8a911926f58c0efc"
+    },
+    {
+      "file": "board_diff_pairs_top_with_refs.svg",
+      "from": "baseline_param",
+      "sha256": "4580ec51fd891767"
+    },
+    {
+      "file": "dsp_l4_art_with_refs_layout.json",
+      "from": "baseline_param",
+      "sha256": "d621a71c29985ce2"
+    },
+    {
+      "file": "dsp_top_with_refs_layout.json",
+      "from": "baseline_param",
+      "sha256": "a5ff7d5f0de5519f"
     }
   ],
   "metrics": {
@@ -73,5 +103,25 @@
       },
       "verdict": "PASS"
     }
+  },
+  "with_references": {
+    "rule": {
+      "TOP": [
+        "L2_GND"
+      ],
+      "L4_ART": [
+        "L3_GND",
+        "L5_GND"
+      ]
+    },
+    "plane_extent": "generated copper bbox + 1.5 mm margin",
+    "files": [
+      "board_diff_pairs_l4_art_with_refs.png",
+      "board_diff_pairs_l4_art_with_refs.svg",
+      "board_diff_pairs_top_with_refs.png",
+      "board_diff_pairs_top_with_refs.svg",
+      "dsp_l4_art_with_refs_layout.json",
+      "dsp_top_with_refs_layout.json"
+    ]
   }
 }
