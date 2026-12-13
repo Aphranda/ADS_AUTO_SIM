@@ -279,3 +279,27 @@ ADS Python check_ads_python_env.py --profile home 通过，keysight.ads.de/ael/d
 否则 `check_script_registry` FAIL（`repo_root_scripts` 字段会直接列出违规文件名）。
 
 **当前结构**：全仓 283 个脚本 = `tools/` 根 70 + 子目录 156 + `attic/` 57（含 `golden_runs/` 14、`round_candidates/` 29、其余 14），根目录 0。
+
+## 6. HFSS 运行过程文件（2026-12-13 清理，规则固化）
+
+**问题**：仓库里散着 421 个 AEDT 运行过程文件（`.aedt`、`.aedtresults/`、`.lock`、`.pyaedt`），
+约 1.5 GB；其中 **34 个 `.aedt/.asol` 还被 Git 跟踪**（违反 §10.4「外部工程文件不入库」）。
+
+**处置**：
+
+| 动作 | 内容 |
+|---|---|
+| 取消跟踪 | 34 个 `.aedt/.asol` → `git rm --cached`（文件仍在本地），`.gitignore` 增加 `*.aedt`、`*.asol`、`*.aedt.log`、`*.events.jsonl` |
+| 清理 | `tools/workflows/clean_aedt_runtime.py --apply`：残留锁 5 个、`.simads` 临时结果 10 个（30 MB）、被取代的 `baseline/BL_*`/`PP_*` 结果 47 个（174 MB）、历史 `golden/**` 结果 21 个（542 MB）——共 **746 MB** |
+| 保留 | `baseline/BL_1797086470*`（`BASELINE.md` 引用的 40 GHz 差分口基线）、`rebuild/**` 当前变体结果（重出 s4p 用） |
+| 规则 | 运行过程文件一律可重建：`clean_aedt_runtime.py` 默认 dry-run，`--scopes` 选择范围，`--apply` 才删 |
+
+**复跑**：
+
+```powershell
+python tools/workflows/clean_aedt_runtime.py                 # 先看
+python tools/workflows/clean_aedt_runtime.py --apply --scopes locks,simads,baseline
+```
+
+**剩余**：14 个 `.aedtresults/`（约 774 MB）在 `rebuild/**` 下——属于当前变体，需要重出 s4p 时有用；
+不再需要时用 `--scopes rebuild` 清理（TODO T4）。

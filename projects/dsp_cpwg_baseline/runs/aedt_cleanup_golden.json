@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "aedt_runtime_cleanup",
+  "generated_at": "2026-12-13T10:13:50",
+  "apply": true,
+  "keep_baseline": "BL_1797086470",
+  "scopes": {
+    "golden": {
+      "count": 21,
+      "MB": 542.1,
+      "sample": [
+        "projects/dsp_cpwg_baseline/golden/run/ablation.aedtresults",
+        "projects/dsp_cpwg_baseline/golden/run/com_write.aedtresults",
+        "projects/dsp_cpwg_baseline/golden/run/cutout/TX1.aedtresults",
+        "projects/dsp_cpwg_baseline/golden/run/cutout/TX1_2L.aedtresults",
+        "projects/dsp_cpwg_baseline/golden/run/cutout/TX1_4p.aedtresults"
+      ]
+    }
+  },
+  "total_MB": 542.1
+}

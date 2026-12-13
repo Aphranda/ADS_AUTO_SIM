@@ -1705,6 +1705,12 @@
       "runtime": "host/pyaedt",
       "production_allowed": false,
       "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/workflows/clean_aedt_runtime.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "destructive cleanup of .lock/.pyaedt/*.aedtresults (dry-run by default); run per docs/dsp_sim/TODO.md T4"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

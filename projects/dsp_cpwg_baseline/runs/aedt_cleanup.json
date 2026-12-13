@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "aedt_runtime_cleanup",
+  "generated_at": "2026-12-13T10:13:41",
+  "apply": true,
+  "keep_baseline": "BL_1797086470",
+  "scopes": {
+    "locks": {
+      "count": 5,
+      "MB": 0.0,
+      "sample": [
+        ".simads/aedt_automation.lock",
+        ".simads/master4p/TX1_master.aedt.lock",
+        "projects/Diff_Via_Sim/rebuild/base60/diff_via_channel.aedt.lock",
+        "projects/dsp_cpwg_baseline/baseline/BL_1797083885.aedt.lock",
+        "projects/dsp_cpwg_baseline/baseline/BL_1797088653.aedt.lock"
+      ]
+    },
+    "simads": {
+      "count": 10,
+      "MB": 30.2,
+      "sample": [
+        ".simads/ablate/novias/TX1_2L.aedtresults",
+        ".simads/aedt_smoke/smoke_1797005019.aedtresults",
+        ".simads/aedt_smoke/smoke_1797005142.aedtresults",
+        ".simads/aedt_smoke/smoke_1797013079.aedtresults",
+        ".simads/aedt_smoke/smoke_1797013288.aedtresults"
+      ]
+    },
+    "baseline": {
+      "count": 47,
+      "MB": 174.4,
+      "sample": [
+        "projects/dsp_cpwg_baseline/baseline/BL_1797003446.aedtresults",
+        "projects/dsp_cpwg_baseline/baseline/BL_1797004039.aedtresults",
+        "projects/dsp_cpwg_baseline/baseline/BL_1797004331.aedtresults",
+        "projects/dsp_cpwg_baseline/baseline/BL_1797004582.aedtresults",
+        "projects/dsp_cpwg_baseline/baseline/BL_1797004754.aedtresults"
+      ]
+    }
+  },
+  "total_MB": 204.6
+}

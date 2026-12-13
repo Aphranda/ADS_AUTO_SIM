@@ -16,6 +16,7 @@ Owner: DSP_SIM
 |---|---|---|---|---|
 | T1 | 决定 130 份旧 `ROUND_*` 报告是否补齐 `REPORT_TEMPLATE` 分节 | 若需要按模板检索/引用旧报告 | 补齐后 `check_log_conventions` 的 legacy 数为 0；或明确接受豁免（则关闭本项） | ☐ 待决策 |
 | T2 | 确认 `.gitignore` 放行比例（`manifest.json` + `runs/*.json` 入库、`*.log` 本地）是否合适 | 仓库体积或复现需求变化 | `git ls-files projects/*/runs | wc -l` 与 `git count-objects -vH` 可接受；原始日志仍可从 W12 重跑获得 | ☐ 待确认 |
+| T4 | HFSS 运行过程文件（\.aedtresults/\/\.lock\/\.pyaedt\）定期清理 | 工作树体积变大或出现 stale lock | 跑 \	ools/workflows/clean_aedt_runtime.py --apply\；剩余 rebuild 结果目录是否清由本项决定 | ☐ 定期 |
 | T3 | 是否收紧"任何新 JSON 必须带 schema_version/kind/verdict" | 出现新的记录类型 | `check_script_registry` / `check_log_conventions` 的 STRICT 列表覆盖全部新产出 | ☐ 待决策 |
 
 ## 2. 脚本收敛（本轮新增）

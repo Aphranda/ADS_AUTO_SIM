@@ -363,3 +363,10 @@ projects/Diff_Via_Sim/rebuild/**/*.log
 # records must be tracked even though raw stage logs stay local
 !projects/*/runs/*/manifest.json
 !projects/dsp_cpwg_baseline/runs/*.json
+
+# 外部工程文件（.aedt/.aedb/.aedtresults/.asol）不入库：由 tools 从 spec/layout 重建，
+# 符合 docs/dsp_sim/LOG_CONVENTIONS.md §2（外部工程 → 本地/外部路径）与 §10.4
+*.aedt
+*.asol
+*.aedt.log
+*.events.jsonl

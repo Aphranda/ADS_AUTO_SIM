@@ -87,3 +87,5 @@ Owner: DSP_SIM
 | 29 | 12-13 10:15 | 根目录脚本收敛（本轮） | 14 个项目专用脚本 → `tools/attic/`；29 个 round 时代 `make_*` → `tools/attic/round_candidates/`；根目录 113→70；新增 W14 规则（根目录禁止 round 时代脚本 + 必须有 docstring）；顺带修 5 个 UTF-8 BOM 文件；生成 `tools/README.md` 地图 | `tools/README.md`、`tools/script_registry.json`（269 条）、`tools/attic/` | 审计/5 关门全 PASS |
 
 | 30 | 12-13 10:30 | 仓库根目录清零（`*.py` → attic） | 根目录 14 个 `runs_*.py`（golden 探针）`git mv` 到 `tools/attic/golden_runs/` 并附路径映射 README；W14 新增"根目录禁止 `*.py`"规则 | `tools/attic/golden_runs/README.md`、`check_script_registry.py` | 全仓 283 脚本 = tools 根 70 + 子目录 156 + attic 57；根目录 0 |
+
+| 31 | 12-13 10:45 | HFSS 运行过程文件清理 | 34 个 `.aedt/.asol` 取消 Git 跟踪并加忽略；`clean_aedt_runtime.py` 清掉 746 MB（锁 5、.simads 10、baseline 47、golden 21），保留 `BL_1797086470` 与 `rebuild/**` | `runs/aedt_cleanup*.json`、`.gitignore` | 剩余 14 个 rebuild 结果目录（774 MB），TODO T4 决定是否清 |

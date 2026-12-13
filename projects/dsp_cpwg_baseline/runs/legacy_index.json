@@ -2,8 +2,8 @@
   "schema_version": "0.1.0",
   "kind": "legacy_run_index",
   "note": "历史运行记录的规范化边车索引；原文件不改（D-LOG-01 祖父级）",
-  "generated_at": "2026-12-13T10:12:21",
-  "count": 167,
+  "generated_at": "2026-12-13T10:14:03",
+  "count": 169,
   "records": [
     {
       "path": "projects/dsp_cpwg_baseline/runs/ablate_novias.json",
@@ -12,6 +12,22 @@
       "status": "FAIL",
       "generated_at": "2026-12-12T19:59:37",
       "sha256": "bb098d8ccdb653638289b24f0c65473341ceb8385f13fca13b76f3dc4033af17"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/aedt_cleanup.json",
+      "schema_version": "0.1.0",
+      "kind": "aedt_runtime_cleanup",
+      "status": "unknown",
+      "generated_at": "2026-12-13T10:13:44",
+      "sha256": "f4f51c8963f63fedb9587c57902830f8113d08657d90e3a46e29542d26c34049"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/aedt_cleanup_golden.json",
+      "schema_version": "0.1.0",
+      "kind": "aedt_runtime_cleanup",
+      "status": "unknown",
+      "generated_at": "2026-12-13T10:13:50",
+      "sha256": "a4802de92617e743e0bf691309ad01bf90b5ef6dc4a2de5fb20787d1840d1bd1"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/auto_diff_e2e.json",
@@ -210,8 +226,8 @@
       "schema_version": "0.1.0",
       "kind": "legacy_run_index",
       "status": "unknown",
-      "generated_at": "2026-12-13T10:10:52",
-      "sha256": "f73d11453c7c1876beecd813ac8a67031bd07d69293ad29bf9f63d2cb35510d9"
+      "generated_at": "2026-12-13T10:12:21",
+      "sha256": "9f40688c73dc4349a8afe76ddcbebcfb55e2f0c1fdcfdb70c887222b00c5ea6e"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/loss_budget.json",
@@ -346,8 +362,8 @@
       "schema_version": "0.1.0",
       "kind": "run_record",
       "status": "PASS",
-      "generated_at": "2026-12-13T10:12:12",
-      "sha256": "7a34ea7fbfcd74d739f7f7886b5156eaa3182e94677fafaf95aaa5eb213843e9"
+      "generated_at": "2026-12-13T10:12:23",
+      "sha256": "e42a1eccb2df316762e35bd8721de4adea5d61edf2655d26d947d0bec5e6139b"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/se_fix_005301.json",
