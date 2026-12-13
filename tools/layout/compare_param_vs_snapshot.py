@@ -110,6 +110,8 @@ def main(argv=None) -> int:
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--curve", choices=["polyline", "spline"], default="spline")
     ap.add_argument("--join", choices=["round", "mitre"], default="round")
+    ap.add_argument("--cap-mode", choices=["round", "flat", "auto"], default="round",
+                    help="auto: round cap only where a component pin sits at the segment end")
     ap.add_argument("--pad-zones", type=Path, default=None,
                     help="JSON net -> [[x,y],...] component pins; boundary near a pin (pad) is excluded")
     ap.add_argument("--pad-radius-mm", type=float, default=0.30)
@@ -173,7 +175,16 @@ def main(argv=None) -> int:
         cl_model = seg["centerline"]
         if args.fillet_mm > 0:
             cl_model = pm.fillet_corners(cl_model, args.fillet_mm)
-        poly = pm.offset_polygon(cl_model, w_model, curve=args.curve, join=args.join)
+        cap_ext = True
+        if args.cap_mode == "flat":
+            cap_ext = False
+        elif args.cap_mode == "auto":
+            pins_all = _pins.get(seg.get("net") or "", [])
+            r = args.pad_radius_mm
+            def _has_pin(pt):
+                return any((pt[0] - px) ** 2 + (pt[1] - py) ** 2 <= r * r for px, py in pins_all)
+            cap_ext = _has_pin(seg["centerline"][0]) or _has_pin(seg["centerline"][-1])
+        poly = pm.offset_polygon(cl_model, w_model, cap_extend=cap_ext, curve=args.curve, join=args.join)
         if len(poly) < 3:
             continue
         # distance-based sanity: most baseline points must sit close to the
