@@ -1714,6 +1714,13 @@
       "runtime": "host",
       "production_allowed": false,
       "notes": "destructive cleanup of .lock/.pyaedt/*.aedtresults (dry-run by default); run per docs/dsp_sim/TODO.md T4"
+    },
+    "tools/layout/generate_diff_via_channel_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "spec -> layout JSON for the differential via channel (pure computation, no AEDT); stage A of VIA_PARAM_MODEL_BOUNDARY_PROPOSAL"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

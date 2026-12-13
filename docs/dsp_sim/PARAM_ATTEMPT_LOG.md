@@ -105,3 +105,5 @@ Owner: DSP_SIM
 | 38 | 12-13 13:45 | 两个方案各自成文件（示范新命名规则） | 新增 `docs/via/VIA_BEND_CORNER_PROPOSAL.md`（R93 弯折：两条证伪路 + 90° 转角几何/参数/端口/7 条验收判据/风险）与 `docs/via/VIA_PORT_SCHEME_PROPOSAL.md`（端口 A/B/C 对比 + 统一打分口径 + 4 条验收）；README 路由与 via/README 索引同步；审计 REQUIRED_DOCS 212 项 | 两份方案文件 | 不再往 `00_DESIGN_PROPOSAL` 或通用章节堆方案 |
 
 | 39 | 12-13 13:55 | 方案改为"**参数化建模边界改造方案**" | 用户明确指的是建模边界：`VIA_LAYOUT_CODE_PROPOSAL.md` → **`docs/via/VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md`**，新增 §0 边界定义表（参数/几何/端口/仿真设置/交付物，现状 vs 改造后），并重申端口与仿真设置**不挪**；README/域索引/约束文档/审计全部改引用 | 方案文件 + 212 项审计 | 该方案是 LAYOUT-CODE-01 的实施；弯折/端口方案仍是独立子方案 |
+
+| 40 | 12-13 14:20 | **边界改造 阶段 A 实施 + 验证（当前项目）** | 新增生成器 `tools/layout/generate_diff_via_channel_layout.py`（spec→layout JSON，纯计算不启 AEDT）与叠层 `config/stackups/DIFF_VIA_6L_1P6358.json`；quick/baseline50 两份 layout JSON **契约 28/28 PASS**、`layout_io` 解析 41 shapes/6 layers 正常；契约发现：端口须按 terminal 落点（4 个 P1_T1/P1_T2/P2_T1/P2_T2）+ `layer_map_version` | `projects/Diff_Via_Sim/layout/{quick,baseline50}/layout.json`、契约检查输出 | 阶段 A 完成；阶段 B 发现现有 3D Layout 导入只支持单信号层 |

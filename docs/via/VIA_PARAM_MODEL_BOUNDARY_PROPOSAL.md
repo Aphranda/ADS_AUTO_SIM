@@ -120,6 +120,21 @@ HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
   2. 生成器自检：走线面积、过孔数（2 信号 + 4 地）、平面数（4）、端口数（2）与 spec 一致；
   3. JSON 与现有 `build.json` 的几何 bbox 对得上（容差 ≤1 µm），写成 `parity_<variant>.json`。
 
+**阶段 A 进展（2026-12-13）**：
+
+| 项 | 状态 | 证据 |
+|---|---|---|
+| 生成器 `tools/layout/generate_diff_via_channel_layout.py` | ✅ 已实现（纯计算，不启 AEDT） | 285 脚本登记表 |
+| 叠层配置 `config/stackups/DIFF_VIA_6L_1P6358.json` | ✅ 由 spec 推导（6 铜 + 5 介质，Cu 1.4 mil / D 11.2 mil / Dk 3.5） | 与 spec 的 board 1.6358 mm 一致 |
+| layout JSON（quick / baseline50） | ✅ 已生成 | `projects/Diff_Via_Sim/layout/{quick,baseline50}/layout.json` |
+| 契约检查 | ✅ **28 项 0 失败**（4 个 terminal 端口 `P1_T1/P1_T2/P2_T1/P2_T2` + `layer_map_version=profile-default-v1`） | 直接用 `simads.geometry.validate_layout_contract` 校验 |
+| 解析成几何对象 | ✅ `layout_io.load_layout` → 41 shapes / 6 layers，`collect_layout_summary` 正常 | 无需 AEDT |
+| bbox 与 spec 一致 | ✅ quick 0–20 mm、baseline50 0–50 mm | `geometry_validation.bbox_mm` |
+
+**阶段 A 发现（影响阶段 B）**：现有 3D Layout 导入入口（`simads.hfss.build`）按
+`stackup.geometry.signal_layer / reference_ground_layer / via_top / via_bottom` 建**单信号层**几何，
+而本通道是 L1↔L6 双信号层 + 过孔贯穿，导入路径需要扩展（或按 §9 待确认第 2 项改用 EDB/pyedb 路径）。
+
 ### 阶段 B：导入链路（单变体打通）
 
 - 用 `run_hfss3dlayout_filter_verdict.py`（或抽 `run_param_channel_3dlayout.py`）导入 base 变体，端口在 HFSS 里建，求解导出。

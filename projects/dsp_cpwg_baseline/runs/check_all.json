@@ -5,34 +5,10 @@
     {
       "workflow": "w0_contracts",
       "title": "契约门",
-      "returncode": 0,
-      "verdict": "PASS"
-    },
-    {
-      "workflow": "w14_script_registry",
-      "title": "脚本登记门",
-      "returncode": 0,
-      "verdict": "PASS"
-    },
-    {
-      "workflow": "w15_workflow_registry",
-      "title": "工作流登记门",
-      "returncode": 0,
-      "verdict": "PASS"
-    },
-    {
-      "workflow": "w13_log_conventions",
-      "title": "日志规范门",
-      "returncode": 0,
-      "verdict": "PASS"
-    },
-    {
-      "workflow": "w7_system_audit",
-      "title": "体系自检",
-      "returncode": 0,
-      "verdict": "PASS"
+      "returncode": 4,
+      "verdict": "FAIL"
     }
   ],
-  "verdict": "PASS",
-  "failed_at": null
+  "verdict": "FAIL",
+  "failed_at": "w0_contracts"
 }

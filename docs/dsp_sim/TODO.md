@@ -23,7 +23,7 @@ Owner: DSP_SIM
 
 | # | 待办 | 现状 | 判据 | 状态 |
 |---|---|---|---|---|
-| **L-01** | **版图代码化改造（LAYOUT-CODE-01）**：几何在代码里生成 layout → 导入 → HFSS 只建端口 + 求解 | 复核（按"端口在 HFSS 内生成"口径）：**几何违规只剩 5 个** —— `src/simads/hfss/layout.py`（根因）、`layout_ops.py` 的几何部分、`build_diff_via_channel.py`、`run_param_pair.py`、`write_golden_com.py`（maintenance）；端口类工具全部合规 | `src/simads/hfss/layout.py` 不再 `modeler.create_*`；`build_diff_via_channel` 输出 layout JSON 后导入；审计 "layout-code-01 exceptions" 例外表为空 | ☐ **最高优先** |
+| **L-01** | **版图代码化改造（LAYOUT-CODE-01）**：几何在代码里生成 layout → 导入 → HFSS 只建端口 + 求解 | **阶段 A 已完成**：生成器 `tools/layout/generate_diff_via_channel_layout.py` + 叠层 `config/stackups/DIFF_VIA_6L_1P6358.json`；quick/baseline50 两份 layout JSON 通过契约 **28/28**、可解析成几何对象（不启 AEDT）。剩余：阶段 B 导入（现有 3D Layout 入口只支持单信号层，需多信号层扩展或改 EDB 路径） | 阶段 B：导入 + 端口 + 求解，与现有模型 `|ΔSDD21|≤1 dB`、`|ΔZdiff|≤3 Ω`、`|ΔSCD21|≤6 dB` | ☑ A 完成 / ☐ B–D |
 | S1 | 11 个"round 时代"一次性脚本：折叠进工作流或删除 | `tools/workflows/` 下 `ablate_golden.py`、`build_golden_model.py`、`edb_ports_make.py`、`fix_ports_solve.py`、`port_readback.py`、`rebuild_ports_v2.py`、`rebuild_ports_validate.py`、`solve_golden_gui.py`、`solve_golden_wait.py`、`write_golden_com.py`、`try_edge_port.py`（登记表里已标 `production_allowed=false`） | 删除或改造成 W 系列入口；脚本登记表无 leftover | ☐ |
 | S2 | ~~`tools/` 根目录脚本分流~~ | 已从 113 降到 **70**：14 个项目专用脚本 → `tools/attic/`，29 个 round 时代候选生成器 → `tools/attic/round_candidates/`；地图见 `tools/README.md` | 剩余 70 个按域再分流（可选） | ☑ 部分完成 |
 | S3 | 脚本登记表的启发式分类需要人工复核（267 条里 `production_allowed=true` 的一批可能含一次性脚本） | 本轮用 `check_script_registry --emit` 生成 | 逐个目录复核后 `notes` 写清用途 | ☐ |

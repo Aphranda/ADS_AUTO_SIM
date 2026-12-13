@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""生成差分过孔通道的 layout JSON（参数化建模边界改造 阶段 A）。
+
+边界约定（`docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md` LAYOUT-CODE-01）：
+**几何全部在这里用代码算出来并落成文件**；HFSS 只负责导入 + 建端口 + 求解。
+因此本脚本**不启动 AEDT**，只消费 `spec` 并复用 `simads.hfss.via_channel.build_design`
+（那是一个纯计算的几何计划），把它翻译成 layout JSON 的 `shapes` / `ports`。
+
+输入：spec JSON（体积参数、37 个 design variable 的来源）
+输出：layout JSON（shapes + ports + metadata.params + 自检结果）
+
+用法：
+    python tools/layout/generate_diff_via_channel_layout.py \
+        --spec projects/Diff_Via_Sim/rebuild/quick/spec.json \
+        --out  projects/Diff_Via_Sim/layout/quick/layout.json
+    # 可选：--parity build.json  与现有 AEDT 工程的几何 bbox 对照
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(r"D:\Work\ADS_AUTO_SIM")
+sys.path.insert(0, str(REPO / "src"))
+
+from simads.hfss.via_channel import (  # noqa: E402
+    Spec, build_design, design_variables,
+)
+
+STACKUP_ID = "DIFF_VIA_6L_1P6358"
+
+
+def layer_name(layer_idx: int | None) -> str:
+    """Layout-JSON layer for copper shapes.
+
+    The layout contract (`tools/check_layout_contract.py`) and the 3D Layout
+    importer treat the generic name ``cond`` as copper and resolve the physical
+    layer through ``metadata.stackup_id``; the real layer is still recorded per
+    shape in ``metadata.copper_layer`` so nothing is lost.
+    """
+    return "cond"
+
+
+def copper_layer_name(layer_idx: int | None) -> str:
+    """Copper layer index (1..6) -> stackup layer name (L1..L6)."""
+    if layer_idx and 1 <= int(layer_idx) <= 6:
+        return f"L{int(layer_idx)}"
+    return "cond"
+
+
+def prim_to_shape(p) -> dict | None:
+    """Prim (plane box / trace box / cylinder) -> layout JSON shape."""
+    if p.role in ("drill", "antipad", "air", "port"):
+        # drills/antipads are not layout copper: they are recorded in metadata
+        # (3D Layout represents them through the stackup/via definition)
+        return None
+    if p.kind == "cylinder":
+        # barrels are the actual through vias (contract: layer must be "pcvia1");
+        # the round pads are copper disks on a copper layer -> polygon approximation
+        if p.name.startswith(("barrel_", "gnd_barrel_")):
+            return {
+                "kind": "via",
+                "layer": "pcvia1",
+                "name": p.name,
+                "x": round(p.cx, 6),
+                "y": round(p.cy, 6),
+                "diameter": round(2 * p.radius, 6),
+                "pad_diameter": round(2 * getattr(p, "radius", p.radius), 6),
+                "metadata": {"net": "GND" if p.name.startswith("gnd_") else "SIG",
+                             "copper_layer": copper_layer_name(p.layer), "role": "barrel"},
+            }
+        return None
+    return {
+        "kind": "rect",
+        "layer": layer_name(p.layer),
+        "name": p.name,
+        "x": round(p.x0, 6),
+        "y": round(p.y0, 6),
+        "w": round(p.dx, 6),
+        "h": round(p.dy, 6),
+        "metadata": {"net": "GND" if p.name.startswith("plane_") else "SIG", "role": p.role,
+                     "copper_layer": copper_layer_name(p.layer)},
+    }
+
+
+def pad_shape(p) -> dict:
+    """Round pad (cylinder, role copper, name pad_*) -> polygon on its copper layer."""
+    import math
+    n = 24
+    r = float(p.radius)
+    pts = [[round(p.cx + r * math.cos(2 * math.pi * i / n), 6),
+            round(p.cy + r * math.sin(2 * math.pi * i / n), 6)] for i in range(n)]
+    return {
+        "kind": "polygon",
+        "layer": layer_name(p.layer),
+        "name": p.name,
+        "points": pts,
+        "metadata": {"net": "GND" if p.name.startswith("gnd_") else "SIG",
+                     "role": "pad", "diameter_mm": round(2 * r, 6),
+                     "copper_layer": copper_layer_name(p.layer)},
+    }
+
+
+def port_shapes(design) -> list[dict]:
+    """One port shape per terminal (contract: a port point must lie on metal).
+
+    The two terminals of an end are declared as a differential pair in
+    ``metadata.hfss.differential_pairs``; the actual port creation happens in
+    HFSS (LAYOUT-CODE-01: ports are simulation setup, not layout).
+    """
+    out = []
+    number = 1
+    for i, port in enumerate(design.ports, start=1):
+        y0, y1 = port["y_mm"]
+        half = (y1 - y0) / 2.0
+        # two terminals sit at the two trace centres (pair pitch / 2)
+        cy = (y0 + y1) / 2.0
+        pitch_half = abs(port.get("terminals_y", [cy - half / 2, cy + half / 2])[1]
+                         - port.get("terminals_y", [cy - half / 2, cy + half / 2])[0]) / 2.0
+        width = float(design.trace_w_mm)
+        names = []
+        for tag, sign in (("T1", -1.0), ("T2", 1.0)):
+            name = f"P{i}_{tag}"
+            names.append(name)
+            out.append({
+                "kind": "port",
+                "name": name,
+                "number": number,
+                "x": round(port["x_mm"], 6),
+                "y": round(cy + sign * pitch_half, 6),
+                "width": round(width, 6),
+                "layer": "cond",
+                "orientation_deg": 180.0 if i == 1 else 0.0,
+                "reference": None,
+                "metadata": {"group": f"P{i}", "terminal": tag},
+            })
+            number += 1
+        out[-2]["metadata"]["hfss"] = {
+            "differential_pairs": [{
+                "name": f"DIFF_P{i}",
+                "common_name": f"COMM_P{i}",
+                "positive": names[0],
+                "negative": names[1],
+                "differential_reference_ohm": 100.0,
+                "common_reference_ohm": 25.0,
+            }],
+        }
+    return out
+
+
+def geometry_check(shapes: list[dict], design) -> dict:
+    rects = [s for s in shapes if s["kind"] == "rect"]
+    vias = [s for s in shapes if s["kind"] == "via"]
+    polys = [s for s in shapes if s["kind"] == "polygon"]
+    area = sum(s["w"] * s["h"] for s in rects) + sum(0.0 for _ in polys)
+    xs = [s["x"] for s in rects] + [s["x"] for s in vias]
+    ys = [s["y"] for s in rects] + [s["y"] for s in vias]
+    xe = [s["x"] + s["w"] for s in rects]
+    ye = [s["y"] + s["h"] for s in rects]
+    return {
+        "counts": {"rect": len(rects), "via": len(vias), "polygon": len(polys),
+                   "signal_vias": sum(1 for v in vias if v["metadata"]["net"] == "SIG"),
+                   "ground_vias": sum(1 for v in vias if v["metadata"]["net"] == "GND")},
+        "copper_area_mm2": round(area, 4),
+        "bbox_mm": [[round(min(xs), 6), round(min(ys), 6)],
+                    [round(max(xe), 6), round(max(ye), 6)]],
+        "expected": {"trace_prims": sum(1 for p in design.primitives
+                                        if p.kind == "box" and p.name.startswith("trace_")),
+                     "plane_prims": sum(1 for p in design.primitives
+                                        if p.name.startswith("plane_")),
+                     "via_prims": sum(1 for p in design.primitives if p.kind == "cylinder"
+                                      and p.role == "copper")},
+    }
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--spec", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--parity", type=Path, default=None,
+                    help="optional build.json to compare the bbox against")
+    args = ap.parse_args(argv)
+
+    spec = Spec.load(args.spec)
+    design = build_design(spec)
+
+    shapes = []
+    for p in design.primitives:
+        if p.kind == "cylinder" and p.role == "copper" and p.name.startswith(
+                ("pad_", "connector_pad_")):
+            shapes.append(pad_shape(p))
+            continue
+        s = prim_to_shape(p)
+        if s:
+            shapes.append(s)
+    ports = port_shapes(design)
+    check = geometry_check(shapes, design)
+
+    # board outline: 3D Layout needs an explicit boundary; keep it slightly larger
+    # than the copper band so nothing is clipped at the edge
+    st = spec.stackup
+    board_l = float(st["line_length_top_mm"]) + float(st["line_length_bottom_mm"])
+    board_w = float(st["board_width_mm"])
+    boundary = {"kind": "boundary", "layer": "EM_BOUNDARY", "name": "board_outline",
+                "x": -1.0, "y": round(-board_w / 2.0 - 1.0, 6),
+                "w": round(board_l + 2.0, 6), "h": round(board_w + 2.0, 6)}
+
+    payload = {
+        "units": "mm",
+        "layout_id": f"{spec.raw.get('name', 'diff_via_channel')}_layout",
+        # the layout contract requires the generic copper/via layer names; the
+        # physical stackup layer of every shape is kept in metadata.copper_layer
+        "layers": [
+            {"name": "cond", "purpose": "metal"},
+            {"name": "pcvia1", "purpose": "via"},
+            {"name": "EM_BOUNDARY", "purpose": "drawing"},
+        ],
+        "shapes": [boundary] + shapes + ports,
+        "ports": ports,
+        "metadata": {
+            "layout_id": f"{spec.raw.get('name', 'diff_via_channel')}_layout",
+            "stackup_id": STACKUP_ID,
+            "generator": "tools/layout/generate_diff_via_channel_layout.py",
+            "source_spec": str(args.spec),
+            "stage": design.stage,
+            "port_scheme": design.port_scheme,
+            "bottom_layer": design.bottom_layer,
+            "stub_mm": design.stub_mm,
+            "params": design_variables(design),
+            "layer_map": {f"L{i}": "signal" if i in (1, 6) else "reference_ground"
+                          for i in range(1, 7)},
+            "layer_map_version": "profile-default-v1",
+            "geometry_validation": check,
+            "suppress_default_reference_ground_plane": True,
+            "note": "geometry only; ports are created in HFSS from ports[].metadata.hfss",
+        },
+    }
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    result = {"wrote": str(args.out), "shapes": len(shapes), "ports": len(ports),
+              "check": check["counts"], "bbox": check["bbox_mm"]}
+
+    if args.parity and args.parity.exists():
+        b = json.loads(args.parity.read_text(encoding="utf-8"))
+        solids = b.get("solids") or []
+        old = {}
+        for s in solids:
+            nm = s.get("name", "")
+            old.setdefault("all", []).append(s["bbox_mm"])
+        # compare overall xy bbox of the AEDT model against the layout bbox
+        xs = [bb[0][0] for bb in old.get("all", [])]
+        ys = [bb[0][1] for bb in old.get("all", [])]
+        xe = [bb[1][0] for bb in old.get("all", [])]
+        ye = [bb[1][1] for bb in old.get("all", [])]
+        if xs:
+            parity = {"aedt_bbox_mm": [[round(min(xs), 6), round(min(ys), 6)],
+                                       [round(max(xe), 6), round(max(ye), 6)]],
+                      "layout_bbox_mm": check["bbox_mm"],
+                      "note": "AEDT bbox includes the air box; compare only the copper band"}
+            result["parity"] = parity
+            parity_path = args.out.with_name(args.out.stem + "_parity.json")
+            parity_path.write_text(json.dumps(parity, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
