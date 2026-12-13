@@ -2,7 +2,7 @@
   "kind": "param_vs_snapshot",
   "verdict": "FAIL",
   "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_top_lanes_parametric.json",
-  "curve": "spline",
+  "curve": "polyline",
   "skip_ends_mm": 0.0,
   "criteria": {
     "p99_max_mm": 0.01,
@@ -14,19 +14,19 @@
     "skipped_degenerate": 0,
     "skipped_mismatch": 0,
     "skipped_pour": 0,
-    "max_dev_mm": 0.122082,
-    "p50_dev_mm": 0.062519,
+    "max_dev_mm": 0.122075,
+    "p50_dev_mm": 0.061875,
     "p90_dev_mm": 0.067623,
-    "p99_dev_mm": 0.121875,
+    "p99_dev_mm": 0.121846,
     "p50_area_err": 0.023889,
-    "p99_area_err": 0.230363
+    "p99_area_err": 0.230084
   },
   "worst": [
     {
       "pair": "DIFFPAIR7",
       "side": "P",
       "width_mm": 0.246888,
-      "max_dev_mm": 0.122082,
+      "max_dev_mm": 0.122075,
       "area_err": 0.007245,
       "segments_points": 178
     },
@@ -34,15 +34,15 @@
       "pair": "DIFFPAIR7",
       "side": "N",
       "width_mm": 0.246888,
-      "max_dev_mm": 0.121864,
-      "area_err": 0.01168,
+      "max_dev_mm": 0.121834,
+      "area_err": 0.011679,
       "segments_points": 179
     },
     {
       "pair": "DIFFPAIR40",
       "side": "N",
       "width_mm": 0.23622,
-      "max_dev_mm": 0.114473,
+      "max_dev_mm": 0.114285,
       "area_err": 0.018484,
       "segments_points": 172
     },
@@ -50,8 +50,8 @@
       "pair": "DIFFPAIR40",
       "side": "P",
       "width_mm": 0.23622,
-      "max_dev_mm": 0.112904,
-      "area_err": 0.012304,
+      "max_dev_mm": 0.112862,
+      "area_err": 0.012303,
       "segments_points": 173
     },
     {
@@ -66,7 +66,7 @@
       "pair": "DIFFPAIR53",
       "side": "N",
       "width_mm": 0.254,
-      "max_dev_mm": 0.068435,
+      "max_dev_mm": 0.068434,
       "area_err": 0.032031,
       "segments_points": 39
     },
@@ -74,7 +74,7 @@
       "pair": "DIFFPAIR32",
       "side": "N",
       "width_mm": 0.254,
-      "max_dev_mm": 0.068307,
+      "max_dev_mm": 0.068305,
       "area_err": 0.031357,
       "segments_points": 39
     },
@@ -82,7 +82,7 @@
       "pair": "DIFFPAIR29",
       "side": "N",
       "width_mm": 0.254,
-      "max_dev_mm": 0.068181,
+      "max_dev_mm": 0.068182,
       "area_err": 0.032136,
       "segments_points": 38
     }

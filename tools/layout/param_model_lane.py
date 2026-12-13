@@ -150,9 +150,15 @@ def scan_centerline(points_mm: list[list[float]], grid_mm: float = 0.02,
     if len(us) < 2:
         return None, None
     pts = np.column_stack([us, vs]) @ np.vstack([axis_u, axis_v]) + centre
-    smooth, _info = fit_spline([[float(a), float(b)] for a, b in pts], points=max(len(pts), 8))
+    # PM-02/PM-03: keep it piecewise (lines joined at the scanned corners) instead of
+    # smoothing the whole run with one spline; corners are preserved by a small
+    # simplification tolerance (w/10), which is what a routed trace looks like.
+    line = _LineString([tuple(map(float, q)) for q in pts]).simplify(max(width * 0.1, grid_mm))
+    coords = list(line.coords) if hasattr(line, "coords") else []
     width = float(np.median(ws)) if ws else 0.0
-    return smooth or [[float(a), float(b)] for a, b in pts], width
+    if len(coords) < 2:
+        return [[float(a), float(b)] for a, b in pts], width
+    return [[round(float(x), 6), round(float(y), 6)] for x, y in coords], width
 
 
 def skeleton_centerline(points: list[list[float]], width: float, grid_mm: float = 0.01,

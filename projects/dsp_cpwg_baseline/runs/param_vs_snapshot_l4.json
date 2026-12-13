@@ -2,7 +2,7 @@
   "kind": "param_vs_snapshot",
   "verdict": "FAIL",
   "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_l4_art_lanes_parametric.json",
-  "curve": "spline",
+  "curve": "polyline",
   "skip_ends_mm": 0.0,
   "criteria": {
     "p99_max_mm": 0.01,
@@ -14,10 +14,10 @@
     "skipped_degenerate": 0,
     "skipped_mismatch": 0,
     "skipped_pour": 0,
-    "max_dev_mm": 0.091326,
-    "p50_dev_mm": 0.034508,
-    "p90_dev_mm": 0.054067,
-    "p99_dev_mm": 0.090791,
+    "max_dev_mm": 0.091319,
+    "p50_dev_mm": 0.034569,
+    "p90_dev_mm": 0.054075,
+    "p99_dev_mm": 0.090788,
     "p50_area_err": 0.003175,
     "p99_area_err": 0.277713
   },
@@ -26,7 +26,7 @@
       "pair": "DIFFPAIR38",
       "side": "P",
       "width_mm": 0.18288,
-      "max_dev_mm": 0.091326,
+      "max_dev_mm": 0.091319,
       "area_err": 0.010661,
       "segments_points": 175
     },
@@ -34,7 +34,7 @@
       "pair": "DIFFPAIR8",
       "side": "N",
       "width_mm": 0.18796,
-      "max_dev_mm": 0.090335,
+      "max_dev_mm": 0.090336,
       "area_err": 0.003669,
       "segments_points": 179
     },
@@ -50,15 +50,15 @@
       "pair": "DIFFPAIR8",
       "side": "P",
       "width_mm": 0.18796,
-      "max_dev_mm": 0.082102,
-      "area_err": 0.010374,
+      "max_dev_mm": 0.082107,
+      "area_err": 0.010373,
       "segments_points": 176
     },
     {
       "pair": "DIFFPAIR34",
       "side": "P",
       "width_mm": 0.18288,
-      "max_dev_mm": 0.062354,
+      "max_dev_mm": 0.06235,
       "area_err": 0.000165,
       "segments_points": 163
     },
@@ -66,8 +66,8 @@
       "pair": "DIFFPAIR6",
       "side": "P",
       "width_mm": 0.18796,
-      "max_dev_mm": 0.060899,
-      "area_err": 0.000203,
+      "max_dev_mm": 0.060912,
+      "area_err": 0.000202,
       "segments_points": 197
     },
     {
@@ -82,8 +82,8 @@
       "pair": "DIFFPAIR6",
       "side": "N",
       "width_mm": 0.18796,
-      "max_dev_mm": 0.038821,
-      "area_err": 0.001495,
+      "max_dev_mm": 0.038612,
+      "area_err": 0.001496,
       "segments_points": 174
     }
   ]
