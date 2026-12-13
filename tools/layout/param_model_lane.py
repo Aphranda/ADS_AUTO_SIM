@@ -81,8 +81,22 @@ def fit_spline(centre: list[list[float]], points: int = 16, degree: int = 3):
         tck, _ = _splprep([c[:, 0], c[:, 1]], s=0.0, k=k)
     except Exception:  # noqa: BLE001
         return None, None
-    u = np.linspace(0.0, 1.0, max(points, len(c)))
+    # dense sampling: the buffer must see a fine polyline, otherwise every spline
+    # knot becomes a visible facet (0.02 mm spacing = sub-micron chord error)
+    seg = np.linalg.norm(np.diff(c, axis=0), axis=1).sum()
+    n_dense = max(points, len(c), int(seg / 0.02) + 2)
+    u = np.linspace(0.0, 1.0, n_dense)
     x, y = _splev(u, tck)
+    # light smoothing: joining two fragments whose ends differ by up to the merge
+    # tolerance leaves a small jog; a ~0.2 mm moving average removes it
+    w = min(11, max(3, len(x) // 20 * 2 + 1))
+    if len(x) > w and w % 2 == 1:
+        pad = w // 2
+        xp = np.pad(np.asarray(x, dtype=float), pad, mode="edge")
+        yp = np.pad(np.asarray(y, dtype=float), pad, mode="edge")
+        k = np.ones(w) / w
+        x = np.convolve(xp, k, mode="valid")
+        y = np.convolve(yp, k, mode="valid")
     samples = [[float(a), float(b)] for a, b in zip(x, y)]
     return samples, {"degree": k, "knots": len(tck[0]), "control_points": len(tck[1][0])}
 
