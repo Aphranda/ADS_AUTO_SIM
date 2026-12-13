@@ -70,6 +70,20 @@ def trim_polygon(poly: list[list[float]], centre: list[list[float]], skip: float
     return keep if len(keep) >= 3 else poly
 
 
+def weighted_percentile(values: list[float], weights: list[float], q: float) -> float:
+    pairs = [(v, w) for v, w in zip(values, weights) if v is not None and np.isfinite(v)]
+    if not pairs:
+        return 0.0
+    pairs.sort(key=lambda x: x[0])
+    total = sum(w for _v, w in pairs)
+    acc = 0.0
+    for v, w in pairs:
+        acc += w
+        if acc >= total * q / 100.0:
+            return float(v)
+    return float(pairs[-1][0])
+
+
 def percentile(values: list[float], q: float) -> float:
     finite = [v for v in values if v is not None and np.isfinite(v)]
     if not finite:
@@ -176,9 +190,11 @@ def main(argv=None) -> int:
             area_err = 0.0
         rows.append({"pair": seg["pair"], "side": seg["side"], "width_mm": seg["width_mm"],
                      "max_dev_mm": round(dev, 6), "area_err": round(area_err, 6),
+                     "length_mm": round(pm.polyline_length(seg["centerline"]), 4),
                      "segments_points": len(seg["centerline"])})
 
     devs = [r["max_dev_mm"] for r in rows if np.isfinite(r["max_dev_mm"])]
+    lens = [float(r.get("length_mm") or 1.0) for r in rows if np.isfinite(r["max_dev_mm"])]
     areas = [r["area_err"] for r in rows if np.isfinite(r["area_err"])]
     rows.sort(key=lambda r: r["max_dev_mm"], reverse=True)
     stats = {
@@ -190,6 +206,8 @@ def main(argv=None) -> int:
         "skipped_short": skipped_short,
         "max_dev_mm": round(max(devs), 6) if devs else None,
         "p50_dev_mm": round(percentile(devs, 50), 6),
+        "p50_dev_mm_lenw": round(weighted_percentile(devs, lens, 50), 6),
+        "p99_dev_mm_lenw": round(weighted_percentile(devs, lens, 99), 6),
         "p90_dev_mm": round(percentile(devs, 90), 6),
         "p99_dev_mm": round(percentile(devs, 99), 6),
         "p50_area_err": round(percentile(areas, 50), 6),

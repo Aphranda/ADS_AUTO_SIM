@@ -1,7 +1,7 @@
 {
   "kind": "param_vs_snapshot",
   "param_sha256": "8fbb59cc189207cc",
-  "param_age_min": 0.0,
+  "param_age_min": 0.3,
   "stale": false,
   "verdict": "FAIL",
   "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_l4_art_lanes_parametric.json",
@@ -20,6 +20,8 @@
     "skipped_short": 4,
     "max_dev_mm": 0.038106,
     "p50_dev_mm": 0.006035,
+    "p50_dev_mm_lenw": 0.006003,
+    "p99_dev_mm_lenw": 0.038106,
     "p90_dev_mm": 0.014464,
     "p99_dev_mm": 0.036486,
     "p50_area_err": 0.002603,
@@ -32,6 +34,7 @@
       "width_mm": 0.18288,
       "max_dev_mm": 0.038106,
       "area_err": 0.015371,
+      "length_mm": 20.8461,
       "segments_points": 15
     },
     {
@@ -40,6 +43,7 @@
       "width_mm": 0.18796,
       "max_dev_mm": 0.034865,
       "area_err": 0.00776,
+      "length_mm": 21.2833,
       "segments_points": 14
     },
     {
@@ -48,6 +52,7 @@
       "width_mm": 0.18288,
       "max_dev_mm": 0.032235,
       "area_err": 0.007359,
+      "length_mm": 21.2828,
       "segments_points": 17
     },
     {
@@ -56,6 +61,7 @@
       "width_mm": 0.18796,
       "max_dev_mm": 0.028848,
       "area_err": 0.016304,
+      "length_mm": 20.7597,
       "segments_points": 14
     },
     {
@@ -64,6 +70,7 @@
       "width_mm": 0.173736,
       "max_dev_mm": 0.02273,
       "area_err": 0.042425,
+      "length_mm": 2.8087,
       "segments_points": 29
     },
     {
@@ -72,6 +79,7 @@
       "width_mm": 0.172364,
       "max_dev_mm": 0.014464,
       "area_err": 0.089121,
+      "length_mm": 2.4325,
       "segments_points": 3
     },
     {
@@ -80,6 +88,7 @@
       "width_mm": 0.191516,
       "max_dev_mm": 0.013274,
       "area_err": 0.003071,
+      "length_mm": 19.3562,
       "segments_points": 7
     },
     {
@@ -88,6 +97,7 @@
       "width_mm": 0.191516,
       "max_dev_mm": 0.011795,
       "area_err": 0.002603,
+      "length_mm": 18.5425,
       "segments_points": 5
     }
   ]
