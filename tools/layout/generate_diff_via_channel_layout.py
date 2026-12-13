@@ -68,9 +68,12 @@ def copper_layer_name(layer_idx: int | None) -> str:
 
 def prim_to_shape(p) -> dict | None:
     """Prim (plane box / trace box / cylinder) -> layout JSON shape."""
-    if p.role in ("drill", "antipad", "air", "port"):
-        # drills/antipads are not layout copper: they are recorded in metadata
-        # (3D Layout represents them through the stackup/via definition)
+    if p.role in ("drill", "antipad", "air", "port", "dielectric"):
+        # drills/antipads/dielectrics are not layout copper: the drill and the
+        # anti-pad are represented through the stackup/via definition and the
+        # clearance windows, the dielectric comes from the stackup config.
+        # (Emitting the 5 dielectric boxes as copper on net SIG_B shorted the
+        # whole board and produced "ambiguous net assignment" in AEDT.)
         return None
     if p.kind == "cylinder":
         # barrels are the actual through vias (contract: layer must be "pcvia1");

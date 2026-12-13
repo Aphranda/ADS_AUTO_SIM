@@ -125,3 +125,5 @@ Owner: DSP_SIM
 | 48 | 12-13 15:00 | 双导体波端口实现 + AEDT 崩溃 | 生成器输出 `ref_pad_*` + 端口声明 `ref_edge`；`create_layout_ports` 增加 `create_wave_port_from_two_conductors` 分支；实跑在 6 层（含 via）模型上让 **AEDT 2026 R1 崩溃**，根错误 `'nonetype' object is not iterable on create_via`（pyaedt layer_stackup 查询） | `src/simads/hfss/ports.py`、`solve_2c.log` | 下一步：改用 EDB via API 或拆"无过孔/有过孔"两步验证 |
 
 | 49 | 12-13 15:10 | 隔离矩阵补全（L6 底面） | 6 层 L6 微带（参考 L5 在上）跑通但高频回损差：S11 -30 dB @0.05 GHz → **-4.2 dB @2.5 GHz / -5.1 dB @10 GHz**，S21 -0.009 → -2.2 dB；判读为**底面端口方向不对**（模板固定 Upper，L6 需 Lower） | `layout/iso6l_l6/run/*_trace.csv` | 剩余两问题：底面端口 alignment、过孔建法（AEDT 崩溃） |
+
+| 50 | 12-13 15:45 | 板卡 SVG（仅核心差分网络）+ 根因修复 | 新增 `tools/layout/render_board_diff_svg.py`（layout JSON → SVG/PNG，只画 SIG_A/SIG_B）；渲染时发现**5 个介质盒被当铜皮输出并赋 net=SIG_B**（整板被覆盖）→ 已在生成器跳过 dielectric；重生成后 34 图元、nets GND24/SIG_A5/SIG_B5，契约 28/28；重建干净工程 `dv_channel_clean.aedt`（40 图元）+ 4 端口绑定持久化验证通过 | `layout/quick/board_diff_only.svg`、`dv_channel_clean.aedt` | 这就是 `ambiguous net assignment` 的根因 |

@@ -1728,6 +1728,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "binds layout-declared ports to signal+reference polygons in the EDB (app-level edge ports stay on their own net -> open)"
+    },
+    "tools/layout/render_board_diff_svg.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "render a layout JSON as SVG/PNG with only the core differential nets (optionally all layers)"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

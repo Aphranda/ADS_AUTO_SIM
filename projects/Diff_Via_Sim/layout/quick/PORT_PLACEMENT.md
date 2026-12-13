@@ -1,4 +1,17 @@
-# 端口放置单（HFSS 3D Layout，人工建端口用）
+# 端口放置单 / 交接说明（HFSS 3D Layout）
+
+## 0. 最新状态（2026-12-13）
+
+生成器已修掉一个**根因级 bug**：5 个介质盒（`diel_1..5`）曾被当成铜皮输出、且因名字不以 `_a` 结尾被赋成 `SIG_B` 网络
+——整块板被"铜"覆盖，这既是 AEDT 报 `ambiguous net assignment` 的来源，也可能造成短路。
+
+修复后（`layout.json` 34 个图元、nets = GND 24 / SIG_A 5 / SIG_B 5）重新导入得到干净工程：
+
+**`projects/Diff_Via_Sim/layout/quick/dv_channel_clean.aedt`** —— 40 个图元、**4 个端口已建好并持久保存**
+（`P1_T1/P2_T1` → SIG_A，`P1_T2/P2_T2` → SIG_B；重开 EDB 可见）。
+
+所以现在**不需要手工建端口**，直接打开该工程 → Validate → Analyze → 导出 `.s4p` 即可。
+下面的坐标表仍保留，用于核对端口是否落在正确位置。
 
 工程：`projects/Diff_Via_Sim/layout/quick/dv_geo2.aedt`
 （几何已导入完成：45 个图元、L1..L6 六层、6 个过孔、4 层平面含反焊盘避让；**没有任何端口**）
