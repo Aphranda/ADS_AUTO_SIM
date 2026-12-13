@@ -95,6 +95,7 @@ def main(argv=None) -> int:
     ap.add_argument("--param", type=Path, required=True)
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--curve", choices=["polyline", "spline"], default="spline")
+    ap.add_argument("--join", choices=["round", "mitre"], default="round")
     ap.add_argument("--skip-ends-mm", type=float, default=0.0,
                     help="ignore boundary within this distance of the segment ends (padstack zone)")
     ap.add_argument("--p99-mm", type=float, default=0.01)
@@ -124,7 +125,8 @@ def main(argv=None) -> int:
         skip_eff = args.skip_ends_mm
         if args.skip_ends_mm > 0 and seg.get("centerline"):
             _len = pm.polyline_length(seg["centerline"])
-            if _len <= 2 * args.skip_ends_mm:
+            # short run: the body is shorter than ~4 widths, i.e. pad-to-pad transition
+            if _len <= 2 * args.skip_ends_mm or _len <= 4.0 * float(seg.get("width_mm") or 0):
                 skipped_short += 1
                 continue
         if pm.polygon_area(base) <= 1e-9:
@@ -148,7 +150,7 @@ def main(argv=None) -> int:
             ln = pm.polyline_length(seg["centerline"])
             if ln > 0:
                 w_model = pm.polygon_area(base) / ln
-        poly = pm.offset_polygon(seg["centerline"], w_model, curve=args.curve)
+        poly = pm.offset_polygon(seg["centerline"], w_model, curve=args.curve, join=args.join)
         if len(poly) < 3:
             continue
         # distance-based sanity: most baseline points must sit close to the

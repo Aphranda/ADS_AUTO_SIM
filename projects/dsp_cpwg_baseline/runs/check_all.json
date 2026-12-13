@@ -23,16 +23,10 @@
     {
       "workflow": "w13_log_conventions",
       "title": "日志规范门",
-      "returncode": 0,
-      "verdict": "PASS"
-    },
-    {
-      "workflow": "w7_system_audit",
-      "title": "体系自检",
-      "returncode": 0,
-      "verdict": "PASS"
+      "returncode": 4,
+      "verdict": "FAIL"
     }
   ],
-  "verdict": "PASS",
-  "failed_at": null
+  "verdict": "FAIL",
+  "failed_at": "w13_log_conventions"
 }
