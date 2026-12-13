@@ -61,6 +61,8 @@ def prim_to_shape(p) -> dict | None:
         # the round pads are copper disks on a copper layer -> polygon approximation
         if p.name.startswith(("barrel_", "gnd_barrel_")):
             is_gnd = p.name.startswith("gnd_")
+            # two traces = two nets; sharing one "SIG" net shorts the pair
+            net = "GND" if is_gnd else ("SIG_A" if p.name.endswith("_a") else "SIG_B")
             return {
                 "kind": "via",
                 "layer": "pcvia1",
@@ -70,7 +72,7 @@ def prim_to_shape(p) -> dict | None:
                 "diameter": round(2 * p.radius, 6),
                 "pad_diameter": round(2 * getattr(p, "radius", p.radius), 6),
                 "metadata": {
-                    "net": "GND" if is_gnd else "SIG",
+                    "net": net,
                     "role": "barrel",
                     # signal barrels run L1 -> L6; ground barrels tie the inner
                     # planes L2 -> L5 (multi-layer: the span is per-via)
@@ -88,7 +90,9 @@ def prim_to_shape(p) -> dict | None:
         "y": round(p.y0, 6),
         "w": round(p.dx, 6),
         "h": round(p.dy, 6),
-        "metadata": {"net": "GND" if p.name.startswith("plane_") else "SIG", "role": p.role,
+        "metadata": {"net": ("GND" if p.name.startswith("plane_")
+                             else ("SIG_A" if p.name.endswith("_a") else "SIG_B")),
+                     "role": p.role,
                      "copper_layer": copper_layer_name(p.layer)},
     }
 
@@ -105,7 +109,8 @@ def pad_shape(p) -> dict:
         "layer": layer_name(p.layer),
         "name": p.name,
         "points": pts,
-        "metadata": {"net": "GND" if p.name.startswith("gnd_") else "SIG",
+        "metadata": {"net": ("GND" if p.name.startswith("gnd_")
+                             else ("SIG_A" if p.name.endswith("_a") else "SIG_B")),
                      "role": "pad", "diameter_mm": round(2 * r, 6),
                      "copper_layer": copper_layer_name(p.layer)},
     }

@@ -154,6 +154,18 @@ HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
 | 导入 | `run_hfss3dlayout_filter_verdict.py --build-only --port-type layout` **exit 0**，`geometry_count=41`，`validation.passed=true`，`aedt_status=1`（ValidateCircuit 通过），工程已保存 | `layout/quick/import_ports2.log` |
 | 遗留告警 | `diel_2..diel_5 ambiguous net assignment`（可能 SIG/GND 短接）——不影响 ValidateCircuit，但求解前必须查清 | 同上 |
 
+**阶段 B 求解尝试（2026-12-13）：导入能解，但端口与走线未绑到同一网络**
+
+| 尝试 | 配置 | 结果 |
+|---|---|---|
+| 1 | edge-gap 端口 | 求解 92 s，导出 4 端口数据（文件名仍叫 `.s2p`，**工具命名 bug**），`S11 ≈ 0 dB`、`S21 -41 dB @0.05 GHz` |
+| 2 | wave 端口 | 与 1 逐字节相同 → 端口类型不是原因 |
+| 3 | `--reference-ground-ports` | 仍相同 |
+| 4 | 两条走线拆成 `SIG_A` / `SIG_B` 两网 | EDB 里出现 `SIG_A/SIG_B`，但**端口网络是 `P1_T1/P1_T2/P2_T1/P2_T2`**，端口与走线不在同一 net → 端口悬空（`S11≈0 dB` 的来源） |
+
+**结论（下一轮入口）**：需要在建端口时把**走线图元绑到端口网络**（或先按端口名建 net、再把图元挂上去），
+并用 4 端口 `.s4p` 命名导出（现在是 `.s2p`，导致 `skrf` 与自带 `*_trace.csv` 都按 2 端口解析，读数不可用）。
+
 ### 阶段 C：切换 W12 与角点表
 
 - W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；

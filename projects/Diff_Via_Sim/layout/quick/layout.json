@@ -34,7 +34,7 @@
       "w": 20.0,
       "h": 6.0,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "dielectric",
         "copper_layer": "L1"
       }
@@ -48,7 +48,7 @@
       "w": 20.0,
       "h": 6.0,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "dielectric",
         "copper_layer": "L2"
       }
@@ -62,7 +62,7 @@
       "w": 20.0,
       "h": 6.0,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "dielectric",
         "copper_layer": "L3"
       }
@@ -76,7 +76,7 @@
       "w": 20.0,
       "h": 6.0,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "dielectric",
         "copper_layer": "L4"
       }
@@ -90,7 +90,7 @@
       "w": 20.0,
       "h": 6.0,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "dielectric",
         "copper_layer": "L5"
       }
@@ -328,7 +328,7 @@
       "w": 10.0,
       "h": 0.462926,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_A",
         "role": "copper",
         "copper_layer": "L1"
       }
@@ -342,7 +342,7 @@
       "w": 10.0,
       "h": 0.462926,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_A",
         "role": "copper",
         "copper_layer": "L6"
       }
@@ -356,7 +356,7 @@
       "w": 10.0,
       "h": 0.462926,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "copper",
         "copper_layer": "L1"
       }
@@ -370,7 +370,7 @@
       "w": 10.0,
       "h": 0.462926,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "copper",
         "copper_layer": "L6"
       }
@@ -384,7 +384,7 @@
       "diameter": 0.254,
       "pad_diameter": 0.254,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_A",
         "role": "barrel",
         "copper_layer": "L1",
         "via_top_layer": "L1",
@@ -494,7 +494,7 @@
         ]
       ],
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_A",
         "role": "pad",
         "diameter_mm": 0.4572,
         "copper_layer": "L1"
@@ -603,7 +603,7 @@
         ]
       ],
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_A",
         "role": "pad",
         "diameter_mm": 0.4572,
         "copper_layer": "L6"
@@ -618,7 +618,7 @@
       "diameter": 0.254,
       "pad_diameter": 0.254,
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "barrel",
         "copper_layer": "L1",
         "via_top_layer": "L1",
@@ -728,7 +728,7 @@
         ]
       ],
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "pad",
         "diameter_mm": 0.4572,
         "copper_layer": "L1"
@@ -837,7 +837,7 @@
         ]
       ],
       "metadata": {
-        "net": "SIG",
+        "net": "SIG_B",
         "role": "pad",
         "diameter_mm": 0.4572,
         "copper_layer": "L6"
@@ -1169,7 +1169,7 @@
         "rect": 25,
         "via": 6,
         "polygon": 4,
-        "signal_vias": 2,
+        "signal_vias": 0,
         "ground_vias": 4
       },
       "copper_area_mm2": 1094.1336,
