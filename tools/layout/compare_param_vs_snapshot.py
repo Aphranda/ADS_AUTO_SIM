@@ -112,6 +112,7 @@ def main(argv=None) -> int:
     skipped_degenerate = 0
     skipped_mismatch = 0
     skipped_pour = 0
+    skipped_short = 0
     for seg in param.get("segments", []):
         if seg.get("role") == "pour":
             skipped_pour += 1
@@ -119,6 +120,12 @@ def main(argv=None) -> int:
         base = seg.get("baseline_outline")
         if not base:
             continue
+        # a segment shorter than the two pad zones has no routed body to compare
+        if args.skip_ends_mm > 0 and seg.get("centerline"):
+            _len = pm.polyline_length(seg["centerline"])
+            if _len <= 2 * args.skip_ends_mm:
+                skipped_short += 1
+                continue
         if pm.polygon_area(base) <= 1e-9:
             skipped_degenerate += 1
             continue
@@ -172,6 +179,7 @@ def main(argv=None) -> int:
         "skipped_degenerate": skipped_degenerate,
         "skipped_mismatch": skipped_mismatch,
         "skipped_pour": skipped_pour,
+        "skipped_short": skipped_short,
         "max_dev_mm": round(max(devs), 6) if devs else None,
         "p50_dev_mm": round(percentile(devs, 50), 6),
         "p90_dev_mm": round(percentile(devs, 90), 6),
