@@ -1791,6 +1791,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "audit layout scripts/artifacts against the parametric-vs-baseline semantics P-01..P-05"
+    },
+    "tools/layout/param_model_lane.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": true,
+      "notes": "L2 parametric lane model: snapshot (centerline+width from EDB), generate (offset to copper, width scaling), regress (max deviation vs baseline edges)"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

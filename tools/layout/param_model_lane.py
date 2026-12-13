@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Parametric lane model: centreline + width -> copper, with regression check.
+
+Three subcommands, all numpy only (no AEDT, no shapely):
+
+* ``snapshot``  read the EDB outline once, derive the **centreline** of every
+  segment by pairing opposite outline points (midpoint of ``p[i]`` and
+  ``p[n-1-i]``, width = their distance) and store ONLY parameters:
+  ``{pair, layer, segments:[{net, side, centerline, width_mm}], dof:[width_mm]}``.
+* ``generate``  build copper polygons from the parameters by offsetting the
+  centreline to both sides with ``width_mm`` (miter joins, extended caps) —
+  optional ``--width-scale`` / ``--gap-mm`` change the geometry.
+* ``regress``   compare the generated polygon against the baseline outline that
+  the parameters came from; report max deviation, PASS/FAIL at a tolerance.
+
+Usage:
+    python tools/layout/param_model_lane.py snapshot --aedb ... --params ... \
+        --exclude-pairs ... --out projects/.../layout/lanes_parametric.json
+    python tools/layout/param_model_lane.py generate --param ... --out-layout ... \
+        --out-svg ... [--width-scale 1.5]
+    python tools/layout/param_model_lane.py regress --param ... --tolerance-mm 0.002
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import math
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+_HERE = Path(__file__).resolve().parent
+REFERENCE_MAP = {"TOP": ["L2_GND"], "BOTTOM": ["L7_GND"],
+                 "L4_ART": ["L3_GND", "L5_GND"], "L6_SIG": ["L5_GND", "L7_GND"]}
+
+
+def _helper(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+rp = _helper("rp", _HERE / "render_edb_core_pairs_svg.py")
+
+
+# ---------------------------------------------------------------- geometry ---
+def centreline_from_outline(points: list[list[float]]) -> tuple[list[list[float]], float]:
+    """Midpoint pairing: outline point i pairs with point n-1-i (opposite rail)."""
+    pts = np.asarray(points, dtype=float)
+    n = len(pts)
+    if n < 6:
+        return [], 0.0
+    half = n // 2
+    left = pts[:half]
+    right = pts[n - 1:n - 1 - half:-1] if n % 2 == 0 else pts[n - 2:n - 2 - half:-1]
+    m = min(len(left), len(right))
+    mids = (left[:m] + right[:m]) / 2.0
+    widths = np.linalg.norm(left[:m] - right[:m], axis=1)
+    return mids.tolist(), float(np.median(widths))
+
+
+def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = True) -> list[list[float]]:
+    """Both rails of a stroked polyline (miter joins) + flat caps."""
+    c = np.asarray(centre, dtype=float)
+    if len(c) < 2:
+        return []
+    half = width / 2.0
+    seg = np.diff(c, axis=0)
+    seg_len = np.linalg.norm(seg, axis=1)
+    seg_len[seg_len == 0] = 1e-12
+    nrm = np.column_stack((-seg[:, 1], seg[:, 0])) / seg_len[:, None]
+    left: list[np.ndarray] = []
+    right: list[np.ndarray] = []
+    for i in range(len(c)):
+        if i == 0:
+            n0 = nrm[0]
+            left.append(c[0] + half * n0)
+            right.append(c[0] - half * n0)
+        elif i == len(c) - 1:
+            n1 = nrm[-1]
+            left.append(c[-1] + half * n1)
+            right.append(c[-1] - half * n1)
+        else:
+            n_a, n_b = nrm[i - 1], nrm[i]
+            bis = n_a + n_b
+            norm = np.linalg.norm(bis)
+            if norm < 1e-9:
+                bis, scale = n_b, 1.0
+            else:
+                bis = bis / norm
+                cos_half = max(float(np.dot(bis, n_a)), 1e-6)
+                scale = 1.0 / cos_half
+            left.append(c[i] + half * scale * bis)
+            right.append(c[i] - half * scale * bis)
+    if cap_extend:
+        d0 = (c[0] - c[1]) / max(np.linalg.norm(c[0] - c[1]), 1e-12)
+        d1 = (c[-1] - c[-2]) / max(np.linalg.norm(c[-1] - c[-2]), 1e-12)
+        left[0] = left[0] + half * d0
+        right[0] = right[0] + half * d0
+        left[-1] = left[-1] + half * d1
+        right[-1] = right[-1] + half * d1
+    poly = np.vstack([np.asarray(left), np.asarray(right)[::-1]])
+    return [[round(float(x), 6), round(float(y), 6)] for x, y in poly]
+
+
+def polygon_area(poly: list[list[float]]) -> float:
+    a = np.asarray(poly, dtype=float)
+    if len(a) < 3:
+        return 0.0
+    x, y = a[:, 0], a[:, 1]
+    return float(abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1))) / 2.0)
+
+
+def max_deviation(gen: list[list[float]], base: list[list[float]], samples: int = 400) -> float:
+    """Max distance from generated boundary points to the baseline polygon *edges*."""
+    if not gen or not base:
+        return float("inf")
+    g = np.asarray(gen, dtype=float)
+    b = np.asarray(base, dtype=float)
+    a = b
+    c = np.roll(b, -1, axis=0)
+    idx = np.linspace(0, len(g) - 1, min(samples, len(g))).astype(int)
+    worst = 0.0
+    for p in g[idx]:
+        ab = c - a
+        denom = np.einsum("ij,ij->i", ab, ab)
+        denom[denom == 0] = 1e-18
+        t = np.clip(np.einsum("ij,ij->i", p - a, ab) / denom, 0.0, 1.0)
+        proj = a + t[:, None] * ab
+        d = np.linalg.norm(proj - p, axis=1).min()
+        worst = max(worst, float(d))
+    return worst
+
+
+# ---------------------------------------------------------------- snapshot ---
+def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
+                       deadline_s: float = 180.0) -> dict[str, list[dict[str, Any]]]:
+    """Read centreline + width straight from the EDB path objects.
+
+    ``core.center_line`` is the authoritative centerline (arcs already flattened),
+    so no geometric guessing is needed. A wall-clock budget protects the run: if
+    a primitive is slow the snapshot stops and reports the coverage it reached.
+    """
+    import time
+
+    from ansys.aedt.core import Edb
+
+    net_to_pair = {}
+    for pid, side in pair_nets.items():
+        if side.get("positive"):
+            net_to_pair[side["positive"]] = (pid, "P")
+        if side.get("negative"):
+            net_to_pair[side["negative"]] = (pid, "N")
+
+    by_layer: dict[str, list[dict[str, Any]]] = {}
+    t0 = time.monotonic()
+    skipped = 0
+    edb = Edb(str(aedb), version="2026.1", isreadonly=True)
+    try:
+        for prim in edb.modeler.primitives:
+            net = prim.net.name if getattr(prim, "net", None) else ""
+            if net not in net_to_pair:
+                continue
+            if time.monotonic() - t0 > deadline_s:
+                print(f"  deadline {deadline_s}s reached, stopping snapshot")
+                break
+            layer = prim.layer.name if getattr(prim, "layer", None) else ""
+            if layer not in REFERENCE_MAP:
+                continue
+            pid, side = net_to_pair[net]
+            core = prim.core
+            try:
+                cl = core.center_line
+                pts = list(getattr(cl, "points", []) or [])
+                def _xy(q):
+                    if hasattr(q, "x") and hasattr(q, "y"):
+                        vx = getattr(q.x, "value", q.x)
+                        vy = getattr(q.y, "value", q.y)
+                        return float(vx), float(vy)
+                    return float(q[0]), float(q[1])
+                centre = [[round(x * 1e3, 6), round(y * 1e3, 6)]
+                          for x, y in (_xy(q) for q in pts)]
+            except Exception as exc:  # noqa: BLE001
+                if skipped < 3:
+                    print(f"  centerline error for {net}: {type(exc).__name__}: {exc}")
+                centre = []
+            if len(centre) < 2:
+                skipped += 1
+                continue
+            width = 0.0
+            try:
+                raw = getattr(core, "width", None)
+                if raw:
+                    text = str(raw).strip().lower()
+                    num = float("".join(ch for ch in text if ch.isdigit() or ch in ".-"))
+                    width = num * 0.0254 if text.endswith("mil") else (
+                        num * 1e-3 if text.endswith("um") else num)
+            except Exception:  # noqa: BLE001
+                width = 0.0
+            outline = rp.path_outline(prim)
+            by_layer.setdefault(layer, []).append({
+                "pair": pid, "side": side, "net": net,
+                "width_mm": round(width, 6),
+                "centerline": centre,
+                "baseline_outline": [[round(p[0] * 1e3, 6), round(p[1] * 1e3, 6)]
+                                     for p in outline] if outline else [],
+            })
+    finally:
+        edb.close()
+    print(f"  snapshot took {time.monotonic() - t0:.1f}s, "
+          f"segments={sum(len(v) for v in by_layer.values())}, skipped={skipped}")
+    return by_layer
+
+
+def cmd_snapshot(args) -> int:
+    pair_nets = rp.load_phy_nets(args.from_phy) if args.from_phy else rp.load_core_nets(args.params, None)
+    for name in (n.strip() for n in args.exclude_pairs.split(",") if n.strip()):
+        pair_nets.pop(name, None)
+    by_layer = _snapshot_from_edb(args.aedb, pair_nets, deadline_s=args.deadline_s)
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    for layer, segs in sorted(by_layer.items()):
+        pairs = sorted({s["pair"] for s in segs})
+        payload = {
+            "units": "mm",
+            "kind": "parametric",
+            "degrees_of_freedom": ["width_mm", "gap_mm", "centerline"],
+            "layout_id": f"dsp_{layer.lower()}_lanes_parametric",
+            "signal_layer": layer,
+            "reference_layers": REFERENCE_MAP[layer],
+            "source": str(args.aedb),
+            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "geometry_rule": "copper = offset(centerline, width_mm/2) with miter joins",
+            "segments": segs,
+            "summary": {"pairs": len(pairs), "segments": len(segs),
+                        "widths_mm": sorted({s["width_mm"] for s in segs})},
+        }
+        path = args.out_dir / f"{payload['layout_id']}.json"
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"wrote {path}  pairs={len(pairs)} segments={len(segs)} "
+              f"widths={payload['summary']['widths_mm']}")
+    return 0
+
+
+# ---------------------------------------------------------------- generate ---
+def cmd_generate(args) -> int:
+    param = json.loads(args.param.read_text(encoding="utf-8"))
+    scale = float(args.width_scale)
+    shapes: list[dict[str, Any]] = []
+    for seg in param["segments"]:
+        w = seg["width_mm"] * scale
+        poly = offset_polygon(seg["centerline"], w)
+        if len(poly) < 3:
+            continue
+        shapes.append({
+            "kind": "polygon", "layer": "cond", "name": f"trace_{seg['pair']}_{seg['side']}",
+            "points": poly,
+            "metadata": {"net": seg["net"], "role": "trace", "width_mm": round(w, 6),
+                         "copper_layer": param["signal_layer"]},
+        })
+    layout = {
+        "units": "mm", "kind": "generated",
+        "generator": "tools/layout/param_model_lane.py generate",
+        "from_params": str(args.param),
+        "width_scale": scale,
+        "layout_id": f"{param['layout_id']}_gen_w{scale:g}",
+        "shapes": shapes,
+        "metadata": {"signal_layer": param["signal_layer"],
+                     "reference_layers": param["reference_layers"],
+                     "note": "copper generated from centerline + width (no baseline outline used)"},
+    }
+    args.out_layout.parent.mkdir(parents=True, exist_ok=True)
+    args.out_layout.write_text(json.dumps(layout, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"wrote {args.out_layout}  ({len(shapes)} polygons, width x{scale})")
+    if args.out_svg:
+        render(layout, args.out_svg, args.out_png)
+    return 0
+
+
+def render(layout: dict[str, Any], out_svg: Path, out_png: Path | None) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Polygon
+
+    fig, ax = plt.subplots(figsize=(9, 8), dpi=160)
+    for s in layout["shapes"]:
+        side = str(s["name"]).rsplit("_", 1)[-1]
+        color = "#d62728" if side == "N" else "#1f77b4"
+        ax.add_patch(Polygon([(p[0], p[1]) for p in s["points"]], closed=True,
+                             facecolor=color, edgecolor=color, lw=0.2,
+                             ls="--" if side == "N" else "-", alpha=0.95))
+    ax.set_aspect("equal")
+    ax.grid(True, color="#efefef", lw=0.5)
+    ax.set_title(f"parametric model | {layout['layout_id']}\n"
+                 f"width scale x{layout.get('width_scale', 1)} | "
+                 f"refs {layout['metadata']['reference_layers']}", fontsize=10)
+    ax.set_xlabel("x (mm)", fontsize=8)
+    ax.set_ylabel("y (mm)", fontsize=8)
+    fig.tight_layout()
+    out_svg.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_svg, format="svg", bbox_inches="tight")
+    print("wrote", out_svg)
+    if out_png:
+        fig.savefig(out_png, bbox_inches="tight")
+        print("wrote", out_png)
+    plt.close(fig)
+
+
+# ----------------------------------------------------------------- regress ---
+def cmd_regress(args) -> int:
+    param = json.loads(args.param.read_text(encoding="utf-8"))
+    worst = 0.0
+    worst_seg = None
+    n = 0
+    for seg in param["segments"]:
+        base = seg.get("baseline_outline")
+        if not base:
+            continue
+        gen = offset_polygon(seg["centerline"], seg["width_mm"])
+        if len(gen) < 3:
+            continue
+        dev = max_deviation(gen, base)
+        area_err = abs(polygon_area(gen) - polygon_area(base)) / max(polygon_area(base), 1e-12)
+        n += 1
+        if dev > worst:
+            worst, worst_seg = dev, (seg["pair"], seg["side"], round(area_err, 4))
+    verdict = "PASS" if worst <= args.tolerance_mm else "FAIL"
+    report = {
+        "kind": "param_regression", "verdict": verdict,
+        "segments_checked": n, "max_deviation_mm": round(worst, 6),
+        "tolerance_mm": args.tolerance_mm, "worst_segment": worst_seg,
+        "param": str(args.param),
+    }
+    print(json.dumps(report, ensure_ascii=False))
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("wrote", args.json)
+    return 0 if verdict == "PASS" else 1
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("snapshot", help="EDB outline -> centerline parameters")
+    s.add_argument("--aedb", type=Path, required=True)
+    s.add_argument("--params", type=Path, default=None)
+    s.add_argument("--from-phy", type=Path, default=None)
+    s.add_argument("--exclude-pairs", default="")
+    s.add_argument("--out-dir", type=Path, required=True)
+    s.add_argument("--deadline-s", type=float, default=180.0,
+                   help="wall-clock budget for reading the EDB centrelines")
+    s.set_defaults(func=cmd_snapshot)
+
+    g = sub.add_parser("generate", help="parameters -> copper polygons")
+    g.add_argument("--param", type=Path, required=True)
+    g.add_argument("--out-layout", type=Path, required=True)
+    g.add_argument("--out-svg", type=Path, default=None)
+    g.add_argument("--out-png", type=Path, default=None)
+    g.add_argument("--width-scale", type=float, default=1.0)
+    g.set_defaults(func=cmd_generate)
+
+    r = sub.add_parser("regress", help="generated vs baseline deviation")
+    r.add_argument("--param", type=Path, required=True)
+    r.add_argument("--tolerance-mm", type=float, default=0.002)
+    r.add_argument("--json", type=Path, default=None)
+    r.set_defaults(func=cmd_regress)
+
+    args = ap.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

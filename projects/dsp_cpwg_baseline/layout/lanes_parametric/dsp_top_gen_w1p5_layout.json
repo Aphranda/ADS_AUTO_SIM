@@ -1,0 +1,5809 @@
+{
+  "units": "mm",
+  "kind": "generated",
+  "generator": "tools/layout/param_model_lane.py generate",
+  "from_params": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_top_lanes_parametric.json",
+  "width_scale": 1.5,
+  "layout_id": "dsp_top_lanes_parametric_gen_w1.5",
+  "shapes": [
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR3_P",
+      "points": [
+        [
+          66.699806,
+          59.272764
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          66.430312,
+          59.542086
+        ]
+      ],
+      "metadata": {
+        "net": "CL5_D_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR3_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL5_D_ON",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR3_N",
+      "points": [
+        [
+          63.871516,
+          62.100968
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          63.602108,
+          62.370376
+        ]
+      ],
+      "metadata": {
+        "net": "CL5_D_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR3_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL5_D_OP",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR5_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL3_D_ON",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR5_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          72.087155,
+          53.885252
+        ],
+        [
+          72.35664,
+          53.615921
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL3_D_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR5_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL3_D_OP",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR5_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          69.258976,
+          56.713542
+        ],
+        [
+          69.52835,
+          56.4441
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL3_D_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR7_P",
+      "points": [
+        [
+          56.528716,
+          44.454064
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          74.48296,
+          47.460154
+        ],
+        [
+          74.48296,
+          47.089822
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          56.899048,
+          44.454064
+        ]
+      ],
+      "metadata": {
+        "net": "CL1_D_ON",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR7_P",
+      "points": [
+        [
+          74.107294,
+          47.465488
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          77.752194,
+          48.236292
+        ],
+        [
+          78.021602,
+          47.966884
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          74.107294,
+          47.084488
+        ]
+      ],
+      "metadata": {
+        "net": "CL1_D_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR7_N",
+      "points": [
+        [
+          56.046116,
+          44.454064
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          56.416448,
+          44.454064
+        ]
+      ],
+      "metadata": {
+        "net": "CL1_D_OP",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR7_N",
+      "points": [
+        [
+          73.61809,
+          47.705518
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          73.99909,
+          47.705518
+        ]
+      ],
+      "metadata": {
+        "net": "CL1_D_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR7_N",
+      "points": [
+        [
+          74.345624,
+          50.500026
+        ],
+        [
+          74.923904,
+          51.078306
+        ],
+        [
+          75.206782,
+          50.795428
+        ],
+        [
+          74.628502,
+          50.217148
+        ]
+      ],
+      "metadata": {
+        "net": "CL1_D_OP",
+        "role": "trace",
+        "width_mm": 0.40005,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR54_P",
+      "points": [
+        [
+          53.739161,
+          13.718413
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          54.093491,
+          13.718413
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX8_OUT-",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR54_N",
+      "points": [
+        [
+          53.139213,
+          13.718413
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          53.493543,
+          13.718413
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX8_OUT+",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR56_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          53.882417,
+          29.463216
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          55.893589,
+          13.718413
+        ],
+        [
+          55.539259,
+          13.718413
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          53.528087,
+          28.607788
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX6_OUT-",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR56_N",
+      "points": [
+        [
+          54.939057,
+          13.718413
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          55.293387,
+          13.718413
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX6_OUT+",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_D1_RX5_OUT_P",
+      "points": [
+        [
+          55.887874,
+          10.067036
+        ],
+        [
+          55.887874,
+          9.276588
+        ],
+        [
+          55.544974,
+          9.276588
+        ],
+        [
+          55.544974,
+          10.067036
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX5_OUT-",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_D1_RX5_OUT_N",
+      "points": [
+        [
+          54.944772,
+          9.276588
+        ],
+        [
+          54.944772,
+          10.067036
+        ],
+        [
+          55.287672,
+          10.067036
+        ],
+        [
+          55.287672,
+          9.276588
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX5_OUT+",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR57_P",
+      "points": [
+        [
+          57.339103,
+          13.718413
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          56.552824,
+          26.963751
+        ],
+        [
+          56.403098,
+          26.963751
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          55.027957,
+          31.171874
+        ],
+        [
+          55.213758,
+          31.357675
+        ],
+        [
+          55.464307,
+          31.107126
+        ],
+        [
+          55.382287,
+          31.025106
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          56.554766,
+          27.318081
+        ],
+        [
+          56.406056,
+          27.318081
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          57.693433,
+          13.718413
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX4_OUT-",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR57_N",
+      "points": [
+        [
+          56.739155,
+          13.718413
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          56.023981,
+          26.661807
+        ],
+        [
+          55.804689,
+          26.89165
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          54.545357,
+          31.025106
+        ],
+        [
+          54.463337,
+          31.107126
+        ],
+        [
+          54.713886,
+          31.357675
+        ],
+        [
+          54.899687,
+          31.171874
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          56.159019,
+          27.033566
+        ],
+        [
+          56.235383,
+          26.953529
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          57.093485,
+          13.718413
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX4_OUT+",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR58_P",
+      "points": [
+        [
+          57.687718,
+          10.067036
+        ],
+        [
+          57.687718,
+          9.275318
+        ],
+        [
+          57.344818,
+          9.275318
+        ],
+        [
+          57.344818,
+          10.067036
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX3_OUT-",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR58_N",
+      "points": [
+        [
+          57.08777,
+          10.067036
+        ],
+        [
+          57.08777,
+          9.275318
+        ],
+        [
+          56.74487,
+          9.275318
+        ],
+        [
+          56.74487,
+          10.067036
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX3_OUT+",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_D1_RX2_OUT_P",
+      "points": [
+        [
+          59.139201,
+          13.718413
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          59.493531,
+          13.718413
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX2_OUT-",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_D1_RX2_OUT_N",
+      "points": [
+        [
+          58.539253,
+          13.718413
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          58.893583,
+          13.718413
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX2_OUT+",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_D1_RX1_OUT_P",
+      "points": [
+        [
+          59.144916,
+          9.27608
+        ],
+        [
+          59.144916,
+          10.067036
+        ],
+        [
+          59.487816,
+          10.067036
+        ],
+        [
+          59.487816,
+          9.27608
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX1_OUT-",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_HTX8_P",
+      "points": [
+        [
+          48.33112,
+          13.710412
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          48.701452,
+          13.710412
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX8_IN-",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_HTX8_N",
+      "points": [
+        [
+          48.931068,
+          13.710412
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          49.3014,
+          13.710412
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX8_IN+",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR17_P",
+      "points": [
+        [
+          48.344836,
+          9.275318
+        ],
+        [
+          48.344836,
+          10.067036
+        ],
+        [
+          48.687736,
+          10.067036
+        ],
+        [
+          48.687736,
+          9.275318
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX7_IN-",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR17_N",
+      "points": [
+        [
+          48.944784,
+          9.275318
+        ],
+        [
+          48.944784,
+          10.067036
+        ],
+        [
+          49.287684,
+          10.067036
+        ],
+        [
+          49.287684,
+          9.275318
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX7_IN+",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR59_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          46.901354,
+          13.710412
+        ],
+        [
+          46.531022,
+          13.710412
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX6_IN-",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR59_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          47.501556,
+          13.710412
+        ],
+        [
+          47.131224,
+          13.710412
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX6_IN+",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR19_P",
+      "points": [
+        [
+          46.640021,
+          9.21522
+        ],
+        [
+          46.544992,
+          9.405278
+        ],
+        [
+          46.544992,
+          10.067036
+        ],
+        [
+          46.887892,
+          10.067036
+        ],
+        [
+          46.887892,
+          9.486226
+        ],
+        [
+          46.94672,
+          9.368569
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX5_IN-",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR19_N",
+      "points": [
+        [
+          47.239969,
+          9.21522
+        ],
+        [
+          47.14494,
+          9.405278
+        ],
+        [
+          47.14494,
+          10.067036
+        ],
+        [
+          47.48784,
+          10.067036
+        ],
+        [
+          47.48784,
+          9.486226
+        ],
+        [
+          47.546668,
+          9.368569
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX5_IN+",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR60_P",
+      "points": [
+        [
+          44.731178,
+          13.710412
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          45.10151,
+          13.710412
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX4_IN-",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR60_N",
+      "points": [
+        [
+          45.331126,
+          13.710412
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          45.701458,
+          13.710412
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX4_IN+",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_D1_TX3_IN_P",
+      "points": [
+        [
+          44.744894,
+          9.276842
+        ],
+        [
+          44.744894,
+          10.067036
+        ],
+        [
+          45.087794,
+          10.067036
+        ],
+        [
+          45.087794,
+          9.276842
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX3_IN-",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_D1_TX3_IN_N",
+      "points": [
+        [
+          45.344842,
+          9.276842
+        ],
+        [
+          45.344842,
+          10.067036
+        ],
+        [
+          45.687742,
+          10.067036
+        ],
+        [
+          45.687742,
+          9.276842
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX3_IN+",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_HTX2_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          43.301412,
+          13.710412
+        ],
+        [
+          42.93108,
+          13.710412
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX2_IN-",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_HTX2_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          43.90136,
+          13.710412
+        ],
+        [
+          43.531028,
+          13.710412
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX2_IN+",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_HTX1_P",
+      "points": [
+        [
+          43.287696,
+          10.067036
+        ],
+        [
+          43.287696,
+          9.276588
+        ],
+        [
+          42.944796,
+          9.276588
+        ],
+        [
+          42.944796,
+          10.067036
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX1_IN-",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_HTX1_N",
+      "points": [
+        [
+          43.887644,
+          10.067036
+        ],
+        [
+          43.887644,
+          9.27735
+        ],
+        [
+          43.544744,
+          9.27735
+        ],
+        [
+          43.544744,
+          10.067036
+        ]
+      ],
+      "metadata": {
+        "net": "D1_TX1_IN+",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR29_P",
+      "points": [
+        [
+          42.159428,
+          65.242608
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          41.89002,
+          64.9732
+        ]
+      ],
+      "metadata": {
+        "net": "CL6_D_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR29_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          46.959597,
+          63.491022
+        ],
+        [
+          46.992159,
+          63.374729
+        ],
+        [
+          46.992159,
+          63.374248
+        ],
+        [
+          47.154117,
+          62.790174
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          46.812675,
+          62.695478
+        ],
+        [
+          46.637829,
+          63.326032
+        ],
+        [
+          46.637829,
+          63.326059
+        ],
+        [
+          46.617051,
+          63.400266
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL6_D_IN",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR29_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          47.249875,
+          62.923812
+        ],
+        [
+          47.250131,
+          62.924068
+        ],
+        [
+          47.102903,
+          63.4548
+        ],
+        [
+          47.102903,
+          63.455108
+        ],
+        [
+          47.028572,
+          63.723681
+        ],
+        [
+          47.021629,
+          63.748677
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          46.369373,
+          64.53251
+        ],
+        [
+          46.619922,
+          64.783059
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          47.364263,
+          63.839079
+        ],
+        [
+          47.37002,
+          63.818355
+        ],
+        [
+          47.457233,
+          63.503236
+        ],
+        [
+          47.457233,
+          63.503036
+        ],
+        [
+          47.646809,
+          62.819648
+        ],
+        [
+          47.646557,
+          62.819396
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL6_D_IP",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR29_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          44.718564,
+          67.80149
+        ],
+        [
+          44.987972,
+          68.070898
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL6_D_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR31_P",
+      "points": [
+        [
+          60.876012,
+          65.301368
+        ],
+        [
+          64.746632,
+          69.171988
+        ],
+        [
+          65.01604,
+          68.90258
+        ],
+        [
+          61.14542,
+          65.03196
+        ]
+      ],
+      "metadata": {
+        "net": "CL7_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR32_P",
+      "points": [
+        [
+          36.502594,
+          59.585774
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          36.233186,
+          59.316366
+        ]
+      ],
+      "metadata": {
+        "net": "CL4_D_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR32_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL4_D_IN",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR31_N",
+      "points": [
+        [
+          58.047722,
+          68.129648
+        ],
+        [
+          61.918332,
+          72.000532
+        ],
+        [
+          62.18775,
+          71.731134
+        ],
+        [
+          58.31714,
+          67.86025
+        ]
+      ],
+      "metadata": {
+        "net": "CL7_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR32_N",
+      "points": [
+        [
+          39.331138,
+          62.414064
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          39.06173,
+          62.144656
+        ]
+      ],
+      "metadata": {
+        "net": "CL4_D_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR32_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          41.618024,
+          58.293489
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          41.367332,
+          58.043083
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL4_D_IP",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR33_P",
+      "points": [
+        [
+          67.305768,
+          71.731124
+        ],
+        [
+          71.138542,
+          75.563898
+        ],
+        [
+          71.40795,
+          75.29449
+        ],
+        [
+          67.575176,
+          71.461716
+        ]
+      ],
+      "metadata": {
+        "net": "CL6_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR33_N",
+      "points": [
+        [
+          64.477224,
+          74.559424
+        ],
+        [
+          68.310262,
+          78.392188
+        ],
+        [
+          68.57966,
+          78.12277
+        ],
+        [
+          64.746622,
+          74.290006
+        ]
+      ],
+      "metadata": {
+        "net": "CL6_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR35_P",
+      "points": [
+        [
+          66.532846,
+          59.644534
+        ],
+        [
+          70.403466,
+          63.515154
+        ],
+        [
+          70.672874,
+          63.245746
+        ],
+        [
+          66.802254,
+          59.375126
+        ]
+      ],
+      "metadata": {
+        "net": "CL5_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR36_P",
+      "points": [
+        [
+          30.84576,
+          53.92894
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          30.576352,
+          53.659532
+        ]
+      ],
+      "metadata": {
+        "net": "CL2_D_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR36_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          35.580093,
+          52.505015
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          35.438815,
+          52.180069
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL2_D_IN",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR35_N",
+      "points": [
+        [
+          63.704556,
+          62.472814
+        ],
+        [
+          67.575166,
+          66.343698
+        ],
+        [
+          67.844584,
+          66.0743
+        ],
+        [
+          63.973974,
+          62.203416
+        ]
+      ],
+      "metadata": {
+        "net": "CL5_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR36_N",
+      "points": [
+        [
+          33.674304,
+          56.75723
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          35.306762,
+          53.290978
+        ],
+        [
+          34.925762,
+          53.290978
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          33.404896,
+          56.487822
+        ]
+      ],
+      "metadata": {
+        "net": "CL2_D_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR36_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          35.813553,
+          52.929689
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          35.672207,
+          52.604771
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL2_D_IP",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR37_P",
+      "points": [
+        [
+          72.962602,
+          66.07429
+        ],
+        [
+          76.795376,
+          69.907064
+        ],
+        [
+          77.064784,
+          69.637656
+        ],
+        [
+          73.23201,
+          65.804882
+        ]
+      ],
+      "metadata": {
+        "net": "CL4_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR37_N",
+      "points": [
+        [
+          70.134058,
+          68.90259
+        ],
+        [
+          73.967096,
+          72.735354
+        ],
+        [
+          74.236494,
+          72.465936
+        ],
+        [
+          70.403456,
+          68.633172
+        ]
+      ],
+      "metadata": {
+        "net": "CL4_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR39_P",
+      "points": [
+        [
+          72.18968,
+          53.98771
+        ],
+        [
+          76.060564,
+          57.85832
+        ],
+        [
+          76.329962,
+          57.588902
+        ],
+        [
+          72.459078,
+          53.718292
+        ]
+      ],
+      "metadata": {
+        "net": "CL3_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR40_P",
+      "points": [
+        [
+          45.536739,
+          44.462065
+        ],
+        [
+          45.536739,
+          45.132222
+        ],
+        [
+          45.541057,
+          45.13654
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          28.497911,
+          47.209329
+        ],
+        [
+          28.497911,
+          47.563659
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          45.895387,
+          44.989772
+        ],
+        [
+          45.891069,
+          44.985454
+        ],
+        [
+          45.891069,
+          44.462065
+        ]
+      ],
+      "metadata": {
+        "net": "CL0_D_IN",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR40_P",
+      "points": [
+        [
+          28.865576,
+          47.195994
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          24.919518,
+          48.002869
+        ],
+        [
+          25.189097,
+          48.272106
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          28.865576,
+          47.576994
+        ]
+      ],
+      "metadata": {
+        "net": "CL0_D_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR40_P",
+      "points": [
+        [
+          45.965007,
+          44.647866
+        ],
+        [
+          45.713904,
+          44.396763
+        ],
+        [
+          45.471437,
+          44.63923
+        ],
+        [
+          45.72254,
+          44.890333
+        ]
+      ],
+      "metadata": {
+        "net": "CL0_D_IN",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR39_N",
+      "points": [
+        [
+          69.36139,
+          56.81599
+        ],
+        [
+          73.23201,
+          60.68661
+        ],
+        [
+          73.501418,
+          60.417202
+        ],
+        [
+          69.630798,
+          56.546582
+        ]
+      ],
+      "metadata": {
+        "net": "CL3_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR40_N",
+      "points": [
+        [
+          46.027975,
+          44.462065
+        ],
+        [
+          46.027975,
+          44.985454
+        ],
+        [
+          46.023657,
+          44.989772
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          29.150945,
+          48.164877
+        ],
+        [
+          29.505275,
+          48.164877
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          46.377987,
+          45.13654
+        ],
+        [
+          46.382305,
+          45.132222
+        ],
+        [
+          46.382305,
+          44.462065
+        ]
+      ],
+      "metadata": {
+        "net": "CL0_D_IP",
+        "role": "trace",
+        "width_mm": 0.35433,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR40_N",
+      "points": [
+        [
+          29.13761,
+          47.797212
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          27.747808,
+          50.830988
+        ],
+        [
+          28.017216,
+          51.100396
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          29.51861,
+          47.797212
+        ]
+      ],
+      "metadata": {
+        "net": "CL0_D_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR41_P",
+      "points": [
+        [
+          78.619436,
+          60.417202
+        ],
+        [
+          82.452464,
+          64.25023
+        ],
+        [
+          82.721872,
+          63.980822
+        ],
+        [
+          78.888844,
+          60.147794
+        ]
+      ],
+      "metadata": {
+        "net": "CL2_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR41_N",
+      "points": [
+        [
+          75.791146,
+          63.245746
+        ],
+        [
+          79.62392,
+          67.07852
+        ],
+        [
+          79.893328,
+          66.809112
+        ],
+        [
+          76.060554,
+          62.976338
+        ]
+      ],
+      "metadata": {
+        "net": "CL2_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR42_P",
+      "points": [
+        [
+          77.854642,
+          48.33874
+        ],
+        [
+          81.717388,
+          52.201486
+        ],
+        [
+          81.986796,
+          51.932078
+        ],
+        [
+          78.12405,
+          48.069332
+        ]
+      ],
+      "metadata": {
+        "net": "CL1_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR42_N",
+      "points": [
+        [
+          75.026352,
+          51.167284
+        ],
+        [
+          78.888844,
+          55.029776
+        ],
+        [
+          79.158252,
+          54.760368
+        ],
+        [
+          75.29576,
+          50.897876
+        ]
+      ],
+      "metadata": {
+        "net": "CL1_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR43_P",
+      "points": [
+        [
+          84.27627,
+          54.760358
+        ],
+        [
+          88.109034,
+          58.593396
+        ],
+        [
+          88.378452,
+          58.323998
+        ],
+        [
+          84.545688,
+          54.49096
+        ]
+      ],
+      "metadata": {
+        "net": "CL0_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR43_N",
+      "points": [
+        [
+          81.44798,
+          57.588912
+        ],
+        [
+          85.280754,
+          61.421686
+        ],
+        [
+          85.550162,
+          61.152278
+        ],
+        [
+          81.717388,
+          57.319504
+        ]
+      ],
+      "metadata": {
+        "net": "CL0_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR44_P",
+      "points": [
+        [
+          35.402774,
+          71.460446
+        ],
+        [
+          31.546378,
+          75.316842
+        ],
+        [
+          31.815786,
+          75.58625
+        ],
+        [
+          35.672182,
+          71.729854
+        ]
+      ],
+      "metadata": {
+        "net": "CL7_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR44_N",
+      "points": [
+        [
+          38.231318,
+          74.288736
+        ],
+        [
+          34.374922,
+          78.145132
+        ],
+        [
+          34.64433,
+          78.41454
+        ],
+        [
+          38.500726,
+          74.558144
+        ]
+      ],
+      "metadata": {
+        "net": "CL7_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR45_P",
+      "points": [
+        [
+          41.787572,
+          65.075648
+        ],
+        [
+          37.96191,
+          68.90131
+        ],
+        [
+          38.231318,
+          69.170718
+        ],
+        [
+          42.05698,
+          65.345056
+        ]
+      ],
+      "metadata": {
+        "net": "CL6_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR45_N",
+      "points": [
+        [
+          44.616116,
+          67.903938
+        ],
+        [
+          40.7902,
+          71.729854
+        ],
+        [
+          41.059608,
+          71.999262
+        ],
+        [
+          44.885524,
+          68.173346
+        ]
+      ],
+      "metadata": {
+        "net": "CL6_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR46_P",
+      "points": [
+        [
+          29.74594,
+          65.803612
+        ],
+        [
+          25.889544,
+          69.660008
+        ],
+        [
+          26.158952,
+          69.929416
+        ],
+        [
+          30.015348,
+          66.07302
+        ]
+      ],
+      "metadata": {
+        "net": "CL5_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR46_N",
+      "points": [
+        [
+          32.574484,
+          68.631902
+        ],
+        [
+          28.718088,
+          72.488298
+        ],
+        [
+          28.987496,
+          72.757706
+        ],
+        [
+          32.843892,
+          68.90131
+        ]
+      ],
+      "metadata": {
+        "net": "CL5_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR47_P",
+      "points": [
+        [
+          36.130738,
+          59.418814
+        ],
+        [
+          32.305076,
+          63.244476
+        ],
+        [
+          32.574484,
+          63.513884
+        ],
+        [
+          36.400146,
+          59.688222
+        ]
+      ],
+      "metadata": {
+        "net": "CL4_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR47_N",
+      "points": [
+        [
+          38.959282,
+          62.247104
+        ],
+        [
+          35.133366,
+          66.07302
+        ],
+        [
+          35.402774,
+          66.342428
+        ],
+        [
+          39.22869,
+          62.516512
+        ]
+      ],
+      "metadata": {
+        "net": "CL4_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR48_P",
+      "points": [
+        [
+          24.089106,
+          60.146524
+        ],
+        [
+          20.23271,
+          64.00292
+        ],
+        [
+          20.502118,
+          64.272328
+        ],
+        [
+          24.358514,
+          60.415932
+        ]
+      ],
+      "metadata": {
+        "net": "CL3_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR48_N",
+      "points": [
+        [
+          26.917386,
+          62.975068
+        ],
+        [
+          23.061254,
+          66.831474
+        ],
+        [
+          23.330672,
+          67.100872
+        ],
+        [
+          27.186804,
+          63.244466
+        ]
+      ],
+      "metadata": {
+        "net": "CL3_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR49_P",
+      "points": [
+        [
+          30.473904,
+          53.76198
+        ],
+        [
+          26.838742,
+          57.397142
+        ],
+        [
+          26.726896,
+          57.397142
+        ],
+        [
+          26.726896,
+          57.778142
+        ],
+        [
+          26.996558,
+          57.778142
+        ],
+        [
+          30.743312,
+          54.031388
+        ]
+      ],
+      "metadata": {
+        "net": "CL2_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR49_N",
+      "points": [
+        [
+          33.302448,
+          56.59027
+        ],
+        [
+          29.817908,
+          60.07481
+        ],
+        [
+          29.817654,
+          60.07481
+        ],
+        [
+          29.476532,
+          60.415932
+        ],
+        [
+          29.74594,
+          60.68534
+        ],
+        [
+          29.97547,
+          60.45581
+        ],
+        [
+          29.975724,
+          60.45581
+        ],
+        [
+          33.571856,
+          56.859678
+        ]
+      ],
+      "metadata": {
+        "net": "CL2_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR50_P",
+      "points": [
+        [
+          18.432272,
+          54.48969
+        ],
+        [
+          14.575876,
+          58.346086
+        ],
+        [
+          14.845284,
+          58.615494
+        ],
+        [
+          18.70168,
+          54.759098
+        ]
+      ],
+      "metadata": {
+        "net": "CL1_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR51_P",
+      "points": [
+        [
+          27.64536,
+          50.933436
+        ],
+        [
+          23.819698,
+          54.759098
+        ],
+        [
+          24.089106,
+          55.028506
+        ],
+        [
+          27.914768,
+          51.202844
+        ]
+      ],
+      "metadata": {
+        "net": "CL0_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR50_N",
+      "points": [
+        [
+          21.260552,
+          57.318234
+        ],
+        [
+          17.40442,
+          61.17464
+        ],
+        [
+          17.673838,
+          61.444038
+        ],
+        [
+          21.52997,
+          57.587632
+        ]
+      ],
+      "metadata": {
+        "net": "CL1_IP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR51_N",
+      "points": [
+        [
+          24.81708,
+          48.105146
+        ],
+        [
+          20.991154,
+          51.930798
+        ],
+        [
+          21.260552,
+          52.200216
+        ],
+        [
+          25.086478,
+          48.374564
+        ]
+      ],
+      "metadata": {
+        "net": "CL0_IN",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_D1_RX1_OUT_N",
+      "points": [
+        [
+          58.544968,
+          9.27608
+        ],
+        [
+          58.544968,
+          10.067036
+        ],
+        [
+          58.887868,
+          10.067036
+        ],
+        [
+          58.887868,
+          9.27608
+        ]
+      ],
+      "metadata": {
+        "net": "D1_RX1_OUT+",
+        "role": "trace",
+        "width_mm": 0.3429,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR53_P",
+      "points": [
+        [
+          61.042972,
+          64.929512
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          60.773564,
+          65.19892
+        ]
+      ],
+      "metadata": {
+        "net": "CL7_D_ON",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR53_P",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL7_D_ON",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR53_N",
+      "points": [
+        [
+          58.214682,
+          67.757773
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          57.945303,
+          68.02721
+        ]
+      ],
+      "metadata": {
+        "net": "CL7_D_OP",
+        "role": "trace",
+        "width_mm": 0.381,
+        "copper_layer": "TOP"
+      }
+    },
+    {
+      "kind": "polygon",
+      "layer": "cond",
+      "name": "trace_DIFFPAIR53_N",
+      "points": [
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ],
+        [
+          NaN,
+          NaN
+        ]
+      ],
+      "metadata": {
+        "net": "CL7_D_OP",
+        "role": "trace",
+        "width_mm": 0.370332,
+        "copper_layer": "TOP"
+      }
+    }
+  ],
+  "metadata": {
+    "signal_layer": "TOP",
+    "reference_layers": [
+      "L2_GND"
+    ],
+    "note": "copper generated from centerline + width (no baseline outline used)"
+  }
+}

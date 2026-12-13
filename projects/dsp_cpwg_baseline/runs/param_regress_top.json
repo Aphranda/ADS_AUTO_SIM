@@ -1,0 +1,13 @@
+{
+  "kind": "param_regression",
+  "verdict": "FAIL",
+  "segments_checked": 96,
+  "max_deviation_mm": 0.071607,
+  "tolerance_mm": 0.02,
+  "worst_segment": [
+    "DIFFPAIR57",
+    "P",
+    NaN
+  ],
+  "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_top_lanes_parametric.json"
+}
