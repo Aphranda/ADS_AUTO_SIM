@@ -210,6 +210,22 @@ HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
 **下一轮**：把通道布局改成与隔离件同一套"可用配方"——端口形状命名 + 显式 edge + 方向（L6 底面微带的参考平面在上方，
 `Layer Alignment` 可能需要 `Lower`），再逐端验证（先只建近端 2 端口，确认 S11 正常后再加远端）。
 
+### 阶段 A/B 补强：**逐层参数化**（2026-12-13，第五轮）
+
+需求（用户）：**SP8T 是 4 层，每一层都需要改动参数化**——不只是信号层，内层平面/反焊盘也要能按层改。
+
+实现：
+
+| 项 | 内容 | 证据 |
+|---|---|---|
+| spec 字段 | `via.anti_pad_radius_mil`（全局默认）+ **`via.anti_pad_radius_mil_by_layer`**（按层覆盖，键为 `L2..L5`） | `projects/Diff_Via_Sim/layout/layer_var/spec.json` |
+| 生成器 | 每个内层单独计算反焊盘窗口并切分平面（`split_planes_around_clearances(..., layer=)`） | `tools/layout/generate_diff_via_channel_layout.py` |
+| 逐层生效验证 | 只在 L4 覆盖为 40 mil：**仅 L4** 的平面片段高度由 1.8976 → 1.6055 mm，L2/L3/L5 不变 | `layout/layer_var/layout.json` vs `layout/quick/layout.json` |
+| 扫描入口 | W12 的 override 支持点路径：`via.anti_pad_radius_mil_by_layer.L4=40`（实测可解析） | `run_param_channel.apply_overrides` |
+
+**三层隔离结果（本轮）**：同一套端口配方（`input_feed`/`output_feed` + 显式 edge + `em-boundary`）在
+**6 层叠层的 L1 微带**上通过：`S11 -49.3 dB @0.05 GHz`、`S21 -0.006 dB → -0.13 dB @4 GHz`（`layout/iso6l_l1/run/*_trace.csv`）。
+
 ### 阶段 C：切换 W12 与角点表
 
 - W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；

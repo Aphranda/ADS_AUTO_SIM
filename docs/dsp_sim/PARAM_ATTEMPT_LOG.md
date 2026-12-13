@@ -117,3 +117,5 @@ Owner: DSP_SIM
 | 44 | 12-13 13:40 | 阶段 B 诊断：求解无效的根因 | 打开已建工程发现 `ports: []`（AEDT 无激励）；pyedb 建的"双绑定"端口**保存后消失**；`EdgeTerminal.net` 无 setter 无法重绑；仓库边编号约定 top0/left1/bottom2/right3，我们用的 1/3 正确 | `.simads/diag_solve.py` 输出、`dv_3dl_bound.aedb` 只读检查 | 下一步：用 2 层微带验证"导入→端口→求解"链路，再查通道过孔/焊盘 |
 
 | 45 | 12-13 13:55 | **隔离实验：导入链路本身正常** | 手写 2 层 50 Ω 微带夹具（`layout/iso2l_entry`，RO4003C 8 mil、20 mm、2 个 edge-gap 端口）：**S11 −60.8 dB @0.05 GHz、−32 dB @10 GHz；S21 −0.007 → −0.78 dB**，求解 1 m 23 s。证明 `layout JSON → 3D Layout → 端口 → 求解` 链路可用，开路问题在 6 层通道自身（端口建法/参考层方向/过孔-焊盘） | `layout/iso2l_entry/run/*_trace.csv` | 下一轮把通道改成同一套可用配方 |
+
+| 46 | 12-13 14:05 | **逐层参数化**（SP8T 4 层需求） | 生成器支持 `via.anti_pad_radius_mil_by_layer`（按层覆盖反焊盘）；每层单独切分平面；实测只在 L4 覆盖 40 mil 时**仅 L4** 平面片段高度 1.8976→1.6055 mm，L2/L3/L5 不变；W12 override 支持 `via.anti_pad_radius_mil_by_layer.L4=40`。另：6 层叠层的 **L1 单端微带隔离件通过**（S11 -49.3 dB、S21 -0.13 dB@4GHz） | `layout/layer_var/{spec,layout}.json`、`layout/iso6l_l1/run` | 证明"每层都能改参数"成立 |

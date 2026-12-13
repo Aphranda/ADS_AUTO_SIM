@@ -30,6 +30,22 @@ from simads.hfss.via_channel import (  # noqa: E402
 )
 
 STACKUP_ID = "DIFF_VIA_6L_1P6358"
+MIL_MM = 0.0254
+
+
+def per_layer_antipad_radius_mm(spec, layer_idx: int) -> float:
+    """Anti-pad radius for one inner layer.
+
+    Per-layer parameterisation ("每一层都需要改动参数化"): the global
+    ``via.anti_pad_radius_mil`` is the default, and
+    ``via.anti_pad_radius_mil_by_layer`` overrides it per layer, e.g.
+    ``{"L4": 40.0}`` widens only L4.
+    """
+    via = spec.via
+    default = float(via.get("anti_pad_radius_mil", 28.5))
+    by_layer = via.get("anti_pad_radius_mil_by_layer") or {}
+    value = by_layer.get(f"L{layer_idx}", by_layer.get(str(layer_idx), default))
+    return float(value) * MIL_MM
 
 
 def layer_name(layer_idx: int | None) -> str:
@@ -168,7 +184,8 @@ def port_shapes(design) -> list[dict]:
     return out
 
 
-def split_planes_around_clearances(shapes: list[dict], cutouts: list[tuple]) -> list[dict]:
+def split_planes_around_clearances(shapes: list[dict], cutouts: list[tuple],
+                                   layer: str | None = None) -> list[dict]:
     """Cut the anti-pad clearance out of every plane rectangle.
 
     3D Layout has no "void" primitive in this schema, so a plane with a clearance
@@ -181,6 +198,11 @@ def split_planes_around_clearances(shapes: list[dict], cutouts: list[tuple]) -> 
         if s["kind"] != "rect" or not str(s.get("name", "")).startswith("plane_"):
             out.append(s)
             continue
+        if layer is not None:
+            meta = s.get("metadata") or {}
+            if meta.get("copper_layer") != layer:
+                out.append(s)
+                continue
         x0, y0 = float(s["x"]), float(s["y"])
         x1, y1 = x0 + float(s["w"]), y0 + float(s["h"])
         for (cx0, cy0, cx1, cy1) in cutouts:
@@ -292,12 +314,15 @@ def main(argv=None) -> int:
         s = prim_to_shape(p)
         if s:
             shapes.append(s)
-    # plane clearances: every anti-pad box (role=antipad) becomes a rectangular
-    # window cut out of the planes it overlaps
-    cutouts = [(float(p.x0), float(p.y0), p.x0 + float(p.dx), p.y0 + float(p.dy))
-               for p in design.primitives if p.role == "antipad" and p.kind == "box"]
-    if cutouts:
-        shapes = split_planes_around_clearances(shapes, cutouts)
+    # plane clearances, PER LAYER: each inner layer gets its own anti-pad window
+    # (radius may differ per layer through via.anti_pad_radius_mil_by_layer), so
+    # "每一层都需要改动参数化" holds for the planes, not just the signal layers.
+    via_x_mm = float(design.spec.stackup["signal_via_center_x_mm"])
+    pitch_mm = float(design.spec.via["pair_pitch_mil"]) * MIL_MM
+    for layer_idx in range(2, 6):
+        r = per_layer_antipad_radius_mm(design.spec, layer_idx)
+        window = (via_x_mm - r, -pitch_mm / 2.0 - r, via_x_mm + r, pitch_mm / 2.0 + r)
+        shapes = split_planes_around_clearances(shapes, [window], layer=f"L{layer_idx}")
 
     def reference_piece(x: float, y: float, layer: str) -> str | None:
         """Name of the plane piece on `layer` that contains the point."""

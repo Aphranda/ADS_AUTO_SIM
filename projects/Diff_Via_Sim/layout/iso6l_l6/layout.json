@@ -1,0 +1,29 @@
+{
+  "units": "mm",
+  "layout_id": "iso6l_l6",
+  "layers": [
+    {"name": "cond", "purpose": "metal"},
+    {"name": "pcvia1", "purpose": "via"},
+    {"name": "EM_BOUNDARY", "purpose": "drawing"}
+  ],
+  "shapes": [
+    {"kind": "boundary", "layer": "EM_BOUNDARY", "name": "board_outline", "x": -1.0, "y": -4.0, "w": 22.0, "h": 8.0},
+    {"kind": "reference_ground_plane", "layer": "cond", "name": "gnd_l5", "x": -1.0, "y": -4.0, "w": 22.0, "h": 8.0,
+     "metadata": {"net": "GND", "copper_layer": "L5"}},
+    {"kind": "rect", "layer": "cond", "name": "input_feed", "x": 0.0, "y": -0.2315, "w": 19.95, "h": 0.463,
+     "metadata": {"net": "SIG", "copper_layer": "L6"}},
+    {"kind": "rect", "layer": "cond", "name": "output_feed", "x": 19.95, "y": -0.2315, "w": 0.05, "h": 0.463,
+     "metadata": {"net": "SIG", "copper_layer": "L6"}}
+  ],
+  "ports": [
+    {"name": "P1", "number": 1, "x": 0.0, "y": 0.0, "width": 0.463, "layer": "cond", "orientation_deg": 180.0, "reference": null, "kind": "port", "metadata": {}},
+    {"name": "P2", "number": 2, "x": 20.0, "y": 0.0, "width": 0.463, "layer": "cond", "orientation_deg": 0.0, "reference": null, "kind": "port", "metadata": {}}
+  ],
+  "metadata": {
+    "layout_id": "iso6l_l6",
+    "stackup_id": "DIFF_VIA_6L_1P6358",
+    "generator": "hand-written 6-layer isolation fixture: L6 microstrip, reference L5 (above the trace)",
+    "suppress_default_reference_ground_plane": true,
+    "note": "L6 single-ended trace, reference plane is ABOVE the trace - tests the bottom-layer port orientation"
+  }
+}
