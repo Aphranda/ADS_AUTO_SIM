@@ -43,16 +43,31 @@ pm = _helper("pm", _HERE / "param_model_lane.py")
 
 
 def trim_polygon(poly: list[list[float]], centre: list[list[float]], skip: float) -> list[list[float]]:
-    """Drop boundary points within ``skip`` mm of either centerline end (pad zone)."""
-    if skip <= 0 or not poly:
+    """Keep only the boundary points whose arclength projection lies inside
+    [skip, L - skip] along the centerline.
+
+    Trimming by *point-to-endpoint distance* collapses a closed ring into a single
+    rail (R8 experiment), so the trim must be done in the centerline's arclength
+    parameter.
+    """
+    if skip <= 0 or not poly or len(centre) < 2:
         return poly
-    ends = [np.asarray(centre[0], dtype=float), np.asarray(centre[-1], dtype=float)]
-    out = []
-    for p in poly:
-        q = np.asarray(p, dtype=float)
-        if min(float(np.linalg.norm(q - e)) for e in ends) >= skip:
-            out.append(p)
-    return out
+    try:
+        from shapely.geometry import LineString
+        from shapely.ops import nearest_points
+    except Exception:  # noqa: BLE001
+        return poly
+    cl = LineString([tuple(map(float, q)) for q in centre])
+    total = cl.length
+    if total <= 2 * skip:
+        return poly
+    keep = []
+    for q in poly:
+        from shapely.geometry import Point
+        s = cl.project(Point(float(q[0]), float(q[1])))
+        if skip <= s <= total - skip:
+            keep.append(q)
+    return keep if len(keep) >= 3 else poly
 
 
 def percentile(values: list[float], q: float) -> float:
@@ -84,6 +99,10 @@ def main(argv=None) -> int:
                     help="ignore boundary within this distance of the segment ends (padstack zone)")
     ap.add_argument("--p99-mm", type=float, default=0.01)
     ap.add_argument("--max-mm", type=float, default=0.02)
+    ap.add_argument("--width-from", choices=["edb", "area"], default="edb",
+                    help="width source: EDB core.width or measured area/length")
+    ap.add_argument("--width-scale", type=float, default=1.0,
+                    help="scale the modelled width (diagnostic: find the width that minimises deviation)")
     ap.add_argument("--max-age-min", type=float, default=30.0,
                     help="fail when the parameter file is older than this (catches stale snapshots)")
     args = ap.parse_args(argv)
@@ -115,7 +134,13 @@ def main(argv=None) -> int:
         if len(base) < 6:
             skipped_mismatch += 1
             continue
-        poly = pm.offset_polygon(seg["centerline"], seg["width_mm"], curve=args.curve)
+        w_model = seg["width_mm"] * args.width_scale
+        if args.width_from == "area":
+            # measured width straight from the snapshot: area / centerline length
+            ln = pm.polyline_length(seg["centerline"])
+            if ln > 0:
+                w_model = pm.polygon_area(base) / ln
+        poly = pm.offset_polygon(seg["centerline"], w_model, curve=args.curve)
         if len(poly) < 3:
             continue
         # distance-based sanity: most baseline points must sit close to the
