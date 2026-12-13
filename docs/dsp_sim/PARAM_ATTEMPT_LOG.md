@@ -127,3 +127,5 @@ Owner: DSP_SIM
 | 49 | 12-13 15:10 | 隔离矩阵补全（L6 底面） | 6 层 L6 微带（参考 L5 在上）跑通但高频回损差：S11 -30 dB @0.05 GHz → **-4.2 dB @2.5 GHz / -5.1 dB @10 GHz**，S21 -0.009 → -2.2 dB；判读为**底面端口方向不对**（模板固定 Upper，L6 需 Lower） | `layout/iso6l_l6/run/*_trace.csv` | 剩余两问题：底面端口 alignment、过孔建法（AEDT 崩溃） |
 
 | 50 | 12-13 15:45 | 板卡 SVG（仅核心差分网络）+ 根因修复 | 新增 `tools/layout/render_board_diff_svg.py`（layout JSON → SVG/PNG，只画 SIG_A/SIG_B）；渲染时发现**5 个介质盒被当铜皮输出并赋 net=SIG_B**（整板被覆盖）→ 已在生成器跳过 dielectric；重生成后 34 图元、nets GND24/SIG_A5/SIG_B5，契约 28/28；重建干净工程 `dv_channel_clean.aedt`（40 图元）+ 4 端口绑定持久化验证通过 | `layout/quick/board_diff_only.svg`、`dv_channel_clean.aedt` | 这就是 `ambiguous net assignment` 的根因 |
+
+| 51 | 12-13 16:00 | DSP 整板 SVG（只核心差分线） | 新增 `tools/layout/render_edb_core_pairs_svg.py`：从 DSP 原始板 EDB（`D:\Work\DSP\Data\800G_87803_1291434`，8 层、1252 图元，pyedb 只读、不启 AEDT）按 `core_pairs_classified.json` 的 8 对核心差分（16 个 net）过滤，画整板 100×222 mm + 差分线局部放大；P 实线 / N 虚线、图例带层名（4 对 L4_ART、4 对 TOP） | `projects/dsp_cpwg_baseline/evidence/board_core_diff_only.{svg,png}` | 26 个图元命中 8 对；其余网络（GND/电源/普通信号）全部隐藏 |

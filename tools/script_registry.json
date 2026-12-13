@@ -1735,6 +1735,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "render a layout JSON as SVG/PNG with only the core differential nets (optionally all layers)"
+    },
+    "tools/layout/render_edb_core_pairs_svg.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "render a whole board from its EDB filtered to the classified core differential pairs (pyedb read-only, no AEDT)"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
