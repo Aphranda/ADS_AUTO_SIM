@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Parametric lane model: centreline + width -> copper, with regression check.
 
 Three subcommands, all numpy only (no AEDT, no shapely):
@@ -117,12 +117,20 @@ def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = T
     if _LineString is not None:
         cap = "round" if cap_extend else "flat"
         jstyle = "round" if join == "round" else "mitre"
-        poly = _LineString([tuple(map(float, p)) for p in centre]).buffer(
-            width / 2.0, cap_style=cap, join_style=jstyle, resolution=arc_steps)
-        if poly.is_empty:
-            return []
-        return [[round(float(x), 6), round(float(y), 6)]
-                for x, y in poly.exterior.coords]
+        # keep strictly distinct points: duplicated vertices make buffer() empty
+        pts: list[tuple[float, float]] = []
+        for p in c:
+            q = (float(p[0]), float(p[1]))
+            if not pts or math.dist(pts[-1], q) > 1e-9:
+                pts.append(q)
+        if len(pts) >= 2:
+            poly = _LineString(pts).buffer(
+                width / 2.0, cap_style=cap, join_style=jstyle, resolution=arc_steps)
+            if not poly.is_empty:
+                coords = [[round(float(x), 6), round(float(y), 6)]
+                          for x, y in poly.exterior.coords]
+                if len(coords) >= 3:
+                    return coords
     half = width / 2.0
     seg = np.diff(c, axis=0)
     seg_len = np.linalg.norm(seg, axis=1)
@@ -244,6 +252,7 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
             net_to_pair[side["negative"]] = (pid, "N")
 
     by_layer: dict[str, list[dict[str, Any]]] = {}
+    pads: dict[str, list[dict[str, Any]]] = {}
     t0 = time.monotonic()
     skipped = 0
     edb = Edb(str(aedb), version="2026.1", isreadonly=True)
@@ -277,6 +286,18 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
                 centre = []
             if len(centre) < 2:
                 skipped += 1
+                # a net primitive without a centerline is a pad/padstack, not a trace:
+                # pads are modelled as their own objects (independent modelling)
+                try:
+                    bb = prim.bbox
+                except Exception:  # noqa: BLE001
+                    bb = None
+                if bb:
+                    pads.setdefault(layer, []).append({
+                        "pair": pid, "side": side, "net": net,
+                        "bbox_mm": [round(v * 1e3, 6) for v in bb],
+                        "shape": type(prim.core).__name__,
+                    })
                 continue
             width = 0.0
             try:
@@ -299,15 +320,15 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
     finally:
         edb.close()
     print(f"  snapshot took {time.monotonic() - t0:.1f}s, "
-          f"segments={sum(len(v) for v in by_layer.values())}, skipped={skipped}")
-    return by_layer
+          f"segments={sum(len(v) for v in by_layer.values())}, pads={sum(len(v) for v in pads.values())}")
+    return by_layer, pads
 
 
 def cmd_snapshot(args) -> int:
     pair_nets = rp.load_phy_nets(args.from_phy) if args.from_phy else rp.load_core_nets(args.params, None)
     for name in (n.strip() for n in args.exclude_pairs.split(",") if n.strip()):
         pair_nets.pop(name, None)
-    by_layer = _snapshot_from_edb(args.aedb, pair_nets, deadline_s=args.deadline_s)
+    by_layer, pads = _snapshot_from_edb(args.aedb, pair_nets, deadline_s=args.deadline_s)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for layer, segs in sorted(by_layer.items()):
@@ -323,7 +344,9 @@ def cmd_snapshot(args) -> int:
             "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "geometry_rule": "copper = offset(centerline, width_mm/2) with miter joins",
             "segments": segs,
+            "pads": pads.get(layer, []),
             "summary": {"pairs": len(pairs), "segments": len(segs),
+                        "pads": len(pads.get(layer, [])),
                         "widths_mm": sorted({s["width_mm"] for s in segs})},
         }
         path = args.out_dir / f"{payload['layout_id']}.json"
@@ -356,6 +379,7 @@ def cmd_generate(args) -> int:
         "width_scale": scale,
         "layout_id": f"{param['layout_id']}_gen_w{scale:g}",
         "shapes": shapes,
+        "pads": param.get("pads", []),
         "metadata": {"signal_layer": param["signal_layer"],
                      "reference_layers": param["reference_layers"],
                      "note": "copper generated from centerline + width (no baseline outline used)"},
@@ -375,12 +399,28 @@ def render(layout: dict[str, Any], out_svg: Path, out_png: Path | None) -> None:
     from matplotlib.patches import Polygon
 
     fig, ax = plt.subplots(figsize=(9, 8), dpi=160)
+    xs: list[float] = []
+    ys: list[float] = []
     for s in layout["shapes"]:
         side = str(s["name"]).rsplit("_", 1)[-1]
         color = "#d62728" if side == "N" else "#1f77b4"
+        for p in s["points"]:
+            xs.append(float(p[0]))
+            ys.append(float(p[1]))
         ax.add_patch(Polygon([(p[0], p[1]) for p in s["points"]], closed=True,
                              facecolor=color, edgecolor=color, lw=0.2,
                              ls="--" if side == "N" else "-", alpha=0.95))
+    for pad in layout.get("pads", []):
+        x0, y0, x1, y1 = pad["bbox_mm"]
+        color = "#d62728" if pad["side"] == "N" else "#1f77b4"
+        ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=color,
+                                   edgecolor="#333333", lw=0.5, alpha=0.55, zorder=5))
+        xs += [x0, x1]
+        ys += [y0, y1]
+    if xs:
+        pad = 0.05 * max(max(xs) - min(xs), max(ys) - min(ys), 1e-3)
+        ax.set_xlim(min(xs) - pad, max(xs) + pad)
+        ax.set_ylim(min(ys) - pad, max(ys) + pad)
     ax.set_aspect("equal")
     ax.grid(True, color="#efefef", lw=0.5)
     ax.set_title(f"parametric model | {layout['layout_id']}\n"
