@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Compare the parametric model against the snapshot (baseline) geometry.
 
 For every segment in a ``*_lanes_parametric.json`` file:
@@ -90,7 +90,11 @@ def main(argv=None) -> int:
     rows: list[dict] = []
     skipped_degenerate = 0
     skipped_mismatch = 0
+    skipped_pour = 0
     for seg in param.get("segments", []):
+        if seg.get("role") == "pour":
+            skipped_pour += 1
+            continue
         base = seg.get("baseline_outline")
         if not base:
             continue
@@ -138,6 +142,7 @@ def main(argv=None) -> int:
         "segments": len(rows),
         "skipped_degenerate": skipped_degenerate,
         "skipped_mismatch": skipped_mismatch,
+        "skipped_pour": skipped_pour,
         "max_dev_mm": round(max(devs), 6) if devs else None,
         "p50_dev_mm": round(percentile(devs, 50), 6),
         "p90_dev_mm": round(percentile(devs, 90), 6),

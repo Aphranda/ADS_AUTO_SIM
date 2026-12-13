@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Parametric lane model: centreline + width -> copper, with regression check.
 
 Three subcommands, all numpy only (no AEDT, no shapely):
@@ -202,6 +202,10 @@ def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = T
     return [[round(float(x), 6), round(float(y), 6)] for x, y in poly]
 
 
+def polyline_length(points: list[list[float]]) -> float:
+    return float(sum(math.dist(points[i], points[i + 1]) for i in range(len(points) - 1)))
+
+
 def polygon_area(poly: list[list[float]]) -> float:
     a = np.asarray(poly, dtype=float)
     if len(a) < 3:
@@ -316,19 +320,23 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
             # only a real polygon (>=6 vertices) is a trustworthy baseline; the
             # bbox fallback would silently poison the regression numbers
             good_outline = outline if len(outline) >= 6 else []
-            dropped_invalid = 0
-            if good_outline:
-                ox = [p[0] * 1e3 for p in good_outline]
-                oy = [p[1] * 1e3 for p in good_outline]
-                cx = [p[0] for p in centre]
-                cy = [p[1] for p in centre]
-                margin = width + 0.05
-                inside = (min(cx) >= min(ox) - margin and max(cx) <= max(ox) + margin
-                          and min(cy) >= min(oy) - margin and max(cy) <= max(oy) + margin)
-                if not inside:
-                    # centerline and outline disagree -> the centerline is unusable
-                    dropped_invalid += 1
+            if good_outline and centre:
+                # per-vertex validation: every centerline point must sit within
+                # half a trace width (+ tolerance) of the copper boundary
+                outline_mm = [[p[0] * 1e3, p[1] * 1e3] for p in good_outline]
+                tol = width / 2.0 + 0.1
+                good = sum(1 for p in centre
+                           if max_deviation([p], outline_mm, samples=1) <= tol)
+                if good / len(centre) < 0.9:
                     centre = []
+            role = "trace"
+            if good_outline and centre:
+                length_mm = polyline_length(centre)
+                area_mm2 = polygon_area([[p[0] * 1e3, p[1] * 1e3] for p in good_outline])
+                if length_mm <= 0 or area_mm2 > 3.0 * max(width, 1e-6) * length_mm:
+                    # copper much wider than a stroked trace: a pour / plane tie,
+                    # not a routed trace -> parameterised as a polygon, not as a line
+                    role = "pour"
             if len(centre) < 2:
                 continue
             by_layer.setdefault(layer, []).append({
@@ -338,6 +346,7 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
                 "baseline_outline": [[round(p[0] * 1e3, 6), round(p[1] * 1e3, 6)]
                                      for p in good_outline],
                 "baseline_source": "polygon" if good_outline else "unavailable",
+                "role": role,
             })
     finally:
         edb.close()

@@ -13,7 +13,7 @@
     "L5_GND"
   ],
   "source": "D:\\Work\\DSP\\Data\\800G_87803_1291434\\800G_87803_1291434-24.1.aedb",
-  "created_at": "2026-12-13T09:53:06+00:00",
+  "created_at": "2026-12-13T09:54:01+00:00",
   "geometry_rule": "copper = offset(centerline, width_mm/2) with miter joins",
   "segments": [
     {
@@ -357,7 +357,8 @@
           78.435014
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR2",
@@ -756,7 +757,8 @@
           64.125769
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR4",
@@ -911,7 +913,8 @@
           69.949929
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR4",
@@ -1314,7 +1317,8 @@
           58.961553
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR4",
@@ -1557,7 +1561,8 @@
           58.556348
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR4",
@@ -1836,7 +1841,8 @@
           58.524425
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR4",
@@ -2195,7 +2201,8 @@
           42.133231
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR4",
@@ -2550,7 +2557,8 @@
           59.318144
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR6",
@@ -3193,7 +3201,8 @@
           53.147375
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR6",
@@ -3276,7 +3285,8 @@
           53.148631
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR6",
@@ -3795,7 +3805,8 @@
           53.301148
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR6",
@@ -4470,7 +4481,8 @@
           53.627782
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR8",
@@ -4769,7 +4781,8 @@
           41.540783
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR8",
@@ -4992,7 +5005,8 @@
           46.941886
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR8",
@@ -5731,7 +5745,8 @@
           61.464551
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR8",
@@ -6190,7 +6205,8 @@
           47.120733
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR55",
@@ -6581,7 +6597,8 @@
           32.042497
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR55",
@@ -7036,7 +7053,8 @@
           24.523858
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "D1_RX5_OUT",
@@ -7391,7 +7409,8 @@
           32.042471
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "D1_RX5_OUT",
@@ -7770,7 +7789,8 @@
           9.510158
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR58",
@@ -8149,7 +8169,8 @@
           32.042497
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR58",
@@ -8588,7 +8609,8 @@
           24.64562
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "D1_RX1_OUT",
@@ -8879,7 +8901,8 @@
           29.83357
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "D1_RX1_OUT",
@@ -9026,7 +9049,8 @@
           29.83357
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "D1_RX1_OUT",
@@ -9109,7 +9133,8 @@
           29.83357
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR17",
@@ -9488,7 +9513,8 @@
           32.173546
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR17",
@@ -9867,7 +9893,8 @@
           32.040702
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR19",
@@ -10222,7 +10249,8 @@
           32.173573
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR19",
@@ -10601,7 +10629,8 @@
           32.040702
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "D1_TX3_IN",
@@ -10980,7 +11009,8 @@
           32.173546
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "D1_TX3_IN",
@@ -11359,7 +11389,8 @@
           32.040702
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "HTX1",
@@ -11754,7 +11785,8 @@
           9.514493
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "HTX1",
@@ -12189,7 +12221,8 @@
           28.356898
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR28",
@@ -13112,7 +13145,8 @@
           75.764537
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR28",
@@ -13415,7 +13449,8 @@
           64.059745
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR28",
@@ -14450,7 +14485,8 @@
           78.592827
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR28",
@@ -14801,7 +14837,8 @@
           52.343718
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR30",
@@ -15084,7 +15121,8 @@
           42.137621
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR30",
@@ -15523,7 +15561,8 @@
           58.224579
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR30",
@@ -16406,7 +16445,8 @@
           72.935993
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR30",
@@ -16685,7 +16725,8 @@
           58.792678
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR34",
@@ -17568,7 +17609,8 @@
           64.450615
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR34",
@@ -17651,7 +17693,8 @@
           52.919735
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR34",
@@ -18090,7 +18133,8 @@
           52.850986
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR34",
@@ -18973,7 +19017,8 @@
           67.279159
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR34",
@@ -19136,7 +19181,8 @@
           53.215332
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR34",
@@ -19791,7 +19837,8 @@
           53.093313
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR38",
@@ -20162,7 +20209,8 @@
           41.671859
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR38",
@@ -20561,7 +20609,8 @@
           47.239798
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR38",
@@ -21516,7 +21565,8 @@
           61.622325
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR38",
@@ -21863,7 +21913,8 @@
           47.706039
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "D1_RX1_OUT",
@@ -22114,7 +22165,8 @@
           32.671623
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "D1_RX1_OUT",
@@ -22325,7 +22377,8 @@
           27.224625
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR2",
@@ -23368,7 +23421,8 @@
           75.606763
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     },
     {
       "pair": "DIFFPAIR2",
@@ -23723,7 +23777,8 @@
           63.800221
         ]
       ],
-      "baseline_source": "polygon"
+      "baseline_source": "polygon",
+      "role": "trace"
     }
   ],
   "pads": [],
