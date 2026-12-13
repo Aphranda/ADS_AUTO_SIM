@@ -1,10 +1,10 @@
 {
   "schema_version": "0.1.0",
   "kind": "log_conventions",
-  "generated_at": "2026-12-13T18:23:43",
+  "generated_at": "2026-12-13T18:23:59",
   "checked": 27,
-  "failed": 1,
-  "verdict": "FAIL",
+  "failed": 0,
+  "verdict": "PASS",
   "warnings": [
     "172 records predate the convention",
     "130 legacy reports below ROUND_43"
@@ -84,9 +84,9 @@
     },
     {
       "check": "run records (new)",
-      "ok": false,
+      "ok": true,
       "warn_only": false,
-      "detail": "1 incomplete: ['param_vs_snapshot_l4_art.json: not an object']"
+      "detail": "0 incomplete: []"
     },
     {
       "check": "run records (legacy grandfathered)",
