@@ -106,16 +106,18 @@ def main(argv=None) -> int:
         if not overlaps(bb_base, bb_centre, pad=seg["width_mm"] + 0.5):
             skipped_mismatch += 1
             continue
-        # sanity: an outline several times bigger than the centerline span belongs
-        # to another primitive (or is a bbox fallback), not to this segment
-        diag_base = ((bb_base[2] - bb_base[0]) ** 2 + (bb_base[3] - bb_base[1]) ** 2) ** 0.5
-        diag_centre = ((bb_centre[2] - bb_centre[0]) ** 2
-                       + (bb_centre[3] - bb_centre[1]) ** 2) ** 0.5
-        if len(base) < 6 or diag_centre <= 0 or not (0.3 <= diag_base / diag_centre <= 3.0):
+        if len(base) < 6:
             skipped_mismatch += 1
             continue
         poly = pm.offset_polygon(seg["centerline"], seg["width_mm"], curve=args.curve)
         if len(poly) < 3:
+            continue
+        # distance-based sanity: most baseline points must sit close to the
+        # generated boundary, otherwise the outline belongs to another primitive
+        tol = 2.0 * seg["width_mm"] + 0.05
+        close = sum(1 for p in base if pm.max_deviation([p], poly, samples=1) <= tol)
+        if close / len(base) < 0.5:
+            skipped_mismatch += 1
             continue
         trimmed = trim_polygon(poly, seg["centerline"], args.skip_ends_mm)
         if len(trimmed) < 3:

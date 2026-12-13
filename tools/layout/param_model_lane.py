@@ -280,6 +280,9 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
                     return float(q[0]), float(q[1])
                 centre = [[round(x * 1e3, 6), round(y * 1e3, 6)]
                           for x, y in (_xy(q) for q in pts)]
+                # drop non-finite vertices (pyedb occasionally yields inf/NaN at
+                # arc endpoints); leaving one in makes the buffered polygon explode
+                centre = [p for p in centre if math.isfinite(p[0]) and math.isfinite(p[1])]
             except Exception as exc:  # noqa: BLE001
                 if skipped < 3:
                     print(f"  centerline error for {net}: {type(exc).__name__}: {exc}")
@@ -310,12 +313,31 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
             except Exception:  # noqa: BLE001
                 width = 0.0
             outline = rp.path_outline(prim)
+            # only a real polygon (>=6 vertices) is a trustworthy baseline; the
+            # bbox fallback would silently poison the regression numbers
+            good_outline = outline if len(outline) >= 6 else []
+            dropped_invalid = 0
+            if good_outline:
+                ox = [p[0] * 1e3 for p in good_outline]
+                oy = [p[1] * 1e3 for p in good_outline]
+                cx = [p[0] for p in centre]
+                cy = [p[1] for p in centre]
+                margin = width + 0.05
+                inside = (min(cx) >= min(ox) - margin and max(cx) <= max(ox) + margin
+                          and min(cy) >= min(oy) - margin and max(cy) <= max(oy) + margin)
+                if not inside:
+                    # centerline and outline disagree -> the centerline is unusable
+                    dropped_invalid += 1
+                    centre = []
+            if len(centre) < 2:
+                continue
             by_layer.setdefault(layer, []).append({
                 "pair": pid, "side": side, "net": net,
                 "width_mm": round(width, 6),
                 "centerline": centre,
                 "baseline_outline": [[round(p[0] * 1e3, 6), round(p[1] * 1e3, 6)]
-                                     for p in outline] if outline else [],
+                                     for p in good_outline],
+                "baseline_source": "polygon" if good_outline else "unavailable",
             })
     finally:
         edb.close()
