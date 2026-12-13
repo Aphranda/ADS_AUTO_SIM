@@ -61,7 +61,10 @@ def main(argv=None) -> int:
             trimmed = cmp_mod.trim_polygon(poly, seg["centerline"], args.skip_ends_mm)
             if len(trimmed) < 3:
                 trimmed = poly
-            dev = pm.max_deviation(trimmed, base)
+            # score by AREA error: max_dev is dominated by the end regions and is
+            # blind to the body width (R24 finding)
+            a_base = pm.polygon_area(base)
+            dev = abs(pm.polygon_area(poly) - a_base) / a_base if a_base > 0 else 1.0
             if dev < best[0]:
                 best = (dev, w)
         seg.setdefault("width_edb_mm", round(w_edb, 6))
