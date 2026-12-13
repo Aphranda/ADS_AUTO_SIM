@@ -103,8 +103,60 @@ def centreline_from_outline(points: list[list[float]]) -> tuple[list[list[float]
 
 
 
-def skeleton_centerline(points: list[list[float]], width: float, grid_mm: float = 0.02,
-                        keep_frac: float = 0.45):
+
+
+def scan_centerline(points_mm: list[list[float]], grid_mm: float = 0.02,
+                    bin_mm: float = 0.1):
+    """Scan the copper and fit the centerline.
+
+    Rasterise the polygon, rotate into the trace's principal frame, then for every
+    slice along the trace average the covered cells (centroid) -> a point stream
+    that is fitted with a B-spline. Simple, monotone and independent of both the
+    EDB centerline and the skeleton chaining.
+    """
+    if _LineString is None or len(points_mm) < 6:
+        return None, None
+    from shapely import contains_xy
+    poly = _Polygon([(float(q[0]), float(q[1])) for q in points_mm])
+    if not poly.is_valid:
+        poly = poly.buffer(0)
+    if poly.is_empty:
+        return None, None
+    x0, y0, x1, y1 = poly.bounds
+    xs = np.arange(x0 - grid_mm, x1 + grid_mm, grid_mm)
+    ys = np.arange(y0 - grid_mm, y1 + grid_mm, grid_mm)
+    gx, gy = np.meshgrid(xs, ys)
+    inside = contains_xy(poly, gx, gy)
+    if inside.sum() < 5:
+        return None, None
+    px = gx[inside]
+    py = gy[inside]
+    centre = np.array([px.mean(), py.mean()])
+    _u, _s, vt = np.linalg.svd(np.column_stack([px, py]) - centre, full_matrices=False)
+    axis_u, axis_v = vt[0], vt[1]
+    u = (np.column_stack([px, py]) - centre) @ axis_u
+    v = (np.column_stack([px, py]) - centre) @ axis_v
+    nbins = max(int((u.max() - u.min()) / bin_mm), 3)
+    edges = np.linspace(u.min(), u.max(), nbins + 1)
+    idx = np.clip(np.digitize(u, edges) - 1, 0, nbins - 1)
+    us, vs, ws = [], [], []
+    for b in range(nbins):
+        m = idx == b
+        if m.sum() < 3:
+            continue
+        us.append(float(u[m].mean()))
+        vs.append(float(v[m].mean()))
+        ws.append(float(m.sum()) * grid_mm)
+    if len(us) < 2:
+        return None, None
+    pts = np.column_stack([us, vs]) @ np.vstack([axis_u, axis_v]) + centre
+    smooth, _info = fit_spline([[float(a), float(b)] for a, b in pts], points=max(len(pts), 8))
+    width = float(np.median(ws)) if ws else 0.0
+    return smooth or [[float(a), float(b)] for a, b in pts], width
+
+
+def skeleton_centerline(points: list[list[float]], width: float, grid_mm: float = 0.01,
+                        keep_frac: float = 0.30):
     """Distance-transform skeleton: points whose distance to the boundary is close
     to half the trace width, chained into a polyline.
 
@@ -417,8 +469,9 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
             good_outline = outline if len(outline) >= 6 else []
             skel = None
             if USE_SKELETON and good_outline:
-                skel = skeleton_centerline(good_outline, width)
+                skel, scan_w = scan_centerline([[q[0] * 1e3, q[1] * 1e3] for q in good_outline])
                 if skel:
+                    src = "skeleton"
                     # keep the authoritative width from the EDB path; the skeleton
                     # only supplies the path (its rail-pair width can under-estimate)
                     centre = skel
@@ -432,10 +485,12 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
                 if good / len(centre) < 0.9:
                     centre = []
             role = "trace"
+            src = "edb_centerline"
             skel = None
             if USE_SKELETON and good_outline:
-                skel = skeleton_centerline(good_outline, width)
+                skel, scan_w = scan_centerline([[q[0] * 1e3, q[1] * 1e3] for q in good_outline])
                 if skel:
+                    src = "skeleton"
                     # keep the authoritative width from the EDB path; the skeleton
                     # only supplies the path (its rail-pair width can under-estimate)
                     centre = skel
@@ -456,6 +511,7 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
                                      for p in good_outline],
                 "baseline_source": "polygon" if good_outline else "unavailable",
                 "role": role,
+                "centreline_source": src,
             })
     finally:
         edb.close()
