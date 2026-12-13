@@ -121,6 +121,7 @@ def main(argv=None) -> int:
         if not base:
             continue
         # a segment shorter than the two pad zones has no routed body to compare
+        skip_eff = args.skip_ends_mm
         if args.skip_ends_mm > 0 and seg.get("centerline"):
             _len = pm.polyline_length(seg["centerline"])
             if _len <= 2 * args.skip_ends_mm:
@@ -157,7 +158,7 @@ def main(argv=None) -> int:
         if close / len(base) < 0.5:
             skipped_mismatch += 1
             continue
-        trimmed = trim_polygon(poly, seg["centerline"], args.skip_ends_mm)
+        trimmed = trim_polygon(poly, seg["centerline"], skip_eff)
         if len(trimmed) < 3:
             trimmed = poly
 
