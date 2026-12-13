@@ -1861,6 +1861,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "review sheet: one panel per (signal layer, reference layer) with the plane extent and the lane copper"
+    },
+    "tools/layout/extract_vias_parametric.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": true,
+      "notes": "extract 1:1 parametric via records (position, padstack, layer range, backdrill fields) from the EDB"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
