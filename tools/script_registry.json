@@ -1756,6 +1756,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "render generated layout JSON (traces + rebuilt reference planes) as a multi-panel SVG"
+    },
+    "tools/layout/render_edb_lane_refs_svg.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "reference-context sheet: extracted diff pairs together with the planes that reference them (TOP->L2, inner->upper+lower), read from the EDB"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
