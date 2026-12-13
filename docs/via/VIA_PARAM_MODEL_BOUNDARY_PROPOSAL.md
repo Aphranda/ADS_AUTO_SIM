@@ -226,6 +226,24 @@ HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
 **三层隔离结果（本轮）**：同一套端口配方（`input_feed`/`output_feed` + 显式 edge + `em-boundary`）在
 **6 层叠层的 L1 微带**上通过：`S11 -49.3 dB @0.05 GHz`、`S21 -0.006 dB → -0.13 dB @4 GHz`（`layout/iso6l_l1/run/*_trace.csv`）。
 
+### 方案取舍评估（2026-12-13）：新生成器 vs 既有 `build_diff_via_pcb.py`
+
+| 维度 | A. 新生成器 `generate_diff_via_channel_layout.py` | B. 既有 `build_diff_via_pcb.py` | 结论 |
+|---|---|---|---|
+| 叠层来源 | **由 spec 推导**（`DIFF_VIA_6L_1P6358`：Cu 1.4 mil / Die 11.2 mil），与 60 mm 通道 spec、W12 扫描一致 | `M9_6L_1P6MM`（内层铜 0.0175 mm，与 spec 的 0.0356 mm **不一致**） | A 赢 |
+| 参数化覆盖 | 37 个 spec 参数 + **逐层反焊盘覆盖**（`anti_pad_radius_mil_by_layer`） | w/gap/length/via/relief（走线为主，未见逐层覆盖） | A 赢 |
+| 端口建法 | 端口声明齐全（signal/reference/edge），但 app 级建端口电气 OPEN；EDB 建端口不持久 | **EDB 端口用 terminal_point/reference_point 双点绑定**（P1a/P1b/P2a/P2b 均 `ok:true`），保存时报 `Failed to save database` | B 的建法更对，A 的声明更全 → **合并** |
+| 契约/门禁 | layout JSON 通过 `validate_layout_contract` **28/28** | 无契约检查记录 | A 赢 |
+| 现状证据 | 6 层导入 41 图元 + ValidateCircuit 通过；隔离件 S11 −49 dB 证明链路可用 | `build.json status=ok`、`audit.json pass`，但 ports.json `failed` | 平（都需要修端口） |
+
+**评估结论**：**不是二选一，而是合并**——
+以 **A（spec 驱动生成器）** 作为唯一版图来源（叠层、逐层参数、契约都在它这里），
+把 **B 的端口创建方式**（在 build 会话内、保存之前，用 EDB `terminal_point`/`reference_point` 双点绑定）
+移植进 `create_layout_ports` 的 `layout` 分支；B 本身退为参考实现（不再维护两套）。
+
+**理由**：B 的端口点位法已被证明"能建出来且 `ok:true`"，失败点在保存时机（AEDT 持有工程）；
+A 的叠层/参数/契约是当前所有结论的分母，换成 M9 会让 60 mm 基线与 W12 角点表全部失去可比性。
+
 ### 阶段 C：切换 W12 与角点表
 
 - W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；

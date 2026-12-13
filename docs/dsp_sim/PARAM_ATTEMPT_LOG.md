@@ -119,3 +119,5 @@ Owner: DSP_SIM
 | 45 | 12-13 13:55 | **隔离实验：导入链路本身正常** | 手写 2 层 50 Ω 微带夹具（`layout/iso2l_entry`，RO4003C 8 mil、20 mm、2 个 edge-gap 端口）：**S11 −60.8 dB @0.05 GHz、−32 dB @10 GHz；S21 −0.007 → −0.78 dB**，求解 1 m 23 s。证明 `layout JSON → 3D Layout → 端口 → 求解` 链路可用，开路问题在 6 层通道自身（端口建法/参考层方向/过孔-焊盘） | `layout/iso2l_entry/run/*_trace.csv` | 下一轮把通道改成同一套可用配方 |
 
 | 46 | 12-13 14:05 | **逐层参数化**（SP8T 4 层需求） | 生成器支持 `via.anti_pad_radius_mil_by_layer`（按层覆盖反焊盘）；每层单独切分平面；实测只在 L4 覆盖 40 mil 时**仅 L4** 平面片段高度 1.8976→1.6055 mm，L2/L3/L5 不变；W12 override 支持 `via.anti_pad_radius_mil_by_layer.L4=40`。另：6 层叠层的 **L1 单端微带隔离件通过**（S11 -49.3 dB、S21 -0.13 dB@4GHz） | `layout/layer_var/{spec,layout}.json`、`layout/iso6l_l1/run` | 证明"每层都能改参数"成立 |
+
+| 47 | 12-13 14:20 | 方案取舍评估（新生成器 vs build_diff_via_pcb） | 维度对比：叠层一致性与逐层参数化 A 赢；端口建法 B 的 terminal/reference 双点绑定更对（但保存失败）；契约 A 28/28 | 结论：**合并**——A 作唯一版图来源，移植 B 的端口点位法进 `create_layout_ports`；B 退为参考实现 | `VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md` 方案取舍节 |
