@@ -266,3 +266,16 @@ ADS Python check_ads_python_env.py --profile home 通过，keysight.ads.de/ael/d
 4. 地图由 `tools/workflows/build_tools_index.py` 生成到 `tools/README.md`（勿手改）。
 
 **当前结构**：全仓 269 个脚本 = 根目录 70 + 子目录 156 + attic 43。
+
+### 3.5 2026-12-13 仓库根目录清零（`D:\Work\ADS_AUTO_SIM\*.py`）
+
+**问题**：根目录躺着 **14 个 `runs_*.py`**（2026-12-12 做 TX1 golden 模型时的探针/求解脚本）。
+它们不在 `tools/` 下，**任何登记/门禁都看不到**——既没登记、也没人知道还算不算可用。
+
+**处置**：全部 `git mv` 到 `tools/attic/golden_runs/`，附 `README.md`（原路径 → 现路径 + 当时用途），
+登记为 `maintenance` + `production_allowed=false`。历史报告里的命令按该 README 换算，报告不重写。
+
+**新增规则（W14 强制）**：**仓库根目录不允许出现 `*.py`**。脚本只能放 `tools/`（或 `src/`），
+否则 `check_script_registry` FAIL（`repo_root_scripts` 字段会直接列出违规文件名）。
+
+**当前结构**：全仓 283 个脚本 = `tools/` 根 70 + 子目录 156 + `attic/` 57（含 `golden_runs/` 14、`round_candidates/` 29、其余 14），根目录 0。

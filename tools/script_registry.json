@@ -1621,6 +1621,90 @@
       "runtime": "host",
       "production_allowed": false,
       "notes": "auto-classified by check_script_registry --emit; review before use | archived to tools/attic/round_candidates 2026-12-13 (round-era, superseded by optimizer config)"
+    },
+    "tools/attic/golden_runs/runs_ablate_2l.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_build_master_4p.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_conv_3g.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_export_only.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_inspect_2l.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_make_4ports.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_make_diff_wave_ports.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_make_wave_ports.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_param_grid.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_probe_open.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_probe_step.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_solve_cutout.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_solve_with_var.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
+    },
+    "tools/attic/golden_runs/runs_sweep_dense.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "2026-12-12 golden-model probe; moved out of the repo root 2026-12-13 (see tools/attic/golden_runs/README.md)"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

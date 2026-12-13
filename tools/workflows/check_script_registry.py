@@ -111,17 +111,24 @@ def main(argv=None) -> int:
         except Exception:  # noqa: BLE001
             root_nodoc.append(rel)
 
+    # repo root policy: no loose *.py at the repository root - scripts live under
+    # tools/ (or src/). The 2026-12-12 golden-model probes sat there for a day and
+    # were invisible to every registry check.
+    repo_root_py = sorted(p.name for p in REPO.glob("*.py"))
+
     failed = bool(missing or stale or unknown_class)
     failed = failed or bool(root_bad) or bool(root_nodoc)
+    failed = failed or bool(repo_root_py)
     payload = {
         "schema_version": "0.1.0", "kind": "script_registry_check",
         "generated_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
         "checked": len(disk), "registered": len(scripts),
         "unregistered": missing, "stale": stale, "bad_values": bad_values,
         "root_round_era": root_bad, "root_missing_docstring": root_nodoc,
+        "repo_root_scripts": repo_root_py,
         "verdict": "PASS" if not failed else "FAIL",
         "failed": (len(missing) + len(stale) + len(unknown_class)
-                   + len(root_bad) + len(root_nodoc)),
+                   + len(root_bad) + len(root_nodoc) + len(repo_root_py)),
     }
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
@@ -136,6 +143,8 @@ def main(argv=None) -> int:
         print(f"  round-era script at tools/ root ({len(root_bad)}): {root_bad[:5]}")
     if root_nodoc:
         print(f"  root script without docstring ({len(root_nodoc)}): {root_nodoc[:5]}")
+    if repo_root_py:
+        print(f"  script at repo root ({len(repo_root_py)}): {repo_root_py[:5]}")
     return 0 if not failed else 1
 
 

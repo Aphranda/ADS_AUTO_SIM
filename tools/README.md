@@ -41,13 +41,13 @@ Owner: DSP_SIM
 | `analyze_sparams.py` | production | ✅ | Unified config-backed S-parameter scoring CLI. |
 | `analyze_two_line.py` | production | ✅ | Two-line extraction: separate line attenuation from launch loss. |
 | `audit_json_artifacts.py` | diagnostic | ✅ | Audit tracked JSON/JSONL artifacts against SIM naming rules. |
-| `build_i7_fr4_optimization_dataset.py` | production | ✅ | （无法解析） |
+| `build_i7_fr4_optimization_dataset.py` | production | ✅ | Build a joined optimization dataset for the FR4 7th-order interdigital BPF. |
 | `build_interdigital_nn_dataset.py` | production | ✅ | Build a refined-parameter NN dataset for the FR4 7th-order interdigital BPF. |
 | `build_pixel_qr_nn_dataset.py` | production | ✅ | Build a neural-network dataset for pixel QR BPF S-parameter candidates. |
 | `check_ads_profile.py` | diagnostic | ✅ | Validate configured ADS automation profiles without launching FEM. |
 | `check_ads_python_env.py` | diagnostic | ✅ | Check whether the current Python can import Keysight ADS automation APIs. |
 | `check_editable_install.py` | diagnostic | ✅ | Check whether the SIM ADS automation package is installed editably. |
-| `check_layout_contract.py` | diagnostic | ✅ | （无法解析） |
+| `check_layout_contract.py` | diagnostic | ✅ | Validate generated layout JSON files against a standard pipeline contract. |
 | `check_machine_profile.py` | diagnostic | ✅ | Check SIMADS machine, ADS, and HFSS profile auto-detection. |
 | `check_pipeline_contract.py` | diagnostic | ✅ | Validate a standard ADS automation pipeline contract without running ADS/FEM. |
 | `check_round_script_migration.py` | diagnostic | ✅ | Validate the round script migration index. |
@@ -55,7 +55,7 @@ Owner: DSP_SIM
 | `compare_power_sum.py` | production | ✅ | Compare power sums (|Sdd21|^2+|Sdd11|^2) at fixed frequencies for several s4p. |
 | `deembed_launch.py` | production | ✅ | Extract the pin-port launch reactance and de-embed it from short lines. |
 | `export_ads_fem_dataset.py` | production | ✅ | Compatibility wrapper for tools/ads/export_ads_fem_dataset.py. |
-| `generate_filter_sweep.py` | production | ✅ | （无法解析） |
+| `generate_filter_sweep.py` | production | ✅ | Generate a batch of interdigital filter DXF candidates from a CSV plan. |
 | `generate_folded_sir_bpf_layout.py` | production | ✅ | Compatibility wrapper for tools/layout/generate_folded_sir_bpf_layout.py. |
 | `generate_hilo_sir_bpf_layout.py` | production | ✅ | Compatibility wrapper for tools/layout/generate_hilo_sir_bpf_layout.py. |
 | `generate_interdigital_filter_layout.py` | production | ✅ | Compatibility wrapper for tools/layout/generate_interdigital_filter_layout.py. |
@@ -81,13 +81,13 @@ Owner: DSP_SIM
 | `plot_stackup_svg.py` | diagnostic | ✅ | Draw a stackup cross-section SVG, top layer at the top, true thickness scale. |
 | `plot_stub_compare_svg.py` | diagnostic | ✅ | SDD21 / SCD21 comparison for two mixed-mode channel exports (stub study). |
 | `propose_filter_candidates.py` | production | ✅ | Unified candidate proposal entry point. |
-| `propose_i7_fr4_surrogate_candidates.py` | production | ✅ | （无法解析） |
+| `propose_i7_fr4_surrogate_candidates.py` | production | ✅ | Propose FR4 7th-order interdigital candidates with a trust-region surrogate. |
 | `rank_interdigital_surrogate_candidates.py` | production | ✅ | Rank interdigital candidate plans with a refined-parameter NN surrogate. |
 | `rank_pixel_qr_surrogate_candidates.py` | production | ✅ | Rank pixel QR candidate masks with a trained S21 surrogate checkpoint. |
 | `rebuild_backend_summary.py` | production | ✅ | Rebuild a backend-neutral run summary from run manifests. |
 | `rebuild_sweep_summary.py` | production | ✅ | Rebuild a sweep summary from per-candidate score CSV files. |
 | `run_ads_filter_candidate.py` | production | ✅ | Run the ADS automation flow for one interdigital filter candidate. |
-| `run_ads_filter_sweep.py` | production | ✅ | （无法解析） |
+| `run_ads_filter_sweep.py` | production | ✅ | Run the generated ADS/FEM closed loop for a CSV sweep plan. |
 | `run_ads_filter_sweep_parallel.py` | production | ✅ | Run ADS/RFPro filter candidates concurrently in one ADS workspace. |
 | `run_sim_filter_candidate.py` | production | ✅ | Standard single-candidate simulator entrypoint for ADS and HFSS backends. |
 | `run_tx_band_mcfil_boardband_batch.py` | production | ✅ | Run TX_BAND1 MCFIL boardband candidates while reusing one AEDT session. |
@@ -103,10 +103,10 @@ Owner: DSP_SIM
 
 | 项 | 值 |
 |---|---|
-| 全仓脚本 | 269 |
+| 全仓脚本 | 283 |
 | 根目录 | 70 |
 | 子目录 | 156 |
-| attic（退役） | 43 |
+| attic（退役） | 57 |
 | 登记表 | `tools/script_registry.json` |
 
 ## 4. 新增脚本怎么放
