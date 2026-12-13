@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "kind": "system_audit",
-  "checked": 210,
+  "checked": 212,
   "failed": 0,
   "sections": [
     "docs",
@@ -116,6 +116,20 @@
       "ok": true,
       "warn_only": false,
       "detail": "docs/via/VIA_LAYOUT_CODE_PROPOSAL.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/via/VIA_BEND_CORNER_PROPOSAL.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/via/VIA_BEND_CORNER_PROPOSAL.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/via/VIA_PORT_SCHEME_PROPOSAL.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/via/VIA_PORT_SCHEME_PROPOSAL.md"
     },
     {
       "system": "skills",

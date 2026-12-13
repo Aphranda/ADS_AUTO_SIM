@@ -101,3 +101,5 @@ Owner: DSP_SIM
 | 36 | 12-13 13:25 | 方案文件按体系惯例归位 | 体系里方案文件是**域目录下的 `00_DESIGN_PROPOSAL.md`**（范例 `docs/diff_cpwg/00_DESIGN_PROPOSAL.md` + 01/02/03 编号系列）；迁移方案从 `docs/arch/ARCH_LAYOUT_CODE_MIGRATION.md` 移到 **`docs/via/00_DESIGN_PROPOSAL.md`**（本通道属 VIA 域：60 mm M9 六层），arch 只保留跨项目约束 LAYOUT-CODE-01 | `docs/via/00_DESIGN_PROPOSAL.md`、`docs/README.md` 路由表、`docs/via/README.md` 先读清单、审计 REQUIRED_DOCS（210 项） | 无重复文档 |
 
 | 37 | 12-13 13:35 | 方案文件命名规则（一个方案一个文件） | 用户指出：不同方案不能塞进同一文件。方案从 `00_DESIGN_PROPOSAL.md` 改名 **`docs/via/VIA_LAYOUT_CODE_PROPOSAL.md`**；`ARCH_DIRECTORY_GOVERNANCE` 新增 §5.1 命名规则（`<域前缀>_<主题>_PROPOSAL.md`，禁止再新建 `00_DESIGN_PROPOSAL.md`）；README/域内索引/审计同步 | 3 份文档 + 审计 REQUIRED_DOCS（210 项） | 历史 `diff_cpwg/00_DESIGN_PROPOSAL.md` 为单一方案，祖父级保留 |
+
+| 38 | 12-13 13:45 | 两个方案各自成文件（示范新命名规则） | 新增 `docs/via/VIA_BEND_CORNER_PROPOSAL.md`（R93 弯折：两条证伪路 + 90° 转角几何/参数/端口/7 条验收判据/风险）与 `docs/via/VIA_PORT_SCHEME_PROPOSAL.md`（端口 A/B/C 对比 + 统一打分口径 + 4 条验收）；README 路由与 via/README 索引同步；审计 REQUIRED_DOCS 212 项 | 两份方案文件 | 不再往 `00_DESIGN_PROPOSAL` 或通用章节堆方案 |
