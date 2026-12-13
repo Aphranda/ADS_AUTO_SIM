@@ -126,6 +126,7 @@ def main(argv=None) -> int:
         trimmed = trim_polygon(poly, seg["centerline"], args.skip_ends_mm)
         if len(trimmed) < 3:
             trimmed = poly
+
         dev = pm.max_deviation(trimmed, base)
         a_base = pm.polygon_area(base)
         area_err = abs(pm.polygon_area(poly) - a_base) / a_base if a_base > 0 else float("inf")
