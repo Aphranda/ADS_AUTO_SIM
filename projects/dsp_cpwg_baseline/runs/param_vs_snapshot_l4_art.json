@@ -1,7 +1,7 @@
 {
   "kind": "param_vs_snapshot",
-  "param_sha256": "219837928350bf37",
-  "param_age_min": 0.2,
+  "param_sha256": "7a13e21a5a09fba4",
+  "param_age_min": 0.1,
   "stale": false,
   "verdict": "FAIL",
   "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_l4_art_lanes_parametric.json",
@@ -19,11 +19,11 @@
     "skipped_pour": 0,
     "skipped_short": 4,
     "max_dev_mm": 0.038106,
-    "p50_dev_mm": 0.006281,
-    "p90_dev_mm": 0.01621,
+    "p50_dev_mm": 0.006035,
+    "p90_dev_mm": 0.014464,
     "p99_dev_mm": 0.036486,
     "p50_area_err": 0.002603,
-    "p99_area_err": 0.223301
+    "p99_area_err": 0.065773
   },
   "worst": [
     {
@@ -61,26 +61,10 @@
     {
       "pair": "D1_RX1_OUT",
       "side": "P",
-      "width_mm": 0.164592,
-      "max_dev_mm": 0.01993,
-      "area_err": 0.095174,
-      "segments_points": 2
-    },
-    {
-      "pair": "DIFFPAIR6",
-      "side": "P",
-      "width_mm": 0.143637,
-      "max_dev_mm": 0.01621,
-      "area_err": 0.248501,
-      "segments_points": 2
-    },
-    {
-      "pair": "DIFFPAIR4",
-      "side": "P",
-      "width_mm": 0.153213,
-      "max_dev_mm": 0.01529,
-      "area_err": 0.198102,
-      "segments_points": 2
+      "width_mm": 0.173736,
+      "max_dev_mm": 0.02273,
+      "area_err": 0.042425,
+      "segments_points": 29
     },
     {
       "pair": "DIFFPAIR4",
@@ -89,6 +73,22 @@
       "max_dev_mm": 0.014464,
       "area_err": 0.089121,
       "segments_points": 3
+    },
+    {
+      "pair": "DIFFPAIR28",
+      "side": "N",
+      "width_mm": 0.191516,
+      "max_dev_mm": 0.013274,
+      "area_err": 0.003071,
+      "segments_points": 7
+    },
+    {
+      "pair": "DIFFPAIR4",
+      "side": "N",
+      "width_mm": 0.191516,
+      "max_dev_mm": 0.011795,
+      "area_err": 0.002603,
+      "segments_points": 5
     }
   ]
 }

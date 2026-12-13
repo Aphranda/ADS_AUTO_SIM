@@ -159,10 +159,12 @@ def scan_centerline(points_mm: list[list[float]], grid_mm: float = 0.02,
     # the width high (PM-10: width must come from the routed body, not the pad zone)
     body = ws[int(len(ws) * 0.1): int(len(ws) * 0.9) + 1] if len(ws) >= 10 else ws
     width = float(np.median(body)) if body else 0.0
-    line = _LineString([tuple(map(float, q)) for q in pts]).simplify(max(width * 0.1, grid_mm))
+    line = _LineString([tuple(map(float, q)) for q in pts]).simplify(max(width * 0.04, grid_mm))
     coords = list(line.coords) if hasattr(line, "coords") else []
-    if len(coords) < 2:
-        return [[float(a), float(b)] for a, b in pts], width
+    if len(coords) < 3:
+        # a 2-point centerline cannot carry curvature: keep the scanned points so a
+        # slightly bowed run is not forced into a straight line
+        return [[round(float(a), 6), round(float(b), 6)] for a, b in pts], width
     return [[round(float(x), 6), round(float(y), 6)] for x, y in coords], width
 
 
