@@ -35,7 +35,12 @@ def main(argv=None) -> int:
     ap.add_argument("--gap-mm", type=float, required=True, help="edge-to-edge gap")
     ap.add_argument("--length-mm", type=float, required=True)
     ap.add_argument("--layer", default="TOP")
-    ap.add_argument("--ref-layer", default="L2_GND")
+    ap.add_argument("--ref-layer", default=None,
+                    help="single reference layer (legacy); prefer --ref-layers")
+    ap.add_argument("--ref-layers", default=None,
+                    help="comma separated reference plane layers; default follows the "
+                         "signal layer (TOP->L2_GND, L4_ART->L3_GND+L5_GND, "
+                         "L6_SIG->L5_GND+L7_GND, BOTTOM->L7_GND)")
     ap.add_argument("--gnd-clearance-mm", type=float, default=0.15,
                     help="signal-to-coplanar-ground gap")
     ap.add_argument("--band-mm", type=float, default=2.0, help="coplanar ground width")
@@ -57,8 +62,22 @@ def main(argv=None) -> int:
     half_board = (band + gc) * 2 + pitch + 4.0
     shapes.append(rect(-2.0, -half_board - 2.0, L + 4.0, 2 * half_board + 4.0,
                        "EM_BOUNDARY", "board_outline", kind="boundary"))
-    shapes.append(rect(-1.0, -half_board - 1.0, L + 2.0, 2 * half_board + 2.0,
-                       args.ref_layer, "reference_ground_plane", kind="reference_ground_plane"))
+    default_refs = {
+        "TOP": ["L2_GND"],
+        "L4_ART": ["L3_GND", "L5_GND"],
+        "L6_SIG": ["L5_GND", "L7_GND"],
+        "BOTTOM": ["L7_GND"],
+    }.get(args.layer, [args.ref_layer or "L2_GND"])
+    if args.ref_layers:
+        ref_layers = [s.strip() for s in args.ref_layers.split(",") if s.strip()]
+    elif args.ref_layer:
+        ref_layers = [args.ref_layer]
+    else:
+        ref_layers = default_refs
+    for ref_layer in ref_layers:
+        shapes.append(rect(-1.0, -half_board - 1.0, L + 2.0, 2 * half_board + 2.0,
+                           ref_layer, f"reference_ground_plane_{ref_layer.lower()}",
+                           kind="reference_ground_plane"))
 
     # coplanar grounds
     y_out_p = y_p + w / 2 + gc

@@ -1,15 +1,17 @@
 {
   "schema_version": "0.1.0",
   "kind": "script_registry_check",
-  "generated_at": "2026-12-13T16:41:53",
-  "checked": 289,
-  "registered": 289,
-  "unregistered": [],
+  "generated_at": "2026-12-13T16:49:02",
+  "checked": 291,
+  "registered": 290,
+  "unregistered": [
+    "tools/layout/render_edb_lane_refs_svg.py"
+  ],
   "stale": [],
   "bad_values": [],
   "root_round_era": [],
   "root_missing_docstring": [],
   "repo_root_scripts": [],
-  "verdict": "PASS",
-  "failed": 0
+  "verdict": "FAIL",
+  "failed": 1
 }

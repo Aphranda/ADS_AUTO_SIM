@@ -1749,6 +1749,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "multi-layer build sheet SVG: one panel per layer with the reference planes and the core differential pairs"
+    },
+    "tools/layout/render_layout_layers_svg.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "render generated layout JSON (traces + rebuilt reference planes) as a multi-panel SVG"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
