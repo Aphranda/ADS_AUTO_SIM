@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Parametric lane model: centreline + width -> copper, with regression check.
 
 Three subcommands, all numpy only (no AEDT, no shapely):
@@ -464,6 +464,23 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
     skipped = 0
     edb = Edb(str(aedb), version="2026.1", isreadonly=True)
     try:
+        # one pass to index every copper polygon (mm) so that other-net copper can
+        # be subtracted from this net's outline (R38/R39)
+        prim_index: list[dict[str, Any]] = []
+        for _p in edb.modeler.primitives:
+            try:
+                _pts = rp.path_outline(_p)
+                _bb = _p.bbox
+            except Exception:  # noqa: BLE001
+                continue
+            if len(_pts) < 3 or not _bb:
+                continue
+            prim_index.append({
+                "net": _p.net.name if getattr(_p, "net", None) else "",
+                "bbox": [_bb[0] * 1e3, _bb[1] * 1e3, _bb[2] * 1e3, _bb[3] * 1e3],
+                "points": [[q[0] * 1e3, q[1] * 1e3] for q in _pts],
+            })
+        print(f"  indexed {len(prim_index)} copper polygons")
         for prim in edb.modeler.primitives:
             net = prim.net.name if getattr(prim, "net", None) else ""
             if net not in net_to_pair:
@@ -523,6 +540,21 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
             # only a real polygon (>=6 vertices) is a trustworthy baseline; the
             # bbox fallback would silently poison the regression numbers
             good_outline = outline if len(outline) >= 6 else []
+            if good_outline and prim_index:
+                try:
+                    from shapely.geometry import Polygon as _Poly
+                    _own = _Poly([[q[0] * 1e3, q[1] * 1e3] for q in good_outline])
+                    if not _own.is_valid:
+                        _own = _own.buffer(0)
+                    _bb = prim.bbox
+                    _cut = _other_net_cutouts(
+                        prim_index, net,
+                        [_bb[0] * 1e3, _bb[1] * 1e3, _bb[2] * 1e3, _bb[3] * 1e3], _own)
+                except Exception:  # noqa: BLE001
+                    _cut = None
+                if _cut is not None and not _cut.is_empty:
+                    good_outline = [[float(x) * 1e-3, float(y) * 1e-3]
+                                    for x, y in _cut.exterior.coords]
             skel = None
             if USE_SKELETON and good_outline:
                 skel, scan_w = scan_centerline([[q[0] * 1e3, q[1] * 1e3] for q in good_outline])
