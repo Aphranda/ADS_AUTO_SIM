@@ -77,3 +77,5 @@ Owner: DSP_SIM
 | 24 | 12-13 09:24 | 环境日志 + 轮次索引 | 新增 `log_env_snapshot.py`（AEDT 2026.1.0.1 / pyaedt 1.10.0 / 许可 1055@localhost / 核数）与 `build_round_index.py`（130 份报告、42 轮次全部索引化） | `runs/env_snapshot.json`、`docs/dsp_sim/ENV_LOG.md`、`docs/dsp_sim/ROUND_INDEX.md` | W13 新增环境新鲜度（≤90 天）与索引覆盖两项检查 |
 
 | 25 | 12-13 09:35 | 记录类文档头部标准化 + events 规范 | HANDOVER/ACCEPTANCE/PARAM_MODELING/BASELINE/PROJECT_SYSTEM/EVIDENCE_INDEX 六份补齐 5 键；events.jsonl 字段写进 LOG_CONVENTIONS §6 并逐行校验（发现 lifecycle_finish 用 	otal_elapsed_s 的特例） | check_log_conventions.py（18 项）、uild_evidence_index.py | W13 通过；头部检查覆盖 12 份记录文档 |
+
+| 26 | 12-13 09:30 | 旧运行记录标准化（不改原文） | 生成 `runs/legacy_index.json`（162 份历史记录：schema/kind/status/generated_at/sha256），并统一"legacy"判定口径（schema+kind+verdict/status） | `projects/dsp_cpwg_baseline/runs/legacy_index.json` | W13 新增 legacy 覆盖 + 六类日志实例检查；ACCEPTANCE 增 §12 |

@@ -1,0 +1,1305 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "legacy_run_index",
+  "note": "历史运行记录的规范化边车索引；原文件不改（D-LOG-01 祖父级）",
+  "generated_at": "2026-12-13T09:26:25",
+  "count": 162,
+  "records": [
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/ablate_novias.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T19:59:37",
+      "sha256": "bb098d8ccdb653638289b24f0c65473341ceb8385f13fca13b76f3dc4033af17"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/auto_diff_e2e.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "solved",
+      "generated_at": "2026-12-11T23:51:20",
+      "sha256": "5a8184ee2085b1777e620e4238a2da8e5b6f96613957dc43bb9027fb5d872a37"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/board_l4_082342.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T08:25:49",
+      "sha256": "f0a5a596074b23d93b0b41655f717a01792c1a7a1e561c3cf5b82ddd9accd887"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/board_top_082000.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T08:22:10",
+      "sha256": "c1291bd38a8df87848c6083250130c4363fa63ee48dbe9c6aa2aa97dd0f987b2"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/build_40g_pin.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T21:58:42",
+      "sha256": "297bbe75b24c660b0dc66e0acb3ddd6991e37f2c6f29f3c758aad0d4cd2f5fa1"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/build_40g_pin2.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T21:59:23",
+      "sha256": "6e72e4ee43fe04d3b22d8aecbe9943019cde8d3d6426c9a55cf8c462ac35e593"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/build_40g_pin3.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T22:01:18",
+      "sha256": "0fec8095fa5126865040452cec073dd2dce08dd299626dc1ca54cb9544f63303"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/build_40g_wave.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "failed",
+      "generated_at": "2026-12-12T21:58:17",
+      "sha256": "24bd7c7a8f78947c643d10d737bb35fd7917ecae05c2a84035d9fbc57db695af"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/build_diffport.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T22:41:28",
+      "sha256": "0ac7702ce57b094503206e7daa2dcf7f29af671fc993d8bc9a982cc21c3fb7ed"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/d20_015352.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T01:55:35",
+      "sha256": "927b6e16722acb0a1010e73894a4d94dd79415a853df473947f4ab048d3b539b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/d35_020900.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T02:11:29",
+      "sha256": "8994d32e78e4279798cfeb1fcd590d31c7e8e11e56d4ca82f3a5368e5806643d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/d50iso_015559.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T01:58:39",
+      "sha256": "4d5ad0b43813184f2a71c3e2163d59cca064f598c6598e42166973398fd395a0"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/diff_67g_w8p5.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "solved",
+      "generated_at": "2026-12-12T00:30:41",
+      "sha256": "52fd3956d651e9f1e1b1a8f5b2cfa42970aff76120c051b61b436cb7ec0aa233"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/diff_67g_w8p5_rough.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "failed",
+      "generated_at": "2026-12-12T00:34:39",
+      "sha256": "856dc87a48f565ac4e157ec4298f84add754a9381b561149ec6337edeeb7d722"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/diff_ds005.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "solved",
+      "generated_at": "2026-12-12T00:12:25",
+      "sha256": "a22e5142bd95a4639d321b6d3a390d4a7dea67cb3a41a32668f7148a26e79792"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/diff_edge.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "failed",
+      "generated_at": "2026-12-12T00:36:46",
+      "sha256": "15556d4928ed49cd217e91e5e43e14bef0f0a1837f547887967879e429b89555"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/direct_se_probe.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T00:40:34",
+      "sha256": "73febe4f087ecf5ec0f1d18d0925aa252908b4499d159a8f70a9a0448d0830b4"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/dk33_083001.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T08:32:10",
+      "sha256": "5444fe42d0ce3871623185061640f9e34039f2fcaa0963ce60d9203e4d1551fb"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/dk33check_083254.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "failed",
+      "generated_at": "2026-12-12T08:33:12",
+      "sha256": "97ff3d6db412f66f6fd7d83a6380a1d12dc54b2612c560dccfb5c9fe36e4d8b5"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/dk33fix_083318.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "failed",
+      "generated_at": "2026-12-12T08:33:36",
+      "sha256": "97ff3d6db412f66f6fd7d83a6380a1d12dc54b2612c560dccfb5c9fe36e4d8b5"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/env_snapshot.json",
+      "schema_version": "0.1.0",
+      "kind": "env_snapshot",
+      "status": "unknown",
+      "generated_at": "2026-12-13T09:24:07",
+      "sha256": "8fa42d6339d54a2426b1a3af464b700dd8be28be4511ce023aadbc727ddd017c"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/inspect_TX1_2L.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "unknown",
+      "generated_at": "2026-12-12T19:51:01",
+      "sha256": "fd1568f0b7722b823d4d39708e90e1f3e6030d4e38a374866655963dfbef0bca"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/iso2_015306.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "solve_timeout",
+      "generated_at": "2026-12-12T01:53:31",
+      "sha256": "e25f1222305e4f4ab9dba407aa2d5b590c0e890d2580e249564ac50c9500de8e"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/iso_build_015042.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T01:51:02",
+      "sha256": "97a7eadc944a6294b4f9e1ea2989a0ba07fb98bc68fe4928ef8cf21a07885ad5"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/launch_2mm.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "solved",
+      "generated_at": "2026-12-12T00:09:20",
+      "sha256": "46be6dbd78e10878dc58a0acff533f891e91e503402cb5d97068b70e9c21104e"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/legacy_index.json",
+      "schema_version": "0.1.0",
+      "kind": "legacy_run_index",
+      "status": "unknown",
+      "generated_at": "2026-12-13T09:26:02",
+      "sha256": "699a1ee38655e83e354c7a4835575f7468e99ad42aed76fced5d4e4cf9bc0857"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/loss_budget.json",
+      "schema_version": "0.1.0",
+      "kind": "loss_budget",
+      "status": "unknown",
+      "generated_at": "2026-12-12T02:02:05",
+      "sha256": "e0fb430a8d181cf4f329783b0bb6f5569361069a89c95f8eaf20fda3df7df8cc"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/nocop_015859.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T02:01:08",
+      "sha256": "a1ac9cf9c6e17ff217720378a7116beb468aec5a40f6d4b2abbadf1cdc20852d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/param_w7.4_s7.9_build.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T23:17:50",
+      "sha256": "ce3cb7ed35b420a775ae6d0360b66ac5d21a2a2c648304094ba8a55407f6e21b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/portcheck_baseline_BL_1797003446.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "INCONCLUSIVE",
+      "generated_at": "2026-12-12T20:43:59",
+      "sha256": "6c263d01fa64bc82590d3d4160197475695a20f0a6e8b912a567f5fde41107d5"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/portcheck_baseline_PP_1797012234.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "INCONCLUSIVE",
+      "generated_at": "2026-12-12T20:43:56",
+      "sha256": "07095702f06ac3225da37a1fbb2b45cb97dc921b75fb8c174c07cf22d87e6ac3"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/portcheck_golden_run_cutout_TX1.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T20:43:49",
+      "sha256": "63ecd096a9ea7aea04a2cbdb91594806552eb71616448e19a4b55b7bcc519485"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/portcheck_golden_run_TX1_port.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "INCONCLUSIVE",
+      "generated_at": "2026-12-12T20:43:52",
+      "sha256": "6b568716bbc686b48265a24405817128bb7c77ba9b3a404ca9713341d34a4aa3"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/portcheck_TX1_4p.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T21:03:06",
+      "sha256": "ca1fe74cad2f1ad8524c77f3ac2463ae3dfb6cc25f77fb28c09c7ce0579c8ff5"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/portref_005459.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T00:55:36",
+      "sha256": "fc2a7baa8691849e3858107a01b2a078c8445b99b211816fb883b9ed69ca0f76"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/ports_2l.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T20:26:39",
+      "sha256": "5c2a7dc1edf3739eb552a1742721b7e323c9059ef2eeee0d72b3e264cf4a48d9"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/r27b_014854.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "failed",
+      "generated_at": "2026-12-12T01:48:58",
+      "sha256": "720d832a73aba5dfac0e9676419a06be0815166f672cd0ddc04f38034bc72192"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/r27c_014905.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "solve_timeout",
+      "generated_at": "2026-12-12T01:50:15",
+      "sha256": "a2803da50134e5aaa39d180a0a7f0dbba283aff7bec4bf670a4c0e9e22d91e5b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/reduce_layers.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T20:02:23",
+      "sha256": "8f22216e0571f1126ddcbb64d763d201f99d0a919e1ae7d393a504d50542693c"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/refactor_probe.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T00:03:25",
+      "sha256": "73568cf7502200161041f2302f8006dbc1c6a95c97bada06d722a2852497443e"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/rep1_021229.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T02:14:07",
+      "sha256": "dcd41a573f32b949280cbdd9c648414190a213f35cd37633cfe45c044125b4cd"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/rep2_021408.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T02:15:53",
+      "sha256": "7ea3baa69021e2e08e02eed972b050c6a7e29ff8bde04645c792d7532de41351"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/scorer_selftest.json",
+      "schema_version": "0.1.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:25:24",
+      "sha256": "e3cb3730184637472ea8ed9a28c058c67c28d4b04345e6152733556b6287a32d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/se_fix_005301.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "solved",
+      "generated_at": "2026-12-12T00:54:15",
+      "sha256": "abb242d52103693f0a7797affff35059fc0439821d5811d2c02a889d520a8888"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/skill_probe.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T00:07:54",
+      "sha256": "a4a50fe37acb60cd0dce55f5098047d126c12ebffd6e1c36d134dcf9d13ae299"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/solve_TX1_2L.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T19:53:01",
+      "sha256": "9dbbb2ebe306e346a1467dd01d8ea83c6ddd404b76304a35b4ca7b8cfe2189f6"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/solve_TX1_2L_r2.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T19:58:01",
+      "sha256": "45938cae42b7766eb60f217bcc7b5a25fed4a2573bd706ad48c875bace33bbf9"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/solve_TX1_2L_r3.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T20:00:42",
+      "sha256": "43e74cc57f58996c11cb7d040fdbb6af83fb8fa9c875a7c2e358617128b615ea"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/solve_TX1_2L_r4.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T20:01:26",
+      "sha256": "0b1dc488f9cfef1d787eaddf4fddcacf9c359c4234c4fed5337b34b0a35a8c54"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/solve_TX1_2L_r5.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T20:02:43",
+      "sha256": "82de081838631a384264ea6d221db0b3c164d024780ec54ea3b6da9f1a8e72bd"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/solve_TX1_4p.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T21:07:37",
+      "sha256": "89ec71dead9265fb8d92f9c3232f3308ab00a590992f49170b1fc8be112b6ea7"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/solve_TX1_full.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T20:26:01",
+      "sha256": "c1b9066f52045eb0caa469c3fd28df16b5a90c3c4d15bf30b6efc60f3b087a7b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/solve_TX1_port.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T20:38:09",
+      "sha256": "67e0de93d376d0ba5d1b429c5090749dd673a895c3f0ac6e2efc190f93e69f5c"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/timeout_011533.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "solved",
+      "generated_at": "2026-12-12T01:16:43",
+      "sha256": "1a1f420f7bf3df31b75b965091a31651b8d7800b41a56964a19caded0c59d9fc"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/tt3_014717.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "solve_timeout",
+      "generated_at": "2026-12-12T01:48:25",
+      "sha256": "bb7726e9ac0c86c854beac720425984767e3f0849604a95912e5ca6cc2c928cd"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/tt_011650.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "built",
+      "generated_at": "2026-12-12T01:18:02",
+      "sha256": "1dac57316bae1884baee15e4f1ad059d8cff9a4ac08282353b7d4048141b796d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/w2_e2e_021930.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "exported",
+      "generated_at": "2026-12-12T02:21:06",
+      "sha256": "a9aef10f1437b70051770dca7170f79d7478c00d7b8e5289196c4ace9eb337aa"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/w2_policy_probe.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "run_record",
+      "status": "failed",
+      "generated_at": "2026-12-12T00:38:51",
+      "sha256": "f82551d953a642d0a825e23d97bb88af52e4559835cd7b7ceeb4559d080f3920"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_neg_20261211-234427.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-11T23:44:27",
+      "sha256": "e2c96b529dba59a842046b125d334ef81111895f391cfe0786d0123fa44f8a1e"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261211-234424.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-11T23:44:24",
+      "sha256": "4e98793831b3693044034ae35528f94586bcff4c5ef75a5f5887dcd36bf67f30"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-000534.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T00:05:34",
+      "sha256": "6ed1ec5501e33690b2df60f73129bada0cda055a5ca9e5b12ed629856f35f06a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-003443.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T00:34:43",
+      "sha256": "5cd1fa0760c8323e9fe2b13e375ec02e0ca83e243c5e56d57ff1e3663b957645"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-022127.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T02:21:27",
+      "sha256": "286d48abd882bdb2cb8af2331e32a7edfcd40262a6e01c866235cf0ebb28aa26"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-022326.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T02:23:26",
+      "sha256": "2f405c062faea540748d95f4749314e5579f974e7518cc0cdd54c700ec352f6b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-083923.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T08:39:23",
+      "sha256": "f5bf884e73b86b7c1f96450d2970e2492f37ef4485e7a97ca6c2ac4eede5d719"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-202919.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T20:29:19",
+      "sha256": "8228e9b291aab5b32a769f8dcb200666a34918af61e68fa0783ec8952c8be569"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-204451.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T20:44:51",
+      "sha256": "522e77f41edf493aeddf82cafbf9d7af3e0772e46af2116355afa5d52027de2f"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-210815.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T21:08:15",
+      "sha256": "6cdc830c9f13238b4368e8cd70452b7821368841be5ae76791c06122301e20f2"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-215133.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T21:51:33",
+      "sha256": "d1f58610ee648820eb02ca3ca14549f33582d2b4cd489e3f9afbe997f9f75f6a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-215155.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T21:51:55",
+      "sha256": "62e762211d76c1e8a8febd2df4e5614c061edd8908be36a460a07c2b28562a93"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-215646.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T21:56:46",
+      "sha256": "e2d9768a28bc53a275c216f3a28b159e92375bd048d655ab60a5b41473fe6ccc"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-222603.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T22:26:03",
+      "sha256": "3778b7942ef2f8c3a050ba07918de215c11f3f09f81088fbe3880bc8d004eb09"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-224600.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T22:46:00",
+      "sha256": "36bb7baad8a65c94de269abd5b3717e97eaa70029ecc514d5ce4bad60e371661"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-230854.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:08:55",
+      "sha256": "58bcad65e939479c769016c4fec332fc77003ce488312cfe72876d98c8b90c03"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-231620.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:16:20",
+      "sha256": "24fe8d81d11bf79beed262b56c8506d7c4132efcb4062246ab0264d43314226b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-232101.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:21:01",
+      "sha256": "2baa342c9764869c130b9edf868aa7fb25c9df8777c8cafddc5f287340f515e1"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-232139.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:21:39",
+      "sha256": "abfbc96328b913a3770bd14afd96a906c7b41bc9c9e2298a99f009f1a66dba0a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-232438.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:24:38",
+      "sha256": "1aa227a49b4e9a652fe1e9ca6c21e89adf1b0234430aa1b54723b3b1ebdfeabd"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-232457.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:24:57",
+      "sha256": "0d65fe235c1dc7bee244d8bf0cfa4cdb0e4222f3372cb78cb6b0ebf6493612ad"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-232556.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:25:56",
+      "sha256": "b89602ba7921886295a22f8e73cc86a460d5a0121b6a6fcab5e0a9a9dd39d632"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-233346.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:33:47",
+      "sha256": "f7bb726be4e198444af17d94a5c3d82c3c47ac574896f5b39ffa628bf6aba92d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-234241.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:42:41",
+      "sha256": "1dc69758868607d66f2661f87bb356134d2bc8e71edf347ec1d7f390b50a699d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-235127.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:51:27",
+      "sha256": "8eef8c300504758a6ffb33f30eccd7986f996f288d6da602289eb21d8102f743"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261212-235426.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:54:26",
+      "sha256": "9ab3459a7e7a854b74c2d4bcd13f3b99953764de4f478aca26c1b1c402a652b4"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-001624.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:16:24",
+      "sha256": "33cbf1241c7d3b95aacc19a12018489994781f3cf976a80b9acd04de3157def4"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-003148.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:31:48",
+      "sha256": "9726bdd2d33c9803fbf4f1001046d0086321547ac9b56769b7db57d767cea8d7"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-003201.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:32:01",
+      "sha256": "4956f627903c3f38c1c070b564e582092ac122e4573b8705d5690de1ddfcd559"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-003316.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:33:16",
+      "sha256": "6b8f3772e9dd35de6a08ce8d4ca38b663e31b179edada98de6c91b134c3a6a8e"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-003553.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:35:53",
+      "sha256": "0e14c177ed127e65b340b0e2d6ffb2ada4b99316baa763ddf8dcc13c72f6f831"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-004207.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:42:07",
+      "sha256": "b44d421c2367fbbf01d1eaa7047a694dbaf8c186b1d546ec3a88e02b9287cb70"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-010230.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T01:02:30",
+      "sha256": "51ecce662bb8a9a269f91e8af4cd7b69e1b38e0041fa102be9489fbc5f3c1df6"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-010313.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T01:03:13",
+      "sha256": "0d369103170433cf8d0c9b3afee3a4dc5127e4ebdf6f18e716ed5f16013e8bac"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-010322.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T01:03:22",
+      "sha256": "ebb879b951ea14a953602a5ddca0a618bca6741f75b8299e16f38fd821882a7b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-091348.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:13:48",
+      "sha256": "ac9e0a02b0528332bf688fda7063e5f7bef4ff074194c4db8fae61ba554e60a0"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-091531.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:15:31",
+      "sha256": "4ca839604a6d91cf431d4f130aa025902b564e568f2ad5f11be4ef0776ea9bbf"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-091844.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:18:44",
+      "sha256": "16524bf7fa808440cdebb9c38b9e6081abba70f49191aff1853eb6d5b1501a85"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-091858.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:18:58",
+      "sha256": "9ad71090f7aaebc01f212ce238441c5b9cf15b198b31c68d4e49847e316fdcb0"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-092302.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:23:02",
+      "sha256": "2cdb1cedeaf0509c86e9b620d68d21e1eaf67f0218701ed53f1e95521b8d2761"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-092332.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:23:32",
+      "sha256": "9b91a4a556bae1c3ce8bc28234a0361ee8e7a41e34ead6785c14ae1da0514f6a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-092428.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:24:28",
+      "sha256": "b46c8178b01659b4cd8cafa220dbb73d2a2925f0bdc84d803d25a4df75c9c619"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-092522.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:25:22",
+      "sha256": "a47c2a1528b7fe4851e452aa7bf0765bd213520f14a16d684f76c485df5c667a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_233841.json",
+      "schema_version": "0.1.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-11T23:38:41",
+      "sha256": "057f87d4df541528d4d6f41e90b409fe77d2516c439c77195e6b28c8c12aebe9"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w10_lane_goldens_20261212-132901.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T13:29:45",
+      "sha256": "4bdfb15110739cb5fcc80e1eecf75d46b1f18f114544757f294696d01d88db3d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w13_log_conventions_20261213-091844.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:18:44",
+      "sha256": "9686380f62d5671a9f765726cc80b961d33989d77c9415b611ec1f2ac620ea3e"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w13_log_conventions_20261213-091858.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:18:59",
+      "sha256": "c0b1d0aabcff39801f42dbab98588fcd8bb4462d27bd77fbfacfdc55af80440b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w13_log_conventions_20261213-092303.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:23:03",
+      "sha256": "83b8b054fa2bf07b0bef068b8379a2312c151fed536cc1cf6e765bd8d410ba5b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w13_log_conventions_20261213-092332.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:23:32",
+      "sha256": "6b18b8181999fc1b81f64578a4bce0ae32693673a13e38b1591e4932e32670b9"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w13_log_conventions_20261213-092428.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:24:28",
+      "sha256": "fa6025a94615f705c7387eda5522a12f6a1b38d3b955ae595cc499b87f2f3eeb"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w13_log_conventions_20261213-092523.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:25:23",
+      "sha256": "a46f45482fd16ff8dfe535a0f4416d8a80dc500575934e80d3857124ea520195"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w1_smoke_20261212-022127.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T02:22:39",
+      "sha256": "f477d2bf91e3db0b6e62d3d4cd78682ede3bcc9c3591ec019fea7e42f08c9e0a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w1_smoke_20261212-022326.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T02:24:38",
+      "sha256": "ee8fbbb70320786d7c6caa074c4015c2d93ba48f8e9c5f6be6f461b3a42620c4"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w1_smoke_20261212-083923.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T08:40:41",
+      "sha256": "aee75f63b1bdc225a1c0be71a296014e2d8c48e47ece07ae91d4a47884ed280a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w2_build_solve_export_20261212-003738.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T00:38:06",
+      "sha256": "236650052972fbc7a1694d862907128abcbf909b76dad57a7a8886404fbc484e"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w2_build_solve_export_20261212-003822.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T00:38:51",
+      "sha256": "7d355af442c11fc00dc79a6ffb572412e0f8034af1e5bf406cd8bd051d70982e"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w2_build_solve_export_20261212-021930.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T02:21:06",
+      "sha256": "f6a46a982b715253166eba1ec1876f0d1855501e1b4954294556d5a0ea5cb718"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w5_board_intake_20261212-111637.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T11:16:52",
+      "sha256": "b5dcf99030f976b179bddbe4f0439a390c540ba314420c2101876eb7372eed53"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w6_receipt_20261212-003139.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T00:31:39",
+      "sha256": "e83a2d74290562bc408d1d9948ed1b33d230cab56393f3779ec56c0246332256"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-003224.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T00:32:24",
+      "sha256": "2a0b4ebddee277e17c3ee84f27ef4b29510092fc107fa9d38109489edfd155cf"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-005440.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T00:54:40",
+      "sha256": "350f2013a9b2af1a66a0ba21dd114b099adb5b9674252a5d307d476c66b648cf"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-022239.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T02:22:40",
+      "sha256": "dedf47ad3c3dad409bce6c6d0536379cfc25815e4af687ab0c16d8105f2d90d5"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-022438.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T02:24:39",
+      "sha256": "4431d3ff78e4040c32d79c7d4a9a355fd0de4b96a563d50d430772ea4e4964c1"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-084041.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T08:40:43",
+      "sha256": "55c515c32eef3bee0a8eb7794f50c605ffb5bcf2d9fe75e7ddb152fd3d4d188e"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-202919.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T20:29:22",
+      "sha256": "3986bfdf9d57893c82edaa70d7a3f1efd0afdf62e07446c675444385b57ebf7a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-204451.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T20:44:52",
+      "sha256": "53a414b0379160c2dbb15ce5110e9376c8863fe36046293ffea379031bfe202c"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-210815.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T21:08:18",
+      "sha256": "9ce32d33bd46d6a286d23d8e0f2afcb29a46e64fab2a11106a0f9a0b932566e5"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-215133.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T21:51:36",
+      "sha256": "898d03769a87c1a6c2435eefd080a94f4e51a57a624c9c466d2d7d152d51f04f"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-215155.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T21:51:58",
+      "sha256": "952b092e2fc65f9506a15ac61a4e5fe766a88223d2913ab806d7c6e91658db23"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-215646.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T21:56:49",
+      "sha256": "0066913518b043f5016c0389a83fda60949c09b728157715fbc562185b5c8b7c"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-222603.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T22:26:04",
+      "sha256": "c95974bfd9c756d9ccd3468c792ca6f0430f6d15c8936539672385f26280184d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-224600.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T22:46:01",
+      "sha256": "09037fe1874d54b85228b365e2e1211489077e3ad10e6ad53b39e23ddb9dbe1a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-230855.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:08:56",
+      "sha256": "ad7f72b8ad2c1f7ef26e854b3e092d7787e92a983cc9c27dcb75d59d052e037b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-231620.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:16:22",
+      "sha256": "eec9dd6faf80c0a3c48ddcbb990a6c122df4b102307879ddb2530b8a3211560d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-232101.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T23:21:03",
+      "sha256": "404eaa3284182d6c20daab5d313b37f515d25c90fefd11a4321c74ec42af3372"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-232139.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:21:41",
+      "sha256": "244de60b781389a0524bf04e5ccb39c09e93a36582fe30284fe75d4e03b32072"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-232439.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T23:24:41",
+      "sha256": "2e4e2f6c4967745530de0862f301881ae56c091fa11fb38bcd92f86e1de9c5e8"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-232458.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:25:05",
+      "sha256": "0ea15ea577056d90ec134e752651c710bcef49fd52e3a3669845255b568ed454"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-232556.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:25:59",
+      "sha256": "c4716dec45628fbd1f125e06e484532fb6b10edb0a89afd9ab9f1c454cb2ba40"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-233347.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:33:50",
+      "sha256": "789c57663d97523292012adbee54d881c72a2a2899ff17f245c94b2f0f72aa31"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-234242.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:42:46",
+      "sha256": "641da64e2d80ed2005e8cfaa331b817994b1c4aa6a0918b5573ae885d4ca7d06"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-235128.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:51:29",
+      "sha256": "98319786d5e9373b20704e7d67f39168a1014108071798b4982c8e5d3ced6dcd"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261212-235426.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T23:54:28",
+      "sha256": "57971c9a4f29479ad8d55bbebe7845c07620d12b174f6f0967b6b67d7aaa5883"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-001624.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:16:30",
+      "sha256": "80fb033177d21d91ecbf1b2811449593f1092d28fc9b040090930eb98220ad39"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-003148.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:31:49",
+      "sha256": "65a081a58912ed8d6cf30b4570b950bada40d3399ec917f11e82a64c9319d9a9"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-003201.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:32:03",
+      "sha256": "54608140838ecd025bbf31cfdc1e6161673d9de7f936f624c61d6a777261fd37"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-003316.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:33:17",
+      "sha256": "2e37a5334792ad499e974ca643cc9ff9f5df1a3b824ccd401d0f9c6c71b19dce"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-003553.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:35:54",
+      "sha256": "56eeb6e60d8a2776f68948e1de903802a88cc569e9f1a2a0427ea862001ccaa1"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-004207.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T00:42:08",
+      "sha256": "c931e6c0787cf57f94321a925164f0b9d44136c6e607477d3fd3ff9dad9090d0"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-010230.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T01:02:31",
+      "sha256": "04cf4ed6be206cab0d69f1e958eb34cf26103f00c00907231377d29f65c52e23"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-010313.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T01:03:14",
+      "sha256": "59195576eaec059af64d500785261559031f961bfe3b2ef2c8bc17717315543f"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-010322.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T01:03:23",
+      "sha256": "851b72c106ed4bb860562f565115f28aeb8400fd526f1ed5dd6e20f23febda10"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-091348.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:14:00",
+      "sha256": "56033462a0b459e3d6d0202f052e7a1c228aa45ffcd6430cc62c81c62575cdf7"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-091531.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:15:33",
+      "sha256": "78b3eb5ba8acf80efbc92f32eaecd9c666d193dfbac1f9fe2081d1c3ed53e849"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-091844.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:18:46",
+      "sha256": "aed866d0d9c97567075fc82fbd7954d7ae97b0a2e5412ea1c0c879985b24227b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-091859.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:19:00",
+      "sha256": "e338aac9854101f7fe73259ce77c3939657499533b069440a3913b893a1a6803"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-092303.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:23:04",
+      "sha256": "efaf75545ae78d4d37c6448ce8529aa3144864d1fdd1448300ef782f281b8e55"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-092332.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:23:33",
+      "sha256": "ab93254b02ec3de927b87e319839f41a0ef7f7870490f2dcb1df50b411f0d90c"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-092428.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:24:30",
+      "sha256": "a44aeb51a93e137874c198516cec03f18cf9f7ca2787ac8c5683f4cc11f8585b"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-092523.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:25:24",
+      "sha256": "4d9bfda7ef878bfe0c6bdb6a455476169137526d73b1f36cea813fa1796ee1a7"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w8_layout_build_20261212-091226.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-12T09:12:30",
+      "sha256": "4e2c29cc421f6250145a2f082419ce2c5428ca5d3631902115e2130df44abc60"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w8_layout_build_20261212-091248.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T09:12:52",
+      "sha256": "8d2bc310cbf852213b23e3c2ec4baa4acb31841c115774003bb0c9e04c13c069"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w9_core_pairs_20261212-122519.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T12:25:25",
+      "sha256": "151f493b5e0e8c55fcc3d2c7d80441cd66cd94654769390c0c62d3bb3d17b6ac"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w9_core_pairs_20261212-125252.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-12T12:53:04",
+      "sha256": "1fb0a2f24c323962d64d09de72b0a467e83942e813ad5cc31bfb79a461a3673a"
+    }
+  ]
+}

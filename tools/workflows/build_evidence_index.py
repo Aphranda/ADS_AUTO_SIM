@@ -55,6 +55,38 @@ def main() -> int:
     runs = sorted(RUNS.glob("*.json"))
     receipts = sorted(RECEIPTS.glob("*.receipt.json")) if RECEIPTS.exists() else []
 
+    # Derived index for the historical run records: they predate the log
+    # conventions (D-LOG-01 grandfathers them), so instead of rewriting evidence we
+    # emit a normalised sidecar giving every record the standard fields.
+    import hashlib
+    import datetime as _dt
+
+    legacy = []
+    for rp in runs:
+        try:
+            data = json.loads(rp.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            data = {}
+        complete = (all(k in data for k in ("schema_version", "kind"))
+                    and ("verdict" in data or "status" in data))
+        if complete:
+            continue
+        legacy.append({
+            "path": rp.relative_to(REPO).as_posix(),
+            "schema_version": data.get("schema_version") or "0.0.0-legacy",
+            "kind": data.get("kind") or ("run_record" if isinstance(data, dict) else "unknown"),
+            "status": data.get("status") or data.get("verdict") or "unknown",
+            "generated_at": _dt.datetime.fromtimestamp(rp.stat().st_mtime).isoformat(timespec="seconds"),
+            "sha256": hashlib.sha256(rp.read_bytes()).hexdigest(),
+        })
+    LEGACY_INDEX = RUNS / "legacy_index.json"
+    LEGACY_INDEX.write_text(json.dumps(
+        {"schema_version": "0.1.0", "kind": "legacy_run_index",
+         "note": "历史运行记录的规范化边车索引；原文件不改（D-LOG-01 祖父级）",
+         "generated_at": _dt.datetime.now().isoformat(timespec="seconds"),
+         "count": len(legacy), "records": legacy},
+        ensure_ascii=False, indent=2), encoding="utf-8")
+
     lines = [
         "# 证据索引（自动生成）",
         "",

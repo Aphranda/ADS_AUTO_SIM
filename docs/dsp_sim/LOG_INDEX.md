@@ -21,7 +21,9 @@ Owner: DSP_SIM
 | 轮次报告 | `docs/dsp_sim/ROUND_*.md` | ⚠️ 130 份祖先级豁免 | 见 §3；新报告从 ROUND_43 起严格执行 |
 | 运行记录（新） | `projects/Diff_Via_Sim/runs/<run_id>/manifest.json` + `logs/` | ✅ 已按 §10.4 落地（首个：`hfss_paramchannel_logdemo_diffdiff_20261213_091930`） | 14 个字段 + 3 份阶段日志 + 产物 sha256 |
 | 运行记录（汇总/旧） | `projects/dsp_cpwg_baseline/runs/*.json` | ⚠️ 146 份旧记录缺字段 | 见 §3；新记录必须带 schema_version/kind/verdict |
-| 证据 | `docs/dsp_sim/EVIDENCE_INDEX.md` | ✅ 自动生成 | 由 `tools/workflows/build_evidence_index.py` 产出 |
+| 证据（评分/回执） | `docs/dsp_sim/EVIDENCE_INDEX.md` | ✅ 自动生成 | 由 `tools/workflows/build_evidence_index.py` 产出 |
+| 证据（旧运行记录边车） | `projects/dsp_cpwg_baseline/runs/legacy_index.json` | ✅ 新增 | 162 份历史记录不改原文，统一给 schema/kind/status/generated_at/sha256 |
+| 决策台账 | `docs/dsp_sim/LOG_CONVENTIONS.md` §4（D-*） | ✅ | D-LOG-01/02、D-RUNID-01（closed）、D-MIX-01 |
 | 结论 | `docs/dsp_sim/PARAM_MODELING.md` | ✅ | §0–§16，含两次口径更正（§11、§14） |
 | 交接 | `docs/dsp_sim/HANDOVER.md` | ✅ | R88–R94 残留与下一步 |
 

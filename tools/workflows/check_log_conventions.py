@@ -87,6 +87,37 @@ def main(argv=None) -> int:
     check("run records (legacy grandfathered)", True,
           f"{len(legacy_runs)} records predate the convention", warn_only=True)
 
+    # 2a. legacy sidecar: every grandfathered record must appear in legacy_index.json
+    # with the standard fields, so old evidence is still machine-readable without
+    # rewriting the originals (D-LOG-01 + derived index).
+    li = load(run_dir / "legacy_index.json")
+    if li:
+        indexed = {r["path"] for r in li.get("records", [])}
+        try:
+            import datetime as _dt
+            index_ts = _dt.datetime.fromisoformat(li.get("generated_at"))
+            index_epoch = index_ts.timestamp()
+        except Exception:  # noqa: BLE001
+            index_epoch = 0.0
+        missing = []
+        for entry in legacy_runs:
+            name = entry.split(":")[0]
+            rel = f"projects/dsp_cpwg_baseline/runs/{name}"
+            if rel in indexed:
+                continue
+            # records written after the sidecar was generated simply need a rerun
+            p = REPO / rel
+            if p.exists() and p.stat().st_mtime > index_epoch + 1:
+                continue
+            missing.append(name)
+        need = ("schema_version", "kind", "status", "generated_at", "sha256")
+        incomplete = [r["path"] for r in li.get("records", []) if any(k not in r for k in need)]
+        check("legacy index coverage", not missing and not incomplete,
+              f"missing={len(missing)} incomplete={len(incomplete)} total={li.get('count')}")
+    else:
+        check("legacy index coverage", False, "runs/legacy_index.json missing (run build_evidence_index)")
+
+
     # 2b. run directories (D-RUNID-01, §10.4): manifest fields + logs present
     run_dirs = sorted((REPO / "projects/Diff_Via_Sim/runs").glob("*/manifest.json"))
     bad_dirs = []
@@ -209,6 +240,18 @@ def main(argv=None) -> int:
     check("round reports (new)", not new_bad, f"{len(new_bad)} non-conformant: {new_bad[:3]}")
     check("round reports (legacy grandfathered)", True,
           f"{len(legacy)} legacy reports below ROUND_{ROUND_CUTOFF:02d}", warn_only=True)
+
+    # 7. every log category must have at least one instance on disk
+    categories = {
+        "run": any((REPO / "projects/Diff_Via_Sim/runs").glob("*/manifest.json")),
+        "round report": any(DOCS.glob("ROUND_*_REPORT.md")),
+        "attempt": (DOCS / "PARAM_ATTEMPT_LOG.md").exists(),
+        "intervention": (DOCS / "MANUAL_INTERVENTION_LOG.md").exists(),
+        "decision": "| D-" in (DOCS / "LOG_CONVENTIONS.md").read_text(encoding="utf-8"),
+        "environment": (REPO / "projects/dsp_cpwg_baseline/runs/env_snapshot.json").exists(),
+    }
+    empty = [k for k, v in categories.items() if not v]
+    check("log categories instantiated", not empty, f"missing instances: {empty}")
 
     failed = [c for c in checks if not c["ok"] and not c["warn_only"]]
     payload = {"schema_version": "0.1.0", "kind": "log_conventions",

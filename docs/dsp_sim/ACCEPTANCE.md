@@ -145,3 +145,26 @@ python tools/workflows/check_all.py    # W0 + W1 + W7，约 75 s
 | **差分转单端（diff-se）端口方案** | 待实现（R88） | 4 端口 s4p + SCD21/单端 S11 | OPEN |
 | 扫描结果可视化 | 待做（按变体画 Zdiff / SCD21） | `results/fig_param_*.svg` | OPEN |
 | **分级口径**：S1 = 基线参数化建模（直线差分/单端，已完成）；S2 = 真实参数建模（连接器段 + 路径/拐点） | 见 `PARAM_MODELING.md` §8 | `evidence/lane_*_params.json` 已提取 8 条 lane 的真实参数（均单段直线、每 net 2 个连接器过孔） | S1 PASS / **S2 OPEN（R90）** |
+
+## 12. 日志体系验收（长期目标：日志收敛，2026-12-13）
+
+| 项 | 判据 | 证据 | 结果 |
+|---|---|---|---|
+| 规范存在 | `LOG_CONVENTIONS.md` 五类日志字段齐全（运行/轮次/尝试/介入/决策），头部 5 键 | `docs/dsp_sim/LOG_CONVENTIONS.md` | ✅ |
+| 运行日志 | W12 每个变体产出 `runs/<run_id>/manifest.json`（14 字段，含 env/工件 sha256）+ `logs/{build,solve,score}.log` | `projects/Diff_Via_Sim/runs/hfss_paramchannel_logdemo_diffdiff_20261213_091930/` | ✅ |
+| 轮次报告 | 新报告符合 `REPORT_TEMPLATE.md`；旧 130 份祖父级豁免并全部索引化 | `docs/dsp_sim/ROUND_INDEX.md`（130 份 / 42 轮） | ✅（历史 ⚠️ 豁免） |
+| 尝试日志 | 6 列齐全 + "别再做"清单，逐条带证据 | `docs/dsp_sim/PARAM_ATTEMPT_LOG.md` | ✅ |
+| 人工介入 | `intervention_id/level/action/reason/reproducibility_impact`，本次会话 6 条 | `docs/dsp_sim/MANUAL_INTERVENTION_LOG.md` | ✅ |
+| 环境日志 | `env_snapshot.json` 8 字段 + 新鲜度 ≤90 天 | `docs/dsp_sim/ENV_LOG.md`、`runs/env_snapshot.json` | ✅（AEDT 2026.1.0.1 / pyaedt 1.10.0） |
+| 历史记录可用 | 162 份旧运行记录不改原文，由 `runs/legacy_index.json` 提供规范化字段（schema/kind/status/generated_at/sha256） | `runs/legacy_index.json` | ✅ |
+| 门禁 | W13 日志规范门接进 `check_all.py`；审计 REQUIRED_DOCS 覆盖日志文档 | `runs/log_conventions.json`、`runs/system_audit.json` | ✅ |
+
+**可复跑**：
+
+```powershell
+python tools/workflows/log_env_snapshot.py          # 环境快照
+python tools/workflows/build_evidence_index.py      # 证据索引 + 历史记录边车索引
+python tools/workflows/build_round_index.py         # 轮次索引
+python tools/workflows/check_log_conventions.py --json projects/dsp_cpwg_baseline/runs/log_conventions.json
+python tools/workflows/check_all.py --no-smoke      # W0 -> W13 -> W7
+```
