@@ -718,7 +718,7 @@ def render(layout: dict[str, Any], out_svg: Path, out_png: Path | None) -> None:
             ys.append(float(p[1]))
         ax.add_patch(Polygon([(p[0], p[1]) for p in s["points"]], closed=True,
                              facecolor=color, edgecolor=color, lw=0.2,
-                             ls="--" if side == "N" else "-", alpha=0.95))
+                             ls="-", alpha=0.95))
     for pad in layout.get("pads", []):
         x0, y0, x1, y1 = pad["bbox_mm"]
         color = "#d62728" if pad["side"] == "N" else "#1f77b4"

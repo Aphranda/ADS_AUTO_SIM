@@ -62,7 +62,7 @@ def main(argv=None) -> int:
             color = "#d62728" if side == "N" else "#1f77b4"
             ax.add_patch(Polygon([(p[0], p[1]) for p in sh["points"]], closed=True,
                                  facecolor=color, edgecolor=color, lw=0.2,
-                                 ls="--" if side == "N" else "-", alpha=0.95, zorder=2))
+                                 ls="-", alpha=0.95, zorder=2))
         ax.text(pl["x"] + pl["w"] / 2, pl["y"] + pl["h"] - 1.2,
                 f"{pl['layer']}  ({pl['w']:.1f} x {pl['h']:.1f} mm)",
                 ha="center", va="top", fontsize=11, color="#2b2f33", zorder=3)
