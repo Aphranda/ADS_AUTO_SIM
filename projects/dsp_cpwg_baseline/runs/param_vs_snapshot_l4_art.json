@@ -1,7 +1,7 @@
 {
   "kind": "param_vs_snapshot",
-  "param_sha256": "8fbb59cc189207cc",
-  "param_age_min": 0.0,
+  "param_sha256": "69703d0af14f7f57",
+  "param_age_min": 0.1,
   "stale": false,
   "verdict": "FAIL",
   "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_l4_art_lanes_parametric.json",
@@ -25,7 +25,7 @@
     "p90_dev_mm": 0.014464,
     "p99_dev_mm": 0.036486,
     "p50_area_err": 0.002603,
-    "p99_area_err": 0.065773
+    "p99_area_err": 0.052713
   },
   "worst": [
     {
@@ -67,9 +67,9 @@
     {
       "pair": "D1_RX1_OUT",
       "side": "P",
-      "width_mm": 0.173736,
-      "max_dev_mm": 0.02273,
-      "area_err": 0.042425,
+      "width_mm": 0.18288,
+      "max_dev_mm": 0.026927,
+      "area_err": 0.010422,
       "length_mm": 2.8087,
       "segments_points": 29
     },
