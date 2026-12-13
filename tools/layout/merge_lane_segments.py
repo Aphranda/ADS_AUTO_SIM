@@ -49,26 +49,43 @@ def merge(segments: list[dict], tol: float = 0.05) -> list[dict]:
                     if used[j]:
                         continue
                     c = [list(map(float, q)) for q in p["centerline"]]
-                    def _bridge(a, b, n=3):
-                        """Smooth bridge points between two fragments' ends."""
-                        return [[a[0] + (b[0] - a[0]) * k / (n + 1),
-                                 a[1] + (b[1] - a[1]) * k / (n + 1)] for k in range(1, n + 1)]
+                    def _bridge(a, a_prev, b, b_next, n=6):
+                        """C1 (Hermite) bridge: tangents come from each fragment's end."""
+                        d = math.dist(a, b)
+                        if d <= 1e-6:
+                            return []
+                        t0 = ((a[0] - a_prev[0]), (a[1] - a_prev[1]))
+                        t1 = ((b_next[0] - b[0]), (b_next[1] - b[1]))
+                        n0 = math.hypot(*t0) or 1.0
+                        n1 = math.hypot(*t1) or 1.0
+                        m0 = (t0[0] / n0 * d, t0[1] / n0 * d)
+                        m1 = (t1[0] / n1 * d, t1[1] / n1 * d)
+                        pts = []
+                        for k in range(1, n + 1):
+                            u = k / (n + 1)
+                            h00 = 2 * u ** 3 - 3 * u ** 2 + 1
+                            h10 = u ** 3 - 2 * u ** 2 + u
+                            h01 = -2 * u ** 3 + 3 * u ** 2
+                            h11 = u ** 3 - u ** 2
+                            pts.append([h00 * a[0] + h10 * m0[0] + h01 * b[0] + h11 * m1[0],
+                                        h00 * a[1] + h10 * m0[1] + h01 * b[1] + h11 * m1[1]])
+                        return pts
 
                     if dist(cl[-1], c[0]) <= tol:
                         gap = dist(cl[-1], c[0])
-                        br = _bridge(cl[-1], c[0]) if gap > 0.01 else []
+                        br = _bridge(cl[-1], cl[-2], c[0], c[1]) if gap > 0.01 else []
                         cl += br + c
                     elif dist(cl[-1], c[-1]) <= tol:
                         gap = dist(cl[-1], c[-1])
-                        br = _bridge(cl[-1], c[-1]) if gap > 0.01 else []
+                        br = _bridge(cl[-1], cl[-2], c[-1], c[-2]) if gap > 0.01 else []
                         cl += br + c[::-1]
                     elif dist(cl[0], c[-1]) <= tol:
                         gap = dist(cl[0], c[-1])
-                        br = _bridge(c[-1], cl[0]) if gap > 0.01 else []
+                        br = _bridge(c[-1], c[-2], cl[0], cl[1]) if gap > 0.01 else []
                         cl = c + br + cl
                     elif dist(cl[0], c[0]) <= tol:
                         gap = dist(cl[0], c[0])
-                        br = _bridge(c[0], cl[0]) if gap > 0.01 else []
+                        br = _bridge(c[0], c[1], cl[0], cl[1]) if gap > 0.01 else []
                         cl = c[::-1] + br + cl
                     else:
                         continue

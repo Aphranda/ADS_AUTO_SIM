@@ -78,7 +78,11 @@ def fit_spline(centre: list[list[float]], points: int = 16, degree: int = 3):
         return None, None
     k = min(degree, len(c) - 1)
     try:
-        tck, _ = _splprep([c[:, 0], c[:, 1]], s=0.0, k=k)
+        # smoothing (not interpolating) spline: scanned centre lines carry
+        # 20-30 um zig-zags at fragment joins which an interpolating spline would
+        # reproduce faithfully as visible kinks
+        _sens = float(np.sum(np.diff(c, axis=0) ** 2)) + 1e-12
+        tck, _ = _splprep([c[:, 0], c[:, 1]], s=1e-4 * _sens, k=k)
     except Exception:  # noqa: BLE001
         return None, None
     # dense sampling: the buffer must see a fine polyline, otherwise every spline

@@ -19,7 +19,7 @@
       "pair": "DIFFPAIR3",
       "net": "CL5_D_ON",
       "side": "P",
-      "width_mm": 0.256764,
+      "width_mm": 0.246888,
       "width_edb_mm": 0.246888,
       "centerline": [
         [
@@ -71,16 +71,28 @@
           58.570158
         ],
         [
-          62.697845,
-          58.55639275
+          62.72103966533237,
+          58.572981990966724
         ],
         [
-          62.676801,
-          58.542627499999995
+          62.70830362868042,
+          58.5667590025301
         ],
         [
-          62.655756999999994,
-          58.528862249999996
+          62.68677774959684,
+          58.55477925271022
+        ],
+        [
+          62.66255888763433,
+          58.540332959527184
+        ],
+        [
+          62.64174390234557,
+          58.52671034100107
+        ],
+        [
+          62.63042965328322,
+          58.517201615151976
         ],
         [
           62.634713,
@@ -615,8 +627,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR3",
@@ -678,16 +689,28 @@
           58.950414
         ],
         [
-          62.163478000000005,
-          58.92443
+          62.18138950350405,
+          58.952410555005756
         ],
         [
-          62.14944800000001,
-          58.898446
+          62.174608761309,
+          58.93684364367453
         ],
         [
-          62.135418,
-          58.872462
+          62.161183391562105,
+          58.910882434807384
+        ],
+        [
+          62.14513101241053,
+          58.881696097205314
+        ],
+        [
+          62.13046924200152,
+          58.85645379966937
+        ],
+        [
+          62.121215698482274,
+          58.84232471100059
         ],
         [
           62.121388,
@@ -1278,8 +1301,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR5",
@@ -1345,16 +1367,28 @@
           52.74125
         ],
         [
-          68.195223,
-          52.73569125
+          68.22421005405124,
+          52.7463588962342
         ],
         [
-          68.167799,
-          52.730132499999996
+          68.20785082142092,
+          52.74459797801924
         ],
         [
-          68.14037499999999,
-          52.72457375
+          68.18087589187917,
+          52.73843206906349
+        ],
+        [
+          68.15059185519605,
+          52.73032599307533
+        ],
+        [
+          68.12430530114175,
+          52.72274457376311
+        ],
+        [
+          68.10932281948637,
+          52.718152634835214
         ],
         [
           68.112951,
@@ -1885,14 +1919,13 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR5",
       "net": "CL3_D_OP",
       "side": "N",
-      "width_mm": 0.25018,
+      "width_mm": 0.260604,
       "width_edb_mm": 0.260604,
       "centerline": [
         [
@@ -1952,16 +1985,28 @@
           53.168949
         ],
         [
-          67.7776625,
-          53.14690925
+          67.79964017859506,
+          53.171290094024094
         ],
         [
-          67.75892300000001,
-          53.1248695
+          67.79067704336786,
+          53.15773485989772
         ],
         [
-          67.7401835,
-          53.10282975
+          67.77404408974989,
+          53.13483404713495
+        ],
+        [
+          67.75427281317268,
+          53.10913840524976
+        ],
+        [
+          67.73589470906761,
+          53.08719868375619
+        ],
+        [
+          67.72344127286624,
+          53.075565632168264
         ],
         [
           67.721444,
@@ -2440,8 +2485,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR7",
@@ -2499,16 +2543,28 @@
           47.279967
         ],
         [
-          74.3280285,
-          47.27832875
+          74.36063327023737,
+          47.28245968109233
         ],
         [
-          74.298844,
-          47.2766905
+          74.34382441276196,
+          47.28261193142977
         ],
         [
-          74.2696595,
-          47.27505225
+          74.31490447872538,
+          47.28114224467539
+        ],
+        [
+          74.28199151927927,
+          47.278769114492185
+        ],
+        [
+          74.25320358557528,
+          47.276211034543195
+        ],
+        [
+          74.23665872876498,
+          47.27418649849147
         ],
         [
           74.240475,
@@ -2947,14 +3003,13 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR7",
       "net": "CL1_D_OP",
       "side": "N",
-      "width_mm": 0.245308,
+      "width_mm": 0.227137,
       "width_edb_mm": 0.227137,
       "centerline": [
         [
@@ -3018,16 +3073,28 @@
           47.800777
         ],
         [
-          73.854176,
-          47.8095505
+          73.87732528799383,
+          47.806602935698805
         ],
         [
-          73.833984,
-          47.818324
+          73.86857114934352,
+          47.81013254846588
         ],
         [
-          73.813792,
-          47.827097499999994
+          73.85223332529394,
+          47.812581130634776
+        ],
+        [
+          73.83243955708993,
+          47.81516397453907
+        ],
+        [
+          73.81331758597638,
+          47.81909637251233
+        ],
+        [
+          73.79899515319812,
+          47.825593616888106
         ],
         [
           73.7936,
@@ -3050,16 +3117,28 @@
           50.561028
         ],
         [
-          74.63433975,
-          50.535239000000004
+          74.65285735311872,
+          50.564062933559526
         ],
         [
-          74.6183425,
-          50.50945
+          74.64315504937811,
+          50.549809192280584
         ],
         [
-          74.60234525,
-          50.483661
+          74.62623135512716,
+          50.52508568006864
+        ],
+        [
+          74.60708753671487,
+          50.49671130082915
+        ],
+        [
+          74.59072486049025,
+          50.47150495846757
+        ],
+        [
+          74.5821445928023,
+          50.45628555688938
         ],
         [
           74.586348,
@@ -3558,8 +3637,7 @@
       ],
       "merged_from": 3,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR54",
@@ -3981,8 +4059,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR54",
@@ -4400,8 +4477,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR56",
@@ -4871,8 +4947,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR56",
@@ -5290,8 +5365,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "D1_RX5_OUT",
@@ -6097,8 +6171,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR57",
@@ -6676,8 +6749,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR58",
@@ -7243,8 +7315,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "D1_RX2_OUT",
@@ -7606,8 +7677,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "D1_RX1_OUT",
@@ -8123,8 +8193,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "HTX8",
@@ -8542,8 +8611,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR17",
@@ -9173,8 +9241,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR59",
@@ -9596,8 +9663,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR19",
@@ -10295,8 +10361,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR60",
@@ -10714,8 +10779,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "D1_TX3_IN",
@@ -11285,14 +11349,13 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "HTX2",
       "net": "D1_TX2_IN+",
       "side": "N",
-      "width_mm": 0.217325,
+      "width_mm": 0.236223,
       "width_edb_mm": 0.236223,
       "centerline": [
         [
@@ -11648,8 +11711,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "HTX1",
@@ -11859,7 +11921,7 @@
       "pair": "DIFFPAIR29",
       "net": "CL6_D_IN",
       "side": "P",
-      "width_mm": 0.253594,
+      "width_mm": 0.26416,
       "width_edb_mm": 0.26416,
       "centerline": [
         [
@@ -11891,16 +11953,28 @@
           64.118722
         ],
         [
-          46.24602325,
-          64.10281525
+          46.233854666764536,
+          64.12021330734024
         ],
         [
-          46.255827499999995,
-          64.08690849999999
+          46.24019100162352,
+          64.11260305467756
         ],
         [
-          46.26563175,
-          64.07100175
+          46.25160095608167,
+          64.09923600225997
+        ],
+        [
+          46.264457481643674,
+          64.08345691033543
+        ],
+        [
+          46.27513352981426,
+          64.06861053915193
+        ],
+        [
+          46.28000205209814,
+          64.05804164895746
         ],
         [
           46.275436,
@@ -12571,8 +12645,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR29",
@@ -12618,16 +12691,28 @@
           64.58536
         ],
         [
-          46.631885499999996,
-          64.55818599999999
+          46.62158448675944,
+          64.58751916942843
         ],
         [
-          46.638264,
-          64.531012
+          46.62535483515711,
+          64.57207727238698
         ],
         [
-          46.6446425,
-          64.503838
+          46.63371580228676,
+          64.54605751487188
+        ],
+        [
+          46.64356514524212,
+          64.51648310287938
+        ],
+        [
+          46.65180062111695,
+          64.49037724240576
+        ],
+        [
+          46.655319987004994,
+          64.4747631394472
         ],
         [
           46.651021,
@@ -13398,8 +13483,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR31",
@@ -13689,14 +13773,13 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR32",
       "net": "CL4_D_IN",
       "side": "P",
-      "width_mm": 0.262469,
+      "width_mm": 0.252374,
       "width_edb_mm": 0.252374,
       "centerline": [
         [
@@ -13748,16 +13831,28 @@
           58.409919
         ],
         [
-          40.5376465,
-          58.394855750000005
+          40.518716933093515,
+          58.412420783160606
         ],
         [
-          40.554589,
-          58.3797925
+          40.529208215873844,
+          58.40557732410158
         ],
         [
-          40.5715315,
-          58.364729249999996
+          40.54702453762449,
+          58.39277389723687
+        ],
+        [
+          40.56701258762892,
+          58.37739577698043
+        ],
+        [
+          40.58401905517066,
+          58.36282823774617
+        ],
+        [
+          40.59289062953319,
+          58.352456553948045
         ],
         [
           40.588474,
@@ -14312,8 +14407,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR31",
@@ -14603,8 +14697,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR32",
@@ -14662,16 +14755,28 @@
           58.846046
         ],
         [
-          40.95981525,
-          58.820400750000005
+          40.94650936520259,
+          58.849847811049514
         ],
         [
-          40.972680499999996,
-          58.7947555
+          40.95399921355331,
+          58.83524481055848
         ],
         [
-          40.98554575,
-          58.76911025
+          40.966219696408494,
+          58.80958863752704
+        ],
+        [
+          40.979970965124444,
+          58.78023093095535
+        ],
+        [
+          40.99205317105747,
+          58.75452332984351
+        ],
+        [
+          40.999266465563885,
+          58.739817473191685
         ],
         [
           40.998411,
@@ -15226,8 +15331,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR33",
@@ -15513,8 +15617,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR33",
@@ -15800,8 +15903,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR35",
@@ -16091,8 +16193,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR36",
@@ -16150,16 +16251,28 @@
           52.852613
         ],
         [
-          34.6547435,
-          52.844499
+          34.628729361060806,
+          52.857118548599175
         ],
         [
-          34.679528000000005,
-          52.836385
+          34.64353625790945,
+          52.85352836222441
         ],
         [
-          34.7043125,
-          52.828271
+          34.667836211146806,
+          52.84487145785453
+        ],
+        [
+          34.695085741373695,
+          52.83417685246834
+        ],
+        [
+          34.718741369190965,
+          52.82447356304464
+        ],
+        [
+          34.73225961519945,
+          52.81879060656225
         ],
         [
           34.729097,
@@ -16706,8 +16819,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR35",
@@ -16997,14 +17109,13 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR36",
       "net": "CL2_D_IP",
       "side": "N",
-      "width_mm": 0.270194,
+      "width_mm": 0.281452,
       "width_edb_mm": 0.281452,
       "centerline": [
         [
@@ -17060,16 +17171,28 @@
           53.489387
         ],
         [
-          35.08223875,
-          53.47467675
+          35.06170771453512,
+          53.493416078244884
         ],
         [
-          35.1021875,
-          53.4599665
+          35.07155352045973,
+          53.48449524453649
         ],
         [
-          35.12213625,
-          53.44525625
+          35.08796687717599,
+          53.46790745896924
+        ],
+        [
+          35.107087244086,
+          53.448935681637536
+        ],
+        [
+          35.12505408059193,
+          53.43286287263583
+        ],
+        [
+          35.138006846095884,
+          53.4249719920585
         ],
         [
           35.142085,
@@ -17528,8 +17651,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR37",
@@ -17815,8 +17937,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR37",
@@ -18102,8 +18223,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR39",
@@ -18393,14 +18513,13 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR40",
       "net": "CL0_D_IN",
       "side": "P",
-      "width_mm": 0.264506,
+      "width_mm": 0.275527,
       "width_edb_mm": 0.275527,
       "centerline": [
         [
@@ -18460,16 +18579,28 @@
           47.395075
         ],
         [
-          28.65457625,
-          47.39278175
+          28.625251253334522,
+          47.39673824149522
         ],
         [
-          28.680729499999998,
-          47.390488500000004
+          28.640280789931854,
+          47.3962497264703
         ],
         [
-          28.70688275,
-          47.38819525
+          28.66621413202455,
+          47.39430577482401
+        ],
+        [
+          28.695753801845168,
+          47.39160270645509
+        ],
+        [
+          28.721602321626246,
+          47.38883684126229
+        ],
+        [
+          28.736462213600337,
+          47.386704499144344
         ],
         [
           28.733036,
@@ -19040,8 +19171,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR40",
@@ -19421,8 +19551,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR40",
@@ -19492,16 +19621,28 @@
           47.836206
         ],
         [
-          29.295112250000003,
-          47.861456499999996
+          29.266340038604902,
+          47.84824673238464
         ],
         [
-          29.3180325,
-          47.886707
+          29.27588378188807,
+          47.86059531410146
         ],
         [
-          29.34095275,
-          47.9119575
+          29.29537565646443,
+          47.873544660502816
+        ],
+        [
+          29.31936808894889,
+          47.887387686941025
+        ],
+        [
+          29.34241350595636,
+          47.90241730876839
+        ],
+        [
+          29.35906433410176,
+          47.91892644133728
         ],
         [
           29.363873,
@@ -20056,8 +20197,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR41",
@@ -20343,8 +20483,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR41",
@@ -20630,8 +20769,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR42",
@@ -20921,8 +21059,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR42",
@@ -21212,8 +21349,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR43",
@@ -21499,8 +21635,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR43",
@@ -21786,8 +21921,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR44",
@@ -22077,8 +22211,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR44",
@@ -22368,8 +22501,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR45",
@@ -22655,8 +22787,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR45",
@@ -22942,8 +23073,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR46",
@@ -23233,8 +23363,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR46",
@@ -23524,8 +23653,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR47",
@@ -23811,8 +23939,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR47",
@@ -24098,8 +24225,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR48",
@@ -24389,8 +24515,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR48",
@@ -24680,14 +24805,13 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR49",
       "net": "CL2_IN",
       "side": "P",
-      "width_mm": 0.272564,
+      "width_mm": 0.252374,
       "width_edb_mm": 0.252374,
       "centerline": [
         [
@@ -24999,8 +25123,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR49",
@@ -25350,8 +25473,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR50",
@@ -25641,8 +25763,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR51",
@@ -25928,8 +26049,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR50",
@@ -26219,8 +26339,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR51",
@@ -26506,8 +26625,7 @@
       ],
       "merged_from": 1,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "D1_RX1_OUT",
@@ -26615,7 +26733,7 @@
       "pair": "DIFFPAIR53",
       "net": "CL7_D_ON",
       "side": "P",
-      "width_mm": 0.245308,
+      "width_mm": 0.266639,
       "width_edb_mm": 0.266639,
       "centerline": [
         [
@@ -26651,16 +26769,28 @@
           63.975549
         ],
         [
-          56.6414125,
-          63.9604865
+          56.65849741664417,
+          63.979988411545285
         ],
         [
-          56.623998,
-          63.945424
+          56.64691040935365,
+          63.973531683769316
         ],
         [
-          56.6065835,
-          63.9303615
+          56.62889612058899,
+          63.96010718938435
+        ],
+        [
+          56.60928469281074,
+          63.94364330110269
+        ],
+        [
+          56.59290626847945,
+          63.928068391636565
+        ],
+        [
+          56.58459099005569,
+          63.917310833698245
         ],
         [
           56.589169,
@@ -27171,14 +27301,13 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     },
     {
       "pair": "DIFFPAIR53",
       "net": "CL7_D_OP",
       "side": "N",
-      "width_mm": 0.25018,
+      "width_mm": 0.260604,
       "width_edb_mm": 0.260604,
       "centerline": [
         [
@@ -27218,16 +27347,28 @@
           64.473065
         ],
         [
-          56.31614525,
-          64.44439525
+          56.33056794176876,
+          64.47584221395225
         ],
         [
-          56.305139499999996,
-          64.41572550000001
+          56.32559675054419,
+          64.45894338381977
         ],
         [
-          56.29413375,
-          64.38705575
+          56.31532911776855,
+          64.43034215040586
+        ],
+        [
+          56.302856734884074,
+          64.3980121545137
+        ],
+        [
+          56.29127129333299,
+          64.3699270369465
+        ],
+        [
+          56.28366448455755,
+          64.35406043850755
         ],
         [
           56.283128,
@@ -27798,8 +27939,7 @@
       ],
       "merged_from": 2,
       "role": "trace",
-      "centreline_source": "merged",
-      "width_source": "profile_fit"
+      "centreline_source": "merged"
     }
   ],
   "pads": [],
