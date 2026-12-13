@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "workflow": "w10_lane_goldens",
+  "title": "DSP 出线 golden：EDB 1:1 拷贝 + 严格约束门（8 条 lane）",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\run_lane_goldens.py"
+  ],
+  "started_at": "2026-12-12T13:29:01+0800",
+  "params": {
+    "mode": "se",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w10_lane_goldens_20261212-132901.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w10_lane_goldens_20261212-132901.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w10_lane_goldens_20261212-132901_score.json",
+    "candidate": "w10_lane_goldens"
+  },
+  "inputs": [
+    "D:/Work/DSP/Data/800G_87803_1291434/800G_87803_1291434-24.1.aedb"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/lane_goldens.json",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": true,
+      "detail": "verdict='PASS' == 'PASS'"
+    },
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/lane_goldens.json",
+        "path": "lanes_ok",
+        "op": "ge",
+        "value": 8
+      },
+      "ok": true,
+      "detail": "lanes_ok=8 >= 8"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "PASS  TX1  HTX1           polys=4 vias=0 worst_area_err=0.00019\nPASS  TX2  HTX2           polys=4 vias=0 worst_area_err=5.8e-05\nPASS  TX3  D1_TX3_IN      polys=4 vias=0 worst_area_err=0.000152\nPASS  TX4  DIFFPAIR60     polys=2 vias=0 worst_area_err=2.8e-05\nPASS  TX5  DIFFPAIR19     polys=4 vias=0 worst_area_err=9.2e-05\nPASS  TX6  DIFFPAIR59     polys=2 vias=0 worst_area_err=3e-05\nPASS  TX7  DIFFPAIR17     polys=4 vias=0 worst_area_err=0.000164\nPASS  TX8  HTX8           polys=2 vias=0 worst_area_err=3.6e-05\nverdict: PASS  (8/8) -> D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\lane_goldens.json\n",
+  "stderr_tail": "",
+  "wall_s": 44.4,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\lane_goldens.json",
+      "exists": true,
+      "size": 5162
+    }
+  ],
+  "verdict": "PASS"
+}

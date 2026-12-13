@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "board_intake",
+  "aedb": "D:\\Work\\DSP\\Data\\800G_87803_1291434\\800G_87803_1291434-24.1.aedb",
+  "verdict": "PASS",
+  "failed_step": null,
+  "pair_count": 52,
+  "wall_s": 15.1,
+  "steps": [
+    {
+      "step": "extract",
+      "returncode": 0,
+      "tail": ""
+    },
+    {
+      "step": "stats",
+      "returncode": 0,
+      "tail": ""
+    },
+    {
+      "step": "schema",
+      "returncode": 0,
+      "tail": ""
+    },
+    {
+      "step": "dxf",
+      "returncode": 0,
+      "tail": ""
+    },
+    {
+      "step": "svg_top",
+      "returncode": 0,
+      "tail": ""
+    },
+    {
+      "step": "svg_l4",
+      "returncode": 0,
+      "tail": ""
+    }
+  ],
+  "artifacts": [
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\diff_pairs_params.json",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\diff_pairs_stats.json",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\board_param_layout.json",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\board.dxf",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\board_top.svg",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\board_l4.svg"
+  ]
+}

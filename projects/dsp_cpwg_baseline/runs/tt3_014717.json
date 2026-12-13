@@ -1,0 +1,56 @@
+{
+  "status": "solve_timeout",
+  "geometry_mil": {
+    "w": 10.0,
+    "s": 10.5,
+    "g": 10.0
+  },
+  "mode": "se",
+  "length_mm": 10.0,
+  "delta_s": 0.005,
+  "port_type": "pin",
+  "fmax_ghz": 5.0,
+  "points": 5,
+  "stackup": "TU933P_2L_TOP",
+  "project": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\baseline\\BL_1797011237.aedt",
+  "ports": [
+    {
+      "port": "P0_1",
+      "x": 0.0,
+      "y": 0.0,
+      "ok": true,
+      "reference": "TOP:SIG:trace",
+      "error": null
+    },
+    {
+      "port": "P1_1",
+      "x": 10.0,
+      "y": 0.0,
+      "ok": true,
+      "reference": "TOP:SIG:trace",
+      "error": null
+    }
+  ],
+  "port_list": [
+    "P0_1",
+    "P1_1"
+  ],
+  "sweeps": [
+    "S20 : Last Adaptive",
+    "S20 : SwS20"
+  ],
+  "analyze": false,
+  "solve_s": 55.7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "solve_s": 55.7,
+      "error": "timeout after 5s",
+      "timeout": true
+    }
+  ],
+  "suspect_short": false,
+  "timeout": true,
+  "limit_s": 5
+}

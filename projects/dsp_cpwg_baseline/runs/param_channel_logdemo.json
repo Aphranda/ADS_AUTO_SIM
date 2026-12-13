@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "param_channel_sweep",
+  "spec": "projects\\Diff_Via_Sim\\rebuild\\quick\\spec.json",
+  "cores": 10,
+  "variants": 1,
+  "solved": 1,
+  "elapsed_s": 192.3,
+  "verdict": "PASS",
+  "rows": [
+    {
+      "tag": "logdemo",
+      "overrides": "",
+      "status": "solved",
+      "run_id": "hfss_paramchannel_logdemo_diffdiff_20261213_091930",
+      "build_status": "ok",
+      "variables_count": 0,
+      "variables": {},
+      "analyze": true,
+      "solve_s": 131.5,
+      "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\logdemo\\channel.s4p",
+      "s4p_bytes": 16595,
+      "wall_s": 148.0,
+      "pairs": "1,2;3,4",
+      "score": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\logdemo\\score.json",
+      "metrics": {
+        "scheme": "mixed-mode-export",
+        "sdd11_worst_db": -19.87,
+        "sdd21_min_db": -0.23,
+        "sdd22_worst_db": -19.87,
+        "scd21_worst_db": -63.83,
+        "zdiff_mean_ohm": 95.67,
+        "zdiff_min_ohm": 81.82,
+        "sdd21_db_at_fcheck": -0.23
+      },
+      "gates": {
+        "G3": true,
+        "G4": true,
+        "G5": true
+      },
+      "score_verdict": "PASS",
+      "manifest": "projects\\Diff_Via_Sim\\runs\\hfss_paramchannel_logdemo_diffdiff_20261213_091930\\manifest.json"
+    }
+  ]
+}

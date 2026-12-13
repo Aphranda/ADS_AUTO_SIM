@@ -1,0 +1,24 @@
+{
+  "tag": "TX1_2L_v4",
+  "project": "projects\\dsp_cpwg_baseline\\golden\\run\\cutout\\TX1_2L.aedb",
+  "adaptive_freq_ghz": 1.0,
+  "validate": 0,
+  "setup_frequency": "1.0GHz",
+  "adaptive_frequency": "1.0GHz",
+  "solve_s": 3.2,
+  "analyze": false,
+  "timeout": false,
+  "aedt_errors": [
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, The edge port geometry is no longer valid or is incompatible with the port type : P_minus (08:01:17 PM  Dec 12, 2026)",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, The edge port geometry is no longer valid or is incompatible with the port type : P_plus (08:01:17 PM  Dec 12, 2026)",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, P_minus: failed to collect the port geometry needed for meshing. (08:01:21 PM  Dec 12, 2026)",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, P_plus: failed to collect the port geometry needed for meshing. (08:01:21 PM  Dec 12, 2026)",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, P_minus: failed to collect the port geometry needed for meshing. (08:01:21 PM  Dec 12, 2026)",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, P_plus: failed to collect the port geometry needed for meshing. (08:01:21 PM  Dec 12, 2026)",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, An error occurred during the mesh generation.",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, Script macro error: Simulation for TX1_2L : 800G_87803_1291434-24.1 : LOW has failed with execution error.  (08:01:21 PM  Dec 12, 2026)"
+  ],
+  "wall_s": 16.1,
+  "s4p_size": 0,
+  "verdict": "FAIL"
+}

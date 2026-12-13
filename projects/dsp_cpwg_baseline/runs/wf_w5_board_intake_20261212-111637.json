@@ -1,0 +1,78 @@
+{
+  "schema_version": "0.2.0",
+  "workflow": "w5_board_intake",
+  "title": "板卡导入与参数化：EDB -> 差分对表 -> 统计 -> layout schema",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\run_board_intake.py"
+  ],
+  "started_at": "2026-12-12T11:16:37+0800",
+  "params": {
+    "mode": "se",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w5_board_intake_20261212-111637.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w5_board_intake_20261212-111637.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w5_board_intake_20261212-111637_score.json",
+    "candidate": "w5_board_intake"
+  },
+  "inputs": [
+    "D:/Work/DSP/Data/800G_87803_1291434/800G_87803_1291434-24.1.aedb"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/board_intake.json",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": true,
+      "detail": "verdict='PASS' == 'PASS'"
+    },
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/board_intake.json",
+        "path": "pair_count",
+        "op": "ge",
+        "value": 10
+      },
+      "ok": true,
+      "detail": "pair_count=52 >= 10"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "OK    extract\nOK    stats\nOK    schema\nOK    dxf\nOK    svg_top\nOK    svg_l4\nverdict: PASS  pairs=52  -> D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\board_intake.json\n",
+  "stderr_tail": "",
+  "wall_s": 15.2,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\board_intake.json",
+      "exists": true,
+      "size": 1294
+    },
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\diff_pairs_params.json",
+      "exists": true,
+      "size": 27027
+    },
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\evidence\\board_param_layout.json",
+      "exists": true,
+      "size": 30154
+    }
+  ],
+  "verdict": "PASS"
+}

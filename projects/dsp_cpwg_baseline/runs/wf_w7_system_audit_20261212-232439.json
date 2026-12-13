@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.2.0",
+  "workflow": "w7_system_audit",
+  "title": "体系自检：六体系文件/工作流/凭证一致性",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\audit_system.py"
+  ],
+  "started_at": "2026-12-12T23:24:39+0800",
+  "params": {
+    "mode": "se",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w7_system_audit_20261212-232439.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w7_system_audit_20261212-232439.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w7_system_audit_20261212-232439_score.json",
+    "candidate": "w7_system_audit"
+  },
+  "inputs": [
+    "docs/**",
+    "config/workflows.json",
+    "projects/dsp_cpwg_baseline/receipts/*.json"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/system_audit.json",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": false,
+      "detail": "verdict='FAIL' == 'PASS'"
+    },
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/system_audit.json",
+        "path": "failed",
+        "op": "eq",
+        "value": 0
+      },
+      "ok": false,
+      "detail": "failed=1 == 0"
+    }
+  ],
+  "returncode": 4,
+  "stdout_tail": "docs       138/138 ok\nevidence   22/23 ok\n      FAIL evidence index coverage: missing=['TX1_diffport_40g_mm_score.json'] (1)\nskills     4/4 ok\nworkflows  28/28 ok\nverdict: FAIL  (1/193 failed) -> D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\system_audit.json\n",
+  "stderr_tail": "",
+  "wall_s": 2.6,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\system_audit.json",
+      "exists": true,
+      "size": 35361
+    }
+  ],
+  "verdict": "FAIL"
+}

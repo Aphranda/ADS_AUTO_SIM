@@ -1,0 +1,142 @@
+{
+  "schema_version": "0.2.0",
+  "workflow": "w2_build_solve_export",
+  "title": "建模 + 求解 + 导出（单端或差分）",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\hfss\\run_baseline_auto.py",
+    "--mode",
+    "se",
+    "--length",
+    "10",
+    "--w-mil",
+    "10",
+    "--s-mil",
+    "10.5",
+    "--g-mil",
+    "10",
+    "--fmax",
+    "5",
+    "--points",
+    "5",
+    "--s4p",
+    "projects/dsp_cpwg_baseline/results/w2_e2e_021930.s4p",
+    "--out",
+    "projects/dsp_cpwg_baseline/runs/w2_e2e_021930.json",
+    "--delta-s",
+    "0.005",
+    "--isolated-solve",
+    "--solve-timeout-s",
+    "600"
+  ],
+  "started_at": "2026-12-12T02:19:30+0800",
+  "params": {
+    "mode": "se",
+    "length": "10",
+    "w": "10",
+    "fmax": "5",
+    "points": "5",
+    "s4p": "projects/dsp_cpwg_baseline/results/w2_e2e_021930.s4p",
+    "run_json": "projects/dsp_cpwg_baseline/runs/w2_e2e_021930.json",
+    "s": "10.5",
+    "g": "10",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w2_build_solve_export_20261212-021930_score.json",
+    "candidate": "w2_build_solve_export"
+  },
+  "inputs": [
+    "config/stackups/TU933P_2L_TOP.json",
+    "config/projects/dsp_cpwg_baseline.json"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "status",
+        "op": "in",
+        "value": [
+          "built",
+          "solved"
+        ]
+      },
+      "ok": false,
+      "detail": "status='exported' in ['built', 'solved']"
+    },
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "port_list",
+        "op": "len_eq",
+        "value": "{ports}"
+      },
+      "ok": true,
+      "detail": "len(port_list)=2 == 2"
+    },
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "solve_s",
+        "op": "ge",
+        "value": 30
+      },
+      "ok": true,
+      "detail": "solve_s=58.9 >= 30"
+    },
+    {
+      "check": {
+        "file": "{s4p}",
+        "op": "size_gt",
+        "value": 1000
+      },
+      "ok": true,
+      "detail": "projects/dsp_cpwg_baseline/results/w2_e2e_021930.s4p size>1000"
+    },
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "delta_s",
+        "op": "le",
+        "value": 0.005
+      },
+      "ok": true,
+      "detail": "delta_s=0.005 <= 0.005"
+    },
+    {
+      "check": {
+        "file": "{run_json}",
+        "op": "policy_port_freq",
+        "limit_ghz": 30,
+        "high_freq_port_types": [
+          "edge",
+          "wave"
+        ]
+      },
+      "ok": true,
+      "detail": "fmax=5 GHz, port=pin (limit 30 GHz)"
+    }
+  ],
+  "returncode": 1,
+  "stdout_tail": "0000/). To ensure compatibility and take full advantage of the latest features and improvements, we strongly recommend updating the Python version being used.\nPyAEDT INFO: Python version 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)].\nPyAEDT INFO: PyAEDT version 1.10.0.\nPyAEDT INFO: Initializing new Desktop session.\nPyAEDT INFO: AEDT version 2026.1.\nPyAEDT INFO: New AEDT session is starting on gRPC port 58109.\nPyAEDT INFO: Starting new AEDT gRPC session on port 58109.\nPyAEDT INFO: Launching AEDT server with gRPC transport mode: TransportMode.INSECURE\nPyAEDT INFO: Electronics Desktop started on gRPC port 58109 after 4.8 seconds.\nPyAEDT INFO: AEDT installation Path D:\\Hardware\\ANSYS\\ANSYS Inc\\v261\\AnsysEM\nPyAEDT INFO: 2026.1 version started with process ID 19668.\nPyAEDT INFO: Non-graphical mode detected. Disabling Desktop logs.\nPyAEDT INFO: Project BL_1797013170 has been created.\nPyAEDT INFO: Added design 'BL' of type HFSS 3D Layout Design.\nPyAEDT INFO: AEDT objects correctly read\nPyAEDT INFO: Materials class has been initialized! Elapsed time: 0m 0sec\nPyAEDT INFO: Adding new material to the Project Library: PP_2116\nPyAEDT INFO: Material has been added in Desktop.\nPyAEDT INFO: Loading Modeler.\nPyAEDT INFO: Modeler loaded.\nPyAEDT INFO: Modeler class has been initialized! Elapsed time: 0m 0sec\nPyAEDT INFO: Parsing D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\baseline\\BL_1797013170.aedt.\nPyAEDT INFO: File D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\baseline\\BL_1797013170.aedt correctly loaded. Elapsed time: 0m 0sec\nPyAEDT INFO: aedt file load time 0.008049249649047852\nPyAEDT INFO: Linear count sweep SwS20 has been correctly created.\nPyAEDT INFO: Project BL_1797013170 Saved correctly\nPyAEDT INFO: Desktop has been released and closed.\n{\n  \"status\": \"exported\",\n  \"port_list\": [\n    \"P0_1\",\n    \"P1_1\"\n  ],\n  \"s4p\": \"projects\\\\dsp_cpwg_baseline\\\\results\\\\w2_e2e_021930.s4p\",\n  \"solve_s\": 58.9,\n  \"suspect_short\": null,\n  \"error\": null\n}\n",
+  "stderr_tail": "",
+  "wall_s": 95.9,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w2_e2e_021930.s4p",
+      "exists": true,
+      "size": 1262
+    },
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w2_e2e_021930.json",
+      "exists": true,
+      "size": 2517
+    }
+  ],
+  "verdict": "FAIL"
+}

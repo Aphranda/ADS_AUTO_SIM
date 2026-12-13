@@ -1,0 +1,58 @@
+{
+  "status": "built",
+  "geometry_mil": {
+    "w": 10.0,
+    "s": 10.5,
+    "g": 10.0
+  },
+  "mode": "se",
+  "length_mm": 10.0,
+  "delta_s": 0.005,
+  "port_type": "pin",
+  "fmax_ghz": 5.0,
+  "points": 5,
+  "stackup": "TU933P_2L_TOP",
+  "project": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\baseline\\BL_1797007205.aedt",
+  "ports": [
+    {
+      "port": "P0_1",
+      "x": 0.0,
+      "y": 0.0,
+      "ok": true,
+      "error": null
+    },
+    {
+      "port": "P1_1",
+      "x": 10.0,
+      "y": 0.0,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "port_list": [
+    "P0_1",
+    "P1_1"
+  ],
+  "sweeps": [
+    "S20 : Last Adaptive",
+    "S20 : SwS20"
+  ],
+  "analyze": true,
+  "solve_s": 2.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": false,
+      "solve_s": 4.0,
+      "error": null
+    },
+    {
+      "attempt": 2,
+      "ok": true,
+      "solve_s": 2.0,
+      "error": null
+    }
+  ],
+  "suspect_short": true,
+  "sweeps_error": "TypeError: 'NoneType' object is not iterable"
+}

@@ -1,0 +1,73 @@
+{
+  "aedb": "projects\\dsp_cpwg_baseline\\golden\\run\\cutout\\TX1_4p.aedb",
+  "ports": [
+    {
+      "port": "P1_N",
+      "net": "D1_TX1_IN-",
+      "reference_net": null,
+      "point": [
+        0.043002,
+        0.009672
+      ],
+      "reference": {
+        "layer": "L3_GND"
+      },
+      "style": "vertical_edge_port",
+      "trace_layer": "L4_ART",
+      "t_along_trace": 0.011,
+      "perp_mm": 0.0743
+    },
+    {
+      "port": "P2_N",
+      "net": "D1_TX1_IN-",
+      "reference_net": null,
+      "point": [
+        0.045826,
+        0.032605
+      ],
+      "reference": {
+        "layer": "L5_GND"
+      },
+      "style": "vertical_edge_port",
+      "trace_layer": "L4_ART",
+      "t_along_trace": 0.997,
+      "perp_mm": 0.4307
+    },
+    {
+      "port": "P1_P",
+      "net": "D1_TX1_IN+",
+      "reference_net": null,
+      "point": [
+        0.043602,
+        0.009672
+      ],
+      "reference": {
+        "layer": "L3_GND"
+      },
+      "style": "vertical_edge_port",
+      "trace_layer": "L4_ART",
+      "t_along_trace": 0.012,
+      "perp_mm": 0.2303
+    },
+    {
+      "port": "P2_P",
+      "net": "D1_TX1_IN+",
+      "reference_net": null,
+      "point": [
+        0.04628,
+        0.032673
+      ],
+      "reference": {
+        "layer": "L5_GND"
+      },
+      "style": "vertical_edge_port",
+      "trace_layer": "L4_ART",
+      "t_along_trace": 1.0,
+      "perp_mm": 0.4358
+    }
+  ],
+  "problems": [],
+  "evaluated": 4,
+  "session_error": null,
+  "verdict": "PASS"
+}

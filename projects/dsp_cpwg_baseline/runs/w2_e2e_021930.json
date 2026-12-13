@@ -1,0 +1,70 @@
+{
+  "status": "exported",
+  "geometry_mil": {
+    "w": 10.0,
+    "s": 10.5,
+    "g": 10.0
+  },
+  "mode": "se",
+  "length_mm": 10.0,
+  "delta_s": 0.005,
+  "port_type": "pin",
+  "fmax_ghz": 5.0,
+  "points": 5,
+  "stackup": "TU933P_2L_TOP",
+  "project": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\baseline\\BL_1797013170.aedt",
+  "ports": [
+    {
+      "port": "P0_1",
+      "x": 0.0,
+      "y": 0.0,
+      "ok": true,
+      "reference": "TOP:SIG:trace",
+      "error": null
+    },
+    {
+      "port": "P1_1",
+      "x": 10.0,
+      "y": 0.0,
+      "ok": true,
+      "reference": "TOP:SIG:trace",
+      "error": null
+    }
+  ],
+  "port_list": [
+    "P0_1",
+    "P1_1"
+  ],
+  "sweeps": [
+    "S20 : Last Adaptive",
+    "S20 : SwS20"
+  ],
+  "solve_timeout_s": 600,
+  "isolated": {
+    "schema_version": "0.1.0",
+    "kind": "solve_once",
+    "status": "exported",
+    "project": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\baseline\\BL_1797013170.aedt",
+    "pid": 17280,
+    "started_at": "2026-12-12T02:19:47+0800",
+    "port_list": [
+      "P0_1",
+      "P1_1"
+    ],
+    "analyze": true,
+    "solve_s": 58.9,
+    "exported": "projects/dsp_cpwg_baseline/results/w2_e2e_021930.s4p",
+    "attempts": 1,
+    "exists": true,
+    "path": "projects\\dsp_cpwg_baseline\\results\\w2_e2e_021930.s4p",
+    "size": 1262,
+    "s4p": "projects\\dsp_cpwg_baseline\\results\\w2_e2e_021930.s4p",
+    "child_returncode": 0,
+    "wall_s": 79.2,
+    "child_stdout_tail": "ersion started with process ID 18524.\nPyAEDT INFO: Non-graphical mode detected. Disabling Desktop logs.\nPyAEDT INFO: Project BL_1797013170 has been opened.\nPyAEDT INFO: Active Design set to 0;BL\nPyAEDT INFO: AEDT objects correctly read\nPyAEDT INFO: Project BL_1797013170 Saved correctly\nPyAEDT INFO: Solving design setup S20\nPyAEDT INFO: Design setup S20 solved correctly in 0.0h 0.0m 59.0s\nPyAEDT INFO: Project BL_1797013170 Saved correctly\nPyAEDT INFO: Exporting Touchstone projects/dsp_cpwg_baseline/results/w2_e2e_021930.s4p\nPyAEDT INFO: Touchstone correctly exported to projects/dsp_cpwg_baseline/results/w2_e2e_021930.s4p\nPyAEDT INFO: Desktop has been released and closed.\n{\"status\": \"exported\", \"solve_s\": 58.9, \"s4p\": \"projects\\\\dsp_cpwg_baseline\\\\results\\\\w2_e2e_021930.s4p\", \"error\": null}\n",
+    "child_stderr_tail": "",
+    "timeout": false
+  },
+  "solve_s": 58.9,
+  "s4p": "projects\\dsp_cpwg_baseline\\results\\w2_e2e_021930.s4p"
+}

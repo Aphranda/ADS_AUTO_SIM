@@ -1,0 +1,135 @@
+{
+  "schema_version": "0.2.0",
+  "workflow": "w2_build_solve_export",
+  "title": "建模 + 求解 + 导出（单端或差分）",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\hfss\\run_baseline_auto.py",
+    "--mode",
+    "se",
+    "--length",
+    "10",
+    "--w-mil",
+    "10",
+    "--s-mil",
+    "10.5",
+    "--g-mil",
+    "10",
+    "--fmax",
+    "5",
+    "--points",
+    "5",
+    "--s4p",
+    "projects/dsp_cpwg_baseline/results/w2_policy_probe.s4p",
+    "--out",
+    "projects/dsp_cpwg_baseline/runs/w2_policy_probe.json"
+  ],
+  "started_at": "2026-12-12T00:37:38+0800",
+  "params": {
+    "mode": "se",
+    "length": "10",
+    "w": "10",
+    "fmax": "5",
+    "points": "5",
+    "s4p": "projects/dsp_cpwg_baseline/results/w2_policy_probe.s4p",
+    "run_json": "projects/dsp_cpwg_baseline/runs/w2_policy_probe.json",
+    "s": "10.5",
+    "g": "10",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "ports": "2",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w2_build_solve_export_20261212-003738_score.json",
+    "candidate": "w2_build_solve_export"
+  },
+  "inputs": [
+    "config/stackups/TU933P_2L_TOP.json",
+    "config/projects/dsp_cpwg_baseline.json"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "status",
+        "op": "in",
+        "value": [
+          "built",
+          "solved"
+        ]
+      },
+      "ok": false,
+      "detail": "status='failed' in ['built', 'solved']"
+    },
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "port_list",
+        "op": "len_eq",
+        "value": "{ports}"
+      },
+      "ok": true,
+      "detail": "len(port_list)=2 == 2"
+    },
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "solve_s",
+        "op": "ge",
+        "value": 30
+      },
+      "ok": false,
+      "detail": "solve_s=4.2 >= 30"
+    },
+    {
+      "check": {
+        "file": "{s4p}",
+        "op": "size_gt",
+        "value": 1000
+      },
+      "ok": false,
+      "detail": "projects/dsp_cpwg_baseline/results/w2_policy_probe.s4p size>1000"
+    },
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "delta_s",
+        "op": "le",
+        "value": 0.005
+      },
+      "ok": false,
+      "detail": "delta_s=0.02 <= 0.005"
+    },
+    {
+      "check": {
+        "file": "{run_json}",
+        "op": "policy_port_freq",
+        "limit_ghz": 30,
+        "high_freq_port_types": [
+          "edge",
+          "wave"
+        ]
+      },
+      "ok": true,
+      "detail": "fmax=5 GHz, port=pin (limit 30 GHz)"
+    }
+  ],
+  "returncode": 1,
+  "stdout_tail": "*********************************************************\nPyAEDT ERROR:   File \"D:\\Work\\ADS_AUTO_SIM\\tools\\hfss\\run_baseline_auto.py\", line 146, in <module>\nPyAEDT ERROR:     raise SystemExit(main())\nPyAEDT ERROR:   File \"D:\\Work\\ADS_AUTO_SIM\\tools\\hfss\\run_baseline_auto.py\", line 125, in main\nPyAEDT ERROR:     exported = layout_ops.export(app, \"S20\", \"SwS20\", args.s4p)\nPyAEDT ERROR:   File \"D:\\Work\\ADS_AUTO_SIM\\src\\simads\\hfss\\layout_ops.py\", line 188, in export\nPyAEDT ERROR:     exported, attempt_log = stable_export_touchstone(app, setup=setup, sweep=sweep,\nPyAEDT ERROR:   File \"D:\\Work\\ADS_AUTO_SIM\\src\\simads\\hfss\\aedt_startup.py\", line 445, in stable_export_touchstone\nPyAEDT ERROR:     exported = app.export_touchstone(setup=setup, sweep=sweep, output_file=str(output_path), **kwargs)\nPyAEDT ERROR:   File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\application\\analysis_hf.py\", line 472, in export_touchstone\nPyAEDT ERROR:     return self._app._export_touchstone(\nPyAEDT ERROR:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPyAEDT ERROR:   File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\application\\analysis.py\", line 2463, in _export_touchstone\nPyAEDT ERROR:     n = str(len(self.port_list))\nPyAEDT ERROR:                 ^^^^^^^^^^^^^^\nPyAEDT ERROR:   File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\application\\analysis_3d_layout.py\", line 346, in port_list\nPyAEDT ERROR:     return self.oexcitation.GetAllPortsList()\nPyAEDT ERROR:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPyAEDT ERROR: AEDT API Error on export_touchstone\nPyAEDT ERROR: Method arguments: \nPyAEDT ERROR:     setup = S20 \nPyAEDT ERROR:     sweep = SwS20 \nPyAEDT ERROR:     output_file = projects\\dsp_cpwg_baseline\\results\\w2_policy_probe.s4p \nPyAEDT ERROR: **************************************************************\n{\n  \"status\": \"failed\",\n  \"port_list\": [\n    \"P0_1\",\n    \"P1_1\"\n  ],\n  \"s4p\": null,\n  \"solve_s\": 4.2,\n  \"suspect_short\": true,\n  \"error\": \"Failed to execute gRPC AEDT command: GetAllPortsList\"\n}\n",
+  "stderr_tail": "",
+  "wall_s": 28.5,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w2_policy_probe.s4p",
+      "exists": false,
+      "size": 0
+    },
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w2_policy_probe.json",
+      "exists": true,
+      "size": 4636
+    }
+  ],
+  "verdict": "FAIL"
+}

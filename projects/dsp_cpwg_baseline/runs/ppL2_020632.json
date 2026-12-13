@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "param_pair",
+  "segments": [
+    [
+      20.0,
+      0.0
+    ],
+    [
+      10.0,
+      90.0
+    ],
+    [
+      20.0,
+      0.0
+    ]
+  ],
+  "geometry_mil": {
+    "w": 8.5,
+    "s": 10.5,
+    "g": 10.0
+  },
+  "delta_s": 0.005,
+  "fmax_ghz": 10.0,
+  "port_type": "pin",
+  "status": "solved",
+  "started_at": "2026-12-12T02:06:33+0800",
+  "stackup": "TU933P_2L_TOP",
+  "bbox": {
+    "x": [
+      0.0,
+      40.0
+    ],
+    "y": [
+      0.0,
+      10.0
+    ]
+  },
+  "ports": [
+    {
+      "port": "P_start_p",
+      "x": 0.0,
+      "y": 0.2413,
+      "ok": true,
+      "reference": "L2_GND:GND:gnd_l2",
+      "error": null
+    },
+    {
+      "port": "P_start_n",
+      "x": 0.0,
+      "y": -0.2413,
+      "ok": true,
+      "reference": "L2_GND:GND:gnd_l2",
+      "error": null
+    },
+    {
+      "port": "P_end_p",
+      "x": 40.0,
+      "y": 10.2413,
+      "ok": true,
+      "reference": "L2_GND:GND:gnd_l2",
+      "error": null
+    },
+    {
+      "port": "P_end_n",
+      "x": 40.0,
+      "y": 9.7587,
+      "ok": true,
+      "reference": "L2_GND:GND:gnd_l2",
+      "error": null
+    }
+  ],
+  "port_list": [
+    "P_end_n",
+    "P_end_p",
+    "P_start_n",
+    "P_start_p"
+  ],
+  "analyze": true,
+  "solve_s": 98.2,
+  "attempts": 1,
+  "suspect_short": false,
+  "timeout": false,
+  "exported": "D:/Work/ADS_AUTO_SIM/projects/dsp_cpwg_baseline/results/ppL2_020632.s4p",
+  "exists": true,
+  "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\ppL2_020632.s4p",
+  "size": 3921,
+  "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\ppL2_020632.s4p"
+}

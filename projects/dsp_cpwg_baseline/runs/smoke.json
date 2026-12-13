@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.3.0",
+  "kind": "smoke_hfss3dlayout",
+  "started_at": "2026-12-12T19:17:40+0800",
+  "tool": {
+    "aedt": "2026.1",
+    "pyaedt": "1.10.0",
+    "python": "3.11.9"
+  },
+  "project": "D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_smoke\\smoke_1797074263.aedt",
+  "steps": [
+    {
+      "step": "start aedt",
+      "ok": true,
+      "detail": "2026.1"
+    },
+    {
+      "step": "stackup",
+      "ok": true,
+      "detail": "id=TU933P_2L_TOP missing=[]"
+    },
+    {
+      "step": "geometry",
+      "ok": true,
+      "detail": "gnd(L2) + line(TOP)"
+    },
+    {
+      "step": "ports",
+      "ok": true,
+      "detail": "['P0', 'P1']"
+    },
+    {
+      "step": "setup+sweep",
+      "ok": true,
+      "detail": "SMOKE / SwSMOKE"
+    },
+    {
+      "step": "solve",
+      "ok": true,
+      "detail": "108.1 s"
+    },
+    {
+      "step": "export touchstone",
+      "ok": true,
+      "detail": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\smoke.s2p (2311 B)"
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_failures": [],
+  "finished_at": "2026-12-12T19:21:24+0800"
+}

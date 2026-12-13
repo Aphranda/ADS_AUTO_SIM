@@ -1,0 +1,14 @@
+{
+  "status": "failed",
+  "geometry_mil": {
+    "w": 8.5,
+    "s": 10.5,
+    "g": 10.0
+  },
+  "mode": "diff",
+  "length_mm": 50.0,
+  "delta_s": 0.005,
+  "error_type": "AttributeError",
+  "error": "'NoneType' object has no attribute 'name'",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\Work\\ADS_AUTO_SIM\\tools\\hfss\\run_baseline_auto.py\", line 65, in main\n    payload[\"stackup\"] = layout_ops.apply_stackup(app, args.stackup)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\ADS_AUTO_SIM\\src\\simads\\hfss\\layout_ops.py\", line 94, in apply_stackup\n    reset_stackup_from_config(app, cfg)\n  File \"D:\\Work\\ADS_AUTO_SIM\\src\\simads\\hfss\\stackup.py\", line 117, in reset_stackup_from_config\n    layers.add_layer(\n  File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\generic\\general_methods.py\", line 281, in wrapper\n    return raise_exception_or_return_false(e)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\generic\\general_methods.py\", line 240, in raise_exception_or_return_false\n    raise e\n  File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\generic\\general_methods.py\", line 256, in wrapper\n    out = user_function(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\modules\\layer_stackup.py\", line 1810, in add_layer\n    newlayer.create_stackup_layer()\n  File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\generic\\general_methods.py\", line 281, in wrapper\n    return raise_exception_or_return_false(e)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\generic\\general_methods.py\", line 240, in raise_exception_or_return_false\n    raise e\n  File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\generic\\general_methods.py\", line 256, in wrapper\n    out = user_function(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\modules\\layer_stackup.py\", line 1180, in create_stackup_layer\n    self.oeditor.AddStackupLayer(self._get_layer_arg)\n                                 ^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\ADS_AUTO_SIM\\.deps\\ansys\\aedt\\core\\modules\\layer_stackup.py\", line 1240, in _get_layer_arg\n    self._layers._app.materials[self.material].name if self.material != \"\" else \"\",\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'name'\n"
+}

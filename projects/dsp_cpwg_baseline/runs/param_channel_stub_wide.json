@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "param_channel_sweep",
+  "spec": "projects\\Diff_Via_Sim\\rebuild\\stub_wide\\spec.json",
+  "cores": 10,
+  "variants": 2,
+  "solved": 2,
+  "elapsed_s": 382.8,
+  "verdict": "PASS",
+  "rows": [
+    {
+      "tag": "stub064",
+      "overrides": "line.bottom_layer=4",
+      "status": "solved",
+      "build_status": "ok",
+      "variables_count": 0,
+      "variables": {},
+      "analyze": true,
+      "solve_s": 165.6,
+      "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\stub064\\channel.s4p",
+      "s4p_bytes": 16392,
+      "wall_s": 177.4,
+      "pairs": "1,2;3,4",
+      "score": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\stub064\\score.json",
+      "metrics": {
+        "scheme": "mixed-mode-export",
+        "sdd11_worst_db": -7.58,
+        "sdd21_min_db": -1.74,
+        "sdd22_worst_db": -7.0,
+        "scd21_worst_db": -27.2,
+        "zdiff_mean_ohm": 84.45,
+        "zdiff_min_ohm": 41.93,
+        "sdd21_db_at_fcheck": -1.39
+      },
+      "gates": {
+        "G3": false,
+        "G4": false,
+        "G5": true
+      },
+      "score_verdict": "FAIL"
+    },
+    {
+      "tag": "backdrilled",
+      "overrides": "line.bottom_layer=4,via.backdrill_mm=0.6",
+      "status": "solved",
+      "build_status": "ok",
+      "variables_count": 0,
+      "variables": {},
+      "analyze": true,
+      "solve_s": 157.6,
+      "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\backdrilled\\channel.s4p",
+      "s4p_bytes": 16453,
+      "wall_s": 169.4,
+      "pairs": "1,2;3,4",
+      "score": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\backdrilled\\score.json",
+      "metrics": {
+        "scheme": "mixed-mode-export",
+        "sdd11_worst_db": -7.83,
+        "sdd21_min_db": -1.35,
+        "sdd22_worst_db": -7.55,
+        "scd21_worst_db": -41.3,
+        "zdiff_mean_ohm": 78.71,
+        "zdiff_min_ohm": 54.44,
+        "sdd21_db_at_fcheck": -1.13
+      },
+      "gates": {
+        "G3": false,
+        "G4": false,
+        "G5": true
+      },
+      "score_verdict": "FAIL"
+    }
+  ]
+}

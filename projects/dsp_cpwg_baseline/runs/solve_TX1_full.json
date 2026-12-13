@@ -1,0 +1,22 @@
+{
+  "tag": "TX1_full_1GHz",
+  "project": "projects\\dsp_cpwg_baseline\\golden\\run\\cutout\\TX1.aedb",
+  "adaptive_freq_ghz": 1.0,
+  "validate": 1,
+  "setup_frequency": "1.0GHz",
+  "adaptive_frequency": "1.0GHz",
+  "solve_s": 1359.2,
+  "analyze": true,
+  "timeout": false,
+  "aedt_errors": [],
+  "export": {
+    "exported": "projects/dsp_cpwg_baseline/results/golden_TX1.s4p",
+    "attempts": 1,
+    "exists": true,
+    "path": "projects\\dsp_cpwg_baseline\\results\\golden_TX1.s4p",
+    "size": 788
+  },
+  "wall_s": 1385.5,
+  "s4p_size": 788,
+  "verdict": "PASS"
+}

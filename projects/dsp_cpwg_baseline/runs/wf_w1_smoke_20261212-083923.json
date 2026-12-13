@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "workflow": "w1_smoke",
+  "title": "工具门：HFSS 3D Layout 冒烟（五步全绿才算过）",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\hfss\\smoke_hfss3dlayout.py"
+  ],
+  "started_at": "2026-12-12T08:39:23+0800",
+  "params": {
+    "mode": "se",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w1_smoke_20261212-083923.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w1_smoke_20261212-083923.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w1_smoke_20261212-083923_score.json",
+    "candidate": "w1_smoke"
+  },
+  "inputs": [
+    "config/stackups/TU933P_2L_TOP.json"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/smoke.json",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": true,
+      "detail": "verdict='PASS' == 'PASS'"
+    },
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/smoke.json",
+        "path": "blocking_failures",
+        "op": "len_eq",
+        "value": 0
+      },
+      "ok": true,
+      "detail": "len(blocking_failures)=0 == 0"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "de.INSECURE\nPyAEDT INFO: Electronics Desktop started on gRPC port 59243 after 4.9 seconds.\nPyAEDT INFO: AEDT installation Path D:\\Hardware\\ANSYS\\ANSYS Inc\\v261\\AnsysEM\nPyAEDT INFO: 2026.1 version started with process ID 21108.\nPyAEDT INFO: Non-graphical mode detected. Disabling Desktop logs.\nPyAEDT INFO: Project smoke_1797035964 has been created.\nPyAEDT INFO: Added design 'SMOKE' of type HFSS 3D Layout Design.\nPyAEDT INFO: AEDT objects correctly read\nPyAEDT INFO: Materials class has been initialized! Elapsed time: 0m 0sec\nPyAEDT INFO: Adding new material to the Project Library: PP_2116\nPyAEDT INFO: Material has been added in Desktop.\nPyAEDT INFO: Loading Modeler.\nPyAEDT INFO: Modeler loaded.\nPyAEDT INFO: Modeler class has been initialized! Elapsed time: 0m 0sec\nPyAEDT INFO: Parsing D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_smoke\\smoke_1797035964.aedt.\nPyAEDT INFO: File D:\\Work\\ADS_AUTO_SIM\\.simads\\aedt_smoke\\smoke_1797035964.aedt correctly loaded. Elapsed time: 0m 0sec\nPyAEDT INFO: aedt file load time 0.013472795486450195\nPyAEDT INFO: Linear count sweep SwSMOKE has been correctly created.\nPyAEDT INFO: Project smoke_1797035964 Saved correctly\nPyAEDT INFO: Solving design setup SMOKE\nPyAEDT INFO: Design setup SMOKE solved correctly in 0.0h 0.0m 59.0s\nPyAEDT INFO: Exporting Touchstone D:/Work/ADS_AUTO_SIM/projects/dsp_cpwg_baseline/results/smoke.s2p\nPyAEDT INFO: Touchstone correctly exported to D:/Work/ADS_AUTO_SIM/projects/dsp_cpwg_baseline/results/smoke.s2p\nPyAEDT INFO: Project smoke_1797035964 Saved correctly\nPyAEDT INFO: Desktop has been released and closed.\nOK    start aedt         2026.1\nOK    stackup            id=TU933P_2L_TOP missing=[]\nOK    geometry           gnd(L2) + line(TOP)\nOK    ports              ['P0', 'P1']\nOK    setup+sweep        SMOKE / SwSMOKE\nOK    solve              58.8 s\nOK    export touchstone  D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\smoke.s2p (2317 B)\nverdict: PASS  -> D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\smoke.json\n",
+  "stderr_tail": "",
+  "wall_s": 77.5,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\smoke.json",
+      "exists": true,
+      "size": 1140
+    }
+  ],
+  "verdict": "PASS"
+}

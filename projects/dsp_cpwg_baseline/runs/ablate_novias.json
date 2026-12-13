@@ -1,0 +1,20 @@
+{
+  "tag": "novias",
+  "project": ".simads\\ablate\\novias\\TX1_2L.aedb",
+  "adaptive_freq_ghz": 1.0,
+  "validate": 1,
+  "setup_frequency": "1.0GHz",
+  "adaptive_frequency": "1.0GHz",
+  "solve_s": 46.6,
+  "analyze": false,
+  "timeout": false,
+  "aedt_errors": [
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, Solving adaptive frequency ..., process hf3d error: Failure in processing solution for output.. Please contact Ansys technical support. (07:59:03 PM  Dec 12, 2026)",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, Solving adaptive passes failed. (07:59:23 PM  Dec 12, 2026)",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, EnsComEngine returned an error code. Please contact Ansys technical support. (07:59:24 PM  Dec 12, 2026)",
+    "[error] Project:TX1_2L, Design:800G_87803_1291434-24.1, Script macro error: Simulation for TX1_2L : 800G_87803_1291434-24.1 : LOW has failed with execution error.  (07:59:24 PM  Dec 12, 2026)"
+  ],
+  "wall_s": 67.9,
+  "s4p_size": 0,
+  "verdict": "FAIL"
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.2.0",
+  "workflow": "w8_layout_build",
+  "title": "参数化布局：参数 -> layout JSON -> 生成器自校验 -> DXF ->（可选）AEDT 建模",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\run_layout_build.py"
+  ],
+  "started_at": "2026-12-12T09:12:26+0800",
+  "params": {
+    "mode": "se",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w8_layout_build_20261212-091226.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w8_layout_build_20261212-091226.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w8_layout_build_20261212-091226_score.json",
+    "candidate": "w8_layout_build"
+  },
+  "inputs": [
+    "config/pipelines/*.json (仅当使用 check_layout_contract)",
+    "tools/layout/generate_diff_cpwg_layout.py"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/layout_build.json",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": true,
+      "detail": "verdict='PASS' == 'PASS'"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "OK    generate\nOK    validation (generator geometry_validation)\nOK    dxf\nverdict: PASS  -> D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\layout_build.json\n",
+  "stderr_tail": "",
+  "wall_s": 4.1,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\layout_build.json",
+      "exists": true,
+      "size": 862
+    },
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\diff_cpwg_tlf50\\layout\\w8",
+      "exists": true,
+      "size": 0
+    }
+  ],
+  "verdict": "FAIL"
+}

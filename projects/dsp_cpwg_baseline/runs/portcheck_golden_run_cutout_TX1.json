@@ -1,0 +1,45 @@
+{
+  "aedb": "projects\\dsp_cpwg_baseline\\golden\\run\\cutout\\TX1.aedb",
+  "ports": [
+    {
+      "port": "P_minus",
+      "net": "D1_TX1_IN-",
+      "reference_net": "GND",
+      "point": [
+        0.04305,
+        0.009382
+      ],
+      "reference": {
+        "layer": "L3_GND",
+        "net": "GND"
+      },
+      "style": "edge_terminal",
+      "trace_layer": "L4_ART",
+      "t_along_trace": 0.0,
+      "perp_mm": 0.1529
+    },
+    {
+      "port": "P_plus",
+      "net": "D1_TX1_IN+",
+      "reference_net": "GND",
+      "point": [
+        0.045174,
+        0.027918
+      ],
+      "reference": {
+        "layer": "L3_GND",
+        "net": "GND"
+      },
+      "style": "edge_terminal",
+      "trace_layer": "L4_ART",
+      "t_along_trace": 0.794,
+      "perp_mm": 0.1563
+    }
+  ],
+  "problems": [
+    "P_plus: MID_TRACE t=0.79 on L4_ART"
+  ],
+  "evaluated": 2,
+  "session_error": null,
+  "verdict": "FAIL"
+}

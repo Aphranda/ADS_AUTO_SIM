@@ -34,7 +34,9 @@ Owner: DSP_SIM
 
 | 内容 | 位置 | Git |
 |---|---|---|
-| 运行日志、manifest | `projects/<id>/runs/<run_id>/` | 提交（文本） |
+| manifest（可引用记录） | `projects/<id>/runs/<run_id>/manifest.json` | **提交**（.gitignore 已放行） |
+| 阶段原始日志 | `projects/<id>/runs/<run_id>/logs/*.log`、`events.jsonl` | 本地（可复现，体积大，忽略） |
+| 汇总/裁决 JSON | `projects/dsp_cpwg_baseline/runs/*.json` | **提交**（审计与证据索引直接读） |
 | 结果（sNp/score/图） | `projects/<id>/results/<run_id>/` | 提交（小文件） |
 | 中间文件 | `projects/<id>/runs/<run_id>/tmp/` | 忽略 |
 | 外部工程（.aedt/.aedb/.aedtresults） | `D:\Work\ADS\...` 或项目下 `rebuild/` | 忽略（除 spec/build/run/score 记录） |

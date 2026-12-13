@@ -1,0 +1,26 @@
+{
+  "project": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\golden\\run\\cutout\\TX1_2L.aedb",
+  "reference_layer": "L3_GND",
+  "delete_failed": [
+    "P_minus: AttributeError",
+    "P_plus: AttributeError"
+  ],
+  "reference_found": true,
+  "created": [
+    {
+      "net": "D1_TX1_IN+",
+      "ok": true
+    },
+    {
+      "net": "D1_TX1_IN-",
+      "ok": true
+    }
+  ],
+  "ports_after": [
+    "P_minus",
+    "P_plus",
+    "P_+",
+    "P_-"
+  ],
+  "verdict": "FAIL"
+}

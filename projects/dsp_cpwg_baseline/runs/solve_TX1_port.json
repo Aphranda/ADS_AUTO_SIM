@@ -1,0 +1,24 @@
+{
+  "tag": "TX1_port_4p",
+  "project": "projects\\dsp_cpwg_baseline\\golden\\run\\TX1_port.aedb",
+  "adaptive_freq_ghz": 1.0,
+  "validate": 0,
+  "setup_frequency": "1.0GHz",
+  "adaptive_frequency": "1.0GHz",
+  "solve_s": 2.6,
+  "analyze": false,
+  "timeout": false,
+  "aedt_errors": [
+    "[error] Project:TX1_port, Design:CW, P1_P: failed to collect the port geometry needed for meshing. (08:38:01 PM  Dec 12, 2026)",
+    "[error] Project:TX1_port, Design:CW, P2_P: failed to collect the port geometry needed for meshing. (08:38:01 PM  Dec 12, 2026)",
+    "[error] Project:TX1_port, Design:CW, P1_N: failed to collect the port geometry needed for meshing. (08:38:01 PM  Dec 12, 2026)",
+    "[error] Project:TX1_port, Design:CW, P2_N: failed to collect the port geometry needed for meshing. (08:38:01 PM  Dec 12, 2026)",
+    "[error] Project:TX1_port, Design:CW, P1_P: failed to collect the port geometry needed for meshing. (08:38:01 PM  Dec 12, 2026)",
+    "[error] Project:TX1_port, Design:CW, P2_P: failed to collect the port geometry needed for meshing. (08:38:01 PM  Dec 12, 2026)",
+    "[error] Project:TX1_port, Design:CW, An error occurred during the mesh generation.",
+    "[error] Project:TX1_port, Design:CW, Script macro error: Simulation for TX1_port : CW : LOW has failed with execution error.  (08:38:01 PM  Dec 12, 2026)"
+  ],
+  "wall_s": 27.7,
+  "s4p_size": 0,
+  "verdict": "FAIL"
+}

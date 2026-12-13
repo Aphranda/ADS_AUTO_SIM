@@ -1,0 +1,205 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "core_pair_models",
+  "verdict": "PASS",
+  "selection_rule": "single layer; pitch 14-22 mil; width 6-11 mil; |mismatch|<=0.5 mm; length>=15 mm; top N by length",
+  "selected": 8,
+  "built": [
+    {
+      "pair_id": "D1_TX3_IN",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "layer_change": true,
+      "width_mil": 8.2,
+      "pitch_mil": 17.0,
+      "gap_mil": 8.8,
+      "length_mm": 24.15,
+      "mismatch_mm": 0.0,
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "status": "ok",
+      "constraints": "PASS",
+      "violations": 0,
+      "layout": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_TX3_IN_param_layout.json",
+      "dxf": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_TX3_IN_param_layout.dxf",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\D1_TX3_IN_param.svg",
+      "validation": "passed"
+    },
+    {
+      "pair_id": "HTX1",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "layer_change": true,
+      "width_mil": 8.2,
+      "pitch_mil": 17.0,
+      "gap_mil": 8.8,
+      "length_mm": 24.86,
+      "mismatch_mm": 0.0,
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "status": "ok",
+      "constraints": "PASS",
+      "violations": 0,
+      "layout": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX1_param_layout.json",
+      "dxf": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX1_param_layout.dxf",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX1_param.svg",
+      "validation": "passed"
+    },
+    {
+      "pair_id": "DIFFPAIR19",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "layer_change": true,
+      "width_mil": 8.2,
+      "pitch_mil": 17.0,
+      "gap_mil": 8.8,
+      "length_mm": 24.08,
+      "mismatch_mm": 0.0,
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "status": "ok",
+      "constraints": "PASS",
+      "violations": 0,
+      "layout": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR19_param_layout.json",
+      "dxf": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR19_param_layout.dxf",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR19_param.svg",
+      "validation": "passed"
+    },
+    {
+      "pair_id": "DIFFPAIR17",
+      "layer": "L4_ART",
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "layer_change": true,
+      "width_mil": 8.2,
+      "pitch_mil": 17.0,
+      "gap_mil": 8.8,
+      "length_mm": 24.0,
+      "mismatch_mm": 0.0,
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "status": "ok",
+      "constraints": "PASS",
+      "violations": 0,
+      "layout": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR17_param_layout.json",
+      "dxf": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR17_param_layout.dxf",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR17_param.svg",
+      "validation": "passed"
+    },
+    {
+      "pair_id": "HTX2",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "layer_change": false,
+      "width_mil": 7.86,
+      "pitch_mil": 16.56,
+      "gap_mil": 8.7,
+      "length_mm": 18.9,
+      "mismatch_mm": 0.02,
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "status": "ok",
+      "constraints": "PASS",
+      "violations": 0,
+      "layout": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX2_param_layout.json",
+      "dxf": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX2_param_layout.dxf",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX2_param.svg",
+      "validation": "passed"
+    },
+    {
+      "pair_id": "DIFFPAIR60",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "layer_change": false,
+      "width_mil": 9.72,
+      "pitch_mil": 19.0,
+      "gap_mil": 9.28,
+      "length_mm": 18.08,
+      "mismatch_mm": 0.0,
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "status": "ok",
+      "constraints": "PASS",
+      "violations": 0,
+      "layout": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR60_param_layout.json",
+      "dxf": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR60_param_layout.dxf",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR60_param.svg",
+      "validation": "passed"
+    },
+    {
+      "pair_id": "DIFFPAIR59",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "layer_change": false,
+      "width_mil": 9.72,
+      "pitch_mil": 19.0,
+      "gap_mil": 9.28,
+      "length_mm": 18.0,
+      "mismatch_mm": 0.0,
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "status": "ok",
+      "constraints": "PASS",
+      "violations": 0,
+      "layout": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR59_param_layout.json",
+      "dxf": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR59_param_layout.dxf",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\DIFFPAIR59_param.svg",
+      "validation": "passed"
+    },
+    {
+      "pair_id": "HTX8",
+      "layer": "TOP",
+      "layers": [
+        "TOP"
+      ],
+      "layer_change": false,
+      "width_mil": 9.72,
+      "pitch_mil": 19.0,
+      "gap_mil": 9.28,
+      "length_mm": 17.92,
+      "mismatch_mm": 0.0,
+      "vias": {
+        "p": 0,
+        "n": 0
+      },
+      "status": "ok",
+      "constraints": "PASS",
+      "violations": 0,
+      "layout": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX8_param_layout.json",
+      "dxf": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX8_param_layout.dxf",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\core_pairs\\HTX8_param.svg",
+      "validation": "passed"
+    }
+  ]
+}

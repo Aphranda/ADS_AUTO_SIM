@@ -1,0 +1,92 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "log_conventions",
+  "generated_at": "2026-12-13T09:23:32",
+  "checked": 13,
+  "failed": 0,
+  "verdict": "PASS",
+  "warnings": [
+    "152 records predate the convention",
+    "130 legacy reports below ROUND_43"
+  ],
+  "results": [
+    {
+      "check": "doc docs/dsp_sim/LOG_CONVENTIONS.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
+      "check": "doc docs/dsp_sim/LOG_INDEX.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
+      "check": "doc docs/dsp_sim/MANUAL_INTERVENTION_LOG.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
+      "check": "doc docs/dsp_sim/PARAM_ATTEMPT_LOG.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
+      "check": "run records (new)",
+      "ok": true,
+      "warn_only": false,
+      "detail": "0 incomplete: []"
+    },
+    {
+      "check": "run records (legacy grandfathered)",
+      "ok": true,
+      "warn_only": true,
+      "detail": "152 records predate the convention"
+    },
+    {
+      "check": "run directories",
+      "ok": true,
+      "warn_only": false,
+      "detail": "0 bad of 1: []"
+    },
+    {
+      "check": "evidence index targets",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[] (0)"
+    },
+    {
+      "check": "attempt log columns",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "attempt log negative list",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing 负面清单"
+    },
+    {
+      "check": "intervention log fields",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "check": "round reports (new)",
+      "ok": true,
+      "warn_only": false,
+      "detail": "0 non-conformant: []"
+    },
+    {
+      "check": "round reports (legacy grandfathered)",
+      "ok": true,
+      "warn_only": true,
+      "detail": "130 legacy reports below ROUND_43"
+    }
+  ]
+}

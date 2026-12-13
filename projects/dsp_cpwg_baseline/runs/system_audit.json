@@ -1,0 +1,1415 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "system_audit",
+  "checked": 200,
+  "failed": 0,
+  "sections": [
+    "docs",
+    "evidence",
+    "skills",
+    "workflows"
+  ],
+  "verdict": "PASS",
+  "results": [
+    {
+      "system": "docs",
+      "check": "docs/REPORT_TEMPLATE.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/REPORT_TEMPLATE.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/WORKFLOWS.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/WORKFLOWS.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/TOOL_REGISTRY.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/TOOL_REGISTRY.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/REFACTOR_PLAN.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/REFACTOR_PLAN.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/dsp_sim/PROJECT_SYSTEM.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/dsp_sim/PROJECT_SYSTEM.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/dsp_sim/PARAM_EXTRACTION.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/dsp_sim/PARAM_EXTRACTION.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/dsp_sim/PARAM_ATTEMPT_LOG.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/dsp_sim/PARAM_ATTEMPT_LOG.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/dsp_sim/LOG_CONVENTIONS.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/dsp_sim/LOG_CONVENTIONS.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/dsp_sim/LOG_INDEX.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/dsp_sim/LOG_INDEX.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md"
+    },
+    {
+      "system": "skills",
+      "check": "docs/skills/roi-next-step.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/skills/roi-next-step.md"
+    },
+    {
+      "system": "skills",
+      "check": "docs/skills/hfss-3dlayout-baseline.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/skills/hfss-3dlayout-baseline.md"
+    },
+    {
+      "system": "skills",
+      "check": "docs/skills/touchstone-mixed-mode.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/skills/touchstone-mixed-mode.md"
+    },
+    {
+      "system": "skills",
+      "check": "docs/skills/brd-to-edb.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/skills/brd-to-edb.md"
+    },
+    {
+      "system": "workflows",
+      "check": "manifest",
+      "ok": true,
+      "warn_only": false,
+      "detail": "D:\\Work\\ADS_AUTO_SIM\\config\\workflows.json"
+    },
+    {
+      "system": "workflows",
+      "check": "w0_contracts: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/contracts/check_contracts.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w0_contracts: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "2 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w1_smoke: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/hfss/smoke_hfss3dlayout.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w1_smoke: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "2 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w2_build_solve_export: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/hfss/run_baseline_auto.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w2_build_solve_export: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "6 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w3_score: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/score_diff_cpwg_skrf.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w3_score: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "2 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w4_candidates: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_candidates.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w4_candidates: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w6_receipt: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/make_receipt.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w6_receipt: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w7_system_audit: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/audit_system.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w7_system_audit: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "2 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w5_board_intake: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_board_intake.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w5_board_intake: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "2 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w8_layout_build: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_layout_build.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w8_layout_build: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w9_core_pairs: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_core_pair_models.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w9_core_pairs: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w10_lane_goldens: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_lane_goldens.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w10_lane_goldens: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "2 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w11_golden_solve: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/golden_solve.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w11_golden_solve: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w12_param_channel: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_param_channel.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w12_param_channel: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w13_log_conventions: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/check_log_conventions.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w13_log_conventions: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "2 checks"
+    },
+    {
+      "system": "evidence",
+      "check": "at least one receipt",
+      "ok": true,
+      "warn_only": false,
+      "detail": "5 receipts"
+    },
+    {
+      "system": "evidence",
+      "check": "diff_67g_w8p5.receipt: verdict",
+      "ok": true,
+      "warn_only": false,
+      "detail": "PASS"
+    },
+    {
+      "system": "evidence",
+      "check": "diff_67g_w8p5.receipt: projects\\dsp_cpwg_baseline\\runs\\diff_67g_w8p5.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "diff_67g_w8p5.receipt: projects\\dsp_cpwg_baseline\\results\\diff_67g_w8p5.s4p unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "diff_67g_w8p5.receipt: projects\\dsp_cpwg_baseline\\results\\diff_67g_w8p5_score.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "TX1_diffport_40g_baseline.receipt: verdict",
+      "ok": true,
+      "warn_only": false,
+      "detail": "PASS"
+    },
+    {
+      "system": "evidence",
+      "check": "TX1_diffport_40g_baseline.receipt: projects\\dsp_cpwg_baseline\\runs\\TX1_diffport_40g_baseline.run.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "TX1_diffport_40g_baseline.receipt: projects\\dsp_cpwg_baseline\\results\\TX1_diffport_40g.s4p unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "TX1_diffport_40g_baseline.receipt: projects\\dsp_cpwg_baseline\\results\\TX1_diffport_40g_score.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "w10_s10.5.receipt: verdict",
+      "ok": true,
+      "warn_only": false,
+      "detail": "PASS"
+    },
+    {
+      "system": "evidence",
+      "check": "w10_s10.5.receipt: projects\\dsp_cpwg_baseline\\candidates\\w10_s10.5\\run.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "w10_s10.5.receipt: projects\\dsp_cpwg_baseline\\candidates\\w10_s10.5\\sparams.s4p unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "w10_s10.5.receipt: projects\\dsp_cpwg_baseline\\candidates\\w10_s10.5\\score.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "w8.5_s10.5.receipt: verdict",
+      "ok": true,
+      "warn_only": false,
+      "detail": "PASS"
+    },
+    {
+      "system": "evidence",
+      "check": "w8.5_s10.5.receipt: projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\run.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "w8.5_s10.5.receipt: projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\sparams.s4p unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "w8.5_s10.5.receipt: projects\\dsp_cpwg_baseline\\candidates\\w8.5_s10.5\\score.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "w9_s10.5.receipt: verdict",
+      "ok": true,
+      "warn_only": false,
+      "detail": "PASS"
+    },
+    {
+      "system": "evidence",
+      "check": "w9_s10.5.receipt: projects\\dsp_cpwg_baseline\\candidates\\w9_s10.5\\run.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "w9_s10.5.receipt: projects\\dsp_cpwg_baseline\\candidates\\w9_s10.5\\sparams.s4p unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "w9_s10.5.receipt: projects\\dsp_cpwg_baseline\\candidates\\w9_s10.5\\score.json unchanged",
+      "ok": true,
+      "warn_only": false,
+      "detail": "sha256 match"
+    },
+    {
+      "system": "evidence",
+      "check": "scorer G7 self-test",
+      "ok": true,
+      "warn_only": false,
+      "detail": "G7=pass ratio=1.039"
+    },
+    {
+      "system": "docs",
+      "check": "handover doc",
+      "ok": true,
+      "warn_only": false,
+      "detail": "ok"
+    },
+    {
+      "system": "workflows",
+      "check": "parametric model",
+      "ok": true,
+      "warn_only": false,
+      "detail": "status=ok variables=36"
+    },
+    {
+      "system": "workflows",
+      "check": "script class registry",
+      "ok": true,
+      "warn_only": false,
+      "detail": "unclassified=0 stale=0 "
+    },
+    {
+      "system": "evidence",
+      "check": "evidence index coverage",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[] (0)"
+    },
+    {
+      "system": "docs",
+      "check": "round reports",
+      "ok": true,
+      "warn_only": false,
+      "detail": "130 reports"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_01_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_01_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_01_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_01_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_02_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_02_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_02_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_02_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_03_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_03_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_03_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_03_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_04_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_04_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_04_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_04_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_05_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_05_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_05_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_05_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_06_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_06_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_06_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_06_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_07_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_07_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_07_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_07_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_08_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_08_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_08_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_08_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_09_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_09_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_09_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_09_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_10_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_10_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_10_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_10_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_11_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_11_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_11_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_11_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_12_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_12_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_12_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_12_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_13_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_13_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_13_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_13_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_14_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_14_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_14_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_14_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_15_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_15_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_15_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_15_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_16_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_16_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_16_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_16_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_17_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_17_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_17_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_17_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_18_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_18_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_18_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_18_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_19_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_19_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_19_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_19_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_20_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_20_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_20_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_20_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_21_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_21_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_21_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_21_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_22_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_22_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_22_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_22_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_23_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_23_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_23_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_23_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_24_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_24_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_24_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_24_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_25_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_25_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_25_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_25_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_26_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_26_PARAM_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_26_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_26_SOLVE_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_27_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_27_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_28_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_28_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_29_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_29_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_30_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_30_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_31_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_31_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_32_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_32_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_33_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_33_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_34_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_34_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_35_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_35_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_36_GOLDEN_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_36_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_37_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_38_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_39_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_40_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_41_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    },
+    {
+      "system": "docs",
+      "check": "ROUND_42_REPORT.md: template sections",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing=[]"
+    }
+  ]
+}

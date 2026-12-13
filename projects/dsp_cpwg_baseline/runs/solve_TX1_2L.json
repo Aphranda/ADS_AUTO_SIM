@@ -1,0 +1,21 @@
+{
+  "project": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\golden\\run\\cutout\\TX1_2L.aedb",
+  "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\golden_TX1_2L.s4p",
+  "phases": {
+    "open_s": 18.9,
+    "setup_s": 27.1,
+    "solve_s": 62.8
+  },
+  "dummy_variable": true,
+  "validate": 1,
+  "analyze": false,
+  "analyze_timeout": false,
+  "aedt_cpu_after_solve": 7.9,
+  "export": {
+    "error": "TypeError: object of type 'NoneType' has no len()"
+  },
+  "wall_s": 109.6,
+  "s4p_exists": false,
+  "s4p_size": 0,
+  "verdict": "FAIL"
+}

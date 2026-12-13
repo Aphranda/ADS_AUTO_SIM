@@ -1,0 +1,193 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "lane_goldens",
+  "verdict": "PASS",
+  "lanes_expected": 8,
+  "lanes_ok": 8,
+  "aedb": "D:\\Work\\DSP\\Data\\800G_87803_1291434\\800G_87803_1291434-24.1.aedb",
+  "pattern": "D1_TX([0-9]+)_IN",
+  "wall_s": null,
+  "lanes": [
+    {
+      "pair_id": "HTX1",
+      "lane": 1,
+      "nets": [
+        "D1_TX1_IN-",
+        "D1_TX1_IN+"
+      ],
+      "width_mil": 8.2,
+      "gap_mil": 8.8,
+      "length_mm": 24.86,
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "golden": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX1_HTX1_golden_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX1_HTX1_golden.svg",
+      "copy_rc": 0,
+      "constraints": "PASS",
+      "violations": 0,
+      "polygons": 4,
+      "vias": 4,
+      "worst_area_error": 0.00019
+    },
+    {
+      "pair_id": "HTX2",
+      "lane": 2,
+      "nets": [
+        "D1_TX2_IN-",
+        "D1_TX2_IN+"
+      ],
+      "width_mil": 7.86,
+      "gap_mil": 8.7,
+      "length_mm": 18.9,
+      "layers": [
+        "L2_GND",
+        "TOP"
+      ],
+      "golden": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX2_HTX2_golden_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX2_HTX2_golden.svg",
+      "copy_rc": 0,
+      "constraints": "PASS",
+      "violations": 0,
+      "polygons": 4,
+      "vias": 4,
+      "worst_area_error": 5.8e-05
+    },
+    {
+      "pair_id": "D1_TX3_IN",
+      "lane": 3,
+      "nets": [
+        "D1_TX3_IN-",
+        "D1_TX3_IN+"
+      ],
+      "width_mil": 8.2,
+      "gap_mil": 8.8,
+      "length_mm": 24.15,
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "golden": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX3_D1_TX3_IN_golden_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX3_D1_TX3_IN_golden.svg",
+      "copy_rc": 0,
+      "constraints": "PASS",
+      "violations": 0,
+      "polygons": 4,
+      "vias": 4,
+      "worst_area_error": 0.000152
+    },
+    {
+      "pair_id": "DIFFPAIR60",
+      "lane": 4,
+      "nets": [
+        "D1_TX4_IN-",
+        "D1_TX4_IN+"
+      ],
+      "width_mil": 9.72,
+      "gap_mil": 9.28,
+      "length_mm": 18.08,
+      "layers": [
+        "TOP"
+      ],
+      "golden": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX4_DIFFPAIR60_golden_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX4_DIFFPAIR60_golden.svg",
+      "copy_rc": 0,
+      "constraints": "PASS",
+      "violations": 0,
+      "polygons": 2,
+      "vias": 0,
+      "worst_area_error": 2.8e-05
+    },
+    {
+      "pair_id": "DIFFPAIR19",
+      "lane": 5,
+      "nets": [
+        "D1_TX5_IN-",
+        "D1_TX5_IN+"
+      ],
+      "width_mil": 8.2,
+      "gap_mil": 8.8,
+      "length_mm": 24.08,
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "golden": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX5_DIFFPAIR19_golden_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX5_DIFFPAIR19_golden.svg",
+      "copy_rc": 0,
+      "constraints": "PASS",
+      "violations": 0,
+      "polygons": 4,
+      "vias": 4,
+      "worst_area_error": 9.2e-05
+    },
+    {
+      "pair_id": "DIFFPAIR59",
+      "lane": 6,
+      "nets": [
+        "D1_TX6_IN-",
+        "D1_TX6_IN+"
+      ],
+      "width_mil": 9.72,
+      "gap_mil": 9.28,
+      "length_mm": 18.0,
+      "layers": [
+        "TOP"
+      ],
+      "golden": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX6_DIFFPAIR59_golden_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX6_DIFFPAIR59_golden.svg",
+      "copy_rc": 0,
+      "constraints": "PASS",
+      "violations": 0,
+      "polygons": 2,
+      "vias": 0,
+      "worst_area_error": 3e-05
+    },
+    {
+      "pair_id": "DIFFPAIR17",
+      "lane": 7,
+      "nets": [
+        "D1_TX7_IN-",
+        "D1_TX7_IN+"
+      ],
+      "width_mil": 8.2,
+      "gap_mil": 8.8,
+      "length_mm": 24.0,
+      "layers": [
+        "L4_ART",
+        "TOP"
+      ],
+      "golden": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX7_DIFFPAIR17_golden_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX7_DIFFPAIR17_golden.svg",
+      "copy_rc": 0,
+      "constraints": "PASS",
+      "violations": 0,
+      "polygons": 4,
+      "vias": 4,
+      "worst_area_error": 0.000164
+    },
+    {
+      "pair_id": "HTX8",
+      "lane": 8,
+      "nets": [
+        "D1_TX8_IN-",
+        "D1_TX8_IN+"
+      ],
+      "width_mil": 9.72,
+      "gap_mil": 9.28,
+      "length_mm": 17.92,
+      "layers": [
+        "TOP"
+      ],
+      "golden": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX8_HTX8_golden_layout.json",
+      "svg": "projects\\dsp_cpwg_baseline\\layout\\lane_goldens\\TX8_HTX8_golden.svg",
+      "copy_rc": 0,
+      "constraints": "PASS",
+      "violations": 0,
+      "polygons": 2,
+      "vias": 0,
+      "worst_area_error": 3.6e-05
+    }
+  ]
+}
