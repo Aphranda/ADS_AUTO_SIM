@@ -3,19 +3,21 @@
   "verdict": "FAIL",
   "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_l4_art_lanes_parametric.json",
   "curve": "spline",
-  "skip_ends_mm": 0.3,
+  "skip_ends_mm": 0.0,
   "criteria": {
     "p99_max_mm": 0.01,
     "max_mm": 0.02
   },
   "stats": {
-    "segments": 55,
+    "segments": 14,
+    "skipped_degenerate": 0,
+    "skipped_mismatch": 41,
     "max_dev_mm": 22.451691,
-    "p50_dev_mm": 0.0,
-    "p90_dev_mm": 1.716366,
-    "p99_dev_mm": 21.710424,
-    "p50_area_err": NaN,
-    "p99_area_err": NaN
+    "p50_dev_mm": 1.692084,
+    "p90_dev_mm": 18.640463,
+    "p99_dev_mm": 22.273238,
+    "p50_area_err": 0.026319,
+    "p99_area_err": 1.665442
   },
   "worst": [
     {

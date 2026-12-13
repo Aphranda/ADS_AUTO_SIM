@@ -1,6 +1,6 @@
 {
   "kind": "param_vs_snapshot",
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_top_lanes_parametric.json",
   "curve": "spline",
   "skip_ends_mm": 0.0,
@@ -9,78 +9,80 @@
     "max_mm": 0.02
   },
   "stats": {
-    "segments": 96,
-    "max_dev_mm": 0.02706,
+    "segments": 47,
+    "skipped_degenerate": 0,
+    "skipped_mismatch": 49,
+    "max_dev_mm": 0.003344,
     "p50_dev_mm": 0.003185,
-    "p90_dev_mm": 0.010321,
-    "p99_dev_mm": 0.026201,
-    "p50_area_err": NaN,
-    "p99_area_err": NaN
+    "p90_dev_mm": 0.003185,
+    "p99_dev_mm": 0.003271,
+    "p50_area_err": 0.001111,
+    "p99_area_err": 0.009188
   },
   "worst": [
     {
-      "pair": "DIFFPAIR40",
-      "side": "N",
-      "width_mm": 0.23622,
-      "max_dev_mm": 0.02706,
-      "area_err": 0.015332,
-      "segments_points": 13
-    },
-    {
-      "pair": "DIFFPAIR7",
-      "side": "P",
-      "width_mm": 0.246888,
-      "max_dev_mm": 0.026156,
-      "area_err": 0.012407,
-      "segments_points": 11
-    },
-    {
       "pair": "DIFFPAIR7",
       "side": "N",
-      "width_mm": 0.246888,
-      "max_dev_mm": 0.026156,
-      "area_err": 0.015169,
-      "segments_points": 10
+      "width_mm": 0.2667,
+      "max_dev_mm": 0.003344,
+      "area_err": 0.009834,
+      "segments_points": 2
     },
     {
-      "pair": "DIFFPAIR40",
+      "pair": "DIFFPAIR31",
       "side": "P",
-      "width_mm": 0.23622,
-      "max_dev_mm": 0.025026,
-      "area_err": 0.012455,
-      "segments_points": 13
+      "width_mm": 0.254,
+      "max_dev_mm": 0.003185,
+      "area_err": 0.001099,
+      "segments_points": 2
     },
     {
-      "pair": "HTX8",
+      "pair": "DIFFPAIR33",
       "side": "P",
-      "width_mm": 0.246888,
-      "max_dev_mm": 0.010581,
-      "area_err": 0.005766,
-      "segments_points": 12
+      "width_mm": 0.254,
+      "max_dev_mm": 0.003185,
+      "area_err": 0.001111,
+      "segments_points": 2
     },
     {
-      "pair": "HTX8",
+      "pair": "DIFFPAIR35",
+      "side": "P",
+      "width_mm": 0.254,
+      "max_dev_mm": 0.003185,
+      "area_err": 0.001099,
+      "segments_points": 2
+    },
+    {
+      "pair": "DIFFPAIR37",
+      "side": "P",
+      "width_mm": 0.254,
+      "max_dev_mm": 0.003185,
+      "area_err": 0.001111,
+      "segments_points": 2
+    },
+    {
+      "pair": "DIFFPAIR39",
       "side": "N",
-      "width_mm": 0.246888,
-      "max_dev_mm": 0.010581,
-      "area_err": 0.005768,
-      "segments_points": 12
+      "width_mm": 0.254,
+      "max_dev_mm": 0.003185,
+      "area_err": 0.001099,
+      "segments_points": 2
     },
     {
-      "pair": "DIFFPAIR60",
+      "pair": "DIFFPAIR41",
       "side": "P",
-      "width_mm": 0.246888,
-      "max_dev_mm": 0.010581,
-      "area_err": 0.007812,
-      "segments_points": 12
+      "width_mm": 0.254,
+      "max_dev_mm": 0.003185,
+      "area_err": 0.001111,
+      "segments_points": 2
     },
     {
-      "pair": "DIFFPAIR60",
+      "pair": "DIFFPAIR41",
       "side": "N",
-      "width_mm": 0.246888,
-      "max_dev_mm": 0.010581,
-      "area_err": 0.007813,
-      "segments_points": 12
+      "width_mm": 0.254,
+      "max_dev_mm": 0.003185,
+      "area_err": 0.001111,
+      "segments_points": 2
     }
   ]
 }

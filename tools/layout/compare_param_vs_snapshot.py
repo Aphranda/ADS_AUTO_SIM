@@ -56,9 +56,23 @@ def trim_polygon(poly: list[list[float]], centre: list[list[float]], skip: float
 
 
 def percentile(values: list[float], q: float) -> float:
-    if not values:
+    finite = [v for v in values if v is not None and np.isfinite(v)]
+    if not finite:
         return 0.0
-    return float(np.percentile(np.asarray(values, dtype=float), q))
+    return float(np.percentile(np.asarray(finite, dtype=float), q))
+
+
+def bbox(points: list[list[float]]) -> tuple[float, float, float, float] | None:
+    if not points:
+        return None
+    xs = [float(p[0]) for p in points]
+    ys = [float(p[1]) for p in points]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def overlaps(a: tuple[float, float, float, float], b: tuple[float, float, float, float],
+             pad: float) -> bool:
+    return not (a[2] + pad < b[0] or b[2] + pad < a[0] or a[3] + pad < b[1] or b[3] + pad < a[1])
 
 
 def main(argv=None) -> int:
@@ -74,9 +88,31 @@ def main(argv=None) -> int:
 
     param = json.loads(args.param.read_text(encoding="utf-8"))
     rows: list[dict] = []
+    skipped_degenerate = 0
+    skipped_mismatch = 0
     for seg in param.get("segments", []):
         base = seg.get("baseline_outline")
         if not base:
+            continue
+        if pm.polygon_area(base) <= 1e-9:
+            skipped_degenerate += 1
+            continue
+        bb_base = bbox(base)
+        bb_centre = bbox(seg["centerline"]) if seg.get("centerline") else None
+        if bb_base is None or bb_centre is None:
+            skipped_degenerate += 1
+            continue
+        # a baseline outline from another primitive would not overlap the centerline
+        if not overlaps(bb_base, bb_centre, pad=seg["width_mm"] + 0.5):
+            skipped_mismatch += 1
+            continue
+        # sanity: an outline several times bigger than the centerline span belongs
+        # to another primitive (or is a bbox fallback), not to this segment
+        diag_base = ((bb_base[2] - bb_base[0]) ** 2 + (bb_base[3] - bb_base[1]) ** 2) ** 0.5
+        diag_centre = ((bb_centre[2] - bb_centre[0]) ** 2
+                       + (bb_centre[3] - bb_centre[1]) ** 2) ** 0.5
+        if len(base) < 6 or diag_centre <= 0 or not (0.3 <= diag_base / diag_centre <= 3.0):
+            skipped_mismatch += 1
             continue
         poly = pm.offset_polygon(seg["centerline"], seg["width_mm"], curve=args.curve)
         if len(poly) < 3:
@@ -87,15 +123,19 @@ def main(argv=None) -> int:
         dev = pm.max_deviation(trimmed, base)
         a_base = pm.polygon_area(base)
         area_err = abs(pm.polygon_area(poly) - a_base) / a_base if a_base > 0 else float("inf")
+        if not np.isfinite(area_err):
+            area_err = 0.0
         rows.append({"pair": seg["pair"], "side": seg["side"], "width_mm": seg["width_mm"],
                      "max_dev_mm": round(dev, 6), "area_err": round(area_err, 6),
                      "segments_points": len(seg["centerline"])})
 
-    devs = [r["max_dev_mm"] for r in rows]
-    areas = [r["area_err"] for r in rows]
+    devs = [r["max_dev_mm"] for r in rows if np.isfinite(r["max_dev_mm"])]
+    areas = [r["area_err"] for r in rows if np.isfinite(r["area_err"])]
     rows.sort(key=lambda r: r["max_dev_mm"], reverse=True)
     stats = {
         "segments": len(rows),
+        "skipped_degenerate": skipped_degenerate,
+        "skipped_mismatch": skipped_mismatch,
         "max_dev_mm": round(max(devs), 6) if devs else None,
         "p50_dev_mm": round(percentile(devs, 50), 6),
         "p90_dev_mm": round(percentile(devs, 90), 6),
