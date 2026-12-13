@@ -1763,6 +1763,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "reference-context sheet: extracted diff pairs together with the planes that reference them (TOP->L2, inner->upper+lower), read from the EDB"
+    },
+    "tools/layout/rebuild_lane_reference_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": true,
+      "notes": "rebuild reference planes (per-layer rule) around the real extracted trace polygons and emit one layout JSON per signal layer"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
