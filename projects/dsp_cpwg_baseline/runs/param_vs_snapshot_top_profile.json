@@ -1,0 +1,104 @@
+{
+  "kind": "param_vs_snapshot",
+  "param_sha256": "2ae312085a51db40",
+  "param_age_min": 2.7,
+  "stale": false,
+  "verdict": "FAIL",
+  "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_top_lanes_parametric.json",
+  "curve": "polyline",
+  "skip_ends_mm": 1.0,
+  "criteria": {
+    "p99_max_mm": 0.01,
+    "max_mm": 0.02
+  },
+  "stats": {
+    "segments": 80,
+    "rows": 80,
+    "skipped_degenerate": 0,
+    "skipped_mismatch": 0,
+    "skipped_pour": 0,
+    "skipped_short": 16,
+    "max_dev_mm": 0.011807,
+    "p50_dev_mm": 0.000887,
+    "p50_dev_mm_lenw": 0.000987,
+    "p99_dev_mm_lenw": 0.011807,
+    "p90_dev_mm": 0.007843,
+    "p99_dev_mm": 0.011807,
+    "p50_area_err": 0.023069,
+    "p99_area_err": 0.026492
+  },
+  "worst": [
+    {
+      "pair": "DIFFPAIR45",
+      "side": "N",
+      "width_mm": 0.254,
+      "max_dev_mm": 0.011807,
+      "area_err": 0.023031,
+      "length_mm": 5.1441,
+      "segments_points": 52
+    },
+    {
+      "pair": "DIFFPAIR47",
+      "side": "N",
+      "width_mm": 0.254,
+      "max_dev_mm": 0.011807,
+      "area_err": 0.023032,
+      "length_mm": 5.1441,
+      "segments_points": 52
+    },
+    {
+      "pair": "DIFFPAIR45",
+      "side": "P",
+      "width_mm": 0.254,
+      "max_dev_mm": 0.011628,
+      "area_err": 0.023101,
+      "length_mm": 5.1441,
+      "segments_points": 52
+    },
+    {
+      "pair": "DIFFPAIR47",
+      "side": "P",
+      "width_mm": 0.254,
+      "max_dev_mm": 0.011628,
+      "area_err": 0.023099,
+      "length_mm": 5.1441,
+      "segments_points": 52
+    },
+    {
+      "pair": "DIFFPAIR49",
+      "side": "N",
+      "width_mm": 0.254,
+      "max_dev_mm": 0.011628,
+      "area_err": 0.023066,
+      "length_mm": 5.1441,
+      "segments_points": 52
+    },
+    {
+      "pair": "DIFFPAIR51",
+      "side": "P",
+      "width_mm": 0.254,
+      "max_dev_mm": 0.011628,
+      "area_err": 0.023101,
+      "length_mm": 5.1441,
+      "segments_points": 52
+    },
+    {
+      "pair": "DIFFPAIR40",
+      "side": "N",
+      "width_mm": 0.2413,
+      "max_dev_mm": 0.011176,
+      "area_err": 0.021192,
+      "length_mm": 3.4398,
+      "segments_points": 7
+    },
+    {
+      "pair": "DIFFPAIR36",
+      "side": "N",
+      "width_mm": 0.2413,
+      "max_dev_mm": 0.008324,
+      "area_err": 0.023676,
+      "length_mm": 3.6691,
+      "segments_points": 8
+    }
+  ]
+}

@@ -120,6 +120,65 @@ def rail_deviation(gen, base, cl, width_mm: float, band_factor: float = 2.0) -> 
     return worst
 
 
+
+
+def profile_deviation(gen, base, cl, width_mm, step: float = 0.1,
+                      band: float = 1.0) -> float:
+    """Offset-profile comparison: no cross-set pairing.
+
+    For every arclength slice s, measure the outermost left/right offset of the
+    generated boundary and of the snapshot boundary from the centerline; the error
+    is the largest per-side difference. Snapshot points beyond ``band*w/2`` are
+    ignored, which drops neighbour copper and pad flanges.
+    """
+    from shapely.geometry import LineString
+    if not gen or not base or len(cl) < 2:
+        return float("inf")
+    line = LineString([tuple(map(float, q)) for q in cl])
+    total = line.length
+    if total <= 0:
+        return float("inf")
+    lim = band * 0.5 * float(width_mm)
+
+    def sides(points, half_slice):
+        left, right = [], []
+        for q in points:
+            s = line.project(__import__("shapely").geometry.Point(float(q[0]), float(q[1])))
+            c = line.interpolate(s)
+            d0 = min(max(s - 0.02, 0.0), max(total - 0.04, 0.0))
+            d1 = min(d0 + 0.04, total)
+            a, b = line.interpolate(d0), line.interpolate(d1)
+            t = np.array([b.x - a.x, b.y - a.y])
+            n = np.linalg.norm(t)
+            if n <= 0:
+                continue
+            t = t / n
+            nn = np.array([-t[1], t[0]])
+            v = np.array([float(q[0]) - c.x, float(q[1]) - c.y])
+            along = float(v @ t)
+            if abs(along) > half_slice:
+                continue
+            d = float(v @ nn)
+            if abs(d) > lim:
+                continue
+            if d >= 0:
+                left.append(d)
+            else:
+                right.append(-d)
+        return (max(left) if left else None), (max(right) if right else None)
+
+    worst = 0.0
+    n_steps = max(int(total / step), 1)
+    for i in range(n_steps + 1):
+        s_mid = total * i / n_steps
+        c = line.interpolate(min(max(s_mid, 0.0), total))
+        gl, gr = sides(gen, step)
+        bl, br = sides(base, step)
+        for a, b in ((gl, bl), (gr, br)):
+            if a is not None and b is not None:
+                worst = max(worst, abs(a - b))
+    return worst
+
 def weighted_percentile(values: list[float], weights: list[float], q: float) -> float:
     pairs = [(v, w) for v, w in zip(values, weights) if v is not None and np.isfinite(v)]
     if not pairs:
@@ -160,7 +219,7 @@ def main(argv=None) -> int:
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--curve", choices=["polyline", "spline"], default="spline")
     ap.add_argument("--join", choices=["round", "mitre"], default="round")
-    ap.add_argument("--metric", choices=["max", "rails", "base_to_gen"], default="max")
+    ap.add_argument("--metric", choices=["max", "rails", "base_to_gen", "profile"], default="max")
     ap.add_argument("--rail-factor", type=float, default=0.0,
                     help="keep only boundary within rail_factor*(w/2) of the centerline; "
                          "excludes copper merged from the neighbouring net")
@@ -274,7 +333,9 @@ def main(argv=None) -> int:
         if len(trimmed) < 3:
             trimmed = poly
 
-        if args.metric == "rails":
+        if args.metric == "profile":
+            dev = profile_deviation(trimmed, base_eff, seg["centerline"], float(seg["width_mm"]))
+        elif args.metric == "rails":
             base_win = trim_polygon(base_eff, seg["centerline"], skip_eff)
             if len(base_win) < 3:
                 base_win = base_eff
