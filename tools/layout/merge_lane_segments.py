@@ -49,14 +49,27 @@ def merge(segments: list[dict], tol: float = 0.05) -> list[dict]:
                     if used[j]:
                         continue
                     c = [list(map(float, q)) for q in p["centerline"]]
+                    def _bridge(a, b, n=3):
+                        """Smooth bridge points between two fragments' ends."""
+                        return [[a[0] + (b[0] - a[0]) * k / (n + 1),
+                                 a[1] + (b[1] - a[1]) * k / (n + 1)] for k in range(1, n + 1)]
+
                     if dist(cl[-1], c[0]) <= tol:
-                        cl += c[1:]
+                        gap = dist(cl[-1], c[0])
+                        br = _bridge(cl[-1], c[0]) if gap > 0.01 else []
+                        cl += br + c
                     elif dist(cl[-1], c[-1]) <= tol:
-                        cl += c[::-1][1:]
+                        gap = dist(cl[-1], c[-1])
+                        br = _bridge(cl[-1], c[-1]) if gap > 0.01 else []
+                        cl += br + c[::-1]
                     elif dist(cl[0], c[-1]) <= tol:
-                        cl = c[:-1] + cl
+                        gap = dist(cl[0], c[-1])
+                        br = _bridge(c[-1], cl[0]) if gap > 0.01 else []
+                        cl = c + br + cl
                     elif dist(cl[0], c[0]) <= tol:
-                        cl = c[::-1][:-1] + cl
+                        gap = dist(cl[0], c[0])
+                        br = _bridge(c[0], cl[0]) if gap > 0.01 else []
+                        cl = c[::-1] + br + cl
                     else:
                         continue
                     used[j] = True
