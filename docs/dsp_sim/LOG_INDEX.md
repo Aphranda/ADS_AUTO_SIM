@@ -19,7 +19,8 @@ Owner: DSP_SIM
 | 尝试 | `docs/dsp_sim/PARAM_ATTEMPT_LOG.md` | ✅ 22 条 | 每次尝试/失败/更正，含"别再做"清单 |
 | 人工介入 | `docs/dsp_sim/MANUAL_INTERVENTION_LOG.md` | ✅ 5 条 | kill 进程、删锁、删脚本、误删恢复、终止长跑 |
 | 轮次报告 | `docs/dsp_sim/ROUND_*.md` | ⚠️ 130 份祖先级豁免 | 见 §3；新报告从 ROUND_43 起严格执行 |
-| 运行记录 | `projects/dsp_cpwg_baseline/runs/*.json` | ⚠️ 142 份旧记录缺字段 | 见 §3；新记录必须带 schema_version/kind/verdict |
+| 运行记录（新） | `projects/Diff_Via_Sim/runs/<run_id>/manifest.json` + `logs/` | ✅ 已按 §10.4 落地（首个：`hfss_paramchannel_logdemo_diffdiff_20261213_091930`） | 14 个字段 + 3 份阶段日志 + 产物 sha256 |
+| 运行记录（汇总/旧） | `projects/dsp_cpwg_baseline/runs/*.json` | ⚠️ 146 份旧记录缺字段 | 见 §3；新记录必须带 schema_version/kind/verdict |
 | 证据 | `docs/dsp_sim/EVIDENCE_INDEX.md` | ✅ 自动生成 | 由 `tools/workflows/build_evidence_index.py` 产出 |
 | 结论 | `docs/dsp_sim/PARAM_MODELING.md` | ✅ | §0–§16，含两次口径更正（§11、§14） |
 | 交接 | `docs/dsp_sim/HANDOVER.md` | ✅ | R88–R94 残留与下一步 |
@@ -54,6 +55,6 @@ docs/dsp_sim/EVIDENCE_INDEX.md             重生成
 
 | ID | 欠账 | 影响 | 计划 |
 |---|---|---|---|
-| D-RUNID-01 | `runs/*.json` 扁平命名 → `runs/<run_id>/manifest.json + logs/` | 同变体多次运行会覆盖，可复现性下降 | 下一轮起 W12 先写 `run_id` 目录，再写汇总 JSON |
+| D-RUNID-01 | ~~`runs/*.json` 扁平命名~~ | 已解决 | W12 已写 `runs/<run_id>/manifest.json + logs/`，检查器校验 14 字段 |
 | D-LEGACY-01 | 130 份旧报告未按模板分节 | 检索困难 | 不重写；由本索引 + EVIDENCE_INDEX 提供导航 |
 | D-EVID-01 | 旧证据索引有 3 条断链（已修 2 条，1 条指向已删变体） | 引用可能失效 | 重新生成索引时自动剔除失效项 |

@@ -40,7 +40,10 @@ Owner: DSP_SIM
 | 外部工程（.aedt/.aedb/.aedtresults） | `D:\Work\ADS\...` 或项目下 `rebuild/` | 忽略（除 spec/build/run/score 记录） |
 
 > 当前实况（2026-12-13）：本项目 `runs/` 还是**扁平 JSON**（如 `runs/param_channel_sweep.json`），
-> 与 §10.4 的 `runs/<run_id>/` 结构**尚未对齐**，已记为 D-RUNID-01（见 §4）。
+> **已对齐**（D-RUNID-01 关闭）：W12 现在每个变体先建
+> `projects/Diff_Via_Sim/runs/<run_id>/`，内含 `manifest.json`（14 个标准字段）与
+> `logs/{build,solve,score}.log`；汇总仍写 `runs/param_channel_*.json` 供对比表使用。
+> 首个实例：`runs/hfss_paramchannel_logdemo_diffdiff_20261213_091930/`。
 
 ## 3. 强制规则（会被门禁检查）
 
@@ -57,7 +60,7 @@ Owner: DSP_SIM
 |---|---|---|---|---|
 | D-LOG-01 | 2026-12-13 | 日志按五类收敛，旧 130 份 `ROUND_*` 报告**祖父级豁免**（grandfathered），新报告严格执行 | active | 门禁对旧报告只 WARN |
 | D-LOG-02 | 2026-12-13 | 尝试日志单列 `PARAM_ATTEMPT_LOG.md`，不混进轮次报告 | active | — |
-| D-RUNID-01 | 2026-12-13 | `runs/` 扁平 JSON → `runs/<run_id>/` + manifest/logs | **open** | 可复现性弱：同一变体多次运行会覆盖 |
+| D-RUNID-01 | 2026-12-13 | `runs/` 扁平 JSON → `runs/<run_id>/` + manifest/logs | **closed**（W12 已实现；`check_log_conventions` 校验 14 字段 + logs/） | 可复现性从"覆盖写"变为"按 run_id 归档" |
 | D-MIX-01 | 2026-12-13 | 打分口径以"导出即混合模"为准（R92），旧-11 dB 结论作废 | active | 见 `PARAM_MODELING.md` §11 |
 
 ## 5. 与旧文档的关系

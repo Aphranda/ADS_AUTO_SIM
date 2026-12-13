@@ -83,6 +83,22 @@ def main(argv=None) -> int:
     check("run records (legacy grandfathered)", True,
           f"{len(legacy_runs)} records predate the convention", warn_only=True)
 
+    # 2b. run directories (D-RUNID-01, §10.4): manifest fields + logs present
+    run_dirs = sorted((REPO / "projects/Diff_Via_Sim/runs").glob("*/manifest.json"))
+    bad_dirs = []
+    for mf in run_dirs:
+        d = load(mf) or {}
+        need = ["schema_version", "kind", "run_id", "timestamp", "backend", "route",
+                "command", "env", "status", "exit_code", "duration_s", "artifacts", "metrics"]
+        missing = [k for k in need if k not in d]
+        if not (mf.parent / "logs").exists():
+            missing.append("logs/")
+        if str(mf.parent.name) != str(d.get("run_id")):
+            missing.append("run_id!=dirname")
+        if missing:
+            bad_dirs.append(f"{mf.parent.name}: {missing}")
+    check("run directories", not bad_dirs, f"{len(bad_dirs)} bad of {len(run_dirs)}: {bad_dirs[:3]}")
+
     # 3. evidence index coverage
     index = DOCS / "EVIDENCE_INDEX.md"
     if index.exists():

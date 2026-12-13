@@ -37,6 +37,7 @@ Owner: DSP_SIM
 | 20 | 12-13 09:1x | 参数化建模图（plan/side + 残桩对比曲线） | 首版用 AEDT 回读 bbox → 布尔合并后画成一整块红 | `.simads/figs/*` 对比 | 新增 `--plan-only` 出口径；y 范围只取铜 |
 | 21 | 12-13 09:2x | **脚本登记收敛** | `check_hfss_script_classes.py` 报 23 未分类 + 18 失效 | `tools/hfss/script_classes.json` | 补齐 56 条；审计新增 "script class registry" 检查 |
 | 22 | 12-13 09:2x | 审计接线 | 该 gate 从未进 check_all → 注册表才能漂移 | `audit_system.py` 4f | 门禁 193→194 项 |
+| 23 | 12-13 09:19 | 日志体系收敛（D-RUNID-01） | W12 每个变体建 `runs/<run_id>/`（manifest 14 字段 + 3 份阶段日志 + 产物 sha256）；`logdemo` 实跑 192 s 通过 | `projects/Diff_Via_Sim/runs/hfss_paramchannel_logdemo_diffdiff_20261213_091930/` | 新增 W13 日志门；审计 200 项 |
 
 ## 2. 失败与"别再做"清单（负面知识）
 
