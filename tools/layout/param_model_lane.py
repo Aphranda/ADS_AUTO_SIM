@@ -760,7 +760,11 @@ def cmd_generate(args) -> int:
     param = json.loads(args.param.read_text(encoding="utf-8"))
     scale = float(args.width_scale)
     shapes: list[dict[str, Any]] = []
+    skipped_stub = 0
     for seg in param["segments"]:
+        if args.min_length_mm > 0 and polyline_length(seg["centerline"]) < args.min_length_mm:
+            skipped_stub += 1
+            continue
         w = seg["width_mm"] * scale
         cl_gen = seg["centerline"]
         if args.corner_style == "allegro":
@@ -921,6 +925,8 @@ def main(argv=None) -> int:
     g.add_argument("--out-svg", type=Path, default=None)
     g.add_argument("--out-png", type=Path, default=None)
     g.add_argument("--width-scale", type=float, default=1.0)
+    g.add_argument("--min-length-mm", type=float, default=0.3,
+                   help="skip lane fragments shorter than this (pad-transition stubs, PM-06)")
     g.add_argument("--corner-style", choices=["allegro", "smooth", "raw"], default="allegro",
                    help="allegro: drop 20-30um smooth zig-zags and round real corners "
                         "with R=w/2 (Allegro 'convert corner to arc'); smooth: spline")
