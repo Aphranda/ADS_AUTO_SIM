@@ -45,6 +45,9 @@ except Exception:  # noqa: BLE001
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 _HERE = Path(__file__).resolve().parent
+USE_SKELETON = False      # outline-derived centerline: rail alignment not trusted yet
+USE_POUR_CHECK = False    # pour/trace classifier: needs the skeleton path to be sound
+
 REFERENCE_MAP = {"TOP": ["L2_GND"], "BOTTOM": ["L7_GND"],
                  "L4_ART": ["L3_GND", "L5_GND"], "L6_SIG": ["L5_GND", "L7_GND"]}
 
@@ -96,6 +99,43 @@ def centreline_from_outline(points: list[list[float]]) -> tuple[list[list[float]
     mids = (left[:m] + right[:m]) / 2.0
     widths = np.linalg.norm(left[:m] - right[:m], axis=1)
     return mids.tolist(), float(np.median(widths))
+
+
+def centreline_from_outline_shapely(points: list[list[float]], samples: int = 24):
+    """Independent centerline: split the copper boundary into two rails by the
+    principal axis, resample both by arclength and take the midpoints.
+
+    Works for a constant-width stroked trace and does not trust the EDB
+    centerline (which can be displaced inside its own copper).
+    """
+    if _LineString is None or len(points) < 6:
+        return None, None
+    ring = _LineString([(float(p[0]), float(p[1])) for p in points] + [(float(points[0][0]),
+                                                                       float(points[0][1]))])
+    n = 400
+    ts = np.linspace(0.0, ring.length, n)
+    xy = np.asarray([[p.x, p.y] for p in (ring.interpolate(t) for t in ts)])
+    centre = xy.mean(axis=0)
+    u, s, vt = np.linalg.svd(xy - centre, full_matrices=False)
+    axis = vt[0]
+    proj = (xy - centre) @ axis
+    i_end1, i_end2 = int(np.argmin(proj)), int(np.argmax(proj))
+    if i_end1 > i_end2:
+        i_end1, i_end2 = i_end2, i_end1
+    from shapely.ops import substring as _substring
+    chain_a = _substring(ring, ts[i_end1], ts[i_end2])
+    tail = _substring(ring, ts[i_end2], ring.length)
+    head = _substring(ring, 0.0, ts[i_end1])
+    chain_b = _LineString(list(tail.coords) + list(head.coords))
+    if chain_a.is_empty or chain_b.is_empty:
+        return None, None
+    ua = np.linspace(0.0, chain_a.length, samples)
+    ub = np.linspace(0.0, chain_b.length, samples)
+    pa = np.asarray([[p.x, p.y] for p in (chain_a.interpolate(t) for t in ua)])
+    pb = np.asarray([[p.x, p.y] for p in (chain_b.interpolate(t) for t in ub)])[::-1]
+    mids = (pa + pb) / 2.0
+    widths = np.linalg.norm(pa - pb, axis=1)
+    return [[round(float(x), 6), round(float(y), 6)] for x, y in mids], float(np.median(widths))
 
 
 def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = True,
@@ -320,6 +360,13 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
             # only a real polygon (>=6 vertices) is a trustworthy baseline; the
             # bbox fallback would silently poison the regression numbers
             good_outline = outline if len(outline) >= 6 else []
+            skel = None
+            if USE_SKELETON and good_outline:
+                skel, skel_w = centreline_from_outline_shapely(good_outline)
+                if skel and skel_w:
+                    # keep the authoritative width from the EDB path; the skeleton
+                    # only supplies the path (its rail-pair width can under-estimate)
+                    centre = skel
             if good_outline and centre:
                 # per-vertex validation: every centerline point must sit within
                 # half a trace width (+ tolerance) of the copper boundary
@@ -330,10 +377,17 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
                 if good / len(centre) < 0.9:
                     centre = []
             role = "trace"
-            if good_outline and centre:
+            skel = None
+            if USE_SKELETON and good_outline:
+                skel, skel_w = centreline_from_outline_shapely(good_outline)
+                if skel and skel_w:
+                    # keep the authoritative width from the EDB path; the skeleton
+                    # only supplies the path (its rail-pair width can under-estimate)
+                    centre = skel
+            if USE_POUR_CHECK and good_outline and centre:
                 length_mm = polyline_length(centre)
                 area_mm2 = polygon_area([[p[0] * 1e3, p[1] * 1e3] for p in good_outline])
-                if length_mm <= 0 or area_mm2 > 3.0 * max(width, 1e-6) * length_mm:
+                if length_mm <= 0 or (area_mm2 > 5.0 * max(width, 1e-6) * length_mm and area_mm2 > 0.5):
                     # copper much wider than a stroked trace: a pour / plane tie,
                     # not a routed trace -> parameterised as a polygon, not as a line
                     role = "pour"

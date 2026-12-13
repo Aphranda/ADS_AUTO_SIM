@@ -140,6 +140,7 @@ def main(argv=None) -> int:
     rows.sort(key=lambda r: r["max_dev_mm"], reverse=True)
     stats = {
         "segments": len(rows),
+        "rows": len(rows),
         "skipped_degenerate": skipped_degenerate,
         "skipped_mismatch": skipped_mismatch,
         "skipped_pour": skipped_pour,
@@ -150,8 +151,8 @@ def main(argv=None) -> int:
         "p50_area_err": round(percentile(areas, 50), 6),
         "p99_area_err": round(percentile(areas, 99), 6),
     }
-    ok = (stats["p99_dev_mm"] is not None and stats["p99_dev_mm"] <= args.p99_mm
-          and stats["max_dev_mm"] <= args.max_mm)
+    ok = (stats["p99_dev_mm"] is not None and stats["max_dev_mm"] is not None
+          and stats["p99_dev_mm"] <= args.p99_mm and stats["max_dev_mm"] <= args.max_mm)
     report = {
         "kind": "param_vs_snapshot",
         "verdict": "PASS" if ok else "FAIL",
