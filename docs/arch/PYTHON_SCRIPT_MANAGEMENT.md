@@ -212,3 +212,7 @@ ADS Python check_ads_python_env.py --profile home 通过，keysight.ads.de/ael/d
 | `tools/extract/extract_lane_params.py` | host | diagnostic | 从 lane golden JSON 提取真实参数（端口/路径/焊盘/过孔） | 供 S2 建模使用 |
 | `tools/extract/trace_centerline.py` | host | diagnostic | 走线中心线提取（line+arc 拟合，合成线条自测 PASS） | R91 未关，残差 1.06 mm |
 | `tools/hfss/check_port_placement.py` | host | diagnostic | 端口位置门禁（历史遗留，本轮登记） | 只读 |
+
+| `tools/workflows/log_env_snapshot.py` | host | stable | 环境快照（Python/pyaedt/AEDT/许可/核数/Git）→ runs/env_snapshot.json + docs/dsp_sim/ENV_LOG.md | 版本变化后必须重跑 |
+| `tools/workflows/build_round_index.py` | host | diagnostic | 轮次报告索引（130 份 → ROUND_INDEX.md），只读扫描 | 新增报告后重跑 |
+| `tools/workflows/check_log_conventions.py` | host | stable | W13 日志规范门：五类日志存在/字段/新鲜度/索引覆盖 | 已接 check_all |

@@ -73,3 +73,5 @@ Owner: DSP_SIM
 2. 负面结论进 §2，避免重复踩坑；
 3. 一次性脚本要么立刻删、要么提升为 `tools/` 并登记（`script_classes.json` + `PYTHON_SCRIPT_MANAGEMENT.md`）；
 4. 结论变化时**改 `PARAM_MODELING.md` 并在本文件留"更正"行**（R92 就是这样处理的）。
+
+| 24 | 12-13 09:24 | 环境日志 + 轮次索引 | 新增 `log_env_snapshot.py`（AEDT 2026.1.0.1 / pyaedt 1.10.0 / 许可 1055@localhost / 核数）与 `build_round_index.py`（130 份报告、42 轮次全部索引化） | `runs/env_snapshot.json`、`docs/dsp_sim/ENV_LOG.md`、`docs/dsp_sim/ROUND_INDEX.md` | W13 新增环境新鲜度（≤90 天）与索引覆盖两项检查 |

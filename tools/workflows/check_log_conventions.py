@@ -52,7 +52,8 @@ def main(argv=None) -> int:
 
     # 1. canonical docs + header keys
     for rel in ("docs/dsp_sim/LOG_CONVENTIONS.md", "docs/dsp_sim/LOG_INDEX.md",
-                "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md", "docs/dsp_sim/PARAM_ATTEMPT_LOG.md"):
+                "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md", "docs/dsp_sim/PARAM_ATTEMPT_LOG.md",
+                "docs/dsp_sim/ENV_LOG.md", "docs/dsp_sim/ROUND_INDEX.md"):
         p = REPO / rel
         if not p.exists():
             check(f"doc {rel}", False, "missing")
@@ -136,6 +137,34 @@ def main(argv=None) -> int:
         check("intervention log fields", not missing, f"missing={missing}")
     else:
         check("intervention log", False, "MANUAL_INTERVENTION_LOG.md missing")
+
+    # 5b. environment log: present and not stale (conventions §3.3, <= 90 days)
+    snap = load(REPO / "projects/dsp_cpwg_baseline/runs/env_snapshot.json")
+    if snap:
+        try:
+            import datetime as _dt
+            ts = _dt.datetime.fromisoformat(snap["timestamp"])
+            age = (_dt.datetime.now() - ts).days
+            ok = age <= 90
+            check("env snapshot freshness", ok, f"age={age} days (>90 needs refresh)")
+            need = ["schema_version", "kind", "timestamp", "os", "python", "packages", "aedt", "license"]
+            missing = [k for k in need if k not in snap]
+            check("env snapshot fields", not missing, f"missing={missing}")
+        except Exception as exc:  # noqa: BLE001
+            check("env snapshot freshness", False, f"unparsable timestamp: {exc}")
+    else:
+        check("env snapshot", False, "runs/env_snapshot.json missing")
+
+    # 5c. round index covers every ROUND_* report
+    ri = DOCS / "ROUND_INDEX.md"
+    if ri.exists():
+        text = ri.read_text(encoding="utf-8")
+        reports = [p.name for p in DOCS.glob("ROUND_*_REPORT.md")] + \
+                  [p.name for p in DOCS.glob("ROUND_*_PARAM_REPORT.md")]
+        missing = sorted({r for r in set(reports) if r not in text})
+        check("round index coverage", not missing, f"{len(missing)} missing: {missing[:3]}")
+    else:
+        check("round index", False, "ROUND_INDEX.md missing")
 
     # 6. round reports (grandfathered below the cut-off)
     legacy, new_bad = [], []

@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "env_snapshot",
+  "timestamp": "2026-12-13T09:24:06",
+  "note": "日志体系收敛：首次环境快照（含 pyaedt 版本回退）",
+  "os": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "release": "10"
+  },
+  "python": {
+    "version": "3.11.9",
+    "executable": "D:\\Aphranda\\Python\\python.exe",
+    "path": "D:\\Work\\ADS_AUTO_SIM\\.deps;D:\\Work\\ADS_AUTO_SIM\\src"
+  },
+  "packages": {
+    "ansys-aedt-core": "1.10.0",
+    "scikit-rf": "2.3.0",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.8.2"
+  },
+  "aedt": {
+    "root": "D:\\Hardware\\ANSYS\\ANSYS Inc\\v261\\AnsysEM",
+    "exe": "D:\\Hardware\\ANSYS\\ANSYS Inc\\v261\\AnsysEM\\ansysedt.exe",
+    "version_string": "2026.1.0.1"
+  },
+  "license": {
+    "ANSYSLMD_LICENSE_FILE": "1055@localhost",
+    "ANSYSLIC_DIR": null,
+    "convention": "1055@localhost"
+  },
+  "cores": {
+    "SIMADS_CORES": null,
+    "OMP_NUM_THREADS": null
+  },
+  "running_ansys_processes": [
+    {
+      "Name": "ansyslmd",
+      "Id": 5664
+    }
+  ],
+  "git": {
+    "head": "0f5d80f",
+    "branch": "main"
+  }
+}
