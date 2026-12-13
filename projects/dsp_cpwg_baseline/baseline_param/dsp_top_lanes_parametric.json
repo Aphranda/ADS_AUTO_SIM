@@ -27976,5 +27976,11 @@
       0.254,
       0.2667
     ]
+  },
+  "backdrill": {
+    "enabled": true,
+    "policy": "by default every signal via is back-drilled (stub removed at both ends)",
+    "applies_to_lanes": false,
+    "reason": "these parametric lanes are point-to-point traces with 0 vias; back-drill applies to the through-vias that connect the nets on the real board (7032 padstacks), not to the lane copper itself"
   }
 }

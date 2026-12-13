@@ -57,3 +57,25 @@ python tools/layout/fit_widths_profile.py `
 ## 5. 归档
 
 `../archive/` 收存了被本基准取代的历史产物（非参数化出图、旧度量报告、实验布局），清单见 `../archive/MANIFEST.json`。
+
+## 7. 背钻（back-drill）默认策略
+
+按需求：**默认这些信号线的过孔都要背钻**。
+
+`json
+"backdrill": {
+  "enabled": true,
+  "policy": "by default every signal via is back-drilled (stub removed at both ends)",
+  "applies_to_lanes": false,
+  "reason": "these parametric lanes are point-to-point traces with 0 vias; ..."
+}
+`
+
+**事实核对**：本基准的 52 条差分 lane 在 oard_param_layout.json 里 **ias 全部为 0**（统计：52 objects / total vias 0）——也就是说 **lane 本体没有任何过孔**，背钻对 lane 铜箔不适用。
+
+背钻真正作用于**板上把网络贯通各层的过孔**（该板 7032 个 padstack）。因此当前参数化模型记录"默认启用背钻"这一策略，但**没有可背钻的对象**。
+
+若要参数化背钻本身，需要把建模对象从"lane 铜箔"扩展到"via + stub"：
+1. 从 EDB 取这些 net 的 via 及其上下连接层；
+2. 每个 via 记录 used_layers = [top, bottom]，stub = 未用层段长度；
+3. 背钻参数 = stub_removed_mm（默认=全部 stub），在几何上表现为把 via 孔从背钻面延伸到最后一层后**不再有铜**。
