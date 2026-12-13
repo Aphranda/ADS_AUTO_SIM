@@ -2,7 +2,7 @@
   "schema_version": "0.2.0",
   "kind": "contracts",
   "checked": 24,
-  "failed": 1,
+  "failed": 0,
   "skipped": 13,
   "strict": false,
   "results": [
@@ -14,15 +14,9 @@
     },
     {
       "file": "config\\stackups\\DIFF_VIA_6L_1P6358.json",
-      "ok": false,
+      "ok": true,
       "skipped": false,
-      "errors": [
-        "DIFF_VIA_6L_1P6358.json:D5: dielectric material without Dk",
-        "DIFF_VIA_6L_1P6358.json:D4: dielectric material without Dk",
-        "DIFF_VIA_6L_1P6358.json:D3: dielectric material without Dk",
-        "DIFF_VIA_6L_1P6358.json:D2: dielectric material without Dk",
-        "DIFF_VIA_6L_1P6358.json:D1: dielectric material without Dk"
-      ]
+      "errors": []
     },
     {
       "file": "config\\stackups\\JLC04161H_7628_1P6MM.json",
@@ -157,5 +151,5 @@
       "errors": []
     }
   ],
-  "verdict": "FAIL"
+  "verdict": "PASS"
 }
