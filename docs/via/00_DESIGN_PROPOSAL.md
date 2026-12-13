@@ -1,9 +1,9 @@
-# 版图代码化迁移方案（LAYOUT-CODE-01 落地方案）
+# 差分过孔通道：版图代码化方案（VIA-00）
 
-Status: Active v1.0
-Domain: HFSS / LAYOUT
-Canonical: `docs/arch/ARCH_LAYOUT_CODE_MIGRATION.md`
-Related: `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`、`docs/arch/HFSS_LAYOUT_JSON_INTERFACE.md`、`docs/arch/PYTHON_SCRIPT_MANAGEMENT.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`、`docs/dsp_sim/PARAM_MODELING.md`
+Status: Draft v0.1
+Domain: VIA
+Canonical: `docs/via/00_DESIGN_PROPOSAL.md`
+Related: `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`（LAYOUT-CODE-01 约束）、`docs/arch/HFSS_LAYOUT_JSON_INTERFACE.md`（版图/端口文件契约）、`docs/via/VIA_ARCHITECTURE.md`、`docs/via/VIA_TODO.md`、`docs/dsp_sim/PARAM_MODELING.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`
 Last updated: 2026-12-13
 Owner: HFSS Automation
 

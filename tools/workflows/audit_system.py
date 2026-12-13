@@ -35,7 +35,7 @@ REQUIRED_DOCS = [
     "docs/dsp_sim/ROUND_INDEX.md",
     "docs/dsp_sim/TODO.md",
     "docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md",
-    "docs/arch/ARCH_LAYOUT_CODE_MIGRATION.md",
+    "docs/via/00_DESIGN_PROPOSAL.md",
 ]
 REQUIRED_SKILLS = [
     "docs/skills/roi-next-step.md",
