@@ -24,6 +24,10 @@
     "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_top_lanes_parametric.json",
     "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_top_param_layout.json"
   ],
+  "regression_warnings": [
+    "param_vs_snapshot_l4.json: max 38.1um > 20um - known pad/neighbour contamination [PM-14b]",
+    "param_vs_snapshot_l4_art.json: max 38.1um > 20um - known pad/neighbour contamination [PM-14b]"
+  ],
   "failures": [],
   "verdict": "PASS"
 }

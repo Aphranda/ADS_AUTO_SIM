@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Check the parametric-model constraints PM-01 … PM-14 (machine-checkable part).
 
 Constraints: ``docs/arch/PARAMETRIC_MODELING_CONSTRAINTS.md``
@@ -108,6 +108,33 @@ def check_generator() -> list[str]:
     return [e for e in errs if not e.startswith("note:")]
 
 
+def check_regression_reports() -> tuple[list[str], list[str]]:
+    """PM-14: p50 <= 10 um is hard; max <= 20 um is soft (pad / neighbour copper
+    contamination is a known measurement defect, see R32/R33)."""
+    import json as _json
+
+    fails: list[str] = []
+    warns: list[str] = []
+    for path in sorted((REPO / "projects").glob("*/runs/param_vs_snapshot_*.json")):
+        try:
+            d = _json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        st = d.get("stats") or {}
+        p50 = st.get("p50_dev_mm")
+        mx = st.get("max_dev_mm")
+        name = path.name
+        if p50 is None:
+            warns.append(f"{name}: no p50 in report [PM-14]")
+            continue
+        if p50 > 0.010:
+            fails.append(f"{name}: p50 {p50 * 1e3:.1f}um > 10um [PM-14a]")
+        if mx is not None and mx > 0.020:
+            warns.append(f"{name}: max {mx * 1e3:.1f}um > 20um - known pad/neighbour "
+                         f"contamination [PM-14b]")
+    return fails, warns
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--json", type=Path, default=None)
@@ -116,9 +143,12 @@ def main(argv=None) -> int:
     for path in ART:
         failures += check_artifact(path)
     failures += check_generator()
+    reg_fails, reg_warns = check_regression_reports()
+    failures += reg_fails
     payload = {"schema_version": "0.1.0", "kind": "param_model_constraints",
                "constraints": "docs/arch/PARAMETRIC_MODELING_CONSTRAINTS.md",
                "artifacts": [str(p.relative_to(REPO)) for p in ART],
+               "regression_warnings": reg_warns,
                "failures": failures,
                "verdict": "PASS" if not failures else "FAIL"}
     print(json.dumps({"artifacts": len(ART), "failures": len(failures),

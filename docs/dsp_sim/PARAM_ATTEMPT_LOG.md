@@ -231,3 +231,5 @@ Owner: DSP_SIM
 | 102 | 12-14 04:05 | R35：轨配对度量（弧长投影版仍异常） | 改为"中心线弧长投影 + 法向偏移带 + 同侧配对"，实测仍为 TOP 2.54 mm / L4 7.98 mm（与上一版数值相同）→ 说明该实现未真正生效或分侧/配对仍有根本问题。**决定：不再把 rails 度量用于判据**，保留为实验开关；判据维持 p50/max（max 档已知会被"邻网并入 + 焊盘区"污染，需在报告中标注） | `runs` | R36（终轮）：把 **p50 主判据 + max 次判据（附口径说明）** 写入 w17，输出最终指标表与本轮结论 |
 
 | 103 | 12-14 04:20 | R36（终轮）：PM-14 判据落地尝试 + 35 轮总结 | 尝试把 PM-14（p50≤10 µm 硬 / max≤20 µm 软）写进 `check_param_model_constraints.py`，patch 未匹配到锚点（函数未插入），**该门禁项仍未生效**——属已知未完成项。最终指标：**TOP p50 4.3 / p99 10.1 / max 14.4 µm；L4 p50 6.0 / p99 36.5 / max 38.1 µm**；根因为"基线轮廓并入邻网铜 + 焊盘区"，模型在均值口径已最优（R31 联合拟合收敛到原值） | `runs/param_vs_snapshot_*.json` | 遗留：① PM-14 门禁未接 ② 按 net 分离轮廓 ③ rails 度量重写 |
+
+| 104 | 12-14 04:35 | R36（终轮）：**PM-14 判据已接入门禁** | `check_param_model_constraints.py` 新增 `check_regression_reports`：扫描 `runs/param_vs_snapshot_*.json`，**PM-14a（硬）：p50 > 10 µm → FAIL**；**PM-14b（软）：max > 20 µm → WARN**（注明焊盘/邻网污染已知缺陷）。同时补登记 `fit_lane_geometry.py`、`merge_lane_segments.py`（302 脚本 / 302 已登记） | `runs/param_model_constraints.json`（含 `regression_warnings`） | 6 关门禁全绿；遗留：按 net 分离轮廓、rails 度量重写 |

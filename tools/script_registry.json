@@ -1826,6 +1826,20 @@
       "production_allowed": true,
       "creates_layout_geometry": true,
       "notes": "calibrate each segment width against the snapshot (PM-09): grid search minimising the trimmed max deviation, writes width_source=fitted"
+    },
+    "tools/layout/fit_lane_geometry.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": true,
+      "notes": "joint (width, lateral offset) fit per segment on mean distance"
+    },
+    "tools/layout/merge_lane_segments.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": true,
+      "notes": "merge per-primitive segments of a net into one continuous polyline"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
