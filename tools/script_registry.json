@@ -1840,6 +1840,13 @@
       "production_allowed": true,
       "creates_layout_geometry": true,
       "notes": "merge per-primitive segments of a net into one continuous polyline"
+    },
+    "tools/workflows/test_param_metrics.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "unit checks for the deviation metrics on synthetic segments with known answers (identical/wider/shifted/neighbour)"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

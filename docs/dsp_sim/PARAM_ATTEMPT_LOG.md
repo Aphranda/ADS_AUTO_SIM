@@ -235,3 +235,5 @@ Owner: DSP_SIM
 | 104 | 12-14 04:35 | R36（终轮）：**PM-14 判据已接入门禁** | `check_param_model_constraints.py` 新增 `check_regression_reports`：扫描 `runs/param_vs_snapshot_*.json`，**PM-14a（硬）：p50 > 10 µm → FAIL**；**PM-14b（软）：max > 20 µm → WARN**（注明焊盘/邻网污染已知缺陷）。同时补登记 `fit_lane_geometry.py`、`merge_lane_segments.py`（302 脚本 / 302 已登记） | `runs/param_model_constraints.json`（含 `regression_warnings`） | 6 关门禁全绿；遗留：按 net 分离轮廓、rails 度量重写 |
 
 | 105 | 12-14 04:50 | 续期 R37：反向带内度量（仍失真，未采用） | 新增 `--metric base_to_gen`：只取"距中心线 ≤1.6·w/2"的基线点，反向对生成多边形求距离（避免环塌缩）。实测：TOP p50 **1.98 mm**、L4 p50 **15.1 mm** → 仍属 mm 级失真（带内选点用了稀疏中心线做距离基准，选出的点集合不可靠）。默认仍用 `max` 口径 | `runs` | R38：先写**单元测试**（已知直线段 + 已知偏移/宽度）验证度量正确性，再用于收敛判定 |
+
+| 106 | 12-14 05:05 | R38：**度量单元测试**（关键基础） | 新增 `tools/workflows/test_param_metrics.py`：4 个已知答案用例（相同/加宽 0.05/横移 0.03/邻网 0.1 mm 外）。结果：**`max` 4/4 PASS**、`rails` 4/4 PASS、`base_to_gen` **3/4 FAIL**（邻网用例得 0.30 mm）。重要结论：**`max` 在"邻网分离"时本来就免疫**（D 用例=0）→ 说明真实 L4 的 38 µm 不是"邻网在旁边"，而是**提取时邻网铜已并入同一多边形**（同 net 图元与邻网铜相连），问题在**提取端**而非度量端 | `tools/workflows/test_param_metrics.py` | R39：在提取端按 net 分离——对同 net 图元取并集后，**减去其他 net 落在同一区域的铜**，再取外轮廓 |
