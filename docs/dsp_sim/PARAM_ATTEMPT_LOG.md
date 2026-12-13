@@ -133,3 +133,5 @@ Owner: DSP_SIM
 | 52 | 12-13 16:15 | DSP 整板 SVG 扩到**全部差分线**（DSP→连接器） | `--core-pairs` 改为可选：省略时取 `board_param_layout.json` 里全部 52 对（104 net）→ 命中 179 图元，画整板（板框 100×222 mm、浅灰底）+ 52 对：TOP 35 对（蓝）、L4_ART 17 对（橙），P 实线 / N 虚线；对数 >12 时自动关掉放大框、改按层配色 | `evidence/board_all_diff_pairs.{svg,png}` | 8 对 core 版本仍保留（`board_core_diff_only.*`） |
 
 | 53 | 12-13 16:10 | DSP 整板 SVG 去掉非核心碎片 | 新增 `--exclude-pairs`（默认空）与 `--drop-detached`（默认关）；按用户红框定位到 4 个非核心对：**DIFFPAIR1**（板中横向 S 弯 + 小尾巴）、**DIFFPAIR21**（左上 3×3 mm 碎片）、**DIFFPAIR24**（右上 y≈130–150 的一段）、**DIFFPAIR25**（右侧横向段）→ 排除后 **48 对 / 161 图元**（TOP 32、L4_ART 16），图上只剩 DSP→连接器主干 | `evidence/board_all_diff_pairs.{svg,png}` | 聚类自动判据不可靠（会误删底部 bank），改为显式排除 |
+
+| 54 | 12-13 16:30 | **按信号层拆两张 SVG**（用户要求） | 渲染器加 `--only-layer`（按层过滤）与单层时按对渐变配色；排除 DIFFPAIR1/21/24/25 后：**TOP 39 对 / 96 图元**（`board_diff_pairs_TOP.svg`）、**L4_ART 16 对 / 55 图元**（`board_diff_pairs_L4.svg`）；另按博通 BCM87803 规格书（8:8、8×112G PAM-4）用 U5 引脚网表得出**16 条 PHY lane（8 TX + 8 RX，D1_TX1..8_IN/D1_RX1..8_OUT）**并出图 `board_phy_lanes.svg` | `evidence/board_diff_pairs_{TOP,L4}.{svg,png}`、`board_phy_lanes.{svg,png}`、`phy_lanes.json` | 层拆分 + 芯片口径两版并存 |

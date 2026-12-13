@@ -36,8 +36,21 @@ LAYER_PALETTE = {"TOP": "#1f77b4", "L4_ART": "#ff7f0e", "L6_SIG": "#2ca02c",
 
 def color_map(items: list[dict[str, Any]], pairs: list[str]) -> tuple[dict[str, str], bool]:
     """Per-pair palette for a handful of pairs, per-layer palette for a full board."""
+    layers = {(it.get("layer") or "") for it in items}
     if len(pairs) <= 12:
         return ({pid: PAIR_COLORS[i % len(PAIR_COLORS)] for i, pid in enumerate(pairs)}, True)
+    if len(layers) == 1:
+        # single-layer sheet: spread the pairs across a continuous palette so the
+        # individual lanes stay distinguishable
+        n = max(len(pairs) - 1, 1)
+        out = {}
+        for i, pid in enumerate(sorted(pairs)):
+            t = i / n
+            r = int(31 + 200 * t)
+            g = int(119 - 60 * t)
+            b = int(180 - 120 * t)
+            out[pid] = f"#{r:02x}{g:02x}{b:02x}"
+        return out, True
     layer_of: dict[str, str] = {}
     for it in items:
         layer_of.setdefault(it["pair"], it.get("layer") or "")
@@ -112,6 +125,33 @@ def load_core_nets(params_path: Path, core_path: Path | None) -> dict[str, dict[
         nets = obj.get("nets") or {}
         out[pid] = {"positive": nets.get("positive", ""), "negative": nets.get("negative", "")}
     return out
+
+
+def load_phy_nets(phy_path: Path) -> dict[str, dict[str, str]]:
+    """pair_id -> {positive, negative} from the PHY (e.g. BCM87803) pin nets.
+
+    Only nets that are a differential pair (``...-`` / ``...+``) are kept; a pin
+    that lands on a single-ended net (power, GND, control) is ignored. This is the
+    datasheet-driven definition: the core differential lines are the lanes that
+    belong to the PHY.
+    """
+    data = json.loads(phy_path.read_text(encoding="utf-8"))
+    nets = {row["net"] for row in data.get("pins", []) if row.get("net")}
+    pairs: dict[str, dict[str, str]] = {}
+    for net in nets:
+        base = None
+        if net.endswith("+"):
+            base = net[:-1]
+        elif net.endswith("-"):
+            base = net[:-1]
+        if not base:
+            continue
+        entry = pairs.setdefault(base, {"positive": "", "negative": ""})
+        if net.endswith("+"):
+            entry["positive"] = net
+        else:
+            entry["negative"] = net
+    return {k: v for k, v in pairs.items() if v["positive"] and v["negative"]}
 
 
 def primitive_width_m(p) -> float | None:
@@ -281,7 +321,7 @@ def write_png(items: list[dict[str, Any]], frame: list[float], path: Path, title
     board = [v * 1e3 for v in frame]
     ax.add_patch(Rectangle((board[0], board[1]), board[2] - board[0], board[3] - board[1],
                            facecolor="#f6f7f9", edgecolor="#9aa0a6", lw=1.3, ls="--", zorder=0))
-    use_inset = len(pairs) <= 12
+    use_inset = len(pairs) <= 20
     if use_inset:
         ax.add_patch(Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fill=False, ec="#d62728",
                                lw=1.0, ls=":"))
@@ -336,8 +376,10 @@ def write_png(items: list[dict[str, Any]], frame: list[float], path: Path, title
                    for layer in layers]
         handles += [Line2D([0], [0], color="#333333", lw=2, ls="-", label="P (solid)"),
                     Line2D([0], [0], color="#333333", lw=2, ls="--", label="N (dashed)")]
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.12),
-              ncol=min(4, len(pairs)), frameon=False, fontsize=9)
+    many = len(handles) > 20
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.10),
+              ncol=min(6 if many else 4, max(1, len(handles))), frameon=False,
+              fontsize=6.5 if many else 9, handlelength=1.6, columnspacing=0.9)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, bbox_inches="tight")
@@ -348,7 +390,11 @@ def write_png(items: list[dict[str, Any]], frame: list[float], path: Path, title
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--aedb", type=Path, required=True)
-    ap.add_argument("--params", type=Path, required=True)
+    ap.add_argument("--params", type=Path, default=None,
+                    help="parameterised board description (board_param_layout.json)")
+    ap.add_argument("--from-phy", type=Path, default=None,
+                    help="phy_lanes.json: core pairs = the diff nets on a PHY (e.g. BCM87803) "
+                         "pin list; overrides --params")
     ap.add_argument("--core-pairs", type=Path, default=None,
                     help="classified core pairs; omit to render every differential pair "
                          "of the board (chip-to-connector)")
@@ -361,10 +407,23 @@ def main(argv=None) -> int:
                     help="max gap (mm) for a pair to count as connected to the main run")
     ap.add_argument("--exclude-pairs", default="",
                     help="comma separated pair ids to leave out, e.g. 'DIFFPAIR1,DIFFPAIR24'")
+    ap.add_argument("--only-layer", default="",
+                    help="comma separated layers to keep, e.g. 'TOP' or 'L4_ART'")
     args = ap.parse_args(argv)
 
-    pair_nets = load_core_nets(args.params, args.core_pairs)
+    if args.from_phy:
+        pair_nets = load_phy_nets(args.from_phy)
+        print(f"PHY lanes: {len(pair_nets)} differential pairs")
+    elif args.params is not None:
+        pair_nets = load_core_nets(args.params, args.core_pairs)
+    else:
+        raise SystemExit("either --from-phy or --params is required")
     items, frame = collect(args.aedb, pair_nets)
+    if args.only_layer:
+        want = {s.strip() for s in args.only_layer.split(",") if s.strip()}
+        before = len(items)
+        items = [it for it in items if (it.get("layer") or "") in want]
+        print(f"layer filter {sorted(want)}: kept {len(items)}/{before} primitives")
     if args.exclude_pairs:
         excluded = {n.strip() for n in args.exclude_pairs.split(",") if n.strip()}
         before = len(items)
