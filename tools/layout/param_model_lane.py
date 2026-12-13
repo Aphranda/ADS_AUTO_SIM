@@ -33,6 +33,11 @@ from typing import Any
 
 import numpy as np
 
+try:  # shapely gives exact round joins / caps in one call
+    from shapely.geometry import LineString as _LineString
+except Exception:  # noqa: BLE001
+    _LineString = None
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 _HERE = Path(__file__).resolve().parent
 REFERENCE_MAP = {"TOP": ["L2_GND"], "BOTTOM": ["L7_GND"],
@@ -65,16 +70,32 @@ def centreline_from_outline(points: list[list[float]]) -> tuple[list[list[float]
     return mids.tolist(), float(np.median(widths))
 
 
-def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = True) -> list[list[float]]:
-    """Both rails of a stroked polyline (miter joins) + flat caps."""
+def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = True,
+                   join: str = "round", arc_steps: int = 10) -> list[list[float]]:
+    """Both rails of a stroked polyline.
+
+    ``join="round"`` samples the corner arc (radius = width/2) at every interior
+    vertex, which is what a routed trace corner looks like; ``join="miter"`` keeps
+    the sharp intersection. Round caps are added when ``cap_extend`` is set.
+    """
     c = np.asarray(centre, dtype=float)
     if len(c) < 2:
         return []
+    if _LineString is not None:
+        cap = "round" if cap_extend else "flat"
+        jstyle = "round" if join == "round" else "mitre"
+        poly = _LineString([tuple(map(float, p)) for p in centre]).buffer(
+            width / 2.0, cap_style=cap, join_style=jstyle, resolution=arc_steps)
+        if poly.is_empty:
+            return []
+        return [[round(float(x), 6), round(float(y), 6)]
+                for x, y in poly.exterior.coords]
     half = width / 2.0
     seg = np.diff(c, axis=0)
     seg_len = np.linalg.norm(seg, axis=1)
     seg_len[seg_len == 0] = 1e-12
-    nrm = np.column_stack((-seg[:, 1], seg[:, 0])) / seg_len[:, None]
+    dirs = seg / seg_len[:, None]
+    nrm = np.column_stack((-dirs[:, 1], dirs[:, 0]))
     left: list[np.ndarray] = []
     right: list[np.ndarray] = []
     for i in range(len(c)):
@@ -88,6 +109,17 @@ def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = T
             right.append(c[-1] - half * n1)
         else:
             n_a, n_b = nrm[i - 1], nrm[i]
+            if join == "round":
+                cross = float(n_a[0] * n_b[1] - n_a[1] * n_b[0])
+                dot = float(np.clip(np.dot(n_a, n_b), -1.0, 1.0))
+                theta = math.atan2(cross, dot)
+                if abs(theta) > 1e-6:
+                    for t in np.linspace(0.0, theta, arc_steps + 1):
+                        rot = np.array([[math.cos(t), -math.sin(t)],
+                                        [math.sin(t), math.cos(t)]])
+                        left.append(c[i] + half * (rot @ n_a))
+                        right.append(c[i] - half * (rot @ n_a))
+                    continue
             bis = n_a + n_b
             norm = np.linalg.norm(bis)
             if norm < 1e-9:
@@ -98,14 +130,34 @@ def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = T
                 scale = 1.0 / cos_half
             left.append(c[i] + half * scale * bis)
             right.append(c[i] - half * scale * bis)
+    left_arr = np.asarray(left)
+    right_arr = np.asarray(right)
+    pieces = []
     if cap_extend:
-        d0 = (c[0] - c[1]) / max(np.linalg.norm(c[0] - c[1]), 1e-12)
-        d1 = (c[-1] - c[-2]) / max(np.linalg.norm(c[-1] - c[-2]), 1e-12)
-        left[0] = left[0] + half * d0
-        right[0] = right[0] + half * d0
-        left[-1] = left[-1] + half * d1
-        right[-1] = right[-1] + half * d1
-    poly = np.vstack([np.asarray(left), np.asarray(right)[::-1]])
+        # start cap: right[0] -> around c[0] -> left[0]
+        n0 = nrm[0]
+        cap0 = [c[0] + half * (math.cos(math.pi * k / arc_steps) * (-n0)
+                               + math.sin(math.pi * k / arc_steps) * n0)
+                for k in range(arc_steps + 1)]
+        start = [c[0] - half * n0]
+        for k in range(1, arc_steps + 1):
+            t = math.pi * k / arc_steps
+            # rotate -n0 by pi in the plane: sweep through -d0
+            d0 = dirs[0]
+            v = -n0 * math.cos(t) - d0 * math.sin(t)
+            start.append(c[0] + half * v)
+        pieces.append(np.asarray(start))
+    pieces.append(left_arr)
+    if cap_extend:
+        end = [c[-1] + half * nrm[-1]]
+        for k in range(1, arc_steps + 1):
+            t = math.pi * k / arc_steps
+            d1 = dirs[-1]
+            v = nrm[-1] * math.cos(t) + d1 * math.sin(t)
+            end.append(c[-1] + half * v)
+        pieces.append(np.asarray(end))
+    pieces.append(right_arr[::-1])
+    poly = np.vstack(pieces)
     return [[round(float(x), 6), round(float(y), 6)] for x, y in poly]
 
 
