@@ -129,3 +129,5 @@ Owner: DSP_SIM
 | 50 | 12-13 15:45 | 板卡 SVG（仅核心差分网络）+ 根因修复 | 新增 `tools/layout/render_board_diff_svg.py`（layout JSON → SVG/PNG，只画 SIG_A/SIG_B）；渲染时发现**5 个介质盒被当铜皮输出并赋 net=SIG_B**（整板被覆盖）→ 已在生成器跳过 dielectric；重生成后 34 图元、nets GND24/SIG_A5/SIG_B5，契约 28/28；重建干净工程 `dv_channel_clean.aedt`（40 图元）+ 4 端口绑定持久化验证通过 | `layout/quick/board_diff_only.svg`、`dv_channel_clean.aedt` | 这就是 `ambiguous net assignment` 的根因 |
 
 | 51 | 12-13 16:00 | DSP 整板 SVG（只核心差分线） | 新增 `tools/layout/render_edb_core_pairs_svg.py`：从 DSP 原始板 EDB（`D:\Work\DSP\Data\800G_87803_1291434`，8 层、1252 图元，pyedb 只读、不启 AEDT）按 `core_pairs_classified.json` 的 8 对核心差分（16 个 net）过滤，画整板 100×222 mm + 差分线局部放大；P 实线 / N 虚线、图例带层名（4 对 L4_ART、4 对 TOP） | `projects/dsp_cpwg_baseline/evidence/board_core_diff_only.{svg,png}` | 26 个图元命中 8 对；其余网络（GND/电源/普通信号）全部隐藏 |
+
+| 52 | 12-13 16:15 | DSP 整板 SVG 扩到**全部差分线**（DSP→连接器） | `--core-pairs` 改为可选：省略时取 `board_param_layout.json` 里全部 52 对（104 net）→ 命中 179 图元，画整板（板框 100×222 mm、浅灰底）+ 52 对：TOP 35 对（蓝）、L4_ART 17 对（橙），P 实线 / N 虚线；对数 >12 时自动关掉放大框、改按层配色 | `evidence/board_all_diff_pairs.{svg,png}` | 8 对 core 版本仍保留（`board_core_diff_only.*`） |

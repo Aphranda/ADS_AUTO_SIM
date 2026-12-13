@@ -30,16 +30,38 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 PAIR_COLORS = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd",
                "#ff7f0e", "#17becf", "#8c564b", "#e377c2"]
+LAYER_PALETTE = {"TOP": "#1f77b4", "L4_ART": "#ff7f0e", "L6_SIG": "#2ca02c",
+                 "BOTTOM": "#9467bd"}
 
 
-def load_core_nets(params_path: Path, core_path: Path) -> dict[str, dict[str, str]]:
-    """pair_id -> {positive net, negative net}, from the parameterised board."""
+def color_map(items: list[dict[str, Any]], pairs: list[str]) -> tuple[dict[str, str], bool]:
+    """Per-pair palette for a handful of pairs, per-layer palette for a full board."""
+    if len(pairs) <= 12:
+        return ({pid: PAIR_COLORS[i % len(PAIR_COLORS)] for i, pid in enumerate(pairs)}, True)
+    layer_of: dict[str, str] = {}
+    for it in items:
+        layer_of.setdefault(it["pair"], it.get("layer") or "")
+    out = {}
+    for pid, layer in layer_of.items():
+        out[pid] = LAYER_PALETTE.get(layer, "#7f7f7f")
+    return out, False
+
+
+def load_core_nets(params_path: Path, core_path: Path | None) -> dict[str, dict[str, str]]:
+    """pair_id -> {positive net, negative net}, from the parameterised board.
+
+    ``core_path=None`` selects *every* differential pair of the board (the whole
+    chip-to-connector run), not only the classified core pairs.
+    """
     params = json.loads(params_path.read_text(encoding="utf-8"))
-    core = json.loads(core_path.read_text(encoding="utf-8"))
     by_name = {o["name"]: o for o in params.get("objects", [])}
+    if core_path is None:
+        chosen = list(by_name)
+    else:
+        core = json.loads(core_path.read_text(encoding="utf-8"))
+        chosen = [entry.get("pair_id") for entry in core.get("pairs", [])]
     out: dict[str, dict[str, str]] = {}
-    for entry in core.get("pairs", []):
-        pid = entry.get("pair_id")
+    for pid in chosen:
         obj = by_name.get(pid)
         if not obj:
             continue
@@ -132,7 +154,7 @@ def collect(aedb: Path, pair_nets: dict[str, dict[str, str]]):
 def write_svg(items: list[dict[str, Any]], frame: list[float], path: Path, title: str,
               pairs: list[str]) -> Path:
     x0, y0, x1, y1 = frame
-    pad = 0.004
+    pad = max(0.02 * max(x1 - x0, y1 - y0), 0.004)
     x0, y0, x1, y1 = x0 - pad, y0 - pad, x1 + pad, y1 + pad
     width_m, height_m = x1 - x0, y1 - y0
     scale = min(1500.0 / width_m, 900.0 / height_m)
@@ -144,7 +166,7 @@ def write_svg(items: list[dict[str, Any]], frame: list[float], path: Path, title
     def py(y: float) -> float:
         return 80 + (y1 - y) * scale
 
-    color_of = {pid: PAIR_COLORS[i % len(PAIR_COLORS)] for i, pid in enumerate(pairs)}
+    color_of, per_pair = color_map(items, pairs)
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w_px:.0f}" height="{h_px:.0f}" '
         f'viewBox="0 0 {w_px:.0f} {h_px:.0f}">',
@@ -200,7 +222,7 @@ def write_png(items: list[dict[str, Any]], frame: list[float], path: Path, title
     except Exception:  # noqa: BLE001
         return None
     x0, y0, x1, y1 = frame
-    pad = 0.004
+    pad = max(0.02 * max(x1 - x0, y1 - y0), 0.004)
     x0, y0, x1, y1 = x0 - pad, y0 - pad, x1 + pad, y1 + pad
     # main axes: whole board; inset axes: zoom on the core differential lines
     fig, ax = plt.subplots(figsize=(13, 6.2), dpi=170)
@@ -212,13 +234,17 @@ def write_png(items: list[dict[str, Any]], frame: list[float], path: Path, title
         cy0, cy1 = min(cys) - 3.0, max(cys) + 3.0
     else:
         cx0, cx1, cy0, cy1 = x0 * 1e3, x1 * 1e3, y0 * 1e3, y1 * 1e3
-    ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec="#9aa0a6", lw=1.1, ls="--"))
-    ax.add_patch(Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fill=False, ec="#d62728",
-                           lw=1.0, ls=":"))
-    ax.text(cx1 + 2, cy1 + 2, "zoom", color="#d62728", fontsize=8)
-    inset = fig.add_axes([0.62, 0.42, 0.34, 0.42])
-    inset.set_facecolor("#fafafa")
-    color_of = {pid: PAIR_COLORS[i % len(PAIR_COLORS)] for i, pid in enumerate(pairs)}
+    board = [v * 1e3 for v in frame]
+    ax.add_patch(Rectangle((board[0], board[1]), board[2] - board[0], board[3] - board[1],
+                           facecolor="#f6f7f9", edgecolor="#9aa0a6", lw=1.3, ls="--", zorder=0))
+    use_inset = len(pairs) <= 12
+    if use_inset:
+        ax.add_patch(Rectangle((cx0, cy0), cx1 - cx0, cy1 - cy0, fill=False, ec="#d62728",
+                               lw=1.0, ls=":"))
+        ax.text(cx1 + 2, cy1 + 2, "zoom", color="#d62728", fontsize=8)
+        inset = fig.add_axes([0.62, 0.42, 0.34, 0.42])
+        inset.set_facecolor("#fafafa")
+    color_of, per_pair = color_map(items, pairs)
     for it in items:
         color = color_of.get(it["pair"], "#555555")
         ls = "--" if it["side"] == "N" else "-"
@@ -226,21 +252,24 @@ def write_png(items: list[dict[str, Any]], frame: list[float], path: Path, title
             ax.add_patch(Polygon([(p[0] * 1e3, p[1] * 1e3) for p in it["points"]],
                                  closed=True, facecolor=color, edgecolor=color,
                                  lw=0.4, ls=ls, alpha=0.92))
-            inset.add_patch(Polygon([(p[0] * 1e3, p[1] * 1e3) for p in it["points"]],
-                                    closed=True, facecolor=color, edgecolor=color,
-                                    lw=0.3, ls=ls, alpha=0.95))
+            if use_inset:
+                inset.add_patch(Polygon([(p[0] * 1e3, p[1] * 1e3) for p in it["points"]],
+                                        closed=True, facecolor=color, edgecolor=color,
+                                        lw=0.3, ls=ls, alpha=0.95))
         elif it["kind"] == "rect":
             b = [v * 1e3 for v in it["bbox"]]
             ax.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1],
                                    facecolor=color, edgecolor=color, lw=0.5, ls=ls, alpha=0.85))
-            inset.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1],
-                                      facecolor=color, edgecolor=color, lw=0.3, ls=ls, alpha=0.9))
-    inset.set_xlim(cx0, cx1)
-    inset.set_ylim(cy0, cy1)
-    inset.set_aspect("equal")
-    inset.set_title("core differential lines (zoom)", fontsize=9)
-    inset.tick_params(labelsize=7)
-    inset.grid(True, color="#f0f0f0", lw=0.5)
+            if use_inset:
+                inset.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1],
+                                          facecolor=color, edgecolor=color, lw=0.3, ls=ls, alpha=0.9))
+    if use_inset:
+        inset.set_xlim(cx0, cx1)
+        inset.set_ylim(cy0, cy1)
+        inset.set_aspect("equal")
+        inset.set_title("core differential lines (zoom)", fontsize=9)
+        inset.tick_params(labelsize=7)
+        inset.grid(True, color="#f0f0f0", lw=0.5)
     ax.set_xlim(x0 * 1e3, x1 * 1e3)
     ax.set_ylim(y0 * 1e3, y1 * 1e3)
     ax.set_aspect("equal")
@@ -252,9 +281,17 @@ def write_png(items: list[dict[str, Any]], frame: list[float], path: Path, title
     layer_of: dict[str, str] = {}
     for it in items:
         layer_of.setdefault(it["pair"], it.get("layer") or "")
-    handles = [Line2D([0], [0], color=color_of[pid], lw=3,
-                      label=f"{pid}" + (f" ({layer_of[pid]})" if layer_of.get(pid) else ""))
-               for pid in pairs]
+    if per_pair:
+        handles = [Line2D([0], [0], color=color_of[pid], lw=3,
+                          label=f"{pid}" + (f" ({layer_of[pid]})" if layer_of.get(pid) else ""))
+                   for pid in pairs]
+    else:
+        layers = sorted({layer_of.get(pid, "") for pid in pairs} - {""})
+        handles = [Line2D([0], [0], color=LAYER_PALETTE.get(layer, "#7f7f7f"), lw=3,
+                          label=f"{layer} ({sum(1 for pid in pairs if layer_of.get(pid) == layer)} pairs)")
+                   for layer in layers]
+        handles += [Line2D([0], [0], color="#333333", lw=2, ls="-", label="P (solid)"),
+                    Line2D([0], [0], color="#333333", lw=2, ls="--", label="N (dashed)")]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.12),
               ncol=min(4, len(pairs)), frameon=False, fontsize=9)
     fig.tight_layout()
@@ -268,7 +305,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--aedb", type=Path, required=True)
     ap.add_argument("--params", type=Path, required=True)
-    ap.add_argument("--core-pairs", type=Path, required=True)
+    ap.add_argument("--core-pairs", type=Path, default=None,
+                    help="classified core pairs; omit to render every differential pair "
+                         "of the board (chip-to-connector)")
     ap.add_argument("--svg", type=Path, required=True)
     ap.add_argument("--png", type=Path, default=None)
     ap.add_argument("--title", default=None)
