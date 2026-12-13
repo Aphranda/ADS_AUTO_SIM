@@ -110,6 +110,9 @@ def main(argv=None) -> int:
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--curve", choices=["polyline", "spline"], default="spline")
     ap.add_argument("--join", choices=["round", "mitre"], default="round")
+    ap.add_argument("--rail-factor", type=float, default=0.0,
+                    help="keep only boundary within rail_factor*(w/2) of the centerline; "
+                         "excludes copper merged from the neighbouring net")
     ap.add_argument("--cap-mode", choices=["round", "flat", "auto"], default="round",
                     help="auto: round cap only where a component pin sits at the segment end")
     ap.add_argument("--pad-zones", type=Path, default=None,
@@ -195,6 +198,13 @@ def main(argv=None) -> int:
             skipped_mismatch += 1
             continue
         trimmed = trim_polygon(poly, seg["centerline"], skip_eff)
+        base_eff = base
+        if args.rail_factor > 0:
+            lim = args.rail_factor * float(seg["width_mm"]) / 2.0 + 0.02
+            cl_pts = [[float(q[0]), float(q[1])] for q in seg["centerline"]]
+            keep_b = [q for q in base if pm.max_deviation([q], cl_pts, samples=1) <= lim]
+            if len(keep_b) >= 3:
+                base_eff = keep_b
         if args.pad_zones and args.pad_radius_mm > 0:
             pins = _pins.get(seg.get("net") or "", [])
             if pins:
@@ -213,7 +223,7 @@ def main(argv=None) -> int:
         if len(trimmed) < 3:
             trimmed = poly
 
-        dev = pm.max_deviation(trimmed, base)
+        dev = pm.max_deviation(trimmed, base_eff)
         a_base = pm.polygon_area(base)
         area_err = abs(pm.polygon_area(poly) - a_base) / a_base if a_base > 0 else float("inf")
         if not np.isfinite(area_err):
