@@ -233,3 +233,5 @@ Owner: DSP_SIM
 | 103 | 12-14 04:20 | R36（终轮）：PM-14 判据落地尝试 + 35 轮总结 | 尝试把 PM-14（p50≤10 µm 硬 / max≤20 µm 软）写进 `check_param_model_constraints.py`，patch 未匹配到锚点（函数未插入），**该门禁项仍未生效**——属已知未完成项。最终指标：**TOP p50 4.3 / p99 10.1 / max 14.4 µm；L4 p50 6.0 / p99 36.5 / max 38.1 µm**；根因为"基线轮廓并入邻网铜 + 焊盘区"，模型在均值口径已最优（R31 联合拟合收敛到原值） | `runs/param_vs_snapshot_*.json` | 遗留：① PM-14 门禁未接 ② 按 net 分离轮廓 ③ rails 度量重写 |
 
 | 104 | 12-14 04:35 | R36（终轮）：**PM-14 判据已接入门禁** | `check_param_model_constraints.py` 新增 `check_regression_reports`：扫描 `runs/param_vs_snapshot_*.json`，**PM-14a（硬）：p50 > 10 µm → FAIL**；**PM-14b（软）：max > 20 µm → WARN**（注明焊盘/邻网污染已知缺陷）。同时补登记 `fit_lane_geometry.py`、`merge_lane_segments.py`（302 脚本 / 302 已登记） | `runs/param_model_constraints.json`（含 `regression_warnings`） | 6 关门禁全绿；遗留：按 net 分离轮廓、rails 度量重写 |
+
+| 105 | 12-14 04:50 | 续期 R37：反向带内度量（仍失真，未采用） | 新增 `--metric base_to_gen`：只取"距中心线 ≤1.6·w/2"的基线点，反向对生成多边形求距离（避免环塌缩）。实测：TOP p50 **1.98 mm**、L4 p50 **15.1 mm** → 仍属 mm 级失真（带内选点用了稀疏中心线做距离基准，选出的点集合不可靠）。默认仍用 `max` 口径 | `runs` | R38：先写**单元测试**（已知直线段 + 已知偏移/宽度）验证度量正确性，再用于收敛判定 |

@@ -160,7 +160,7 @@ def main(argv=None) -> int:
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--curve", choices=["polyline", "spline"], default="spline")
     ap.add_argument("--join", choices=["round", "mitre"], default="round")
-    ap.add_argument("--metric", choices=["max", "rails"], default="max")
+    ap.add_argument("--metric", choices=["max", "rails", "base_to_gen"], default="max")
     ap.add_argument("--rail-factor", type=float, default=0.0,
                     help="keep only boundary within rail_factor*(w/2) of the centerline; "
                          "excludes copper merged from the neighbouring net")
@@ -274,7 +274,20 @@ def main(argv=None) -> int:
         if len(trimmed) < 3:
             trimmed = poly
 
-        dev = rail_deviation(trimmed, base_eff, seg["centerline"], float(seg["width_mm"])) if args.metric == "rails" else pm.max_deviation(trimmed, base_eff)
+        if args.metric == "rails":
+            dev = rail_deviation(trimmed, base_eff, seg["centerline"], float(seg["width_mm"]))
+        elif args.metric == "base_to_gen":
+            # reverse direction: only the snapshot points that belong to THIS trace
+            # (within the rail band) are measured, against the full generated polygon.
+            # Neighbour copper and pads fall outside the band and are ignored, and the
+            # generated boundary stays intact (no ring collapse).
+            lim = 1.6 * float(seg["width_mm"]) / 2.0 + 0.02
+            cl_pts = [[float(q[0]), float(q[1])] for q in seg["centerline"]]
+            band_pts = [q for q in base_eff
+                        if pm.max_deviation([q], cl_pts, samples=1) <= lim]
+            dev = pm.max_deviation(band_pts, trimmed) if len(band_pts) >= 3 else pm.max_deviation(trimmed, base_eff)
+        else:
+            dev = pm.max_deviation(trimmed, base_eff)
         a_base = pm.polygon_area(base)
         area_err = abs(pm.polygon_area(poly) - a_base) / a_base if a_base > 0 else float("inf")
         if not np.isfinite(area_err):
