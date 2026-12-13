@@ -590,6 +590,33 @@ def create_layout_ports(app: Any, layout: dict[str, Any], args: argparse.Namespa
     plan = resolve_layout_port_plan(layout, args)
     created = []
     for port in plan["ports"]:
+        if port.get("reference_primitive") and port.get("ref_edge") is not None:
+            # wave port between two conductors: this is the binding that works in
+            # AEDT 3D Layout (proven by tools/hfss/build_diff_via_pcb.py)
+            before = set(app.port_list)
+            try:
+                app.create_wave_port_from_two_conductors(
+                    assignment=[port["primitive"], port["reference_primitive"]],
+                    edge_numbers=[int(port["edge"]), int(port["ref_edge"])],
+                )
+            except Exception as exc:  # noqa: BLE001
+                raise RuntimeError(f"Port {port['name']}: two-conductor wave port failed: "
+                                   f"{type(exc).__name__}: {exc}")
+            new = sorted(set(app.port_list) - before)
+            if not new:
+                raise RuntimeError(f"Port {port['name']}: no excitation created")
+            if new[0] != port["name"]:
+                try:
+                    app.modeler.oeditor.ChangeProperty([
+                        "NAME:AllTabs",
+                        ["NAME:Geometry3DAttributeTab",
+                         ["NAME:PropServers", f"Excitations:{new[0]}"],
+                         ["NAME:ChangedProps", ["NAME:Name", "Value:=", port["name"]]]],
+                    ])
+                except Exception:  # noqa: BLE001
+                    pass
+            created.append(port["name"])
+            continue
         if port.get("reference_primitive"):
             # bind the port to the trace polygon AND the reference plane polygon
             # (an app-level edge port leaves the port on its own net -> open)

@@ -244,6 +244,27 @@ HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
 **理由**：B 的端口点位法已被证明"能建出来且 `ok:true`"，失败点在保存时机（AEDT 持有工程）；
 A 的叠层/参数/契约是当前所有结论的分母，换成 M9 会让 60 mm 基线与 W12 角点表全部失去可比性。
 
+### 阶段 B 阻塞记录（2026-12-13，第七轮）：AEDT 崩溃
+
+按合并方案实现"双导体波端口"（`app.create_wave_port_from_two_conductors([signal, ref_pad], [edge, ref_edge])`）后，
+实跑在本机 **AEDT 2026 R1 直接崩溃**（Electronics Desktop has encountered a problem），日志里的直接错误是：
+
+```text
+PyAEDT ERROR: ... layer_stackup.py, line 1703, in layers
+PyAEDT ERROR: infos = [i.split(": ") for i in infos]
+PyAEDT ERROR: 'nonetype' object is not iterable on create_via
+```
+
+即 `create_via` 触发 pyaedt 的叠层查询时拿到 `None`，随后迭代 `None` 抛异常并拖崩 AEDT。
+同一批代码在 2 层夹具与 6 层 L1 微带（无 via）上通过，说明**触发点是"多过孔 + 自建叠层"组合**。
+
+**当前状态**：双导体端口分支已实现（`src/simads/hfss/ports.py`）、生成器已输出 `ref_pad_*`，
+但 6 层通道的求解验证被 AEDT 崩溃阻断。下一步候选：
+
+1. 绕开 pyaedt `create_via`：改用 EDB 的 via API（`edb.modeler.create_via` / padstack）建过孔；
+2. 或把 6 层通道拆成"无过孔直连（L1 全通）+ 过孔单独验证"两步，先证明多信号层求解，再补过孔；
+3. 每次崩溃后清理 `.simads/aedt_automation.lock`（残留锁会让下一次运行直接卡死 10 分钟）。
+
 ### 阶段 C：切换 W12 与角点表
 
 - W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；

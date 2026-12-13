@@ -146,9 +146,12 @@ def port_shapes(design) -> list[dict]:
     # in metadata.hfss.differential_pairs.
     number = 1
     pitch_half = (float(design.trace_w_mm) + float(design.trace_gap_mm)) / 2.0
-    # the importer attaches an edge-gap/wave port to a *shape edge*:
-    #   near end (x=0)   -> trace_L1_<tag>, edge 1 (left)
-    #   far end  (x=L)   -> trace_L6_<tag>, edge 3 (right)
+    # AEDT 3D Layout rectangle edge order (as used by build_diff_via_pcb.py):
+    #   0=bottom, 1=right, 2=top, 3=left
+    # so the near end (x=0) is edge 3 and the far end (x=L) is edge 1. Each port
+    # is declared together with a small *reference pad* on the reference layer:
+    # `create_wave_port_from_two_conductors([signal, reference], [edge, ref_edge])`
+    # is the binding that actually works (proven by build_diff_via_pcb.py).
     trace_name = {1: {("T1"): "trace_L1_a", ("T2"): "trace_L1_b"},
                   2: {("T1"): "trace_L6_a", ("T2"): "trace_L6_b"}}
     layer_of = {1: ("L1", "L2"), 2: ("L6", "L5")}
@@ -173,7 +176,8 @@ def port_shapes(design) -> list[dict]:
                     "hfss": {
                         "type": "edge-gap",
                         "primitive": trace_name[i][tag],
-                        "edge": 1 if i == 1 else 3,
+                        "edge": 3 if i == 1 else 1,
+                        "ref_edge": 3 if i == 1 else 1,
                         "signal_layer": sig_layer,
                         "reference_layer": ref_layer,
                     },
@@ -343,6 +347,25 @@ def main(argv=None) -> int:
         piece = reference_piece(float(p["x"]), float(p["y"]), ref_layer_of.get(group, "L2"))
         if piece:
             p["metadata"]["hfss"]["reference_primitive"] = piece
+
+    # reference pads for `create_wave_port_from_two_conductors`: a small ground
+    # pad on the reference layer right under each trace end
+    ref_pads = []
+    port_meta = {p["name"]: p for p in ports}
+    for p in ports:
+        hfss = p["metadata"]["hfss"]
+        ref_layer = hfss["reference_layer"]
+        w = float(p["width"])
+        name = f"ref_pad_{p['name']}"
+        ref_pads.append({
+            "kind": "rect", "layer": "cond", "name": name,
+            "x": round(float(p["x"]) - (w / 2.0 if hfss["edge"] == 3 else 0.0), 6),
+            "y": round(float(p["y"]) - w / 2.0, 6),
+            "w": round(w, 6), "h": round(w, 6),
+            "metadata": {"net": "GND", "copper_layer": ref_layer, "role": "port_reference_pad"},
+        })
+        hfss["reference_primitive"] = name
+    shapes.extend(ref_pads)
     check = geometry_check(shapes, design)
 
     # board outline: 3D Layout needs an explicit boundary; keep it slightly larger

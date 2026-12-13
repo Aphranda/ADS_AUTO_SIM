@@ -908,6 +908,62 @@
       }
     },
     {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "ref_pad_P1_T1",
+      "x": -0.231463,
+      "y": -0.609923,
+      "w": 0.462926,
+      "h": 0.462926,
+      "metadata": {
+        "net": "GND",
+        "copper_layer": "L2",
+        "role": "port_reference_pad"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "ref_pad_P2_T1",
+      "x": 20.0,
+      "y": -0.609923,
+      "w": 0.462926,
+      "h": 0.462926,
+      "metadata": {
+        "net": "GND",
+        "copper_layer": "L5",
+        "role": "port_reference_pad"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "ref_pad_P1_T2",
+      "x": -0.231463,
+      "y": 0.146997,
+      "w": 0.462926,
+      "h": 0.462926,
+      "metadata": {
+        "net": "GND",
+        "copper_layer": "L2",
+        "role": "port_reference_pad"
+      }
+    },
+    {
+      "kind": "rect",
+      "layer": "cond",
+      "name": "ref_pad_P2_T2",
+      "x": 20.0,
+      "y": 0.146997,
+      "w": 0.462926,
+      "h": 0.462926,
+      "metadata": {
+        "net": "GND",
+        "copper_layer": "L5",
+        "role": "port_reference_pad"
+      }
+    },
+    {
       "kind": "port",
       "name": "P1_T1",
       "number": 1,
@@ -923,10 +979,11 @@
         "hfss": {
           "type": "edge-gap",
           "primitive": "trace_L1_a",
-          "edge": 1,
+          "edge": 3,
+          "ref_edge": 3,
           "signal_layer": "L1",
           "reference_layer": "L2",
-          "reference_primitive": "plane_L2_w"
+          "reference_primitive": "ref_pad_P1_T1"
         }
       }
     },
@@ -946,10 +1003,11 @@
         "hfss": {
           "type": "edge-gap",
           "primitive": "trace_L6_a",
-          "edge": 3,
+          "edge": 1,
+          "ref_edge": 1,
           "signal_layer": "L6",
           "reference_layer": "L5",
-          "reference_primitive": "plane_L5_e"
+          "reference_primitive": "ref_pad_P2_T1"
         }
       }
     },
@@ -969,10 +1027,11 @@
         "hfss": {
           "type": "edge-gap",
           "primitive": "trace_L1_b",
-          "edge": 1,
+          "edge": 3,
+          "ref_edge": 3,
           "signal_layer": "L1",
           "reference_layer": "L2",
-          "reference_primitive": "plane_L2_w"
+          "reference_primitive": "ref_pad_P1_T2"
         }
       }
     },
@@ -992,10 +1051,11 @@
         "hfss": {
           "type": "edge-gap",
           "primitive": "trace_L6_b",
-          "edge": 3,
+          "edge": 1,
+          "ref_edge": 1,
           "signal_layer": "L6",
           "reference_layer": "L5",
-          "reference_primitive": "plane_L5_e"
+          "reference_primitive": "ref_pad_P2_T2"
         }
       }
     }
@@ -1017,10 +1077,11 @@
         "hfss": {
           "type": "edge-gap",
           "primitive": "trace_L1_a",
-          "edge": 1,
+          "edge": 3,
+          "ref_edge": 3,
           "signal_layer": "L1",
           "reference_layer": "L2",
-          "reference_primitive": "plane_L2_w"
+          "reference_primitive": "ref_pad_P1_T1"
         }
       }
     },
@@ -1040,10 +1101,11 @@
         "hfss": {
           "type": "edge-gap",
           "primitive": "trace_L6_a",
-          "edge": 3,
+          "edge": 1,
+          "ref_edge": 1,
           "signal_layer": "L6",
           "reference_layer": "L5",
-          "reference_primitive": "plane_L5_e"
+          "reference_primitive": "ref_pad_P2_T1"
         }
       }
     },
@@ -1063,10 +1125,11 @@
         "hfss": {
           "type": "edge-gap",
           "primitive": "trace_L1_b",
-          "edge": 1,
+          "edge": 3,
+          "ref_edge": 3,
           "signal_layer": "L1",
           "reference_layer": "L2",
-          "reference_primitive": "plane_L2_w"
+          "reference_primitive": "ref_pad_P1_T2"
         }
       }
     },
@@ -1086,10 +1149,11 @@
         "hfss": {
           "type": "edge-gap",
           "primitive": "trace_L6_b",
-          "edge": 3,
+          "edge": 1,
+          "ref_edge": 1,
           "signal_layer": "L6",
           "reference_layer": "L5",
-          "reference_primitive": "plane_L5_e"
+          "reference_primitive": "ref_pad_P2_T2"
         }
       }
     }
@@ -1174,20 +1238,20 @@
     },
     "geometry_validation": {
       "counts": {
-        "rect": 25,
+        "rect": 29,
         "via": 6,
         "polygon": 4,
         "signal_vias": 0,
         "ground_vias": 4
       },
-      "copper_area_mm2": 1085.7491,
+      "copper_area_mm2": 1086.6063,
       "bbox_mm": [
         [
-          0.0,
+          -0.231463,
           -3.0
         ],
         [
-          20.0,
+          20.462926,
           3.0
         ]
       ],

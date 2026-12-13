@@ -28,3 +28,5 @@ Owner: DSP_SIM
 - 每次介入必须写 `reproducibility_impact`：无影响写"无"，有影响必须写清楚哪条结论作废、由哪条替代。
 
 | MI-20261213-EVENTS-BACKFILL | 2026-12-13 09:35 | lead | L1_manual_export | 把 ebuild/logdemo/diff_via_channel.events.jsonl 复制进 uns/<run_id>/logs/events.jsonl | 该 run 在"W12 复制事件流"补丁之前产生，run 目录缺阶段事件 | 仅该 run 目录，未改工程 | 无（内容来自同一次构建，未编辑） | 已在 W12 里加自动复制，后续 run 不需手工 |
+
+| MI-20261213-AEDT-CRASH | 2026-12-13 15:00 | lead | L3_destructive_cleanup | AEDT 崩溃后 taskkill ansysedt、删除残留 `.simads/aedt_automation.lock` | 双导体波端口（`create_wave_port_from_two_conductors`）触发 pyaedt `create_via` 叠层查询异常，AEDT 2026 R1 崩溃 | 仅杀崩溃进程与清锁，未改工程 | **有**：本轮 6 层通道求解验证未完成，结论作废需重跑 | 已记录候选绕行（EDB via API / 拆两步验证） |
