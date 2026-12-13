@@ -44,18 +44,18 @@ Owner: DSP_SIM
 | TX1_diffport_40g_score.json | TX1_diffport_40g | 99.57 | -24.79 | -1.94 | 0.598 | FAIL |
 | TX1_wave_40g_score.json | TX1_wave_40g | 72.47 | -0.12 | -30.17 | 10.064 | FAIL |
 
-## 3. 运行记录（runs/，共 198 个）
+## 3. 运行记录（runs/，共 203 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w7_system_audit_20261213-091844.json | PASS | 1.3 |
 | wf_w7_system_audit_20261213-091859.json | PASS | 1.5 |
 | wf_w7_system_audit_20261213-092303.json | PASS | 1.5 |
 | wf_w7_system_audit_20261213-092332.json | PASS | 1.4 |
 | wf_w7_system_audit_20261213-092428.json | PASS | 1.5 |
 | wf_w7_system_audit_20261213-092523.json | PASS | 1.5 |
+| wf_w7_system_audit_20261213-092626.json | PASS | 1.4 |
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |
@@ -98,7 +98,7 @@ Owner: DSP_SIM
 | w10_lane_goldens | DSP 出线 golden：EDB 1:1 拷贝 + 严格约束门（8 条 lane） | tools/workflows/run_lane_goldens.py | 2 | PASS |
 | w11_golden_solve | golden 求解：EDB 裁切 -> 带参考面的端口 -> 校验 -> 求解 -> Touchstone | tools/workflows/golden_solve.py | 1 | - |
 | w12_param_channel | 参数化重建：spec(线/过孔) -> HFSS 3D 模型(design variables) -> 求解 -> s4p -> 扫描表 | tools/workflows/run_param_channel.py | 1 | - |
-| w13_log_conventions | 日志规范门：五类日志存在、字段齐全、旧记录祖父级豁免 | tools/workflows/check_log_conventions.py | 2 | PASS |
+| w13_log_conventions | 日志规范门：五类日志存在、字段齐全、旧记录祖父级豁免 | tools/workflows/check_log_conventions.py | 2 | FAIL |
 
 ## 5. 不再引用的数据
 

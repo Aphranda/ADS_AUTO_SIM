@@ -150,3 +150,25 @@ $env:ANSYSEM_ROOT261="D:\Hardware\ANSYS\ANSYS Inc\v261\AnsysEM"
 3. 残桩/背钻那轮的经验直接复用：平面开槽（clear_L*）、表达式与数值一致（Bd 的教训）；
 4. 验收：ValidateCircuit 通过 + 转角处两网络最小间距 > 0 + SDD21 ≥ -1 dB @10 GHz、SCD21 ≤ -22 dB；
 5. 然后才是转角+过孔组合（R93 的完整形态）。
+
+## 3. 日志体系（2026-12-13 收敛完成）
+
+| 要查什么 | 去哪 |
+|---|---|
+| 五类日志的字段规范 | `docs/dsp_sim/LOG_CONVENTIONS.md` |
+| 全量日志清单与符合度 | `docs/dsp_sim/LOG_INDEX.md` |
+| 每次尝试（含失败/更正） | `docs/dsp_sim/PARAM_ATTEMPT_LOG.md` |
+| 人工介入（kill 进程/删锁/删脚本…） | `docs/dsp_sim/MANUAL_INTERVENTION_LOG.md` |
+| 环境（AEDT/pyaedt/许可/核数） | `docs/dsp_sim/ENV_LOG.md` + `runs/env_snapshot.json` |
+| 130 份轮次报告导航 | `docs/dsp_sim/ROUND_INDEX.md` |
+| 单次运行的 manifest + 阶段日志 | `projects/Diff_Via_Sim/runs/<run_id>/` |
+| 旧运行记录的规范化字段 | `projects/dsp_cpwg_baseline/runs/legacy_index.json`（原文不改） |
+| 门禁 | `python tools/workflows/check_all.py --no-smoke`（W0 → **W13 日志规范** → W7） |
+
+**规矩**（别再退回散落状态）：
+
+1. 新运行必须走 W12（自动写 `runs/<run_id>/manifest.json` + `logs/`）；
+2. 每次尝试（含失败）在 `PARAM_ATTEMPT_LOG.md` 加一行，负面结论进"别再做"；
+3. 任何人工操作当天记 `MANUAL_INTERVENTION_LOG.md`，必须写 `reproducibility_impact`；
+4. 新增轮次报告后重跑 `build_round_index.py`，新增证据后重跑 `build_evidence_index.py`；
+5. 换 AEDT/pyaedt 版本重跑 `log_env_snapshot.py` 并在尝试日志记一行。

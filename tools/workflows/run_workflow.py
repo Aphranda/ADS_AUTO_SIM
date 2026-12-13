@@ -147,7 +147,8 @@ def main(argv=None) -> int:
     values.setdefault("candidate", args.workflow)
 
     cmd = [sys.executable, str(REPO / wf["entry"])] + [str(a).format(**values) for a in wf["args"]]
-    record = {"schema_version": "0.2.0", "workflow": args.workflow, "title": wf["title"],
+    record = {"schema_version": "0.2.0", "kind": "workflow_run",
+              "workflow": args.workflow, "title": wf["title"],
               "tool": {"python": sys.version.split()[0]},
               "argv": cmd, "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "params": values,
               "inputs": wf.get("inputs", []), "checks": []}

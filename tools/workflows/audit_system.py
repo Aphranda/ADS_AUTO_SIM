@@ -31,6 +31,8 @@ REQUIRED_DOCS = [
     "docs/dsp_sim/LOG_CONVENTIONS.md",
     "docs/dsp_sim/LOG_INDEX.md",
     "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md",
+    "docs/dsp_sim/ENV_LOG.md",
+    "docs/dsp_sim/ROUND_INDEX.md",
 ]
 REQUIRED_SKILLS = [
     "docs/skills/roi-next-step.md",

@@ -2,8 +2,8 @@
   "schema_version": "0.1.0",
   "kind": "legacy_run_index",
   "note": "历史运行记录的规范化边车索引；原文件不改（D-LOG-01 祖父级）",
-  "generated_at": "2026-12-13T09:26:25",
-  "count": 162,
+  "generated_at": "2026-12-13T09:26:58",
+  "count": 167,
   "records": [
     {
       "path": "projects/dsp_cpwg_baseline/runs/ablate_novias.json",
@@ -210,8 +210,8 @@
       "schema_version": "0.1.0",
       "kind": "legacy_run_index",
       "status": "unknown",
-      "generated_at": "2026-12-13T09:26:02",
-      "sha256": "699a1ee38655e83e354c7a4835575f7468e99ad42aed76fced5d4e4cf9bc0857"
+      "generated_at": "2026-12-13T09:26:42",
+      "sha256": "665c202a2abf3e7537adf286c59b6792dab7e6f8645fb9ebee2e5163731fe225"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/loss_budget.json",
@@ -346,8 +346,8 @@
       "schema_version": "0.1.0",
       "kind": "run_record",
       "status": "PASS",
-      "generated_at": "2026-12-13T09:25:24",
-      "sha256": "e3cb3730184637472ea8ed9a28c058c67c28d4b04345e6152733556b6287a32d"
+      "generated_at": "2026-12-13T09:26:27",
+      "sha256": "69d4bf8bbf17b9f37e68e023098f96fcdbc262ed45b9ab2e41af6f4675ec0f58"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/se_fix_005301.json",
@@ -814,6 +814,22 @@
       "sha256": "a47c2a1528b7fe4851e452aa7bf0765bd213520f14a16d684f76c485df5c667a"
     },
     {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-092626.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:26:26",
+      "sha256": "a6e2390a4ef12ccc206157afa24c0587aedca379b7865356f905a6cc743dcfc9"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261213-092642.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:26:42",
+      "sha256": "a5ecc0e9ec7a00adde8aa627384c2a3ec26437874d7d8fe7641dcea616d7ab71"
+    },
+    {
       "path": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_233841.json",
       "schema_version": "0.1.0",
       "kind": "run_record",
@@ -876,6 +892,22 @@
       "status": "PASS",
       "generated_at": "2026-12-13T09:25:23",
       "sha256": "a46f45482fd16ff8dfe535a0f4416d8a80dc500575934e80d3857124ea520195"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w13_log_conventions_20261213-092626.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:26:26",
+      "sha256": "a7cfe013feccf66ca2829138aa9609000a35d9d12e897f05a8e39acf9b3649f9"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w13_log_conventions_20261213-092643.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "FAIL",
+      "generated_at": "2026-12-13T09:26:43",
+      "sha256": "82d6d1ec29ca3f0525a68fc686c49f420b079dc7e1066b42d1814bd02ba49d70"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/wf_w1_smoke_20261212-022127.json",
@@ -1268,6 +1300,14 @@
       "status": "PASS",
       "generated_at": "2026-12-13T09:25:24",
       "sha256": "4d9bfda7ef878bfe0c6bdb6a455476169137526d73b1f36cea813fa1796ee1a7"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261213-092626.json",
+      "schema_version": "0.2.0",
+      "kind": "run_record",
+      "status": "PASS",
+      "generated_at": "2026-12-13T09:26:27",
+      "sha256": "eed7dbc857b6e1639caa69af6f24d401d3b2832ad1ad9250d665eb739776a7a2"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/wf_w8_layout_build_20261212-091226.json",

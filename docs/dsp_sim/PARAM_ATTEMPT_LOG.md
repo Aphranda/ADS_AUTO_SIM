@@ -79,3 +79,5 @@ Owner: DSP_SIM
 | 25 | 12-13 09:35 | 记录类文档头部标准化 + events 规范 | HANDOVER/ACCEPTANCE/PARAM_MODELING/BASELINE/PROJECT_SYSTEM/EVIDENCE_INDEX 六份补齐 5 键；events.jsonl 字段写进 LOG_CONVENTIONS §6 并逐行校验（发现 lifecycle_finish 用 	otal_elapsed_s 的特例） | check_log_conventions.py（18 项）、uild_evidence_index.py | W13 通过；头部检查覆盖 12 份记录文档 |
 
 | 26 | 12-13 09:30 | 旧运行记录标准化（不改原文） | 生成 `runs/legacy_index.json`（162 份历史记录：schema/kind/status/generated_at/sha256），并统一"legacy"判定口径（schema+kind+verdict/status） | `projects/dsp_cpwg_baseline/runs/legacy_index.json` | W13 新增 legacy 覆盖 + 六类日志实例检查；ACCEPTANCE 增 §12 |
+
+| 27 | 12-13 09:35 | 补齐工作流运行记录的 kind 字段 | un_workflow.py 的 wf_*.json 只有 schema_version 没有 kind，被日志门的 legacy 规则判成旧记录 | 	ools/workflows/run_workflow.py | 已加 "kind": "workflow_run"；门禁回绿 |

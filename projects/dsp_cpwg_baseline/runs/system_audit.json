@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "kind": "system_audit",
-  "checked": 200,
+  "checked": 202,
   "failed": 0,
   "sections": [
     "docs",
@@ -80,6 +80,20 @@
       "ok": true,
       "warn_only": false,
       "detail": "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/dsp_sim/ENV_LOG.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/dsp_sim/ENV_LOG.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/dsp_sim/ROUND_INDEX.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/dsp_sim/ROUND_INDEX.md"
     },
     {
       "system": "skills",
