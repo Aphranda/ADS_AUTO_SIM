@@ -1,10 +1,12 @@
 # 参数化重建能力（线 + 过孔 → 模型 → 求解 → 扫描）
 
 Status: Active v0.2
-Date: 2026-12-12
+Last updated: 2026-12-13
 Domain: DSP_SIM
+Canonical: `docs/dsp_sim/PARAM_MODELING.md`
 Related: `docs/dsp_sim/ACCEPTANCE.md` §11、`config/workflows.json` 的 `w12_param_channel`、
 `projects/Diff_Via_Sim/model/diff_via_channel_spec.json`、`docs/diff_cpwg/00_DESIGN_PROPOSAL.md`
+、`docs/dsp_sim/PARAM_ATTEMPT_LOG.md`
 
 > 目标：**不从板上切一块**，而是把**线**和**过孔**都参数化，由 spec 重建 HFSS 3D 模型
 > （design variables），再求解、导出、打分、做参数扫描。所有结论必须能追到"哪组参数 → 哪个 s4p"。

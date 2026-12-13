@@ -1,5 +1,12 @@
 # 交接单：DSP golden 模型低频求解（2026-12-12 晚，第三轮：4 端口模型已建成）
 
+Status: Active
+Domain: DSP_SIM
+Canonical: `docs/dsp_sim/HANDOVER.md`
+Related: `docs/dsp_sim/PARAM_MODELING.md`、`docs/dsp_sim/PARAM_ATTEMPT_LOG.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`、`docs/dsp_sim/EVIDENCE_INDEX.md`
+Last updated: 2026-12-13
+Owner: DSP_SIM
+
 ## 0. 一句话状态
 
 **求解链路通，端口结构这一关也过了：`cutout/TX1_4p.aedb` 已建成 4 个端面端口，`ValidateCircuit=1`。**

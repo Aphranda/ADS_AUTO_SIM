@@ -1,8 +1,9 @@
 # 仿真基线（TX1 2L 差分对，0.05–40 GHz）
 
 Status: Active v1.0
-Date: 2026-12-12
+Last updated: 2026-12-12
 Domain: DSP_SIM
+Canonical: `docs/dsp_sim/BASELINE.md`
 Related: `docs/dsp_sim/ROUND_26_SOLVE_REPORT.md`、`receipts/TX1_diffport_40g_baseline.receipt.json`
 
 > 基线 = **一组固定设置跑出来的标称结果**。以后所有"极限/工艺角"仿真都以它为分母：

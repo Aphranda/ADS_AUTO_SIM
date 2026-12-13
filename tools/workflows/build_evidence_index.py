@@ -58,6 +58,13 @@ def main() -> int:
     lines = [
         "# 证据索引（自动生成）",
         "",
+        "Status: Active",
+        "Domain: DSP_SIM / EVIDENCE",
+        "Canonical: `docs/dsp_sim/EVIDENCE_INDEX.md`",
+        "Related: `docs/dsp_sim/LOG_CONVENTIONS.md`、`docs/dsp_sim/ROUND_INDEX.md`、`docs/dsp_sim/PARAM_MODELING.md`",
+        f"Last updated: {__import__('datetime').date.today().isoformat()}",
+        "Owner: DSP_SIM",
+        "",
         "> 本文件由 `tools/workflows/build_evidence_index.py` 生成；`runs/system_audit.json` 会检查",
         "> `results/` 下的每个 score 是否都在此出现，防止“证据漂移”。",
         "",

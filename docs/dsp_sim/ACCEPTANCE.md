@@ -3,7 +3,8 @@
 Status: Final v1.0
 Domain: ADS_AUTO_SIM
 Canonical: `docs/dsp_sim/ACCEPTANCE.md`
-Date: 2026-12-12
+Related: `docs/dsp_sim/PROJECT_SYSTEM.md`、`docs/REPORT_TEMPLATE.md`、`docs/dsp_sim/PARAM_MODELING.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`
+Last updated: 2026-12-12
 
 > 验收口径沿用目标原文：**六体系骨架 + 统一汇报模板 + 统一工作流定义 + 工具版本契约与冒烟门 + 证据与复核规则**，
 > 并且**每轮以可复跑的冒烟测试、证据文件与一份按模板写的汇报收口**。

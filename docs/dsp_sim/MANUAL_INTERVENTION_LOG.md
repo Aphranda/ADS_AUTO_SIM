@@ -26,3 +26,5 @@ Owner: DSP_SIM
 - 本文件是**项目级索引**；run 级明细按体系文件 §8.11 §3 放在
   `projects/<id>/runs/<run_id>/manual_intervention.md|json`（当前项目尚未建 run 目录，见 D-RUNID-01）。
 - 每次介入必须写 `reproducibility_impact`：无影响写"无"，有影响必须写清楚哪条结论作废、由哪条替代。
+
+| MI-20261213-EVENTS-BACKFILL | 2026-12-13 09:35 | lead | L1_manual_export | 把 ebuild/logdemo/diff_via_channel.events.jsonl 复制进 uns/<run_id>/logs/events.jsonl | 该 run 在"W12 复制事件流"补丁之前产生，run 目录缺阶段事件 | 仅该 run 目录，未改工程 | 无（内容来自同一次构建，未编辑） | 已在 W12 里加自动复制，后续 run 不需手工 |

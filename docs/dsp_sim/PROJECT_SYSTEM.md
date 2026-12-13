@@ -6,6 +6,7 @@ Canonical: `docs/dsp_sim/PROJECT_SYSTEM.md`
 Related: `docs/REPORT_TEMPLATE.md`、`docs/WORKFLOWS.md`、`docs/TOOL_REGISTRY.md`、`docs/diff_cpwg/00_DESIGN_PROPOSAL.md`、
 `docs/diff_cpwg/03_M1_ENV_GATE.md`、`config/projects/dsp_cpwg_baseline.json`、
 `tools/hfss/smoke_hfss3dlayout.py`
+Last updated: 2026-12-13
 Last updated: 2026-12-11
 Owner: 仿真 owner（工具/工作流）+ 需求方（判据）+ 独立复核人（验收）
 

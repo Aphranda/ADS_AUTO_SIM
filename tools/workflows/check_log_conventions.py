@@ -53,7 +53,10 @@ def main(argv=None) -> int:
     # 1. canonical docs + header keys
     for rel in ("docs/dsp_sim/LOG_CONVENTIONS.md", "docs/dsp_sim/LOG_INDEX.md",
                 "docs/dsp_sim/MANUAL_INTERVENTION_LOG.md", "docs/dsp_sim/PARAM_ATTEMPT_LOG.md",
-                "docs/dsp_sim/ENV_LOG.md", "docs/dsp_sim/ROUND_INDEX.md"):
+                "docs/dsp_sim/ENV_LOG.md", "docs/dsp_sim/ROUND_INDEX.md",
+                "docs/dsp_sim/HANDOVER.md", "docs/dsp_sim/ACCEPTANCE.md",
+                "docs/dsp_sim/PARAM_MODELING.md", "docs/dsp_sim/EVIDENCE_INDEX.md",
+                "docs/dsp_sim/BASELINE.md", "docs/dsp_sim/PROJECT_SYSTEM.md"):
         p = REPO / rel
         if not p.exists():
             check(f"doc {rel}", False, "missing")
@@ -99,6 +102,30 @@ def main(argv=None) -> int:
         if missing:
             bad_dirs.append(f"{mf.parent.name}: {missing}")
     check("run directories", not bad_dirs, f"{len(bad_dirs)} bad of {len(run_dirs)}: {bad_dirs[:3]}")
+
+    # 2c. events.jsonl schema (conventions §6): one JSON object per line
+    ev_bad = []
+    for ev in sorted((REPO / "projects/Diff_Via_Sim/runs").glob("*/logs/events.jsonl")):
+        for i, ln in enumerate(ev.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            ln = ln.strip()
+            if not ln:
+                continue
+            try:
+                d = json.loads(ln)
+            except Exception:
+                ev_bad.append(f"{ev.parent.parent.name}:{i} not JSON")
+                continue
+            missing = [k for k in ("label", "operation", "status", "timestamp_epoch", "elapsed_s")
+                       if k not in d]
+            if d.get("status") not in ("running", "ok", "failed"):
+                missing.append(f"status={d.get('status')}")
+            if d.get("status") in ("ok", "failed") and "duration_s" not in d:
+                # the terminal event carries total_elapsed_s instead of duration_s
+                if not (d.get("operation") == "lifecycle_finish" and "total_elapsed_s" in d):
+                    missing.append("duration_s")
+            if missing:
+                ev_bad.append(f"{ev.parent.parent.name}:{i} {missing}")
+    check("events.jsonl schema", not ev_bad, f"{len(ev_bad)} bad lines: {ev_bad[:3]}")
 
     # 3. evidence index coverage
     index = DOCS / "EVIDENCE_INDEX.md"

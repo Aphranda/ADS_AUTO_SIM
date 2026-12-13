@@ -1,5 +1,12 @@
 # 证据索引（自动生成）
 
+Status: Active
+Domain: DSP_SIM / EVIDENCE
+Canonical: `docs/dsp_sim/EVIDENCE_INDEX.md`
+Related: `docs/dsp_sim/LOG_CONVENTIONS.md`、`docs/dsp_sim/ROUND_INDEX.md`、`docs/dsp_sim/PARAM_MODELING.md`
+Last updated: 2026-12-13
+Owner: DSP_SIM
+
 > 本文件由 `tools/workflows/build_evidence_index.py` 生成；`runs/system_audit.json` 会检查
 > `results/` 下的每个 score 是否都在此出现，防止“证据漂移”。
 
@@ -37,18 +44,18 @@
 | TX1_diffport_40g_score.json | TX1_diffport_40g | 99.57 | -24.79 | -1.94 | 0.598 | FAIL |
 | TX1_wave_40g_score.json | TX1_wave_40g | 72.47 | -0.12 | -30.17 | 10.064 | FAIL |
 
-## 3. 运行记录（runs/，共 183 个）
+## 3. 运行记录（runs/，共 194 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w7_system_audit_20261213-010313.json | PASS | 1.1 |
-| wf_w7_system_audit_20261213-010322.json | PASS | 1.1 |
-| wf_w7_system_audit_20261213-091348.json | PASS | 11.7 |
 | wf_w7_system_audit_20261213-091531.json | PASS | 1.6 |
 | wf_w7_system_audit_20261213-091844.json | PASS | 1.3 |
 | wf_w7_system_audit_20261213-091859.json | PASS | 1.5 |
+| wf_w7_system_audit_20261213-092303.json | PASS | 1.5 |
+| wf_w7_system_audit_20261213-092332.json | PASS | 1.4 |
+| wf_w7_system_audit_20261213-092428.json | PASS | 1.5 |
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |

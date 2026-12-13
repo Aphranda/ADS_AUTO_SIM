@@ -1,12 +1,12 @@
 {
   "schema_version": "0.1.0",
   "kind": "log_conventions",
-  "generated_at": "2026-12-13T09:24:28",
-  "checked": 18,
+  "generated_at": "2026-12-13T09:25:23",
+  "checked": 25,
   "failed": 0,
   "verdict": "PASS",
   "warnings": [
-    "156 records predate the convention",
+    "159 records predate the convention",
     "130 legacy reports below ROUND_43"
   ],
   "results": [
@@ -47,6 +47,42 @@
       "detail": "missing header keys=[]"
     },
     {
+      "check": "doc docs/dsp_sim/HANDOVER.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
+      "check": "doc docs/dsp_sim/ACCEPTANCE.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
+      "check": "doc docs/dsp_sim/PARAM_MODELING.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
+      "check": "doc docs/dsp_sim/EVIDENCE_INDEX.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
+      "check": "doc docs/dsp_sim/BASELINE.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
+      "check": "doc docs/dsp_sim/PROJECT_SYSTEM.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "missing header keys=[]"
+    },
+    {
       "check": "run records (new)",
       "ok": true,
       "warn_only": false,
@@ -56,13 +92,19 @@
       "check": "run records (legacy grandfathered)",
       "ok": true,
       "warn_only": true,
-      "detail": "156 records predate the convention"
+      "detail": "159 records predate the convention"
     },
     {
       "check": "run directories",
       "ok": true,
       "warn_only": false,
       "detail": "0 bad of 1: []"
+    },
+    {
+      "check": "events.jsonl schema",
+      "ok": true,
+      "warn_only": false,
+      "detail": "0 bad lines: []"
     },
     {
       "check": "evidence index targets",

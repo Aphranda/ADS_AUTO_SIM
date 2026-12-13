@@ -71,3 +71,26 @@ Owner: DSP_SIM
 - `docs/flow/FLOW_MANUAL_INTERVENTION_LOG.md` 是**跨项目**模版，本项目用 `MANUAL_INTERVENTION_LOG.md` 落实例；
 - `docs/dsp_sim/PARAM_ATTEMPT_LOG.md` 是**尝试**的实例，本文件规定它的列；
 - `docs/arch/PYTHON_SCRIPT_MANAGEMENT.md` 管脚本，本文件管记录，二者在"一次性脚本"处交叉（§3.6）。
+
+## 6. 阶段事件流 `events.jsonl` 的字段
+
+构建/求解脚本用 `OperationLifecycle` 逐阶段写一行 JSON（`*.events.jsonl`），
+W12 会把它复制进 `runs/<run_id>/logs/events.jsonl`。字段：
+
+| 字段 | 必填 | 含义 |
+|---|---|---|
+| `label` | ✅ | 产生事件的工具（如 `build_diff_via_channel`） |
+| `operation` | ✅ | 阶段名（`lifecycle_start`、`launch_hfss`、`geometry`、`booleans`、`save_project`…） |
+| `status` | ✅ | `running` / `ok` / `failed` |
+| `timestamp_epoch` | ✅ | Unix 时间戳（秒，浮点） |
+| `elapsed_s` | ✅ | 相对本次运行开始的秒数 |
+| `duration_s` | 仅 `ok`/`failed` | 该阶段耗时 |
+
+规则：一行一个对象、UTF-8、不允许多行格式化；`status` 只允许上面三种；
+`check_log_conventions.py` 会逐行校验（存在即校验，缺字段 FAIL）。
+
+示例：
+
+```json
+{"label": "build_diff_via_channel", "operation": "launch_hfss", "status": "ok", "timestamp_epoch": 1797124797.394, "elapsed_s": 26.046, "duration_s": 25.671}
+```
