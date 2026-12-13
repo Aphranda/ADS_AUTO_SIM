@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "workflow_run",
+  "workflow": "w0_contracts",
+  "title": "输入契约检查（不需要 AEDT）",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\contracts\\check_contracts.py",
+    "--all"
+  ],
+  "started_at": "2026-12-13T18:20:30+0800",
+  "params": {
+    "mode": "se",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w0_contracts_20261213-182030.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w0_contracts_20261213-182030.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w0_contracts_20261213-182030_score.json",
+    "candidate": "w0_contracts"
+  },
+  "inputs": [
+    "config/stackups/*.json",
+    "config/projects/*.json",
+    "config/scoring/**/*.json"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/contracts.json",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": true,
+      "detail": "verdict='PASS' == 'PASS'"
+    },
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/contracts.json",
+        "path": "failed",
+        "op": "eq",
+        "value": 0
+      },
+      "ok": true,
+      "detail": "failed=0 == 0"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "OK    config\\stackups\\ALUMINA_250UM_MCFIL_2L.json\nOK    config\\stackups\\DIFF_VIA_6L_1P6358.json\nOK    config\\stackups\\JLC04161H_7628_1P6MM.json\nOK    config\\stackups\\M9_6L_1P6MM.json\nOK    config\\stackups\\RO4003C_8MIL_2L.json\nOK    config\\stackups\\RO4350_254UM_2L.json\nOK    config\\stackups\\TU933P_2L_TOP.json\nOK    config\\stackups\\TU933P_8L.json\nSKIP  config\\projects\\bfp_6_8g_i7_fr4.json\nOK    config\\projects\\diff_cpwg_tlf50.json\nOK    config\\projects\\dsp_cpwg_baseline.json\nSKIP  config\\projects\\hfss_sma_connector.json\nSKIP  config\\projects\\pixel_qr_bpf_fr4_210um.json\nSKIP  config\\projects\\RFSOC_RF.json\nSKIP  config\\projects\\sp8t_real_board_hfss.json\nSKIP  config\\projects\\TX_band1_RO4350.json\nSKIP  config\\scoring\\connectors\\sma_launch_fullband_0p5_10g_v1.json\nSKIP  config\\scoring\\connectors\\sma_launch_fullband_0p5_10g_v2.json\nOK    config\\scoring\\diff_cpwg\\diff_cpwg_launch_v1.json\nSKIP  config\\scoring\\filters\\fr4_25db_rl6.json\nSKIP  config\\scoring\\filters\\ro4350_strict.json\nSKIP  config\\scoring\\filters\\ro4350_tx_band1.json\nSKIP  config\\scoring\\sp8t\\sp8t_four_port_connector_isolation_0p5_10g_v1.json\nSKIP  config\\scoring\\sp8t\\sp8t_four_port_connector_isolation_0p5_10g_v2.json\nverdict: PASS  (0 failed, 13 skipped / 24 checked) -> D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\contracts.json\n",
+  "stderr_tail": "",
+  "wall_s": 0.1,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\contracts.json",
+      "exists": true,
+      "size": 3591
+    }
+  ],
+  "verdict": "PASS"
+}

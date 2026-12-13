@@ -1819,6 +1819,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "overlay diff: parametric copper vs snapshot copper for the worst segments (diagnose width/offset/shape differences)"
+    },
+    "tools/layout/fit_lane_widths.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": true,
+      "notes": "calibrate each segment width against the snapshot (PM-09): grid search minimising the trimmed max deviation, writes width_source=fitted"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
