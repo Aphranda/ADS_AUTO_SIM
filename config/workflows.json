@@ -469,6 +469,65 @@
         }
       ],
       "timeout_s": 120
+    },
+    "w14_script_registry": {
+      "title": "脚本登记门：tools/**/*.py 全部登记 class/runtime，且无失效条目",
+      "entry": "tools/workflows/check_script_registry.py",
+      "args": [
+        "--json",
+        "projects/dsp_cpwg_baseline/runs/script_registry.json"
+      ],
+      "inputs": [
+        "tools/script_registry.json"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/script_registry.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/script_registry.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        },
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/script_registry.json",
+          "path": "failed",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "timeout_s": 120
+    },
+    "w15_workflow_registry": {
+      "title": "工作流登记门：config/workflows.json 的字段/入口/产物/门禁自洽，无孤儿脚本",
+      "entry": "tools/workflows/check_workflow_registry.py",
+      "args": [
+        "--json",
+        "projects/dsp_cpwg_baseline/runs/workflow_registry.json"
+      ],
+      "inputs": [
+        "config/workflows.json",
+        "tools/script_registry.json"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/workflow_registry.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/workflow_registry.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        },
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/workflow_registry.json",
+          "path": "failed",
+          "op": "eq",
+          "value": 0
+        }
+      ],
+      "timeout_s": 120
     }
   },
   "w4_candidates": {

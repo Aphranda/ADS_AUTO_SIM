@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "workflow_registry_check",
+  "generated_at": "2026-12-13T09:35:26",
+  "workflows": 16,
+  "problems": {},
+  "failed": 0,
+  "warnings": [
+    "w11_golden_solve: artifact never produced (workflow unexercised): ['projects/dsp_cpwg_baseline/runs/golden_solve.json']"
+  ],
+  "verdict": "PASS"
+}

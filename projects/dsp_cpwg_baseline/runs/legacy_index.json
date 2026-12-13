@@ -2,7 +2,7 @@
   "schema_version": "0.1.0",
   "kind": "legacy_run_index",
   "note": "历史运行记录的规范化边车索引；原文件不改（D-LOG-01 祖父级）",
-  "generated_at": "2026-12-13T09:26:58",
+  "generated_at": "2026-12-13T09:35:25",
   "count": 167,
   "records": [
     {
@@ -210,8 +210,8 @@
       "schema_version": "0.1.0",
       "kind": "legacy_run_index",
       "status": "unknown",
-      "generated_at": "2026-12-13T09:26:42",
-      "sha256": "665c202a2abf3e7537adf286c59b6792dab7e6f8645fb9ebee2e5163731fe225"
+      "generated_at": "2026-12-13T09:26:58",
+      "sha256": "368eb671ec5a516f6e80d1fd8863ae599a32d0c449aba9ee349a1150b174f44a"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/loss_budget.json",
@@ -346,8 +346,8 @@
       "schema_version": "0.1.0",
       "kind": "run_record",
       "status": "PASS",
-      "generated_at": "2026-12-13T09:26:27",
-      "sha256": "69d4bf8bbf17b9f37e68e023098f96fcdbc262ed45b9ab2e41af6f4675ec0f58"
+      "generated_at": "2026-12-13T09:35:19",
+      "sha256": "5a6a33959908897ec5610eec78a2af9356f39b3168687b6e7d7283622cbb4d75"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/se_fix_005301.json",

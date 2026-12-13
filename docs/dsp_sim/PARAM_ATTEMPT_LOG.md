@@ -81,3 +81,5 @@ Owner: DSP_SIM
 | 26 | 12-13 09:30 | 旧运行记录标准化（不改原文） | 生成 `runs/legacy_index.json`（162 份历史记录：schema/kind/status/generated_at/sha256），并统一"legacy"判定口径（schema+kind+verdict/status） | `projects/dsp_cpwg_baseline/runs/legacy_index.json` | W13 新增 legacy 覆盖 + 六类日志实例检查；ACCEPTANCE 增 §12 |
 
 | 27 | 12-13 09:35 | 补齐工作流运行记录的 kind 字段 | un_workflow.py 的 wf_*.json 只有 schema_version 没有 kind，被日志门的 legacy 规则判成旧记录 | 	ools/workflows/run_workflow.py | 已加 "kind": "workflow_run"；门禁回绿 |
+
+| 28 | 12-13 09:45 | 脚本/工作流登记收敛（听"零散代码值得工作流化"） | 建 `tools/script_registry.json`（267 条，含 hfss 56 条策展分类）；新增 W14 脚本登记门与 W15 工作流登记门（16 个工作流字段/入口/产物/门禁自洽、无孤儿）；11 个 round 时代一次性脚本标 `production_allowed=false` 并入 TODO | `config/workflows.json`（16 条）、`check_script_registry.py`、`check_workflow_registry.py`、`docs/dsp_sim/TODO.md` | check_all 变 5 关：w0→w14→w15→w13→w7；审计 207 项 |

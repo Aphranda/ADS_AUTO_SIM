@@ -216,3 +216,29 @@ ADS Python check_ads_python_env.py --profile home 通过，keysight.ads.de/ael/d
 | `tools/workflows/log_env_snapshot.py` | host | stable | 环境快照（Python/pyaedt/AEDT/许可/核数/Git）→ runs/env_snapshot.json + docs/dsp_sim/ENV_LOG.md | 版本变化后必须重跑 |
 | `tools/workflows/build_round_index.py` | host | diagnostic | 轮次报告索引（130 份 → ROUND_INDEX.md），只读扫描 | 新增报告后重跑 |
 | `tools/workflows/check_log_conventions.py` | host | stable | W13 日志规范门：五类日志存在/字段/新鲜度/索引覆盖 | 已接 check_all |
+
+## 3.3 2026-12-13 脚本/工作流登记收敛（W14 / W15）
+
+**背景**：`tools/**/*.py` 共 267 个（根目录 113 个），此前只有 `tools/hfss/*.py` 有登记表，
+`tools/workflows/*.py` 有 20 个既不被任何工作流引用、也没标用途的脚本。
+
+**统一为一张表**：`tools/script_registry.json`（267 条，继承 hfss 的 56 条策展分类），
+字段 `class / runtime / production_allowed / notes`；分类取值见 `classes`。
+
+**两道新门禁**：
+
+| 工作流 | 入口 | 检查 |
+|---|---|---|
+| `w14_script_registry` | `tools/workflows/check_script_registry.py` | 磁盘上每个脚本都登记；登记表无失效条目；class 合法 |
+| `w15_workflow_registry` | `tools/workflows/check_workflow_registry.py` | 每个工作流 7 个字段齐全；entry 存在且已登记且非 legacy；checks 结构合法（允许 `{placeholder}` 形式）；artifact 未产出只 WARN；`tools/workflows/*.py` 无孤儿（须被引用或标 diagnostic/maintenance/probe/helper） |
+
+`check_all.py` 现在是 **5 关**：`w0 → w14 → w15 → w13 → w7`。
+
+**本轮处置的孤儿脚本**：
+
+| 类别 | 脚本 | 处置 |
+|---|---|---|
+| standalone 工具 | `check_all`、`run_workflow`、`build_evidence_index`、`build_round_index`、`log_env_snapshot`、`param_objective_status`、`check_script_registry`、`check_workflow_registry`、`summarize_ads_hfss_verdict` | 登记为 diagnostic/maintenance + `notes="standalone"` |
+| round 时代一次性 | `ablate_golden`、`build_golden_model`、`edb_ports_make`、`fix_ports_solve`、`port_readback`、`rebuild_ports_v2`、`rebuild_ports_validate`、`solve_golden_gui`、`solve_golden_wait`、`write_golden_com`、`try_edge_port` | `production_allowed=false` + notes 指向 `TODO.md` 的 S1 |
+
+**遗留**：`w11_golden_solve` 声明的 `runs/golden_solve.json` 从未产生（WARN，见 TODO W1）。

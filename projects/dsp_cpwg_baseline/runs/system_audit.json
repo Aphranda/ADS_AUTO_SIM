@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "kind": "system_audit",
-  "checked": 202,
+  "checked": 207,
   "failed": 0,
   "sections": [
     "docs",
@@ -94,6 +94,13 @@
       "ok": true,
       "warn_only": false,
       "detail": "docs/dsp_sim/ROUND_INDEX.md"
+    },
+    {
+      "system": "docs",
+      "check": "docs/dsp_sim/TODO.md",
+      "ok": true,
+      "warn_only": false,
+      "detail": "docs/dsp_sim/TODO.md"
     },
     {
       "system": "skills",
@@ -322,6 +329,34 @@
     {
       "system": "workflows",
       "check": "w13_log_conventions: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "2 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w14_script_registry: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/check_script_registry.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w14_script_registry: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "2 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w15_workflow_registry: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/check_workflow_registry.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w15_workflow_registry: has machine checks",
       "ok": true,
       "warn_only": false,
       "detail": "2 checks"

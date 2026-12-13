@@ -1,0 +1,1621 @@
+{
+  "schema_version": "0.2.0",
+  "classes": {
+    "production": "Supported entry points for normal workflows (build/solve/score/export).",
+    "diagnostic": "Read-only inspection, plotting, auditing.",
+    "probe": "API discovery / experiments. Do not call from production workflows.",
+    "maintenance": "Focused one-off project maintenance, requires explicit operator intent.",
+    "legacy_text_unsafe": "Legacy text-editing scripts; kept for audit only."
+  },
+  "scripts": {
+    "tools/ads/ads_apply_secondary_port_reference.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_clone_emsetup_template.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_import_brd_file.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_import_dxf_add_ports.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_init_em_template_workspace.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_inspect_layout_ports.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_probe_layout_objects.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_probe_python_api.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_run_rfpro_fem.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_set_port_gnd_layer_prop.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/ads_sync_stackup_tech_layers.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads/export_ads_fem_dataset.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads_clone_emsetup_template.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads_import_dxf_add_ports.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads_probe_ael_words.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads_profiles.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads_run_rfpro_fem.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/ads_sync_stackup.py": {
+      "class": "production",
+      "runtime": "ads",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/analyze_ads_dataset.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/analyze_connector_s2p.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/analyze_diff_cpwg_baselines.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/analyze_filter_optimization_metrics.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/analyze_filter_s2p.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/analyze_sparams.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/analyze_two_line.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/audit_json_artifacts.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/build_i7_fr4_optimization_dataset.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/build_interdigital_nn_dataset.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/build_pixel_qr_nn_dataset.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/check_ads_profile.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/check_ads_python_env.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/check_editable_install.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/check_layout_contract.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/check_machine_profile.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/check_pipeline_contract.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/check_round_script_migration.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/compare_ads_hfss_sparams.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/compare_filter_measurement_simulation.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/compare_power_sum.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/contracts/check_contracts.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/deembed_launch.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/docs/check_docs_gate.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/env/m1_measure.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/env/preflight.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/export_ads_fem_dataset.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/classify_core_pairs.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/edb_to_dxf.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/extract_board_pairs.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/extract_diff_pairs.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/extract_from_dxf.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/extract_lane_params.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/measure_gap.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/pairs_stats.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/params_to_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/render_dxf_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract/trace_centerline.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/extract_filter_features.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/freeze_i7_fr4_baselines.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/generate_filter_sweep.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/generate_folded_sir_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/generate_hilo_sir_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/generate_interdigital_filter_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/generate_paper_mixed_sir_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/generate_pixel_qr_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/generate_stub_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/generate_tx_band1_mcfil_best_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/add_connector_pin_iports.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "Legacy connector IPort helper; production connector pin ports use hfss.port_plans."
+    },
+    "tools/hfss/add_schematic_component_instance.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "Manual component placement helper, not part of automated solve flow."
+    },
+    "tools/hfss/attic/build_cpwg_baseline_3d.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/diagnose_diff_ports.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/inspect_aedb_saved_geometry_hints.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/inspect_aedt_project.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/inspect_hfss3dlayout_layer_bboxes.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/inspect_hfss3dlayout_port_live_state.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/inspect_layout_component_instances.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/inspect_real_board_launch_connectivity.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/inspect_schematic_iports.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/probe_3d_component_definition_api.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/probe_edb_connector_pin_terminals.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/probe_layout_port_api.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/probe_layout_port_mapping_methods.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/probe_schematic_iport_api.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/try_component_pin_edge_port.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/try_component_pin_port_methods.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/try_layout_component_ports.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/try_official_port_create_elements.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/try_pin_port_gap_property_patch.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/try_port_instance_elements.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/attic/try_port_property_shape.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/audit_connector_parameters.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "Connector parameter audit and optional API-only variable sync."
+    },
+    "tools/hfss/audit_diff_via_channel.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/audit_diff_via_pcb_layout.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/build_diff_cpwg_hfss_layout.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/build_diff_via_channel.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/build_diff_via_pcb.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/build_mcfil_dxf_hfss_layout.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/calc_diff_coupling.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/calc_gcpw_impedance.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/check_aedt_non_graphical_startup.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "AEDT startup smoke and environment diagnosis."
+    },
+    "tools/hfss/check_gcpw_layers.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/check_hfss_script_classes.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Validates this script classification registry."
+    },
+    "tools/hfss/check_port_placement.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/compare_relief_variants.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/compare_saved_hfss3dlayout_launch_designs.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Static read-only comparison of saved launch designs for debugging."
+    },
+    "tools/hfss/convert_hfss_api_extract_to_layout_json.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Offline converter from AEDT API extraction JSON to editable SIM layout JSON."
+    },
+    "tools/hfss/cpwg_synth.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/create_gcpw_ports_edges.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/create_hfss3dlayout_smoke_project.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "Real AEDT API smoke gate using an isolated project."
+    },
+    "tools/hfss/delete_hfss3dlayout_layout_primitives.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "API-only delete-only PCB source layout cleanup helper; normal rebuild flow uses replace_hfss3dlayout_layout_primitives.py."
+    },
+    "tools/hfss/delete_schematic_component_instances.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "Explicit component deletion helper."
+    },
+    "tools/hfss/duplicate_hfss3dlayout_design.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "API-only copied/test design gate before candidate layout write-back."
+    },
+    "tools/hfss/export_existing_hfss_report_csv.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "API-only export of existing AEDT report traces to CSV."
+    },
+    "tools/hfss/export_param_channel.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/extract_hfss3dlayout_parameterized_layout.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "Read-only AEDT/PyAEDT API extractor for saved or live HFSS 3D Layout designs."
+    },
+    "tools/hfss/generate_bfp_5o_marki_l3_ref_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Offline BFP real-board 5th-order Marki-style L3-reference candidate layout generator."
+    },
+    "tools/hfss/generate_bfp_real_board_s11_6g_candidate_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Offline BFP real-board 6 GHz S11 candidate layout generator."
+    },
+    "tools/hfss/native/hfss_se_line.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/hfss/place_layout_connector_instances.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "Connector instance placement helper."
+    },
+    "tools/hfss/plot_diff_via_pcb_sparams.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/prune_tx_band_mcfil_low_score_designs.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/reap_aedt_processes.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Owner-record based non-graphical AEDT process reaper."
+    },
+    "tools/hfss/rebuild_connector_pin_iports.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "Batch wrapper for hfss.port_plans connector pin port rebuild."
+    },
+    "tools/hfss/recreate_component_pin_edge_port.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "Legacy helper; production uses recreate_connector_component_pin_port.py."
+    },
+    "tools/hfss/recreate_connector_component_pin_port.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "Single connector pin port production wrapper."
+    },
+    "tools/hfss/recreate_detached_iport_for_component_pin.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "Legacy detached IPort helper."
+    },
+    "tools/hfss/rename_aedt_design_ports_text.py": {
+      "class": "legacy_text_unsafe",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "Text patcher retained only for audit; HFSS project changes must use API."
+    },
+    "tools/hfss/rename_hfss3dlayout_ports.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "Explicit port rename helper."
+    },
+    "tools/hfss/render_diff_via_layout_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/render_hfss3dlayout_api_layout_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Offline SVG renderer for API-extracted HFSS 3D Layout JSON; does not start AEDT or read AEDT databases directly."
+    },
+    "tools/hfss/replace_hfss3dlayout_layout_primitives.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "API-only PCB source layout replacement in existing HFSS 3D Layout projects."
+    },
+    "tools/hfss/run_baseline_3dlayout.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/run_baseline_auto.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/run_cpwg_baseline.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/run_existing_hfss3dlayout_verdict.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "Solve/export/postprocess existing HFSS 3D Layout designs."
+    },
+    "tools/hfss/run_hfss3dlayout_filter_verdict.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "Build/solve filter HFSS 3D Layout verdict flow."
+    },
+    "tools/hfss/run_hfss_quality_gate.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "HFSS code quality gate."
+    },
+    "tools/hfss/run_param_pair.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/scan_add_pin_iport_selection.py": {
+      "class": "probe",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "Selection API discovery only."
+    },
+    "tools/hfss/set_hfss3dlayout_design_options.py": {
+      "class": "maintenance",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "Explicit design option update helper."
+    },
+    "tools/hfss/smoke_hfss3dlayout.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": false,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/solve_param_channel.py": {
+      "class": "production",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "registered 2026-12-13 during script-registry convergence"
+    },
+    "tools/hfss/summarize_saved_launch_gap.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Offline summary of saved launch gap hints extracted from AEDB diagnostics."
+    },
+    "tools/hfss/transform_hfss_layout_elements.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Offline element-level HFSS layout JSON transformer for candidate generation."
+    },
+    "tools/hfss/validate_hfss3dlayout_design_api.py": {
+      "class": "diagnostic",
+      "runtime": "host/pyaedt",
+      "production_allowed": true,
+      "notes": "HFSS 3D Layout API validation helper."
+    },
+    "tools/layout/check_layout_constraints.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/copy_board_geometry.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/export_layout_dxf.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_ads_interdigital_parameterized_svg.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_board_diff_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_cpwg_baseline_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_diff_cpwg_baselines.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_diff_cpwg_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_folded_sir_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_hilo_sir_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_interdigital_filter_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_microstrip_connector_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_pair_from_centerline.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_paper_mixed_sir_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_pixel_qr_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/generate_stub_bpf_layout.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/reduce_layers.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/render_diff_cpwg_layout_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/layout/render_layout_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/loss_budget.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_filter_round2_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_filter_round3_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_filter_round3_l600_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_i7_fr4_r8_refined_nn_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_i7_fr4_r9_asym_gap_nn_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_i7_fr4_round2_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_i7_fr4_round3_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_i7_fr4_round4_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_i7_fr4_round5_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_i7_fr4_round6_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_next_filter_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r10_second_weak_via_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r11_ultra_weak_via_feed_recovery_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r12_weak_metal_notch_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r13_remote_shorted_pad_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r14_floating_stub_slit_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r15_d0p22_feed_path_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r16_d0p22_continuous_tune_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r17_local_continuous_tune_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r18_overfill_tune_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r19_local_pixel_guard_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r20_subcell_loading_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r21_subcell_combo_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r2_arch_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r3_pixel_mutation_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r4_notch_combo_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r5_via_notch_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r6_via_tune_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r7_via_metal_trim_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r8_lower_shoulder_via_refine_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_pixel_qr_r9_feed_overlap_comp_candidates.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_tx_band_mcfil_cnn_iteration.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/make_tx_band_mcfil_iteration.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/patch_ads_substrate_pcvia.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/patch_roughness_schema.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_channel_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_connector_before_after_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_connector_s_curves_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_connector_smith_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_connector_tdr_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_corner_table_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_diff_cpwg_results.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_filter_s_curves_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_layout_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_param_heatmap_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_sdd_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_sp10t_measured_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_sp8t_sparams_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_stackup_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_stub_compare_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_tx_band1_mcfil_score_trend_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/plot_tx_band_filter_s_curves_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/probe_isolated_solve.py": {
+      "class": "probe",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/propose_filter_candidates.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/propose_i7_fr4_surrogate_candidates.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/rank_interdigital_surrogate_candidates.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/rank_pixel_qr_surrogate_candidates.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/rebuild_backend_summary.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/rebuild_sweep_summary.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/render_mcfil_dxf_summary_svg.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/reports/build_report_manifest.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/run_ads_filter_candidate.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/run_ads_filter_sweep.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/run_ads_filter_sweep_parallel.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/run_sim_filter_candidate.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/run_tx_band_mcfil_boardband_batch.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/run_tx_band_mcfil_boardband_candidate.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/run_tx_band_mcfil_long_optimization.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/score_channel_mixed_mode.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/score_diff_cpwg.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/score_diff_cpwg_skrf.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/score_tx_band_filter.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/train_interdigital_surrogate.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/train_pixel_qr_surrogate.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/ablate_golden.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/audit_system.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/build_evidence_index.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: not a workflow entry (invoked directly or by check_all)"
+    },
+    "tools/workflows/build_golden_model.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/build_round_index.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: not a workflow entry (invoked directly or by check_all)"
+    },
+    "tools/workflows/check_all.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: not a workflow entry (invoked directly or by check_all)"
+    },
+    "tools/workflows/check_log_conventions.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/check_script_registry.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: not a workflow entry (invoked directly or by check_all)"
+    },
+    "tools/workflows/edb_ports_make.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/fix_ports_solve.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/golden_solve.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/log_env_snapshot.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: not a workflow entry (invoked directly or by check_all)"
+    },
+    "tools/workflows/make_receipt.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/param_objective_status.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: not a workflow entry (invoked directly or by check_all)"
+    },
+    "tools/workflows/port_readback.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/rebuild_ports_v2.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/rebuild_ports_validate.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/run_board_intake.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/run_candidates.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/run_core_pair_models.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/run_lane_goldens.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/run_layout_build.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/run_param_channel.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "auto-classified by check_script_registry --emit; review before use"
+    },
+    "tools/workflows/run_workflow.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: not a workflow entry (invoked directly or by check_all)"
+    },
+    "tools/workflows/solve_golden_gui.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/solve_golden_wait.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/summarize_ads_hfss_verdict.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: not a workflow entry (invoked directly or by check_all)"
+    },
+    "tools/workflows/try_edge_port.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/write_golden_com.py": {
+      "class": "maintenance",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "round-era one-off; TODO fold into a workflow or delete (see docs/dsp_sim/TODO.md)"
+    },
+    "tools/workflows/check_workflow_registry.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": false,
+      "notes": "standalone: not a workflow entry (gate for config/workflows.json)"
+    }
+  },
+  "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
+}
