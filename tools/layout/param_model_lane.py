@@ -473,7 +473,8 @@ def fillet_corners(centre: list[list[float]], radius: float, samples: int = 8):
 
 def allegro_corners(centre: list[list[float]], width: float,
                     jog_turn_deg: float = 15.0, jog_len_mm: float = 0.10,
-                    real_turn_deg: float = 20.0) -> list[list[float]]:
+                    real_turn_deg: float = 20.0,
+                    bend_radius_mm: float = 0.0) -> list[list[float]]:
     """Allegro-style corner treatment (PM-16).
 
     Allegro stores line+arc segments; a post-process pass (smooth / convert
@@ -510,8 +511,10 @@ def allegro_corners(centre: list[list[float]], width: float,
             continue
         kept.append(b)
     kept.append(c[-1])
-    # round the surviving real corners with R = w/2
-    return fillet_corners(kept, width / 2.0)
+    # round the surviving real corners: default R = w/2 (Allegro "corner to arc"),
+    # a larger --bend-radius-mm gives visibly swept bends
+    radius = bend_radius_mm if bend_radius_mm and bend_radius_mm > 0 else width / 2.0
+    return fillet_corners(kept, radius, samples=16)
 
 def _other_net_cutouts(prims, net: str, bbox, own_poly):
     """Subtract copper that belongs to OTHER nets and overlaps this primitive.
@@ -768,7 +771,7 @@ def cmd_generate(args) -> int:
         w = seg["width_mm"] * scale
         cl_gen = seg["centerline"]
         if args.corner_style == "allegro":
-            cl_gen = allegro_corners(cl_gen, w)
+            cl_gen = allegro_corners(cl_gen, w, bend_radius_mm=args.bend_radius_mm)
         poly = offset_polygon(cl_gen, w, curve=args.curve)
         if len(poly) < 3:
             continue
@@ -881,7 +884,7 @@ def cmd_regress(args) -> int:
             continue
         cl_ref = seg["centerline"]
         if args.corner_style == "allegro":
-            cl_ref = allegro_corners(cl_ref, seg["width_mm"])
+            cl_ref = allegro_corners(cl_ref, seg["width_mm"], bend_radius_mm=args.bend_radius_mm)
         gen = offset_polygon(cl_ref, seg["width_mm"], curve=args.curve)
         if len(gen) < 3:
             continue
@@ -925,6 +928,8 @@ def main(argv=None) -> int:
     g.add_argument("--out-svg", type=Path, default=None)
     g.add_argument("--out-png", type=Path, default=None)
     g.add_argument("--width-scale", type=float, default=1.0)
+    g.add_argument("--bend-radius-mm", type=float, default=0.0,
+                   help="radius used to round real corners; 0 = w/2 (Allegro default)")
     g.add_argument("--min-length-mm", type=float, default=0.3,
                    help="skip lane fragments shorter than this (pad-transition stubs, PM-06)")
     g.add_argument("--corner-style", choices=["allegro", "smooth", "raw"], default="allegro",
