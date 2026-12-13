@@ -1,0 +1,161 @@
+# 版图代码化迁移方案（LAYOUT-CODE-01 落地方案）
+
+Status: Active v1.0
+Domain: HFSS / LAYOUT
+Canonical: `docs/arch/ARCH_LAYOUT_CODE_MIGRATION.md`
+Related: `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`、`docs/arch/HFSS_LAYOUT_JSON_INTERFACE.md`、`docs/arch/PYTHON_SCRIPT_MANAGEMENT.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`、`docs/dsp_sim/PARAM_MODELING.md`
+Last updated: 2026-12-13
+Owner: HFSS Automation
+
+> 本文是 `ARCH_LAYOUT_CODE_CONSTRAINT.md`（LAYOUT-CODE-01）的**实施方案**：
+> 把"在 HFSS 里建模"改成"代码生成版图 → 导入 HFSS → 只在 HFSS 里建端口 + 求解导出"。
+> 目标读者：改这条链路的人。每一个阶段都有可跑的验收判据，不靠口头完成。
+
+## 1. 结论与范围
+
+| 项 | 决定 |
+|---|---|
+| 建模位置 | **HFSS 之外**：由生成器把 spec 展开成版图文件（layout JSON / EDB） |
+| HFSS 里的工作 | 导入版图、**生成端口**（任意端口类型）、加仿真边界、求解、导出 s4p |
+| 版图载体 | PCB 类结构（本项目的差分过孔通道）优先 **EDB（pyedb）**；简单 2.5D 板用 **layout JSON**（既有契约） |
+| 参数化载体 | **spec JSON**（生成器输入）+ 版图文件里的 `metadata.params`；HFSS 工程不再承担参数化 |
+| 不在范围 | 端口类型选择与端口几何（属仿真设置）、叠层材料库、S 参数打分口径 |
+
+## 2. 为什么（评估摘要）
+
+依据 `ARCH_LAYOUT_CODE_CONSTRAINT.md` 与 `HFSS_LAYOUT_JSON_INTERFACE.md`，两条路线在本项目里的实测差异：
+
+| 维度 | HFSS 外建模（本方案） | HFSS 内建模（现状） |
+|---|---|---|
+| 可 diff / 可审计 | 版图是文本/结构化数据，可入库可对比 | `.aedt` 是二进制；本轮刚把 34 个 `.aedt` 取消 Git 跟踪 |
+| 几何正确性 | 叠层/过孔/反焊盘/平面由版图引擎原生处理 | 手写 box/cylinder 拼装，**曾出现 10 条 `Parts … intersect`**，靠补布尔合并才解得出 |
+| 参数化 | spec + 生成器；变体 = 一个版图文件 | 37 个 design variables 在 `.aedt` 里 |
+| 端口 | 版图文件声明 + HFSS 内创建（合规） | HFSS 内创建（合规） |
+| 复用 | 同一版图可供 HFSS/ADS 使用 | 只能 HFSS 用 |
+
+**代价**：HFSS 工程里不再有 design variables（等价物是 spec + `metadata.params`），
+需要你用"重新生成 + 重新导入"代替"改变量重解"。这是本方案唯一需要明确接受的口径变化。
+
+## 3. 目标架构
+
+```text
+config/stackups/<id>.json          叠层（已有，M9_6L_1P6MM 等）
+        │
+spec JSON （projects/Diff_Via_Sim/model/diff_via_channel_spec.json）
+        │  tools/layout/generate_diff_via_channel_layout.py   ← 新增（纯计算，无 AEDT）
+        ▼
+layout JSON（shapes: polygon/via/boundary + ports[] + metadata.params）
+        │  或 pyedb 直接生成 .aedb（PCB 类结构的原生载体）
+        ▼
+HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
+        │  ← 只做：导入 + 端口 + 边界 + setup/sweep
+        ▼
+求解 → 导出 s4p → 打分（tools/score_channel_mixed_mode.py）→ manifest/receipt
+```
+
+## 4. 数据契约与字段映射
+
+### 4.1 版图文件契约（沿用既有，不新造）
+
+| 段 | 字段 | 来源 |
+|---|---|---|
+| `units` / `layout_id` | mm、`Diff_Via_Sim_<variant>` | spec |
+| `shapes[]` | `kind ∈ {polygon, via, boundary}`、`layer`、`net`、坐标 | 生成器 |
+| `ports[]` | `name`、`number`、`x`、`y`、`width`、`layer`、`orientation_deg`、`metadata.hfss.{port_type, differential_pairs}` | 生成器 + spec.ports |
+| `metadata.params` | 37 个参数的**原始值**（含单位） | spec |
+| `metadata.geometry_validation` | 面积/数量自检结果 | 生成器 |
+
+端口类型沿用 `HFSS_LAYOUT_JSON_INTERFACE.md`：`edge-gap` / `wave` / `pin-gap`，
+差分对用 `metadata.hfss.differential_pairs` 声明（`positive`/`negative`/参考阻抗 100/25 Ω）。
+
+### 4.2 37 个参数 → 版图元素
+
+| spec 参数（HFSS 变量名） | 值/来源 | 版图里的落点 |
+|---|---|---|
+| `Trace_w` / `Trace_gap` / `Pitch` | 阻抗反解 + 对间距 | L1/L6 走线 polygon 的宽度与中心距 |
+| `L_top` / `L_total` | 段长 | L1 走线终点 / L6 走线终点 |
+| `Via_x` / `Via_r` / `Pad_r` / `Anti_r` | 过孔位置/钻孔/焊盘/反焊盘 | `shapes[kind=via]` + 平面上的反焊盘挖空 |
+| `Gnd_r` / `Gnd_pad` / `Gnd_dx` / `Gnd_dy` | 地孔 | 4 个地孔 via + 平面连接 |
+| `Cu_t` / `Die_h` / `Board_t` / `z0..z11` | 叠层厚度链 | 由 `config/stackups/<id>.json` 提供，**不再手算 z 变量** |
+| `Pad_l` / `Pad_w`（连接器段） | S2 | L1 端部矩形 polygon |
+| `Bend_dy` | 弯折（未实现） | R93 落地后作为 path 元素 |
+| `Air_m` / `Air_h` / `Port_h` / `Port_w` / `Se_m` | 仿真域与端口尺寸 | **不是版图**：Air 进 HFSS 边界；Port_* 进 HFSS 端口参数 |
+
+> 关键变化：`z0..z11` 这 12 个坐标变量由叠层配置取代，HFSS 里不再需要它们。
+
+## 5. 组件与接口
+
+| 组件 | 状态 | 输入 | 输出 | 说明 |
+|---|---|---|---|---|
+| `tools/layout/generate_diff_via_channel_layout.py` | **新增** | spec JSON + stackup JSON | layout JSON | 纯计算；复用 `simads.hfss.via_channel` 的**参数与几何数学**，只把"写 AEDT 实体"换成"写 shapes" |
+| `tools/layout/generate_*_layout.py` | 已有 | 项目配置 | layout JSON | 可复用其 shapes 约定 |
+| `tools/hfss/run_hfss3dlayout_filter_verdict.py` | 已有 | layout JSON + 项目配置 | HFSS 3D Layout 工程 + s4p | 导入/端口/setup/sweep 的现成入口 |
+| `tools/workflows/run_param_channel.py`（W12） | **改造** | spec + variants | runs/<run_id>/ + s4p + score | 把"build AEDT"换成"generate layout + import" |
+| `tools/hfss/build_diff_via_channel.py` | 降级 | spec | `.aedt` | 过渡期对照用，标 `maintenance`，`creates_layout_geometry` 例外随迁移关闭 |
+| `tools/contracts/check_layout_contract.py` | 已有 | layout JSON | 契约检查 | 入库前门禁 |
+| `tools/score_channel_mixed_mode.py` | 已有 | s4p | score | 不变 |
+
+## 6. 分阶段实施与验收
+
+### 阶段 A：生成器（不改 HFSS 侧）
+
+- 新增 `generate_diff_via_channel_layout.py`，对既有 5 个变体（base/anti32/pitch35/stub064/backdrilled）各生成一份 layout JSON。
+- **验收**：
+  1. `check_layout_contract.py` 对每份 JSON PASS；
+  2. 生成器自检：走线面积、过孔数（2 信号 + 4 地）、平面数（4）、端口数（2）与 spec 一致；
+  3. JSON 与现有 `build.json` 的几何 bbox 对得上（容差 ≤1 µm），写成 `parity_<variant>.json`。
+
+### 阶段 B：导入链路（单变体打通）
+
+- 用 `run_hfss3dlayout_filter_verdict.py`（或抽 `run_param_channel_3dlayout.py`）导入 base 变体，端口在 HFSS 里建，求解导出。
+- **验收**：
+  1. `ValidateCircuit`/`validate_full_design` 通过，无 `Parts … intersect`；
+  2. s4p 端口数与端口类型符合 spec；
+  3. 与现有 modeler 模型同 spec 对比：`|ΔSDD21| ≤ 1 dB`、`|ΔZdiff| ≤ 3 Ω`、`|ΔSCD21| ≤ 6 dB`；
+  4. 求解时间与现有路径同量级（base 20 mm/0–10 GHz ≤ 300 s）。
+
+### 阶段 C：切换 W12 与角点表
+
+- W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；
+- 重跑 3 变体角点表 + 残桩/背钻 2 变体，数值与现表对比（容差同阶段 B）。
+- **验收**：角点表 verdict 与现表一致；`check_all --no-smoke` 全绿；旧 builder 的 `creates_layout_geometry` 例外从审计里消失。
+
+### 阶段 D：清理
+
+- `build_diff_via_channel.py` → `maintenance`；`src/simads/hfss/layout.py` 的几何部分迁到 `tools/layout`（或改为只服务旧路径）；
+- 例外表清空；更新 `PARAM_MODELING.md`（参数化口径从 "design variables" 改为 "spec + metadata.params"）。
+
+## 7. 风险与对策
+
+| 风险 | 影响 | 对策 |
+|---|---|---|
+| 3D Layout 表达不了差分过孔/背钻细节 | 阶段 B 对不上 | 先用 pyedb 直接构造 EDB（仍属代码生成）；EDB 原生支持堆叠/反焊盘/背钻 |
+| 端口类型在 3D Layout 的 edge-gap 与 3D 波端口不等价 | S 参数偏差 | 端口在 HFSS 里建（本方案允许），对比两种端口配置 |
+| 走线用 polygon 近似导致圆角/45° 差异 | 阻抗/回损偏差 | 生成器直接输出精确多边形（复用 `copy_board_geometry.py` 的轮廓做法） |
+| 参数化口径变化（不再有 design variables） | 与旧目标文本冲突 | 阶段 C 同步改 `PARAM_MODELING.md` 与 ACCEPTANCE §11 的口径，并经你确认 |
+| 版图文件与 AEDT 工程双份数据 | 版本漂移 | 版图文件入库、工程不入库（`LOG_CONVENTIONS.md` §2）；manifest 记录两者 sha256 |
+
+## 8. 与门禁/日志的衔接
+
+| 环节 | 门禁/记录 |
+|---|---|
+| 生成器 | `check_layout_contract.py`（W0 扩展） |
+| 导入 + 求解 | W2/W12 的 `checks`；`runs/<run_id>/manifest.json` 的 `artifacts` 必含 layout JSON |
+| 约束 | 审计 `layout-code-01 exceptions`（例外表逐项关闭） |
+| 脚本登记 | `creates_layout_geometry` 标志：生成器为 false（它只写文件），导入器为 false，旧 builder 保留 true 直到阶段 D |
+| 日志 | 阶段切换记入 `PARAM_ATTEMPT_LOG.md`；人工操作记入 `MANUAL_INTERVENTION_LOG.md` |
+
+## 9. 待确认（需要决策后才能进阶段 B/C）
+
+1. **参数化口径**：接受"参数在 spec/生成器，HFSS 里不再有 design variables"吗？
+2. **版图载体**：差分过孔通道用 **EDB（pyedb）** 还是 **layout JSON**？（建议 EDB，3D Layout 原生）
+3. **旧 builder 去留**：阶段 D 直接删 `build_diff_via_channel.py`，还是保留为 `maintenance` 对照工具？
+4. **端口策略**：沿用现在的差分波端口（一个面 2 terminal），还是拆成 4 单端口后处理混合模？
+
+## 10. 验收总判据（本方案完成的定义）
+
+1. 生成器能对全部 5 个变体产出通过契约的版图文件；
+2. 导入路径的 s4p 与现有模型在阶段 B 容差内一致；
+3. W12 与角点表改用新路径后 verdict 不变；
+4. 审计 `layout-code-01 exceptions` 为空（或只剩经批准的 `maintenance` 项）；
+5. `check_all --no-smoke` 全绿，且 `PARAM_MODELING.md`/ACCEPTANCE 口径已同步。

@@ -4,6 +4,7 @@ Status: Active v1.0
 Domain: HFSS / LAYOUT
 Canonical: `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`
 Related: `docs/arch/HFSS_LAYOUT_JSON_INTERFACE.md`、`docs/arch/PYTHON_SCRIPT_MANAGEMENT.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`、`docs/dsp_sim/MANUAL_INTERVENTION_LOG.md`、`tools/script_registry.json`
+Migration plan: `docs/arch/ARCH_LAYOUT_CODE_MIGRATION.md`（分阶段实施与验收判据）
 Last updated: 2026-12-13
 Owner: HFSS Automation
 
