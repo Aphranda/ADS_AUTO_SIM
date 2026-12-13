@@ -34,7 +34,7 @@ from typing import Any
 import numpy as np
 
 try:  # shapely gives exact round joins / caps in one call
-    from shapely.geometry import LineString as _LineString
+    from shapely.geometry import LineString as _LineString, Polygon as _Polygon
 except Exception:  # noqa: BLE001
     _LineString = None
 
@@ -45,7 +45,7 @@ except Exception:  # noqa: BLE001
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 _HERE = Path(__file__).resolve().parent
-USE_SKELETON = False      # outline-derived centerline: rail alignment not trusted yet
+USE_SKELETON = True      # outline-derived centerline: rail alignment not trusted yet
 USE_POUR_CHECK = False    # pour/trace classifier: needs the skeleton path to be sound
 
 REFERENCE_MAP = {"TOP": ["L2_GND"], "BOTTOM": ["L7_GND"],
@@ -99,6 +99,61 @@ def centreline_from_outline(points: list[list[float]]) -> tuple[list[list[float]
     mids = (left[:m] + right[:m]) / 2.0
     widths = np.linalg.norm(left[:m] - right[:m], axis=1)
     return mids.tolist(), float(np.median(widths))
+
+
+
+
+def skeleton_centerline(points: list[list[float]], width: float, grid_mm: float = 0.02,
+                        keep_frac: float = 0.45):
+    """Distance-transform skeleton: points whose distance to the boundary is close
+    to half the trace width, chained into a polyline.
+
+    Robust for curved traces and independent of any EDB centerline.
+    """
+    if _LineString is None or len(points) < 6 or width <= 0:
+        return None
+    from shapely import contains_xy
+    from scipy.ndimage import distance_transform_edt
+
+    poly = _Polygon([(float(p[0]), float(p[1])) for p in points])
+    if not poly.is_valid:
+        poly = poly.buffer(0)
+    if poly.is_empty:
+        return None
+    x0, y0, x1, y1 = poly.bounds
+    xs = np.arange(x0 - grid_mm, x1 + grid_mm, grid_mm)
+    ys = np.arange(y0 - grid_mm, y1 + grid_mm, grid_mm)
+    gx, gy = np.meshgrid(xs, ys)
+    inside = contains_xy(poly, gx, gy)
+    if not inside.any():
+        return None
+    dist = distance_transform_edt(inside) * grid_mm
+    band = dist >= keep_frac * width
+    if band.sum() < 3:
+        return None
+    pts = np.column_stack([gx[band], gy[band]])
+    # chain by nearest neighbour starting from the point furthest along the principal axis
+    centre = pts.mean(axis=0)
+    _u, _s, vt = np.linalg.svd(pts - centre, full_matrices=False)
+    proj = (pts - centre) @ vt[0]
+    start = int(np.argmin(proj))
+    remaining = list(range(len(pts)))
+    order = [start]
+    remaining.remove(start)
+    cur = start
+    while remaining:
+        d = np.linalg.norm(pts[remaining] - pts[cur], axis=1)
+        nxt = remaining[int(np.argmin(d))]
+        order.append(nxt)
+        remaining.remove(nxt)
+        cur = nxt
+    chain = pts[order]
+    line = _LineString([tuple(map(float, q)) for q in chain])
+    simplified = line.simplify(max(grid_mm, width / 8.0))
+    coords = list(simplified.coords) if hasattr(simplified, "coords") else []
+    if len(coords) < 2:
+        return None
+    return [[round(float(x), 6), round(float(y), 6)] for x, y in coords]
 
 
 def centreline_from_outline_shapely(points: list[list[float]], samples: int = 24):
@@ -362,8 +417,8 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
             good_outline = outline if len(outline) >= 6 else []
             skel = None
             if USE_SKELETON and good_outline:
-                skel, skel_w = centreline_from_outline_shapely(good_outline)
-                if skel and skel_w:
+                skel = skeleton_centerline(good_outline, width)
+                if skel:
                     # keep the authoritative width from the EDB path; the skeleton
                     # only supplies the path (its rail-pair width can under-estimate)
                     centre = skel
@@ -379,8 +434,8 @@ def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
             role = "trace"
             skel = None
             if USE_SKELETON and good_outline:
-                skel, skel_w = centreline_from_outline_shapely(good_outline)
-                if skel and skel_w:
+                skel = skeleton_centerline(good_outline, width)
+                if skel:
                     # keep the authoritative width from the EDB path; the skeleton
                     # only supplies the path (its rail-pair width can under-estimate)
                     centre = skel
