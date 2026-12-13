@@ -72,37 +72,53 @@ def trim_polygon(poly: list[list[float]], centre: list[list[float]], skip: float
 
 
 
-def rail_deviation(gen, base, cl) -> float:
-    """Like-for-like rail comparison: split both boundaries by side of the
-    centerline and compare only same-side points (drops copper merged from the
-    neighbouring net without breaking either boundary)."""
+def rail_deviation(gen, base, cl, width_mm: float, band_factor: float = 2.0) -> float:
+    """Like-for-like rail comparison using arclength projection.
+
+    Every point is projected on the centerline (arclength s + signed offset d).
+    Points with |d| > band_factor*w/2 are dropped (pads, merged neighbour copper),
+    then the remaining points are compared only within the same sign(d) side.
+    """
+    from shapely.geometry import LineString, Point
     if not gen or not base or len(cl) < 2:
         return float("inf")
-    c = np.asarray(cl, dtype=float)
+    line = LineString([tuple(map(float, q)) for q in cl])
+    total = line.length
 
-    def side(q):
-        d = c - np.asarray(q, dtype=float)
-        i = int(np.argmin((d * d).sum(axis=1)))
-        j = min(i + 1, len(c) - 1)
-        i0 = max(j - 1, 0)
-        t = c[j] - c[i0]
-        v = np.asarray(q, dtype=float) - c[i0]
-        return 1 if (t[0] * v[1] - t[1] * v[0]) >= 0 else -1
+    def project(q):
+        s = line.project(Point(float(q[0]), float(q[1])))
+        c = line.interpolate(s)
+        d0 = max(s - 1e-3, 0.0)
+        d1 = min(s + 1e-3, total)
+        a = line.interpolate(d0)
+        b = line.interpolate(d1)
+        t = np.array([b.x - a.x, b.y - a.y])
+        n = np.linalg.norm(t)
+        t = t / n if n > 0 else np.array([1.0, 0.0])
+        v = np.array([float(q[0]) - c.x, float(q[1]) - c.y])
+        return float(t[0] * v[1] - t[1] * v[0])
 
     g = np.asarray(gen, dtype=float)
     b = np.asarray(base, dtype=float)
-    gs = np.array([side(q) for q in g])
-    bs = np.array([side(q) for q in b])
+    gd = np.array([project(q) for q in g])
+    bd = np.array([project(q) for q in b])
+    lim = band_factor * 0.5 * float(width_mm)
+    keep_g = np.abs(gd) <= lim
+    keep_b = np.abs(bd) <= lim
+    if keep_g.sum() < 3 or keep_b.sum() < 3:
+        return float("inf")
+    gg, ggd = g[keep_g], gd[keep_g]
+    bb, bbd = b[keep_b], bd[keep_b]
     worst = 0.0
-    for s_ in (1, -1):
-        gi = g[gs == s_]
-        bi = b[bs == s_]
+    for sgn in (1, -1):
+        gi = gg[np.sign(ggd) == sgn]
+        bi = bb[np.sign(bbd) == sgn]
         if len(gi) == 0 or len(bi) == 0:
             continue
         for q in gi:
-            d = np.linalg.norm(bi - q, axis=1).min()
-            worst = max(worst, float(d))
+            worst = max(worst, float(np.linalg.norm(bi - q, axis=1).min()))
     return worst
+
 
 def weighted_percentile(values: list[float], weights: list[float], q: float) -> float:
     pairs = [(v, w) for v, w in zip(values, weights) if v is not None and np.isfinite(v)]
@@ -258,7 +274,7 @@ def main(argv=None) -> int:
         if len(trimmed) < 3:
             trimmed = poly
 
-        dev = rail_deviation(trimmed, base_eff, seg["centerline"]) if args.metric == "rails" else pm.max_deviation(trimmed, base_eff)
+        dev = rail_deviation(trimmed, base_eff, seg["centerline"], float(seg["width_mm"])) if args.metric == "rails" else pm.max_deviation(trimmed, base_eff)
         a_base = pm.polygon_area(base)
         area_err = abs(pm.polygon_area(poly) - a_base) / a_base if a_base > 0 else float("inf")
         if not np.isfinite(area_err):
