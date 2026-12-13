@@ -372,3 +372,19 @@ stub / back-drill                      PASS 0.64 -> 0.04 mm，SCD21 -27.2 -> -41
 
 除"弯折"外全部有产物级证据；弯折两次尝试都失败并已写入 §12（侧向 dogleg 短路、现成折线工具开路），
 R93 的验收条件已列明。
+
+## 16. 参数化建模的图（	ools/plot_channel_svg.py / 	ools/plot_stub_compare_svg.py）
+
+| 图 | 内容 |
+|---|---|
+| ebuild/quick/fig_channel_20mm.svg | 20 mm 直连通道：plan（L1 蓝 / bottom 红 / 焊盘黄 / 地孔绿）+ 连接器放大 + 侧视（叠层内走线位置） |
+| ebuild/stub064/fig_channel_stub064.svg | L4 残桩 0.640 mm：侧视可见过孔柱一直打到板底 |
+| ebuild/backdrilled/fig_channel_bd.svg | L4 背钻 0.6 mm（残桩 0.040 mm）：信号过孔柱提前结束，地孔仍到底 |
+| ebuild/stub064/fig_stub_compare.svg | 残桩 vs 背钻的 SDD21 / SCD21 曲线（混合模端口直接读） |
+
+作图口径（避免踩过的坑）：
+
+1. **用 plan 而不是 AEDT 回读**：布尔 unite 之后，回读 bbox 会把"走线+过孔"合成一个跨全叠层的方块，
+   侧视会画成一整块红色。为此 builder 增加 --plan-only，输出 plan_solids（逐个实体的计划 bbox）；
+2. plan 视图的 y 范围只取铜（±1.47 mm），不再被 ±13 mm 的空气盒压扁；
+3. 曲线图自动识别混合模端口（Diff_port*/Comm_port*），不再套用单端端子的变换。

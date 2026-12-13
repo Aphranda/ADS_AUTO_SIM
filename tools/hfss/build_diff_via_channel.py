@@ -266,6 +266,35 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     spec = Spec.load(args.spec)
     design = build_design(spec)
     plan = summary(design)
+    if args.plan_only:
+        # geometry plan without AEDT: the plotter needs the per-solid plan because
+        # after the boolean unions the read-back bbox of a united solid spans every
+        # layer it touches (a united trace+via showed up as one huge block).
+        payload_plan = {
+            "status": "plan_only",
+            "spec": str(args.spec),
+            "stage": design.stage,
+            "port_scheme": design.port_scheme,
+            "stub_mm": design.stub_mm,
+            "bottom_layer": design.bottom_layer,
+            "connector": design.connector,
+            "plan": plan,
+            "variables": design_variables(design),
+            "plan_solids": [
+                {"name": p.name, "kind": p.kind, "role": p.role,
+                 "bbox_mm": [[round(p.x_lo, 5), round(p.y_lo, 5), round(p.z_lo, 5)],
+                             [round(p.x_hi, 5), round(p.y_hi, 5), round(p.z_hi, 5)]]}
+                for p in design.primitives
+            ],
+            "ports": [{"name": p["name"], "bbox_mm": [
+                [p["x_mm"], p["y_mm"][0], p["z_mm"][0]],
+                [p["x_mm"], p["y_mm"][1], p["z_mm"][1]]]} for p in design.ports],
+        }
+        if args.out is not None:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(payload_plan, ensure_ascii=False, indent=2,
+                                           default=str), encoding="utf-8")
+        return payload_plan
 
     project = args.project.resolve()
     project.parent.mkdir(parents=True, exist_ok=True)
@@ -462,6 +491,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--graphical", action="store_false", dest="non_graphical")
     ap.add_argument("--skip-ports", action="store_true")
     ap.add_argument("--skip-boundary", action="store_true")
+    ap.add_argument("--plan-only", action="store_true",
+                    help="write the geometry plan (per-solid bbox) without launching AEDT")
     ap.add_argument("--keep-open", action="store_true")
     ap.add_argument("--no-fresh", action="store_false", dest="fresh", default=True, help="reuse an already built project instead of deleting it")
     return ap.parse_args(argv)

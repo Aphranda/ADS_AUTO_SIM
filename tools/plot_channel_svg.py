@@ -38,7 +38,13 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     b = json.loads(args.build.read_text(encoding="utf-8"))
-    solids = b["solids"]
+    # prefer the planned per-solid geometry: after the boolean unions the read-back
+    # bbox of a united solid spans every layer it touches (one block for the whole
+    # signal path), which is useless for a plan/side drawing
+    solids = b.get("plan_solids") or b.get("solids") or []
+    source = "plan" if b.get("plan_solids") else "AEDT read-back"
+    stub_mm = b.get("stub_mm") or 0.0
+    stub_txt = f"（残桩 {stub_mm:.3f} mm）" if stub_mm else ""
     by_name = {s["name"]: s for s in solids}
 
     def bb(name):
@@ -48,9 +54,14 @@ def main(argv=None) -> int:
     # ---- panel A: plan ----------------------------------------------------
     x_lo = min(s["bbox_mm"][0][0] for s in solids)
     x_hi = max(s["bbox_mm"][1][0] for s in solids)
-    y_lo = min(s["bbox_mm"][0][1] for s in solids if s["name"].startswith(("trace", "pad", "connector", "gnd_")))
-    y_hi = max(s["bbox_mm"][1][1] for s in solids if s["name"].startswith(("trace", "pad", "connector", "gnd_")))
-    pad = 40
+    # plan-view y range = the copper band only (the air box spans +/-13 mm and
+    # squashes everything into a thin strip)
+    copper = [s for s in solids if s["name"].startswith(("trace", "pad", "connector", "gnd_"))]
+    y_lo = min(s["bbox_mm"][0][1] for s in copper)
+    y_hi = max(s["bbox_mm"][1][1] for s in copper)
+    margin = max((y_hi - y_lo) * 0.15, 0.2)
+    y_lo -= margin
+    y_hi += margin
     ax, ay = 120, 96
     aw = W - ax - 260
     ah = int(aw * (y_hi - y_lo) / max(x_hi - x_lo, 1e-9))
@@ -156,7 +167,8 @@ def main(argv=None) -> int:
         return sy + (z_hi - z) / (z_hi - z_lo) * sh
 
     parts.append(f'<text x="40" y="{sy - 10}" font-size="13" fill="#123">'
-                 f'side view (x-z): pad on L1 -> via -> trace on L6</text>')
+                 f'side view (x-z): L1 trace -> via -> trace on L{b.get("bottom_layer", 6)}'
+                 f'{stub_txt}</text>')
     parts.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="#fbfbfb" stroke="#ddd"/>')
     for s in solids:
         if not s["name"].startswith(("diel_", "plane_L")):
@@ -187,7 +199,8 @@ def main(argv=None) -> int:
 
     # legend
     lx, ly = 640, ay + 4
-    for i, (label, colour) in enumerate((("L1 trace / pad", COL_PAD), ("L6 trace", COL_TRACE_B),
+    for i, (label, colour) in enumerate((("L1 trace / pad", COL_PAD),
+                                         (f'bottom trace (L{b.get("bottom_layer", 6)})', COL_TRACE_B),
                                          ("signal via", COL_VIA), ("ground via", COL_GND),
                                          ("plane", COL_PLANE))):
         parts.append(f'<rect x="{lx}" y="{ly + 18 * i}" width="12" height="12" fill="{colour}" '
@@ -195,8 +208,10 @@ def main(argv=None) -> int:
         parts.append(f'<text x="{lx + 18}" y="{ly + 28 + 18 * i}" font-size="11" fill="#333">{label}</text>')
 
     parts.append(f'<text x="40" y="{sy + sh + 34}" font-size="10.5" fill="#666">'
-                 f'所有坐标取自 build.json 的 AEDT 回读 bbox（solids[*].bbox_mm），'
-                 f'bbox_match={sum(1 for s in solids if s.get("bbox_match"))}/{len(solids)}</text>')
+                 f'坐标来源：{source}（{len(solids)} 个实体）'
+                 + ("" if source == "plan" else
+                    f'，bbox_match={sum(1 for s in solids if s.get("bbox_match"))}/{len(solids)}')
+                 + '</text>')
     parts.append("</svg>")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(parts), encoding="utf-8")
