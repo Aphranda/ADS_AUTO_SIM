@@ -8,7 +8,7 @@ Last updated: 2026-11-29
 
 ## 先读什么
 
-0. [`00_DESIGN_PROPOSAL.md`](00_DESIGN_PROPOSAL.md) — **方案**：版图代码化（LAYOUT-CODE-01）落地，四阶段与验收判据。
+0. [`VIA_LAYOUT_CODE_PROPOSAL.md`](VIA_LAYOUT_CODE_PROPOSAL.md) — **方案**：版图代码化（LAYOUT-CODE-01）落地，四阶段与验收判据。
 1. [`VIA_ARCHITECTURE.md`](VIA_ARCHITECTURE.md) — 这个域在做什么、哪些性质必须成立、契约落在哪。
 2. [`VIA_TODO.md`](VIA_TODO.md) — 现在到哪一步、下一步是什么（唯一的状态事实源）。
 3. [`VIA_GEOMETRY_ANALYSIS.md`](VIA_GEOMETRY_ANALYSIS.md) — 参数从哪来、A/B 挖空方案怎么选。

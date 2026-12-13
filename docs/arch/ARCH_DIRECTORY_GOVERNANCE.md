@@ -174,6 +174,24 @@ Owner: ADS Automation
 | Frozen | 冻结基线或正式报告，只补勘误。 |
 | Deprecated | 已替代，保留迁移说明。 |
 
+### 5.1 方案文件命名（一个方案一个文件）
+
+**规则**：不同的方案**不得共用一个文件**，文件名必须带主题；禁止用 `00_DESIGN_PROPOSAL.md`、
+`PROPOSAL.md` 这类通用名承载多个方案。
+
+| 文档类型 | 命名 | 例子 |
+|---|---|---|
+| 方案（design proposal） | `<域前缀>_<主题>_PROPOSAL.md` | `docs/via/VIA_LAYOUT_CODE_PROPOSAL.md` |
+| 任务计划 | `<域前缀>_<主题>_PLAN.md` | `docs/opt/ROUND_SCRIPT_MIGRATION_PLAN.md` |
+| 约束/契约（跨项目） | `ARCH_<主题>_CONSTRAINT.md` | `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md` |
+
+补充：
+
+1. 同一域有多个方案时各自独立成文件，方案之间用 `Related` 互相引用；
+2. 方案被取代时状态改 `Deprecated` 并写明继任文件，不覆盖原内容；
+3. 历史遗留的 `docs/diff_cpwg/00_DESIGN_PROPOSAL.md` 是**单一方案**（文档内只有一个方案），
+   按祖父级保留；**新方案一律按上表命名**，不得再新建 `00_DESIGN_PROPOSAL.md`。
+
 ## 6. 迁移 Gate
 
 移动 `docs/` 或 `tools/` 文件前必须满足：

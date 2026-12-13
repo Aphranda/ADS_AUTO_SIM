@@ -1,8 +1,8 @@
-# 差分过孔通道：版图代码化方案（VIA-00）
+# 差分过孔通道：版图代码化方案（VIA_LAYOUT_CODE_PROPOSAL）
 
 Status: Draft v0.1
 Domain: VIA
-Canonical: `docs/via/00_DESIGN_PROPOSAL.md`
+Canonical: `docs/via/VIA_LAYOUT_CODE_PROPOSAL.md`
 Related: `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`（LAYOUT-CODE-01 约束）、`docs/arch/HFSS_LAYOUT_JSON_INTERFACE.md`（版图/端口文件契约）、`docs/via/VIA_ARCHITECTURE.md`、`docs/via/VIA_TODO.md`、`docs/dsp_sim/PARAM_MODELING.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`
 Last updated: 2026-12-13
 Owner: HFSS Automation
