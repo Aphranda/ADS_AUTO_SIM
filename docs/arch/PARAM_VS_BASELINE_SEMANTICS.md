@@ -104,3 +104,21 @@ python tools/workflows/audit_param_semantics.py --json projects/dsp_cpwg_baselin
 本规则生效（2026-12-13）之前生成的产物（`diff_cpwg_tlf50` 历次 baseline、
 `layout/core_pairs/*_param_layout.json` 等）不追溯改名，审查脚本以
 `grandfathered` 形式列出（WARN，不计 FAIL）。
+
+## 9. 三级阶梯：基线化 → 快照化 → 参数化
+
+三个词不是同义词，而是一条能力递增的阶梯；每一级都必须**先满足前一级**。
+
+| 级别 | 名称 | 定义 | 判定证据 | 本项目状态 |
+|---|---|---|---|---|
+| L0 | **基线化** | 把真实版图钉死成只读快照（几何、网络、层），只求"当时长这样" | 文件带 `kind: baseline` + `source` + `extracted_at` | 完成（EDB 提取、分层 SVG、多层制造图） |
+| L1 | **快照化** | 在 L0 之上再保证**逐点 1:1 重绘**：精确轮廓 + 实测宽/间距/长度 + 重建参考层 | `kind: reproducible_snapshot` + `reproduce` + `widths_mm`；参数文件重绘与基线几何偏差 ≤1e-6 mm | 完成（TOP 32 对 / L4_ART 16 对） |
+| L2 | **参数化** | 在 L1 之上再保证**可生成、可扫描**：只给中心线 + width/gap 就能生成新几何，并扫阻抗 | `kind: parametric` + `degrees_of_freedom`；width/gap 改变后几何自动重算 | 未做（生成器已有 `generate_board_diff_layout.py`，尚未接入真实中心线） |
+
+**升级条件（硬门槛）**
+
+- **L0 → L1**：能只凭参数文件重绘，且与基线几何偏差为零；参考层按规则重建（TOP→L2，内层→上下两层）。
+- **L1 → L2**：几何必须由 `f(centerline, width, gap)` 生成；基线轮廓只用于**回归比对**，不再作为输入；
+  同时要能给出 width × gap 的阻抗/损耗表（P-03）。
+
+**一句话**：基线化是"记下来"，快照化是"能一模一样重画"，参数化是"能照参数画出新的"。
