@@ -395,58 +395,6 @@ def max_deviation(gen: list[list[float]], base: list[list[float]], samples: int 
     return worst
 
 
-
-
-def fillet_corners(centre: list[list[float]], radius: float, samples: int = 8):
-    """Replace every sharp corner with a tangent arc of the given radius (PM-15)."""
-    import math as _m
-    c = [list(map(float, q)) for q in centre]
-    if len(c) < 3 or radius <= 0:
-        return centre
-    out = [c[0]]
-    for i in range(1, len(c) - 1):
-        p0, p1, p2 = np.array(c[i - 1]), np.array(c[i]), np.array(c[i + 1])
-        d0 = p1 - p0
-        d1 = p2 - p1
-        n0, n1 = np.linalg.norm(d0), np.linalg.norm(d1)
-        if n0 < 1e-9 or n1 < 1e-9:
-            out.append(c[i])
-            continue
-        u0, u1 = d0 / n0, d1 / n1
-        cross = float(u0[0] * u1[1] - u0[1] * u1[0])
-        dot = float(np.clip(u0 @ u1, -1.0, 1.0))
-        turn = _m.atan2(cross, dot)
-        if abs(turn) < 1e-6:
-            out.append(c[i])
-            continue
-        t = radius * _m.tan(abs(turn) / 2.0)
-        if t * 2 > min(n0, n1):
-            t = 0.4 * min(n0, n1)
-        a = p1 - u0 * t
-        b = p1 + u1 * t
-        bis = (u0 - u1)
-        nb = np.linalg.norm(bis)
-        if nb < 1e-9:
-            out.append(c[i])
-            continue
-        bis = bis / nb
-        centre_pt = p1 - bis * (radius / _m.cos(turn / 2.0)) * (1 if turn > 0 else 1)
-        v0 = a - centre_pt
-        v1 = b - centre_pt
-        ang0 = _m.atan2(v0[1], v0[0])
-        ang1 = _m.atan2(v1[1], v1[0])
-        d_ang = ang1 - ang0
-        while d_ang > _m.pi:
-            d_ang -= 2 * _m.pi
-        while d_ang < -_m.pi:
-            d_ang += 2 * _m.pi
-        for k in range(samples + 1):
-            ang = ang0 + d_ang * k / samples
-            out.append([centre_pt[0] + radius * _m.cos(ang),
-                        centre_pt[1] + radius * _m.sin(ang)])
-    out.append(c[-1])
-    return [[round(float(x), 6), round(float(y), 6)] for x, y in out]
-
 # ---------------------------------------------------------------- snapshot ---
 def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
                        deadline_s: float = 180.0) -> dict[str, list[dict[str, Any]]]:

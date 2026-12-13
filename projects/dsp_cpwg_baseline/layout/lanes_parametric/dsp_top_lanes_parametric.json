@@ -12,7 +12,7 @@
     "L2_GND"
   ],
   "source": "D:\\Work\\DSP\\Data\\800G_87803_1291434\\800G_87803_1291434-24.1.aedb",
-  "created_at": "2026-12-13T10:21:33+00:00",
+  "created_at": "2026-12-13T10:27:49+00:00",
   "geometry_rule": "copper = offset(centerline, width_mm/2) with miter joins",
   "segments": [
     {
@@ -19167,7 +19167,7 @@
       "pair": "DIFFPAIR40",
       "side": "P",
       "net": "CL0_D_IN",
-      "width_mm": 0.13716,
+      "width_mm": 0.16002,
       "centerline": [
         [
           45.670626,
@@ -19253,7 +19253,7 @@
       "centreline_source": "skeleton",
       "width_edb_mm": 0.2286,
       "width_source": "fitted",
-      "width_fit_dev_mm": 0.024292
+      "width_fit_dev_mm": 0.035723
     },
     {
       "pair": "DIFFPAIR39",
