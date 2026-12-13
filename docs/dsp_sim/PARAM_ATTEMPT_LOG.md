@@ -135,3 +135,5 @@ Owner: DSP_SIM
 | 53 | 12-13 16:10 | DSP 整板 SVG 去掉非核心碎片 | 新增 `--exclude-pairs`（默认空）与 `--drop-detached`（默认关）；按用户红框定位到 4 个非核心对：**DIFFPAIR1**（板中横向 S 弯 + 小尾巴）、**DIFFPAIR21**（左上 3×3 mm 碎片）、**DIFFPAIR24**（右上 y≈130–150 的一段）、**DIFFPAIR25**（右侧横向段）→ 排除后 **48 对 / 161 图元**（TOP 32、L4_ART 16），图上只剩 DSP→连接器主干 | `evidence/board_all_diff_pairs.{svg,png}` | 聚类自动判据不可靠（会误删底部 bank），改为显式排除 |
 
 | 54 | 12-13 16:30 | **按信号层拆两张 SVG**（用户要求） | 渲染器加 `--only-layer`（按层过滤）与单层时按对渐变配色；排除 DIFFPAIR1/21/24/25 后：**TOP 39 对 / 96 图元**（`board_diff_pairs_TOP.svg`）、**L4_ART 16 对 / 55 图元**（`board_diff_pairs_L4.svg`）；另按博通 BCM87803 规格书（8:8、8×112G PAM-4）用 U5 引脚网表得出**16 条 PHY lane（8 TX + 8 RX，D1_TX1..8_IN/D1_RX1..8_OUT）**并出图 `board_phy_lanes.svg` | `evidence/board_diff_pairs_{TOP,L4}.{svg,png}`、`board_phy_lanes.{svg,png}`、`phy_lanes.json` | 层拆分 + 芯片口径两版并存 |
+
+| 55 | 12-13 16:50 | **多层制造图（含完整参考平面）** | 新增 `tools/layout/render_edb_layers_svg.py`：一张 SVG 八个面板（TOP/L2_GND/L3_GND/L4_ART/L5_GND/L6_SIG/L7_GND/BOTTOM），每层画参考平面（GND/电源，按图元范围填充）+ 该层核心差分对（P 实线/N 虚线，排除 4 个碎片）；48 对、8 层，输出 SVG（矢量）+PNG | `evidence/board_layers.{svg,png}` | 面板标题标注该层平面数与差分对数 |
