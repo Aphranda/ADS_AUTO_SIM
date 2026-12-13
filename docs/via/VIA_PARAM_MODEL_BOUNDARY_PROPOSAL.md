@@ -1,15 +1,30 @@
-# 差分过孔通道：版图代码化方案（VIA_LAYOUT_CODE_PROPOSAL）
+# 差分过孔通道：参数化建模边界改造方案（VIA_PARAM_MODEL_BOUNDARY_PROPOSAL）
 
 Status: Draft v0.1
 Domain: VIA
-Canonical: `docs/via/VIA_LAYOUT_CODE_PROPOSAL.md`
-Related: `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`（LAYOUT-CODE-01 约束）、`docs/arch/HFSS_LAYOUT_JSON_INTERFACE.md`（版图/端口文件契约）、`docs/via/VIA_ARCHITECTURE.md`、`docs/via/VIA_TODO.md`、`docs/dsp_sim/PARAM_MODELING.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`
+Canonical: `docs/via/VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md`
+Related: `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`（LAYOUT-CODE-01 约束）、`docs/arch/HFSS_LAYOUT_JSON_INTERFACE.md`（版图/端口文件契约）、`docs/via/VIA_ARCHITECTURE.md`、`docs/via/VIA_TODO.md`、`docs/via/VIA_BEND_CORNER_PROPOSAL.md`、`docs/via/VIA_PORT_SCHEME_PROPOSAL.md`、`docs/dsp_sim/PARAM_MODELING.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`
 Last updated: 2026-12-13
 Owner: HFSS Automation
 
 > 本文是 `ARCH_LAYOUT_CODE_CONSTRAINT.md`（LAYOUT-CODE-01）的**实施方案**：
 > 把"在 HFSS 里建模"改成"代码生成版图 → 导入 HFSS → 只在 HFSS 里建端口 + 求解导出"。
 > 目标读者：改这条链路的人。每一个阶段都有可跑的验收判据，不靠口头完成。
+
+## 0. 边界改造定义（本文的核心）
+
+"参数化建模边界"= **代码侧与 HFSS 侧各自负责什么**。本方案要改的就是这条线：
+
+| 内容 | 现状（HFSS 内建模） | 改造后（HFSS 外建模） |
+|---|---|---|
+| 参数（37 个：线宽/间距/长度/钻孔/焊盘/反焊盘/对间距/地孔节距/残桩/背钻/连接器段） | 写成 **HFSS design variables**，改一个值就在 .aedt 里重建 | 留在 **spec JSON + 版图文件的 `metadata.params`**；改参数 = 重新生成版图文件 |
+| 几何（走线/过孔/焊盘/平面/叠层） | pyaedt `modeler.create_*` 在 HFSS 里造 | **纯代码**生成 layout JSON / EDB，**导入** HFSS；HFSS 里不再造几何 |
+| 端口（wave/edge/lumped/differential/circuit） | HFSS 里建（本来就合规） | **不变**：仍在 HFSS 里建（属仿真设置，不是版图操作） |
+| 仿真设置（setup/sweep/边界/网格） | HFSS 里设 | **不变**：仍在 HFSS 里设 |
+| 交付物 | `.aedt`（二进制） | 版图文件（文本/EDB）+ s4p + manifest；`.aedt` 不入库 |
+
+一句话：**把"参数化"从 HFSS 工程里搬出来，放到 spec + 生成器；HFSS 只做"导入 + 端口 + 求解"。**
+边界挪动之后，参数化能力不丢，丢的是"在 HFSS 里改变量"这个动作。
 
 ## 1. 结论与范围
 

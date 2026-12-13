@@ -57,7 +57,7 @@ projects/bfp_6_8g_i7_fr4/
 | DIFF_CPWG | `diff_cpwg/02_CONTRACTS_AND_GATES.md` | 契约、五工件、G0–G6 门禁 |
 | DIFF_CPWG | `diff_cpwg/03_M1_ENV_GATE.md` | M1 环境门的固化流程与现场演示脚本 |
 | VIA | `via/README.md` | 差分过孔通道域入口：先读什么、证据在哪、边界是什么。 |
-| VIA | `via/VIA_LAYOUT_CODE_PROPOSAL.md` | **方案**：版图代码化（LAYOUT-CODE-01）落地——版图在代码里生成、HFSS 只建端口+求解，含四阶段与验收判据 |
+| VIA | `via/VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md` | **方案**：参数化建模边界改造——参数化移出 HFSS（spec+生成器）、几何用版图文件导入、HFSS 只建端口+求解；含四阶段与验收判据 |
 | VIA | `via/VIA_BEND_CORNER_PROPOSAL.md` | **方案**：90° 弯折（R93）——两条已证伪的路、转角几何/端口/验收判据 |
 | VIA | `via/VIA_PORT_SCHEME_PROPOSAL.md` | **方案**：端口方案 A/B/C（diff-diff / diff-se / 4×SE）与统一打分口径 |
 | VIA | `via/VIA_ARCHITECTURE.md` | 60 mm 差分链路（M9 六层 3D Layout）的稳定语义、7 条不变量、跨域契约落点、失败恢复与验证映射。 |

@@ -9,7 +9,7 @@ Last updated: 2026-11-29
 ## 先读什么
 
 0. **方案（一个方案一个文件）**：
-   - [`VIA_LAYOUT_CODE_PROPOSAL.md`](VIA_LAYOUT_CODE_PROPOSAL.md) — 版图代码化（LAYOUT-CODE-01）落地，四阶段与验收判据；
+   - [`VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md`](VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md) — 参数化建模边界改造：参数化移出 HFSS，四阶段与验收判据；
    - [`VIA_BEND_CORNER_PROPOSAL.md`](VIA_BEND_CORNER_PROPOSAL.md) — 90° 弯折（R93）：两条已证伪的路 + 本方案几何/端口/验收判据；
    - [`VIA_PORT_SCHEME_PROPOSAL.md`](VIA_PORT_SCHEME_PROPOSAL.md) — 端口方案 A/B/C 对比与口径（diff-diff / diff-se / 4×SE）。
 1. [`VIA_ARCHITECTURE.md`](VIA_ARCHITECTURE.md) — 这个域在做什么、哪些性质必须成立、契约落在哪。

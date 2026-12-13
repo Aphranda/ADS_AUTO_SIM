@@ -4,7 +4,7 @@ Status: Active v1.0
 Domain: HFSS / LAYOUT
 Canonical: `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`
 Related: `docs/arch/HFSS_LAYOUT_JSON_INTERFACE.md`、`docs/arch/PYTHON_SCRIPT_MANAGEMENT.md`、`docs/dsp_sim/LOG_CONVENTIONS.md`、`docs/dsp_sim/MANUAL_INTERVENTION_LOG.md`、`tools/script_registry.json`
-实施方案（方案文件）：`docs/via/VIA_LAYOUT_CODE_PROPOSAL.md`（一个方案一个文件，文件名带主题）
+实施方案（方案文件）：`docs/via/VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md`（一个方案一个文件，文件名带主题）
 Last updated: 2026-12-13
 Owner: HFSS Automation
 

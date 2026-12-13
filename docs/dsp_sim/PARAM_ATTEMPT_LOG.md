@@ -103,3 +103,5 @@ Owner: DSP_SIM
 | 37 | 12-13 13:35 | 方案文件命名规则（一个方案一个文件） | 用户指出：不同方案不能塞进同一文件。方案从 `00_DESIGN_PROPOSAL.md` 改名 **`docs/via/VIA_LAYOUT_CODE_PROPOSAL.md`**；`ARCH_DIRECTORY_GOVERNANCE` 新增 §5.1 命名规则（`<域前缀>_<主题>_PROPOSAL.md`，禁止再新建 `00_DESIGN_PROPOSAL.md`）；README/域内索引/审计同步 | 3 份文档 + 审计 REQUIRED_DOCS（210 项） | 历史 `diff_cpwg/00_DESIGN_PROPOSAL.md` 为单一方案，祖父级保留 |
 
 | 38 | 12-13 13:45 | 两个方案各自成文件（示范新命名规则） | 新增 `docs/via/VIA_BEND_CORNER_PROPOSAL.md`（R93 弯折：两条证伪路 + 90° 转角几何/参数/端口/7 条验收判据/风险）与 `docs/via/VIA_PORT_SCHEME_PROPOSAL.md`（端口 A/B/C 对比 + 统一打分口径 + 4 条验收）；README 路由与 via/README 索引同步；审计 REQUIRED_DOCS 212 项 | 两份方案文件 | 不再往 `00_DESIGN_PROPOSAL` 或通用章节堆方案 |
+
+| 39 | 12-13 13:55 | 方案改为"**参数化建模边界改造方案**" | 用户明确指的是建模边界：`VIA_LAYOUT_CODE_PROPOSAL.md` → **`docs/via/VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md`**，新增 §0 边界定义表（参数/几何/端口/仿真设置/交付物，现状 vs 改造后），并重申端口与仿真设置**不挪**；README/域索引/约束文档/审计全部改引用 | 方案文件 + 212 项审计 | 该方案是 LAYOUT-CODE-01 的实施；弯折/端口方案仍是独立子方案 |

@@ -35,7 +35,7 @@ REQUIRED_DOCS = [
     "docs/dsp_sim/ROUND_INDEX.md",
     "docs/dsp_sim/TODO.md",
     "docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md",
-    "docs/via/VIA_LAYOUT_CODE_PROPOSAL.md",
+    "docs/via/VIA_PARAM_MODEL_BOUNDARY_PROPOSAL.md",
     "docs/via/VIA_BEND_CORNER_PROPOSAL.md",
     "docs/via/VIA_PORT_SCHEME_PROPOSAL.md",
 ]
