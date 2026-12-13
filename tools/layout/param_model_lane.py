@@ -155,7 +155,10 @@ def scan_centerline(points_mm: list[list[float]], grid_mm: float = 0.02,
     # simplification tolerance (w/10), which is what a routed trace looks like.
     line = _LineString([tuple(map(float, q)) for q in pts]).simplify(max(width * 0.1, grid_mm))
     coords = list(line.coords) if hasattr(line, "coords") else []
-    width = float(np.median(ws)) if ws else 0.0
+    # drop the first/last 10% of slices: they are covered by the padstack and bias
+    # the width high (PM-10: width must come from the routed body, not the pad zone)
+    body = ws[int(len(ws) * 0.1): int(len(ws) * 0.9) + 1] if len(ws) >= 10 else ws
+    width = float(np.median(body)) if body else 0.0
     if len(coords) < 2:
         return [[float(a), float(b)] for a, b in pts], width
     return [[round(float(x), 6), round(float(y), 6)] for x, y in coords], width
