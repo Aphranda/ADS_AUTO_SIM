@@ -1,5 +1,14 @@
 {
   "units": "mm",
+  "kind": "reproducible_snapshot",
+  "source": "D:\\Work\\DSP\\Data\\800G_87803_1291434\\800G_87803_1291434-24.1.aedb",
+  "reproduce": "stroke each centreline with width_mm on signal_layer to redraw 1:1",
+  "widths_mm": [
+    0.18288,
+    0.191516,
+    0.2032,
+    0.2286
+  ],
   "layout_id": "dsp_l4_art_lanes_param",
   "signal_layer": "L4_ART",
   "reference_layers": [
@@ -23122,6 +23131,5 @@
       0.2286
     ]
   },
-  "generator": "tools/layout/extract_lane_parameters.py",
-  "reproduce": "stroke each centreline with width_mm on signal_layer to redraw 1:1"
+  "generator": "tools/layout/extract_lane_parameters.py"
 }

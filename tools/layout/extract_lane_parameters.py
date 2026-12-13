@@ -171,6 +171,11 @@ def main(argv=None) -> int:
         total_len = round(sum(r["length_mm"] for r in recs), 3)
         payload = {
             "units": "mm",
+            "kind": "reproducible_snapshot",
+            "source": str(args.aedb),
+            "reproduce": "stroke each segment outline with width_mm on the signal layer "
+                         "to redraw the copper 1:1 (see render_lane_params_svg.py)",
+            "widths_mm": sorted({r["width_mm"] for r in recs}),
             "layout_id": f"dsp_{layer.lower()}_lanes_param",
             "signal_layer": layer,
             "reference_layers": REFERENCE_MAP[layer],

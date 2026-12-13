@@ -143,3 +143,5 @@ Owner: DSP_SIM
 | 58 | 12-13 17:20 | **线条 1:1 参数化** | 新增 `extract_lane_parameters.py`：按对提取**精确铜箔轮廓多边形** + `core.width` 实测线宽 + 最小间距 + 长度 + 参考层，输出 `layout/lanes_param/dsp_{top,l4_art}_lanes_param.json`（TOP 32 对/92 段/432 mm、L4_ART 16 对/69 段/521 mm，线宽实测 0.2362/0.2469/0.2540/0.2667 mm）；新增 `render_lane_params_svg.py` 从参数文件重绘，与 EDB 版逐像素同形 → 证明 1:1 可复现 | `layout/lanes_param/*.json`、`evidence/diff_pairs_by_layer/board_diff_pairs_{TOP,L4}_from_params.{svg,png}` | 参数化 = 轮廓 + 线宽 + 层 + 参考层，改参数即可重绘/重算 |
 
 | 59 | 12-13 17:25 | **用户确认：1:1 参数化口径** | 新增 `docs/dsp_sim/LANE_PARAM_MODEL.md`：把"精确轮廓 + 实测线宽/间距/长度 + 按层重建参考"定为正式参数化口径，含工具链与两层结果；写入下一步（改线宽自动重建轮廓、参数集→HFSS 求解） | `docs/dsp_sim/LANE_PARAM_MODEL.md` | 口径固化，后续都按此执行 |
+
+| 60 | 12-13 17:35 | 稳定"参数化/基线"语义 + 按语义审查脚本 | 新增 `docs/arch/PARAM_VS_BASELINE_SEMANTICS.md`（基线 / **可复现快照** / 真参数化 三类定义 + P-01..P-05 不变量 + 命名与元数据约定 + 祖父级豁免）；新增 `tools/workflows/audit_param_semantics.py` 按语义给 39 个 layout/extract 脚本分类（parametric_generate 8、baseline_extract 12、render_only 12、unknown 6、mixed 1 已登记例外），并检查工件 kind/来源/自由度 → **violations=0** | `runs/param_semantics.json` | 结论：`lanes_param/*.json` 属"可复现快照"（已完成）；真参数化（width/gap→新几何）尚待实现 |
