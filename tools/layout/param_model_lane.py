@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Parametric lane model: centreline + width -> copper, with regression check.
 
 Three subcommands, all numpy only (no AEDT, no shapely):
@@ -420,6 +420,70 @@ def max_deviation(gen: list[list[float]], base: list[list[float]], samples: int 
 
 
 
+
+
+def _resample(pts, step=0.02):
+    out = [pts[0]]
+    for a, b in zip(pts[:-1], pts[1:]):
+        d = ((b[0]-a[0])**2 + (b[1]-a[1])**2) ** 0.5
+        n = max(int(d / step), 1)
+        for k in range(1, n + 1):
+            out.append([a[0] + (b[0]-a[0]) * k / n, a[1] + (b[1]-a[1]) * k / n])
+    return out
+
+
+def chaikin_smooth(pts, iters: int = 3, keep_ends: bool = True):
+    """Chaikin corner-cutting: converges to a quadratic B-spline, G1, no overshoot.
+
+    Cheap and shape-preserving - a good "make the bends read as arcs" pass for
+    routed polylines without inventing curvature the design does not have.
+    """
+    c = [[float(a), float(b)] for a, b in pts]
+    for _ in range(max(1, iters)):
+        if len(c) < 3:
+            break
+        nxt = [c[0]] if keep_ends else []
+        for i in range(len(c) - 1):
+            a, b = c[i], c[i + 1]
+            nxt.append([0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]])
+            nxt.append([0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]])
+        if keep_ends:
+            nxt.append(c[-1])
+        c = nxt
+    return c
+
+
+def clothoid_fillet(a, b, d, radius: float, n: int = 24):
+    """Approximate transition (Euler spiral) between two straight runs.
+
+    Curvature ramps linearly 0 -> 1/R along the transition, which avoids the
+    curvature jump a circular fillet leaves at its tangent points (G2-ish).
+    """
+    import math as _m
+    def unit(v):
+        n_ = _m.hypot(*v) or 1e-9
+        return (v[0] / n_, v[1] / n_)
+    u1 = unit((b[0]-a[0], b[1]-a[1]))
+    u2 = unit((d[0]-b[0], d[1]-b[1]))
+    turn = _m.atan2(u1[0]*u2[1]-u1[1]*u2[0], u1[0]*u2[0]+u1[1]*u2[1])
+    if abs(turn) < 1e-6:
+        return []
+    L = 2 * abs(turn) * radius          # spiral length for the same deflection
+    L = min(L, 0.9 * _m.dist(a, b), 0.9 * _m.dist(b, d))
+    if L <= 1e-6:
+        return []
+    start = (b[0] - u1[0]*L, b[1] - u1[1]*L)
+    pts, px, py, ang = [], start[0], start[1], _m.atan2(u1[1], u1[0])
+    ds = L / n
+    for i in range(n + 1):
+        s = i * ds
+        k = (s / L) ** 2 * (1.0 / radius) * (1 if turn > 0 else -1)
+        pts.append([px, py])
+        ang += k * ds
+        px += _m.cos(ang) * ds
+        py += _m.sin(ang) * ds
+    return pts
+
 def fillet_corners(centre: list[list[float]], radius: float, samples: int = 8):
     """Replace each sharp corner with a tangent arc of the given radius (G1)."""
     import math as _m
@@ -474,7 +538,8 @@ def fillet_corners(centre: list[list[float]], radius: float, samples: int = 8):
 def allegro_corners(centre: list[list[float]], width: float,
                     jog_turn_deg: float = 15.0, jog_len_mm: float = 0.10,
                     real_turn_deg: float = 20.0,
-                    bend_radius_mm: float = 0.0) -> list[list[float]]:
+                    bend_radius_mm: float = 0.0,
+                    algo: str = "fillet") -> list[list[float]]:
     """Allegro-style corner treatment (PM-16).
 
     Allegro stores line+arc segments; a post-process pass (smooth / convert
@@ -514,6 +579,19 @@ def allegro_corners(centre: list[list[float]], width: float,
     # round the surviving real corners: default R = w/2 (Allegro "corner to arc"),
     # a larger --bend-radius-mm gives visibly swept bends
     radius = bend_radius_mm if bend_radius_mm and bend_radius_mm > 0 else width / 2.0
+    if algo == "chaikin":
+        return chaikin_smooth(_resample(kept, 0.05), iters=3)
+    if algo == "clothoid":
+        out = [kept[0]]
+        for i in range(1, len(kept) - 1):
+            a, b, d = kept[i - 1], kept[i], kept[i + 1]
+            seg = clothoid_fillet(a, b, d, radius)
+            if seg:
+                out.extend(seg)
+            else:
+                out.append(b)
+        out.append(kept[-1])
+        return out
     return fillet_corners(kept, radius, samples=16)
 
 def _other_net_cutouts(prims, net: str, bbox, own_poly):
@@ -771,7 +849,7 @@ def cmd_generate(args) -> int:
         w = seg["width_mm"] * scale
         cl_gen = seg["centerline"]
         if args.corner_style == "allegro":
-            cl_gen = allegro_corners(cl_gen, w, bend_radius_mm=args.bend_radius_mm)
+            cl_gen = allegro_corners(cl_gen, w, bend_radius_mm=args.bend_radius_mm, algo=args.smooth_algo)
         poly = offset_polygon(cl_gen, w, curve=args.curve)
         if len(poly) < 3:
             continue
@@ -884,7 +962,7 @@ def cmd_regress(args) -> int:
             continue
         cl_ref = seg["centerline"]
         if args.corner_style == "allegro":
-            cl_ref = allegro_corners(cl_ref, seg["width_mm"], bend_radius_mm=args.bend_radius_mm)
+            cl_ref = allegro_corners(cl_ref, seg["width_mm"], bend_radius_mm=args.bend_radius_mm, algo=args.smooth_algo)
         gen = offset_polygon(cl_ref, seg["width_mm"], curve=args.curve)
         if len(gen) < 3:
             continue
@@ -928,6 +1006,9 @@ def main(argv=None) -> int:
     g.add_argument("--out-svg", type=Path, default=None)
     g.add_argument("--out-png", type=Path, default=None)
     g.add_argument("--width-scale", type=float, default=1.0)
+    g.add_argument("--smooth-algo", choices=["fillet", "clothoid", "chaikin"], default="clothoid",
+                   help="corner smoother: circular fillet (G1), Euler-spiral transition "
+                        "(curvature ramp), or Chaikin corner cutting")
     g.add_argument("--bend-radius-mm", type=float, default=0.0,
                    help="radius used to round real corners; 0 = w/2 (Allegro default)")
     g.add_argument("--min-length-mm", type=float, default=0.3,
