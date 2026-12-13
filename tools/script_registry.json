@@ -1812,6 +1812,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "gate: check the parametric-model constraints PM-01..PM-14 on the param artifacts"
+    },
+    "tools/layout/plot_param_vs_snapshot_diff.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "overlay diff: parametric copper vs snapshot copper for the worst segments (diagnose width/offset/shape differences)"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
