@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Parametric lane model: centreline + width -> copper, with regression check.
 
 Three subcommands, all numpy only (no AEDT, no shapely):
@@ -38,6 +38,11 @@ try:  # shapely gives exact round joins / caps in one call
 except Exception:  # noqa: BLE001
     _LineString = None
 
+try:  # scipy gives a smooth B-spline fit of the centerline
+    from scipy.interpolate import splprep as _splprep, splev as _splev
+except Exception:  # noqa: BLE001
+    _splprep = None
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 _HERE = Path(__file__).resolve().parent
 REFERENCE_MAP = {"TOP": ["L2_GND"], "BOTTOM": ["L7_GND"],
@@ -55,6 +60,29 @@ rp = _helper("rp", _HERE / "render_edb_core_pairs_svg.py")
 
 
 # ---------------------------------------------------------------- geometry ---
+def fit_spline(centre: list[list[float]], points: int = 16, degree: int = 3):
+    """Fit a B-spline to the centerline and return (dense samples, control summary)."""
+    if _splprep is None or len(centre) < degree + 2:
+        return None, None
+    c = np.asarray(centre, dtype=float)
+    # drop duplicate consecutive points (splprep needs strictly increasing knots)
+    keep = [0]
+    for i in range(1, len(c)):
+        if np.linalg.norm(c[i] - c[keep[-1]]) > 1e-9:
+            keep.append(i)
+    c = c[keep]
+    if len(c) < degree + 2:
+        return None, None
+    k = min(degree, len(c) - 1)
+    try:
+        tck, _ = _splprep([c[:, 0], c[:, 1]], s=0.0, k=k)
+    except Exception:  # noqa: BLE001
+        return None, None
+    u = np.linspace(0.0, 1.0, max(points, len(c)))
+    x, y = _splev(u, tck)
+    samples = [[float(a), float(b)] for a, b in zip(x, y)]
+    return samples, {"degree": k, "knots": len(tck[0]), "control_points": len(tck[1][0])}
+
 def centreline_from_outline(points: list[list[float]]) -> tuple[list[list[float]], float]:
     """Midpoint pairing: outline point i pairs with point n-1-i (opposite rail)."""
     pts = np.asarray(points, dtype=float)
@@ -71,7 +99,8 @@ def centreline_from_outline(points: list[list[float]]) -> tuple[list[list[float]
 
 
 def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = True,
-                   join: str = "round", arc_steps: int = 10) -> list[list[float]]:
+                   join: str = "round", arc_steps: int = 10,
+                   curve: str = "polyline") -> list[list[float]]:
     """Both rails of a stroked polyline.
 
     ``join="round"`` samples the corner arc (radius = width/2) at every interior
@@ -81,6 +110,10 @@ def offset_polygon(centre: list[list[float]], width: float, cap_extend: bool = T
     c = np.asarray(centre, dtype=float)
     if len(c) < 2:
         return []
+    if curve == "spline":
+        samples, _info = fit_spline(centre)
+        if samples and len(samples) >= 2:
+            c = np.asarray(samples, dtype=float)
     if _LineString is not None:
         cap = "round" if cap_extend else "flat"
         jstyle = "round" if join == "round" else "mitre"
@@ -307,7 +340,7 @@ def cmd_generate(args) -> int:
     shapes: list[dict[str, Any]] = []
     for seg in param["segments"]:
         w = seg["width_mm"] * scale
-        poly = offset_polygon(seg["centerline"], w)
+        poly = offset_polygon(seg["centerline"], w, curve=args.curve)
         if len(poly) < 3:
             continue
         shapes.append({
@@ -375,7 +408,7 @@ def cmd_regress(args) -> int:
         base = seg.get("baseline_outline")
         if not base:
             continue
-        gen = offset_polygon(seg["centerline"], seg["width_mm"])
+        gen = offset_polygon(seg["centerline"], seg["width_mm"], curve=args.curve)
         if len(gen) < 3:
             continue
         dev = max_deviation(gen, base)
@@ -418,11 +451,14 @@ def main(argv=None) -> int:
     g.add_argument("--out-svg", type=Path, default=None)
     g.add_argument("--out-png", type=Path, default=None)
     g.add_argument("--width-scale", type=float, default=1.0)
+    g.add_argument("--curve", choices=["polyline", "spline"], default="spline",
+                   help="centerline representation used to build the copper")
     g.set_defaults(func=cmd_generate)
 
     r = sub.add_parser("regress", help="generated vs baseline deviation")
     r.add_argument("--param", type=Path, required=True)
     r.add_argument("--tolerance-mm", type=float, default=0.002)
+    r.add_argument("--curve", choices=["polyline", "spline"], default="spline")
     r.add_argument("--json", type=Path, default=None)
     r.set_defaults(func=cmd_regress)
 
