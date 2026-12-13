@@ -110,6 +110,9 @@ def main(argv=None) -> int:
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--curve", choices=["polyline", "spline"], default="spline")
     ap.add_argument("--join", choices=["round", "mitre"], default="round")
+    ap.add_argument("--pad-zones", type=Path, default=None,
+                    help="JSON net -> [[x,y],...] component pins; boundary near a pin (pad) is excluded")
+    ap.add_argument("--pad-radius-mm", type=float, default=0.30)
     ap.add_argument("--fillet-mm", type=float, default=0.0,
                     help="replace sharp corners with arcs of this radius before buffering (PM-15)")
     ap.add_argument("--skip-ends-mm", type=float, default=0.0,
@@ -125,6 +128,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     param = json.loads(args.param.read_text(encoding="utf-8"))
+    _pins = json.loads(args.pad_zones.read_text(encoding="utf-8")) if args.pad_zones else {}
     rows: list[dict] = []
     skipped_degenerate = 0
     skipped_mismatch = 0
@@ -180,6 +184,21 @@ def main(argv=None) -> int:
             skipped_mismatch += 1
             continue
         trimmed = trim_polygon(poly, seg["centerline"], skip_eff)
+        if args.pad_zones and args.pad_radius_mm > 0:
+            pins = _pins.get(seg.get("net") or "", [])
+            if pins:
+                r = args.pad_radius_mm
+                keep = []
+                for q in trimmed:
+                    ok = True
+                    for px, py in pins:
+                        if (q[0] - px) ** 2 + (q[1] - py) ** 2 <= r * r:
+                            ok = False
+                            break
+                    if ok:
+                        keep.append(q)
+                if len(keep) >= 3:
+                    trimmed = keep
         if len(trimmed) < 3:
             trimmed = poly
 
