@@ -1847,6 +1847,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "unit checks for the deviation metrics on synthetic segments with known answers (identical/wider/shifted/neighbour)"
+    },
+    "tools/layout/fit_widths_profile.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": true,
+      "notes": "fit segment widths against the offset-profile metric (PM-14 official), neighbour-immune"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"

@@ -1,104 +1,21 @@
 {
   "kind": "param_vs_snapshot",
-  "param_sha256": "4100bc3cf0eb5074",
-  "param_age_min": 3.9,
-  "stale": false,
-  "verdict": "FAIL",
-  "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_l4_art_lanes_parametric.json",
-  "curve": "polyline",
+  "metric": "profile",
+  "band": 1.0,
+  "step_mm": 0.1,
   "skip_ends_mm": 1.0,
+  "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_l4_art_lanes_parametric.json",
+  "fitted_segments": 51,
+  "stats": {
+    "segments": 51,
+    "p50_dev_mm": 0.000553,
+    "p90_dev_mm": 0.001664,
+    "p99_dev_mm": 0.002482,
+    "max_dev_mm": 0.002744
+  },
   "criteria": {
     "p99_max_mm": 0.01,
     "max_mm": 0.02
   },
-  "stats": {
-    "segments": 51,
-    "rows": 51,
-    "skipped_degenerate": 0,
-    "skipped_mismatch": 0,
-    "skipped_pour": 0,
-    "skipped_short": 4,
-    "max_dev_mm": 0.011596,
-    "p50_dev_mm": 0.001673,
-    "p50_dev_mm_lenw": 0.001673,
-    "p99_dev_mm_lenw": 0.011596,
-    "p90_dev_mm": 0.006484,
-    "p99_dev_mm": 0.010059,
-    "p50_area_err": 0.002603,
-    "p99_area_err": 0.017149
-  },
-  "worst": [
-    {
-      "pair": "D1_RX1_OUT",
-      "side": "N",
-      "width_mm": 0.18288,
-      "max_dev_mm": 0.011596,
-      "area_err": 0.001263,
-      "length_mm": 17.9997,
-      "segments_points": 7
-    },
-    {
-      "pair": "D1_RX1_OUT",
-      "side": "P",
-      "width_mm": 0.18288,
-      "max_dev_mm": 0.008521,
-      "area_err": 0.010422,
-      "length_mm": 2.8087,
-      "segments_points": 29
-    },
-    {
-      "pair": "DIFFPAIR38",
-      "side": "N",
-      "width_mm": 0.191516,
-      "max_dev_mm": 0.007486,
-      "area_err": 0.002823,
-      "length_mm": 18.8871,
-      "segments_points": 7
-    },
-    {
-      "pair": "DIFFPAIR38",
-      "side": "P",
-      "width_mm": 0.191516,
-      "max_dev_mm": 0.007451,
-      "area_err": 0.003058,
-      "length_mm": 19.1747,
-      "segments_points": 7
-    },
-    {
-      "pair": "DIFFPAIR30",
-      "side": "P",
-      "width_mm": 0.191516,
-      "max_dev_mm": 0.00722,
-      "area_err": 0.002978,
-      "length_mm": 19.6353,
-      "segments_points": 9
-    },
-    {
-      "pair": "DIFFPAIR38",
-      "side": "N",
-      "width_mm": 0.18288,
-      "max_dev_mm": 0.006484,
-      "area_err": 0.007359,
-      "length_mm": 21.2828,
-      "segments_points": 17
-    },
-    {
-      "pair": "DIFFPAIR2",
-      "side": "P",
-      "width_mm": 0.191516,
-      "max_dev_mm": 0.006468,
-      "area_err": 0.002687,
-      "length_mm": 19.5098,
-      "segments_points": 8
-    },
-    {
-      "pair": "DIFFPAIR8",
-      "side": "P",
-      "width_mm": 0.18796,
-      "max_dev_mm": 0.006037,
-      "area_err": 0.016304,
-      "length_mm": 20.7597,
-      "segments_points": 14
-    }
-  ]
+  "verdict": "PASS"
 }

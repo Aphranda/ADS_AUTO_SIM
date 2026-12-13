@@ -303,8 +303,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.2413,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.026511
     },
     {
@@ -620,7 +620,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005626
     },
     {
@@ -971,15 +971,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.2413,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.022272
     },
     {
       "pair": "DIFFPAIR3",
       "side": "N",
       "net": "CL5_D_OP",
-      "width_mm": 0.246888,
+      "width_mm": 0.256764,
       "centerline": [
         [
           53.183577,
@@ -1287,15 +1287,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.256764,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.006233
     },
     {
       "pair": "DIFFPAIR5",
       "side": "P",
       "net": "CL3_D_ON",
-      "width_mm": 0.246888,
+      "width_mm": 0.277305,
       "centerline": [
         [
           55.140682,
@@ -1607,15 +1607,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.256764,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00341
     },
     {
       "pair": "DIFFPAIR5",
       "side": "P",
       "net": "CL3_D_ON",
-      "width_mm": 0.254,
+      "width_mm": 0.26416,
       "centerline": [
         [
           68.112951,
@@ -1899,15 +1899,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.26416,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.024023
     },
     {
       "pair": "DIFFPAIR5",
       "side": "N",
       "net": "CL3_D_OP",
-      "width_mm": 0.246888,
+      "width_mm": 0.237012,
       "centerline": [
         [
           54.650841,
@@ -2219,15 +2219,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.237012,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00397
     },
     {
       "pair": "DIFFPAIR5",
       "side": "N",
       "net": "CL3_D_OP",
-      "width_mm": 0.2413,
+      "width_mm": 0.260604,
       "centerline": [
         [
           67.721444,
@@ -2459,8 +2459,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.260604,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.022839
     },
     {
@@ -2796,14 +2796,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.010358
     },
     {
       "pair": "DIFFPAIR7",
       "side": "P",
       "net": "CL1_D_ON",
-      "width_mm": 0.2413,
+      "width_mm": 0.231648,
       "centerline": [
         [
           74.240475,
@@ -2971,15 +2971,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.231648,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.024757
     },
     {
       "pair": "DIFFPAIR7",
       "side": "N",
       "net": "CL1_D_OP",
-      "width_mm": 0.246888,
+      "width_mm": 0.227137,
       "centerline": [
         [
           56.166332,
@@ -3327,15 +3327,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.227137,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.015582
     },
     {
       "pair": "DIFFPAIR7",
       "side": "N",
       "net": "CL1_D_OP",
-      "width_mm": 0.2413,
+      "width_mm": 0.260604,
       "centerline": [
         [
           73.7936,
@@ -3487,8 +3487,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.260604,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.012623
     },
     {
@@ -4016,14 +4016,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005571
     },
     {
       "pair": "DIFFPAIR54",
       "side": "N",
       "net": "D1_RX8_OUT+",
-      "width_mm": 0.23622,
+      "width_mm": 0.217322,
       "centerline": [
         [
           53.318462,
@@ -4435,15 +4435,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.217322,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005602
     },
     {
       "pair": "DIFFPAIR56",
       "side": "P",
       "net": "D1_RX6_OUT-",
-      "width_mm": 0.23622,
+      "width_mm": 0.217322,
       "centerline": [
         [
           55.72086,
@@ -4907,15 +4907,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.217322,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00559
     },
     {
       "pair": "DIFFPAIR56",
       "side": "N",
       "net": "D1_RX6_OUT+",
-      "width_mm": 0.23622,
+      "width_mm": 0.245669,
       "centerline": [
         [
           55.118634,
@@ -5327,8 +5327,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.245669,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005675
     },
     {
@@ -5543,7 +5543,7 @@
       "pair": "DIFFPAIR57",
       "side": "P",
       "net": "D1_RX4_OUT-",
-      "width_mm": 0.23622,
+      "width_mm": 0.245669,
       "centerline": [
         [
           57.520902,
@@ -6139,8 +6139,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.245669,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005622
     },
     {
@@ -6720,7 +6720,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005709
     },
     {
@@ -6935,7 +6935,7 @@
       "pair": "D1_RX2_OUT",
       "side": "P",
       "net": "D1_RX2_OUT-",
-      "width_mm": 0.23622,
+      "width_mm": 0.217322,
       "centerline": [
         [
           59.318378,
@@ -7291,15 +7291,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.217322,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.006054
     },
     {
       "pair": "D1_RX2_OUT",
       "side": "N",
       "net": "D1_RX2_OUT+",
-      "width_mm": 0.23622,
+      "width_mm": 0.217322,
       "centerline": [
         [
           58.718372,
@@ -7655,8 +7655,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.217322,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005969
     },
     {
@@ -8176,14 +8176,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005832
     },
     {
       "pair": "HTX8",
       "side": "N",
       "net": "D1_TX8_IN+",
-      "width_mm": 0.246888,
+      "width_mm": 0.227137,
       "centerline": [
         [
           49.109368,
@@ -8595,8 +8595,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.227137,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005645
     },
     {
@@ -8811,7 +8811,7 @@
       "pair": "DIFFPAIR59",
       "side": "P",
       "net": "D1_TX6_IN-",
-      "width_mm": 0.246888,
+      "width_mm": 0.256764,
       "centerline": [
         [
           46.709866,
@@ -9231,15 +9231,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.256764,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00582
     },
     {
       "pair": "DIFFPAIR59",
       "side": "N",
       "net": "D1_TX6_IN+",
-      "width_mm": 0.246888,
+      "width_mm": 0.255973,
       "centerline": [
         [
           47.301365,
@@ -9655,8 +9655,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.237012,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005724
     },
     {
@@ -10360,7 +10360,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005995
     },
     {
@@ -10780,7 +10780,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005875
     },
     {
@@ -10995,7 +10995,7 @@
       "pair": "HTX2",
       "side": "P",
       "net": "D1_TX2_IN-",
-      "width_mm": 0.246888,
+      "width_mm": 0.237012,
       "centerline": [
         [
           43.11805,
@@ -11355,15 +11355,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.237012,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.007172
     },
     {
       "pair": "HTX2",
       "side": "N",
       "net": "D1_TX2_IN+",
-      "width_mm": 0.246888,
+      "width_mm": 0.236223,
       "centerline": [
         [
           43.709329,
@@ -11719,8 +11719,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.256764,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.006811
     },
     {
@@ -11935,7 +11935,7 @@
       "pair": "DIFFPAIR29",
       "side": "P",
       "net": "CL6_D_IN",
-      "width_mm": 0.254,
+      "width_mm": 0.26416,
       "centerline": [
         [
           46.275436,
@@ -12195,15 +12195,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.26416,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.024776
     },
     {
       "pair": "DIFFPAIR29",
       "side": "P",
       "net": "CL6_D_IN",
-      "width_mm": 0.23622,
+      "width_mm": 0.208629,
       "centerline": [
         [
           50.228083,
@@ -12651,8 +12651,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.226771,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002953
     },
     {
@@ -13196,14 +13196,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.003888
     },
     {
       "pair": "DIFFPAIR29",
       "side": "N",
       "net": "CL6_D_IP",
-      "width_mm": 0.2413,
+      "width_mm": 0.239756,
       "centerline": [
         [
           46.651021,
@@ -13483,8 +13483,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.260604,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023662
     },
     {
@@ -13776,14 +13776,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.024224
     },
     {
       "pair": "DIFFPAIR32",
       "side": "P",
       "net": "CL4_D_IN",
-      "width_mm": 0.254,
+      "width_mm": 0.252374,
       "centerline": [
         [
           40.588474,
@@ -14039,15 +14039,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.27432,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023807
     },
     {
       "pair": "DIFFPAIR32",
       "side": "P",
       "net": "CL4_D_IN",
-      "width_mm": 0.23622,
+      "width_mm": 0.245669,
       "centerline": [
         [
           48.749138,
@@ -14403,8 +14403,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.245669,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00452
     },
     {
@@ -14696,14 +14696,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.024195
     },
     {
       "pair": "DIFFPAIR32",
       "side": "N",
       "net": "CL4_D_IP",
-      "width_mm": 0.2413,
+      "width_mm": 0.25018,
       "centerline": [
         [
           40.998411,
@@ -14943,15 +14943,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.260604,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023309
     },
     {
       "pair": "DIFFPAIR32",
       "side": "N",
       "net": "CL4_D_IP",
-      "width_mm": 0.23622,
+      "width_mm": 0.244913,
       "centerline": [
         [
           49.237332,
@@ -15323,8 +15323,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.226771,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005961
     },
     {
@@ -15612,7 +15612,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023889
     },
     {
@@ -15900,7 +15900,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.02386
     },
     {
@@ -16192,7 +16192,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.024224
     },
     {
@@ -16460,14 +16460,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.022558
     },
     {
       "pair": "DIFFPAIR36",
       "side": "P",
       "net": "CL2_D_IN",
-      "width_mm": 0.23622,
+      "width_mm": 0.234708,
       "centerline": [
         [
           47.285898,
@@ -16811,8 +16811,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.217322,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00287
     },
     {
@@ -17104,14 +17104,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.024195
     },
     {
       "pair": "DIFFPAIR36",
       "side": "N",
       "net": "CL2_D_IP",
-      "width_mm": 0.2413,
+      "width_mm": 0.281452,
       "centerline": [
         [
           35.142085,
@@ -17287,15 +17287,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.260604,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023676
     },
     {
       "pair": "DIFFPAIR36",
       "side": "N",
       "net": "CL2_D_IP",
-      "width_mm": 0.23622,
+      "width_mm": 0.226771,
       "centerline": [
         [
           47.775182,
@@ -17639,8 +17639,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.226771,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002291
     },
     {
@@ -17928,7 +17928,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023889
     },
     {
@@ -18216,7 +18216,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.02386
     },
     {
@@ -18508,14 +18508,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.024195
     },
     {
       "pair": "DIFFPAIR40",
       "side": "P",
       "net": "CL0_D_IN",
-      "width_mm": 0.23622,
+      "width_mm": 0.275527,
       "centerline": [
         [
           45.782066,
@@ -18963,15 +18963,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_edb_mm": 0.255118,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.015713
     },
     {
       "pair": "DIFFPAIR40",
       "side": "P",
       "net": "CL0_D_IN",
-      "width_mm": 0.2413,
+      "width_mm": 0.231648,
       "centerline": [
         [
           25.132296,
@@ -19159,8 +19159,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.231648,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.026487
     },
     {
@@ -19544,7 +19544,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.024224
     },
     {
@@ -20004,14 +20004,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.23622,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023875
     },
     {
       "pair": "DIFFPAIR40",
       "side": "N",
       "net": "CL0_D_IP",
-      "width_mm": 0.2413,
+      "width_mm": 0.221996,
       "centerline": [
         [
           29.363873,
@@ -20183,8 +20183,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.221996,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.021192
     },
     {
@@ -20472,7 +20472,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023819
     },
     {
@@ -20760,7 +20760,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023889
     },
     {
@@ -21052,7 +21052,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023897
     },
     {
@@ -21344,7 +21344,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023966
     },
     {
@@ -21632,7 +21632,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.02386
     },
     {
@@ -21920,7 +21920,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023889
     },
     {
@@ -22212,7 +22212,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.025107
     },
     {
@@ -22504,14 +22504,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.025107
     },
     {
       "pair": "DIFFPAIR45",
       "side": "P",
       "net": "CL6_IN",
-      "width_mm": 0.254,
+      "width_mm": 0.23368,
       "centerline": [
         [
           41.828844,
@@ -22791,15 +22791,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.23368,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023101
     },
     {
       "pair": "DIFFPAIR45",
       "side": "N",
       "net": "CL6_IP",
-      "width_mm": 0.254,
+      "width_mm": 0.23368,
       "centerline": [
         [
           44.657134,
@@ -23079,8 +23079,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.23368,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023031
     },
     {
@@ -23372,7 +23372,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.025107
     },
     {
@@ -23664,14 +23664,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.025107
     },
     {
       "pair": "DIFFPAIR47",
       "side": "P",
       "net": "CL4_IN",
-      "width_mm": 0.254,
+      "width_mm": 0.23368,
       "centerline": [
         [
           36.17201,
@@ -23951,15 +23951,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.23368,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023099
     },
     {
       "pair": "DIFFPAIR47",
       "side": "N",
       "net": "CL4_IP",
-      "width_mm": 0.254,
+      "width_mm": 0.23368,
       "centerline": [
         [
           39.0003,
@@ -24239,8 +24239,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.23368,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023032
     },
     {
@@ -24532,7 +24532,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.025107
     },
     {
@@ -24824,14 +24824,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.025147
     },
     {
       "pair": "DIFFPAIR49",
       "side": "P",
       "net": "CL2_IN",
-      "width_mm": 0.254,
+      "width_mm": 0.252374,
       "centerline": [
         [
           30.515553,
@@ -25143,15 +25143,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.23368,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.022912
     },
     {
       "pair": "DIFFPAIR49",
       "side": "N",
       "net": "CL2_IP",
-      "width_mm": 0.254,
+      "width_mm": 0.23368,
       "centerline": [
         [
           33.343466,
@@ -25495,8 +25495,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.23368,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023066
     },
     {
@@ -25788,14 +25788,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.025107
     },
     {
       "pair": "DIFFPAIR51",
       "side": "P",
       "net": "CL0_IP",
-      "width_mm": 0.254,
+      "width_mm": 0.23368,
       "centerline": [
         [
           27.686632,
@@ -26075,8 +26075,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.23368,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023101
     },
     {
@@ -26368,7 +26368,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.025147
     },
     {
@@ -26656,7 +26656,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023073
     },
     {
@@ -26767,7 +26767,7 @@
       "pair": "DIFFPAIR53",
       "side": "P",
       "net": "CL7_D_ON",
-      "width_mm": 0.254,
+      "width_mm": 0.23368,
       "centerline": [
         [
           56.589169,
@@ -27003,15 +27003,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.23368,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023861
     },
     {
       "pair": "DIFFPAIR53",
       "side": "P",
       "net": "CL7_D_ON",
-      "width_mm": 0.246888,
+      "width_mm": 0.266639,
       "centerline": [
         [
           52.204466,
@@ -27327,15 +27327,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_edb_mm": 0.266639,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005164
     },
     {
       "pair": "DIFFPAIR53",
       "side": "N",
       "net": "CL7_D_OP",
-      "width_mm": 0.2413,
+      "width_mm": 0.260604,
       "centerline": [
         [
           56.283128,
@@ -27571,8 +27571,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.254,
-      "width_source": "fitted",
+      "width_edb_mm": 0.260604,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.023166
     },
     {
@@ -27960,7 +27960,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.246888,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.005234
     }
   ],

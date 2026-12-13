@@ -42,7 +42,12 @@ def polygon(centre, width):
     return pm.offset_polygon(centre, width, curve="polyline")
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    import json
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json", type=Path, default=None)
+    args = ap.parse_args(argv)
     gen = polygon(CL, W)
     cases = {
         "A_identical": (polygon(CL, W), 0.0),
@@ -81,6 +86,13 @@ def main() -> int:
         if verdict == "FAIL":
             fails += 1
         print(f"  {m:14} {verdict}  ({sum(oks)}/{len(oks)})")
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps({"kind": "param_metric_selftest",
+                                         "verdict": "PASS" if fails == 0 else "FAIL",
+                                         "metrics": {m: all(v) for m, v in ok_all.items()}},
+                                        ensure_ascii=False, indent=2), encoding="utf-8")
+        print("wrote", args.json)
     return 0 if fails == 0 else 1
 
 

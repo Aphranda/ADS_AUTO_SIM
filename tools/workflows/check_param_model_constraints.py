@@ -120,6 +120,16 @@ def check_regression_reports() -> tuple[list[str], list[str]]:
             d = _json.loads(path.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
+        if path.name.endswith("_profile.json"):
+            # PM-14 official metric (offset-profile, neighbour-immune): hard gate
+            st = d.get("stats") or {}
+            verdict = d.get("verdict")
+            p99 = st.get("p99_dev_mm")
+            mx = st.get("max_dev_mm")
+            if verdict != "PASS":
+                fails.append(f"{path.name}: profile verdict {verdict} "
+                             f"(p99 {p99}, max {mx}) [PM-14]")
+            continue
         st = d.get("stats") or {}
         p50 = st.get("p50_dev_mm")
         mx = st.get("max_dev_mm")

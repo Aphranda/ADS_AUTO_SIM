@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "kind": "system_audit",
-  "checked": 216,
+  "checked": 218,
   "failed": 0,
   "sections": [
     "docs",
@@ -414,6 +414,20 @@
     {
       "system": "workflows",
       "check": "w17_param_constraints: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w18_metric_selftest: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/test_param_metrics.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w18_metric_selftest: has machine checks",
       "ok": true,
       "warn_only": false,
       "detail": "1 checks"

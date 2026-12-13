@@ -20,7 +20,7 @@
       "pair": "DIFFPAIR2",
       "side": "P",
       "net": "CL6_D_OP",
-      "width_mm": 0.191516,
+      "width_mm": 0.199177,
       "centerline": [
         [
           56.137644,
@@ -360,8 +360,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.199177,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002687
     },
     {
@@ -785,14 +785,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00275
     },
     {
       "pair": "DIFFPAIR4",
       "side": "P",
       "net": "CL4_D_ON",
-      "width_mm": 0.191516,
+      "width_mm": 0.183855,
       "centerline": [
         [
           66.169236,
@@ -1556,8 +1556,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.183855,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00428
     },
     {
@@ -2173,14 +2173,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.017995
     },
     {
       "pair": "DIFFPAIR4",
       "side": "P",
       "net": "CL4_D_ON",
-      "width_mm": 0.18796,
+      "width_mm": 0.180442,
       "centerline": [
         [
           53.682546,
@@ -2480,15 +2480,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.180442,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.000749
     },
     {
       "pair": "DIFFPAIR4",
       "side": "N",
       "net": "CL4_D_OP",
-      "width_mm": 0.18796,
+      "width_mm": 0.195478,
       "centerline": [
         [
           53.196464,
@@ -2864,8 +2864,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.195478,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00299
     },
     {
@@ -3213,14 +3213,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002603
     },
     {
       "pair": "DIFFPAIR6",
       "side": "P",
       "net": "CL2_D_ON",
-      "width_mm": 0.18796,
+      "width_mm": 0.194877,
       "centerline": [
         [
           55.146211,
@@ -3892,15 +3892,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.202997,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001183
     },
     {
       "pair": "DIFFPAIR6",
       "side": "P",
       "net": "CL2_D_ON",
-      "width_mm": 0.191516,
+      "width_mm": 0.183855,
       "centerline": [
         [
           71.529906,
@@ -4616,15 +4616,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.183855,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00433
     },
     {
       "pair": "DIFFPAIR6",
       "side": "N",
       "net": "CL2_D_OP",
-      "width_mm": 0.18796,
+      "width_mm": 0.195478,
       "centerline": [
         [
           54.682997,
@@ -5164,15 +5164,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.195478,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.000228
     },
     {
       "pair": "DIFFPAIR6",
       "side": "N",
       "net": "CL2_D_OP",
-      "width_mm": 0.191516,
+      "width_mm": 0.199177,
       "centerline": [
         [
           67.833087,
@@ -5804,15 +5804,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.199177,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002861
     },
     {
       "pair": "DIFFPAIR8",
       "side": "P",
       "net": "CL0_D_ON",
-      "width_mm": 0.18796,
+      "width_mm": 0.166007,
       "centerline": [
         [
           56.624792,
@@ -6136,15 +6136,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.180442,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.016304
     },
     {
       "pair": "DIFFPAIR8",
       "side": "P",
       "net": "CL0_D_ON",
-      "width_mm": 0.191516,
+      "width_mm": 0.176195,
       "centerline": [
         [
           73.569728,
@@ -6380,15 +6380,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.176195,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.003442
     },
     {
       "pair": "DIFFPAIR8",
       "side": "N",
       "net": "CL0_D_OP",
-      "width_mm": 0.191516,
+      "width_mm": 0.169147,
       "centerline": [
         [
           73.274444,
@@ -7084,15 +7084,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.176195,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.003332
     },
     {
       "pair": "DIFFPAIR8",
       "side": "N",
       "net": "CL0_D_OP",
-      "width_mm": 0.18796,
+      "width_mm": 0.211116,
       "centerline": [
         [
           56.167294,
@@ -7572,15 +7572,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.195478,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.00776
     },
     {
       "pair": "DIFFPAIR55",
       "side": "P",
       "net": "D1_RX7_OUT-",
-      "width_mm": 0.18288,
+      "width_mm": 0.16152,
       "centerline": [
         [
           53.901097,
@@ -7984,15 +7984,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.175565,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001528
     },
     {
       "pair": "DIFFPAIR55",
       "side": "N",
       "net": "D1_RX7_OUT+",
-      "width_mm": 0.18288,
+      "width_mm": 0.190195,
       "centerline": [
         [
           53.343768,
@@ -8460,15 +8460,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.190195,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001244
     },
     {
       "pair": "D1_RX5_OUT",
       "side": "P",
       "net": "D1_RX5_OUT-",
-      "width_mm": 0.18288,
+      "width_mm": 0.175565,
       "centerline": [
         [
           55.701336,
@@ -8840,8 +8840,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.175565,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001659
     },
     {
@@ -9253,14 +9253,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001619
     },
     {
       "pair": "DIFFPAIR58",
       "side": "P",
       "net": "D1_RX3_OUT-",
-      "width_mm": 0.18288,
+      "width_mm": 0.15479,
       "centerline": [
         [
           57.501632,
@@ -9664,15 +9664,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.16825,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001727
     },
     {
       "pair": "DIFFPAIR58",
       "side": "N",
       "net": "D1_RX3_OUT+",
-      "width_mm": 0.18288,
+      "width_mm": 0.16152,
       "centerline": [
         [
           56.943881,
@@ -10132,8 +10132,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.175565,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001476
     },
     {
@@ -10457,14 +10457,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002343
     },
     {
       "pair": "D1_RX1_OUT",
       "side": "P",
       "net": "D1_RX1_OUT-",
-      "width_mm": 0.18288,
+      "width_mm": 0.205411,
       "centerline": [
         [
           56.688107,
@@ -10712,8 +10712,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.190195,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.010422
     },
     {
@@ -10812,7 +10812,7 @@
       "pair": "DIFFPAIR17",
       "side": "P",
       "net": "D1_TX7_IN-",
-      "width_mm": 0.18796,
+      "width_mm": 0.172923,
       "centerline": [
         [
           48.530067,
@@ -11208,15 +11208,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.172923,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001797
     },
     {
       "pair": "DIFFPAIR17",
       "side": "N",
       "net": "D1_TX7_IN+",
-      "width_mm": 0.18796,
+      "width_mm": 0.195478,
       "centerline": [
         [
           49.096694,
@@ -11620,15 +11620,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.195478,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001515
     },
     {
       "pair": "DIFFPAIR19",
       "side": "P",
       "net": "D1_TX5_IN-",
-      "width_mm": 0.18796,
+      "width_mm": 0.195478,
       "centerline": [
         [
           46.730147,
@@ -12000,15 +12000,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.195478,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001776
     },
     {
       "pair": "DIFFPAIR19",
       "side": "N",
       "net": "D1_TX5_IN+",
-      "width_mm": 0.18796,
+      "width_mm": 0.180442,
       "centerline": [
         [
           47.296939,
@@ -12404,15 +12404,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.180442,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001573
     },
     {
       "pair": "D1_TX3_IN",
       "side": "P",
       "net": "D1_TX3_IN-",
-      "width_mm": 0.18796,
+      "width_mm": 0.180442,
       "centerline": [
         [
           44.929626,
@@ -12820,8 +12820,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.180442,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001979
     },
     {
@@ -13237,14 +13237,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001745
     },
     {
       "pair": "HTX1",
       "side": "P",
       "net": "D1_TX1_IN-",
-      "width_mm": 0.18796,
+      "width_mm": 0.194877,
       "centerline": [
         [
           43.129211,
@@ -13660,8 +13660,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.202997,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001776
     },
     {
@@ -14125,7 +14125,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001504
     },
     {
@@ -14997,7 +14997,7 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.003029
     },
     {
@@ -15313,14 +15313,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001058
     },
     {
       "pair": "DIFFPAIR28",
       "side": "N",
       "net": "CL7_D_IP",
-      "width_mm": 0.191516,
+      "width_mm": 0.198564,
       "centerline": [
         [
           46.718964,
@@ -16276,15 +16276,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.206837,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.003071
     },
     {
       "pair": "DIFFPAIR28",
       "side": "N",
       "net": "CL7_D_IP",
-      "width_mm": 0.18288,
+      "width_mm": 0.16152,
       "centerline": [
         [
           50.712047,
@@ -16640,8 +16640,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.16825,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001916
     },
     {
@@ -16945,14 +16945,14 @@
       "role": "trace",
       "centreline_source": "skeleton",
       "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002205
     },
     {
       "pair": "DIFFPAIR30",
       "side": "P",
       "net": "CL5_D_IN",
-      "width_mm": 0.191516,
+      "width_mm": 0.169147,
       "centerline": [
         [
           40.656546,
@@ -17380,15 +17380,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.176195,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002978
     },
     {
       "pair": "DIFFPAIR30",
       "side": "N",
       "net": "CL5_D_IP",
-      "width_mm": 0.191516,
+      "width_mm": 0.169147,
       "centerline": [
         [
           41.006692,
@@ -18212,15 +18212,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.183855,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.003095
     },
     {
       "pair": "DIFFPAIR30",
       "side": "N",
       "net": "CL5_D_IP",
-      "width_mm": 0.18288,
+      "width_mm": 0.19751,
       "centerline": [
         [
           49.224973,
@@ -18520,15 +18520,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.19751,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002877
     },
     {
       "pair": "DIFFPAIR34",
       "side": "P",
       "net": "CL3_D_IN",
-      "width_mm": 0.191516,
+      "width_mm": 0.183855,
       "centerline": [
         [
           34.779424,
@@ -19348,8 +19348,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.183855,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.003352
     },
     {
@@ -19448,7 +19448,7 @@
       "pair": "DIFFPAIR34",
       "side": "P",
       "net": "CL3_D_IN",
-      "width_mm": 0.18288,
+      "width_mm": 0.190195,
       "centerline": [
         [
           47.280933,
@@ -19908,15 +19908,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.190195,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.000969
     },
     {
       "pair": "DIFFPAIR34",
       "side": "N",
       "net": "CL3_D_IP",
-      "width_mm": 0.191516,
+      "width_mm": 0.176195,
       "centerline": [
         [
           35.223387,
@@ -20736,8 +20736,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.176195,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002839
     },
     {
@@ -20908,7 +20908,7 @@
       "pair": "DIFFPAIR34",
       "side": "N",
       "net": "CL3_D_IP",
-      "width_mm": 0.18288,
+      "width_mm": 0.181709,
       "centerline": [
         [
           47.738573,
@@ -21564,15 +21564,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.19751,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002502
     },
     {
       "pair": "DIFFPAIR38",
       "side": "P",
       "net": "CL1_D_IN",
-      "width_mm": 0.18288,
+      "width_mm": 0.16152,
       "centerline": [
         [
           45.812195,
@@ -21972,15 +21972,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.175565,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.015371
     },
     {
       "pair": "DIFFPAIR38",
       "side": "P",
       "net": "CL1_D_IN",
-      "width_mm": 0.191516,
+      "width_mm": 0.206837,
       "centerline": [
         [
           28.988679,
@@ -22364,15 +22364,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.206837,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.003058
     },
     {
       "pair": "DIFFPAIR38",
       "side": "N",
       "net": "CL1_D_IP",
-      "width_mm": 0.191516,
+      "width_mm": 0.199177,
       "centerline": [
         [
           29.41319,
@@ -23256,15 +23256,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.199177,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002823
     },
     {
       "pair": "DIFFPAIR38",
       "side": "N",
       "net": "CL1_D_IP",
-      "width_mm": 0.18288,
+      "width_mm": 0.16825,
       "centerline": [
         [
           46.258358,
@@ -23648,15 +23648,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.16825,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.007359
     },
     {
       "pair": "D1_RX1_OUT",
       "side": "N",
       "net": "D1_RX1_OUT+",
-      "width_mm": 0.18288,
+      "width_mm": 0.174979,
       "centerline": [
         [
           56.214899,
@@ -23916,15 +23916,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.190195,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.007088
     },
     {
       "pair": "D1_RX1_OUT",
       "side": "N",
       "net": "D1_RX1_OUT+",
-      "width_mm": 0.18288,
+      "width_mm": 0.20541,
       "centerline": [
         [
           58.729717,
@@ -24144,15 +24144,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18288,
-      "width_source": "fitted",
+      "width_edb_mm": 0.19751,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.001263
     },
     {
       "pair": "DIFFPAIR2",
       "side": "N",
       "net": "CL6_D_ON",
-      "width_mm": 0.191516,
+      "width_mm": 0.19029,
       "centerline": [
         [
           56.542965,
@@ -25116,15 +25116,15 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.191516,
-      "width_source": "fitted",
+      "width_edb_mm": 0.206837,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002934
     },
     {
       "pair": "DIFFPAIR2",
       "side": "N",
       "net": "CL6_D_ON",
-      "width_mm": 0.18796,
+      "width_mm": 0.202997,
       "centerline": [
         [
           52.202967,
@@ -25492,8 +25492,8 @@
       "baseline_source": "polygon",
       "role": "trace",
       "centreline_source": "skeleton",
-      "width_edb_mm": 0.18796,
-      "width_source": "fitted",
+      "width_edb_mm": 0.202997,
+      "width_source": "profile_fit",
       "width_fit_dev_mm": 0.002304
     }
   ],

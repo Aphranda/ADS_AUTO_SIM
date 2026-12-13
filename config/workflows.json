@@ -574,6 +574,30 @@
         }
       ],
       "timeout_s": 120
+    },
+    "w18_metric_selftest": {
+      "title": "参数化度量自检（合成用例）",
+      "entry": "tools/workflows/test_param_metrics.py",
+      "args": [
+        "--json",
+        "projects/dsp_cpwg_baseline/runs/param_metric_selftest.json"
+      ],
+      "inputs": [
+        "tools/layout/compare_param_vs_snapshot.py",
+        "tools/layout/param_model_lane.py"
+      ],
+      "artifacts": [
+        "projects/dsp_cpwg_baseline/runs/param_metric_selftest.json"
+      ],
+      "checks": [
+        {
+          "file": "projects/dsp_cpwg_baseline/runs/param_metric_selftest.json",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 120
     }
   },
   "w4_candidates": {
