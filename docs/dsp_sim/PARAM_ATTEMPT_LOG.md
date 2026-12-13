@@ -111,3 +111,5 @@ Owner: DSP_SIM
 | 41 | 12-13 12:55 | **边界改造 阶段 B 打通（多信号层导入）** | 扩展 `simads.hfss.layout`：认可 `metadata.copper_layer` 逐实体落层 + 逐 via 的 top/bottom；生成器把反焊盘切成平面矩形；4 个 edge-gap 端口带 primitive/edge/信号层/参考层声明。导入 `--build-only --port-type layout` **exit 0**，geometry_count=41，`validation.passed=true`、`aedt_status=1` | `layout/quick/import_ports2.log`、`src/simads/hfss/layout.py` | 遗留：diel_2..5 ambiguous net 告警（求解前查清） |
 
 | 42 | 12-13 13:00 | 阶段 B 求解尝试与根因定位 | 4 次配置（edge-gap/wave/gnd-ref/拆网）都能建成并求解，但导出 **4 端口数据被命名成 .s2p**（自带 trace.csv 按 2 端口解析 → 读数不可用）；EDB 检查发现端口网络（P1_T1..）与走线网络（SIG_A/SIG_B）分离 → 端口悬空，S11≈0 dB | `layout/quick/{solve,solve_wave,solve_gndref,solve_nets}.log`、`run_nets/channel.s4p` | 下一轮：建端口时绑定走线图元到端口网络 + 导出改 .s4p |
+
+| 43 | 12-13 13:20 | 阶段 B 端口绑定成功 | 新增 `tools/hfss/bind_layout_ports_edb.py`（EDB 双绑定：走线 + 参考平面）；4 个端口 `created=true` 且网络从 `P1_T1…` 变为 **SIG_A/SIG_B**；几何 `--skip-ports` 建成 41 图元；求解 8 s 返回 solved，但导出 ExportNetworkData 失败 | `layout/quick/port_bind.json`、`solve_bound.log` | 审计的脚本登记检查改读全局 `tools/script_registry.json`（递归含 attic） |

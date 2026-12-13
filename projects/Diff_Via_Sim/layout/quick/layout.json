@@ -925,7 +925,8 @@
           "primitive": "trace_L1_a",
           "edge": 1,
           "signal_layer": "L1",
-          "reference_layer": "L2"
+          "reference_layer": "L2",
+          "reference_primitive": "plane_L2_w"
         }
       }
     },
@@ -947,7 +948,8 @@
           "primitive": "trace_L6_a",
           "edge": 3,
           "signal_layer": "L6",
-          "reference_layer": "L5"
+          "reference_layer": "L5",
+          "reference_primitive": "plane_L5_e"
         }
       }
     },
@@ -969,7 +971,8 @@
           "primitive": "trace_L1_b",
           "edge": 1,
           "signal_layer": "L1",
-          "reference_layer": "L2"
+          "reference_layer": "L2",
+          "reference_primitive": "plane_L2_w"
         }
       }
     },
@@ -991,7 +994,8 @@
           "primitive": "trace_L6_b",
           "edge": 3,
           "signal_layer": "L6",
-          "reference_layer": "L5"
+          "reference_layer": "L5",
+          "reference_primitive": "plane_L5_e"
         }
       }
     }
@@ -1015,7 +1019,8 @@
           "primitive": "trace_L1_a",
           "edge": 1,
           "signal_layer": "L1",
-          "reference_layer": "L2"
+          "reference_layer": "L2",
+          "reference_primitive": "plane_L2_w"
         }
       }
     },
@@ -1037,7 +1042,8 @@
           "primitive": "trace_L6_a",
           "edge": 3,
           "signal_layer": "L6",
-          "reference_layer": "L5"
+          "reference_layer": "L5",
+          "reference_primitive": "plane_L5_e"
         }
       }
     },
@@ -1059,7 +1065,8 @@
           "primitive": "trace_L1_b",
           "edge": 1,
           "signal_layer": "L1",
-          "reference_layer": "L2"
+          "reference_layer": "L2",
+          "reference_primitive": "plane_L2_w"
         }
       }
     },
@@ -1081,7 +1088,8 @@
           "primitive": "trace_L6_b",
           "edge": 3,
           "signal_layer": "L6",
-          "reference_layer": "L5"
+          "reference_layer": "L5",
+          "reference_primitive": "plane_L5_e"
         }
       }
     }

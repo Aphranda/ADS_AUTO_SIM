@@ -298,7 +298,26 @@ def main(argv=None) -> int:
                for p in design.primitives if p.role == "antipad" and p.kind == "box"]
     if cutouts:
         shapes = split_planes_around_clearances(shapes, cutouts)
+
+    def reference_piece(x: float, y: float, layer: str) -> str | None:
+        """Name of the plane piece on `layer` that contains the point."""
+        for s in shapes:
+            if s.get("kind") != "rect":
+                continue
+            meta = s.get("metadata") or {}
+            if meta.get("net") != "GND" or meta.get("copper_layer") != layer:
+                continue
+            if s["x"] <= x <= s["x"] + s["w"] and s["y"] <= y <= s["y"] + s["h"]:
+                return s["name"]
+        return None
     ports = port_shapes(design)
+    # attach each port to the reference plane piece it actually sits over
+    ref_layer_of = {"P1": "L2", "P2": "L5"}
+    for p in ports:
+        group = str(p["metadata"]["group"])
+        piece = reference_piece(float(p["x"]), float(p["y"]), ref_layer_of.get(group, "L2"))
+        if piece:
+            p["metadata"]["hfss"]["reference_primitive"] = piece
     check = geometry_check(shapes, design)
 
     # board outline: 3D Layout needs an explicit boundary; keep it slightly larger

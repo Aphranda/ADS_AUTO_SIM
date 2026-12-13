@@ -169,11 +169,14 @@ def main(argv=None) -> int:
     # registry must not list files that no longer exist. Without this the gate
     # tools/hfss/check_hfss_script_classes.py was never run and the registry
     # drifted to 23 unclassified + 18 stale entries (script sprawl, 2026-12-13).
-    sc_path = REPO / "tools/hfss/script_classes.json"
+    # single source of truth is tools/script_registry.json (the old per-directory
+    # tools/hfss/script_classes.json is kept only as a generated view)
+    sc_path = REPO / "tools/script_registry.json"
     if sc_path.exists():
         reg = json.loads(sc_path.read_text(encoding="utf-8"))
-        listed = set((reg.get("scripts") or {}).keys())
-        on_disk = {p.relative_to(REPO).as_posix() for p in (REPO / "tools/hfss").glob("*.py")}
+        listed = {k for k in (reg.get("scripts") or {}).keys()
+                  if k.startswith("tools/hfss/")}
+        on_disk = {p.relative_to(REPO).as_posix() for p in (REPO / "tools/hfss").rglob("*.py")}
         unclassified = sorted(on_disk - listed)
         stale = sorted(listed - on_disk)
         check("workflows", "script class registry", not unclassified and not stale,

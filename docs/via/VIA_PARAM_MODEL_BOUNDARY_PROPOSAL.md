@@ -166,6 +166,17 @@ HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
 **结论（下一轮入口）**：需要在建端口时把**走线图元绑到端口网络**（或先按端口名建 net、再把图元挂上去），
 并用 4 端口 `.s4p` 命名导出（现在是 `.s2p`，导致 `skrf` 与自带 `*_trace.csv` 都按 2 端口解析，读数不可用）。
 
+**阶段 B 进展（2026-12-13，第二轮）：端口已绑到走线网络**
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 绑定工具 | 新增 `tools/hfss/bind_layout_ports_edb.py`：打开已保存的 `.aedb`，用 `excitation_manager.create_edge_port_on_polygon(signal, reference)` 建端口（走线 + 参考平面双绑定） | 工具已登记（286 脚本） |
+| 绑定结果 | 4 个端口全部 `created=true`，端口网络变成 **SIG_A / SIG_B**（不再是 `P1_T1…` 独立网络） | `layout/quick/port_bind.json` |
+| 几何 | `--skip-ports` 建几何：41 个图元、工程已保存 | `build_noports2.log` |
+| 求解 | `Setup_4to10G` 求解返回 "solved correctly"（8 s），但导出 `ExportNetworkData` 失败 | `solve_bound.log` |
+
+**下一轮**：修导出（或改用 `--export-only` 重试）+ 检查 8 s 求解是否有效；随后用 4 端口数据算 SDD/SCD 并做对照。
+
 ### 阶段 C：切换 W12 与角点表
 
 - W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；

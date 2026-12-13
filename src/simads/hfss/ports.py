@@ -590,6 +590,11 @@ def create_layout_ports(app: Any, layout: dict[str, Any], args: argparse.Namespa
     plan = resolve_layout_port_plan(layout, args)
     created = []
     for port in plan["ports"]:
+        if port.get("reference_primitive"):
+            # bind the port to the trace polygon AND the reference plane polygon
+            # (an app-level edge port leaves the port on its own net -> open)
+            created.append(_create_bound_gap_port(app, port, args))
+            continue
         if port["skipped"]:
             continue
         if port["type"] == "pin-gap":
@@ -640,6 +645,55 @@ def create_layout_ports(app: Any, layout: dict[str, Any], args: argparse.Namespa
                 raise RuntimeError(f"Failed to set differential pair {pair}")
     plan["created_port_numbers"] = [port["number"] for port in plan["ports"] if not port["skipped"]]
     return created, plan
+
+
+def _create_bound_gap_port(app: Any, port: dict[str, Any], args: argparse.Namespace) -> str:
+    """Create one gap port bound to a signal polygon and a reference polygon."""
+    edb = app.modeler.edb
+    name = port["name"]
+    if name in edb.ports:
+        edb.ports[name].delete()
+    sig = next((p for p in edb.modeler.primitives if p.name == port["primitive"]), None)
+    ref = next((p for p in edb.modeler.primitives if p.name == port["reference_primitive"]), None)
+    if sig is None or ref is None:
+        raise RuntimeError(f"Port {name}: primitive/reference not found in EDB "
+                           f"({port['primitive']} / {port['reference_primitive']})")
+    # terminal point = midpoint of the declared edge; reference point = centre of
+    # the reference polygon
+    bbox = sig.bbox()
+    x0, y0, x1, y1 = (bbox[0], bbox[1], bbox[2], bbox[3])
+    edge = int(port["edge"])
+    if edge == 1:       # left
+        terminal = ((x0 + x1) / 2.0 if False else x0, (y0 + y1) / 2.0)
+    elif edge == 3:     # right
+        terminal = (x1, (y0 + y1) / 2.0)
+    elif edge == 0:     # bottom
+        terminal = ((x0 + x1) / 2.0, y0)
+    else:               # top
+        terminal = ((x0 + x1) / 2.0, y1)
+    rb = ref.bbox()
+    reference = ((rb[0] + rb[2]) / 2.0, (rb[1] + rb[3]) / 2.0)
+    created = edb.excitation_manager.create_edge_port_on_polygon(
+        polygon=sig,
+        reference_polygon=ref,
+        terminal_point=[terminal[0], terminal[1]],
+        reference_point=[reference[0], reference[1]],
+        port_name=name,
+        port_impedance=50.0,
+        force_circuit_port=False,
+    )
+    if not created or name not in edb.ports:
+        raise RuntimeError(f"Port {name}: create_edge_port_on_polygon failed")
+    template = hfss_gap_port_template(args)
+    props = edb.ports[name]._hfss_port_property
+    props.hfss_type = template["hfss_type"]
+    props.orientation = template["orientation"]
+    props.layer_alignment = template["layer_alignment"]
+    props.horizontal_extent_factor = template["horizontal_extent_factor"]
+    props.vertical_extent_factor = template["vertical_extent_factor"]
+    props.radial_extent_factor = template["radial_extent_factor"]
+    edb.ports[name]._hfss_port_property = props
+    return name
 
 
 def create_ports(app: Any, layout: dict[str, Any], args: argparse.Namespace) -> tuple[list[str], dict[str, Any]]:

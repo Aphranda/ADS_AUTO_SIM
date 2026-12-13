@@ -1721,6 +1721,13 @@
       "production_allowed": true,
       "creates_layout_geometry": false,
       "notes": "spec -> layout JSON for the differential via channel (pure computation, no AEDT); stage A of VIA_PARAM_MODEL_BOUNDARY_PROPOSAL"
+    },
+    "tools/hfss/bind_layout_ports_edb.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "binds layout-declared ports to signal+reference polygons in the EDB (app-level edge ports stay on their own net -> open)"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
