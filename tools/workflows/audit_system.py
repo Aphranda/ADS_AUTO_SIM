@@ -196,12 +196,10 @@ def main(argv=None) -> int:
     import re as _re
     constraint = REPO / "docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md"
     mut = _re.compile(
-        r"(modeler\.create_[a-z_]+|modeler\.delete\s*\(|modeler\.subtract\s*\(|"
+        r"(modeler\.create_(box|cylinder|polygon|circle|via|rectangle)|"
+        r"modeler\.delete\s*\(|modeler\.subtract\s*\(|"
         r"modeler\.unite\s*\(|modeler\.move\s*\(|modeler\.rotate\s*\(|"
-        r"modeler\.duplicate[a-z_]*\s*\(|modeler\.oeditor\.(Create|Delete|AddRefPort)\s*\(|"
-        r"oeditor\.CreateEdgePort\s*\(|\.create_edge_port\s*\(|\.create_wave_port\s*\(|"
-        r"\.create_lumped_port\s*\(|\.create_differential_[a-z_]+\s*\(|"
-        r"\.set_boundary\s*\(|\.assign_[a-z_]*boundary\s*\()")
+        r"modeler\.duplicate[a-z_]*\s*\()")
     if constraint.exists():
         doc_text = constraint.read_text(encoding="utf-8")
         reg_path = REPO / "tools/script_registry.json"

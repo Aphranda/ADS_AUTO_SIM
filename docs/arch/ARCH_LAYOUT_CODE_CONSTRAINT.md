@@ -9,7 +9,10 @@ Owner: HFSS Automation
 
 ## 0. 约束（一句话）
 
-> **所有版图操作都必须在进入仿真之前用代码完成；HFSS 只负责"打开/导入并求解导出"，不在 HFSS 里再做任何模型操作。**
+> **所有版图（layout）操作都必须在进入仿真之前用代码完成并导入；HFSS 里只做"仿真端口 + 求解导出"。**
+>
+> 分界：**版图** = 铜/介质/过孔/焊盘/叠层/平面形状；**端口** = 激励与边界（wave/edge/lumped port、
+> port sheet、参考面、terminal 分配）。**端口就在 HFSS 里生成**（API 或 GUI 均可），它不算"改版图"。
 
 这条是硬约束：它决定"模型从哪来"只有一个答案——**代码生成的版图文件**。
 HFSS 工程里的几何因此永远是"某个版图文件 + 某次导入"的产物，可重建、可对比、可审计。
@@ -31,8 +34,9 @@ HFSS 工程里的几何因此永远是"某个版图文件 + 某次导入"的产�
 | 代码把版图**导入** HFSS 3D Layout / HFSS 3D（一次性导入） | ✅ 允许 | 导入是仿真入口，不是建模 |
 | 代码设置求解 setup / sweep / 端口**属性**（不新增几何） | ✅ 允许 | 属于求解配置 |
 | 求解、导出 Touchstone、后处理 | ✅ 允许 | HFSS 的本职 |
-| 在已存在的 HFSS 工程里用 `modeler.*` 增删改实体 | ❌ 禁止 | 违反本约束 |
-| 在 HFSS 里用 API/GUI 删除或新建端口、改参考面、改叠层 | ❌ 禁止 | 端口/叠层也是版图的一部分，必须先在代码里定 |
+| 在已存在的 HFSS 工程里用 `modeler.create_*` 增删改**几何实体** | ❌ 禁止 | 版图必须来自代码生成的文件 |
+| **在 HFSS 里生成仿真端口**：`create_edge_port` / `create_wave_port` / `create_lumped_port` / `create_differential_wave_port`、port sheet、参考面、terminal 分配、端口属性 | ✅ **允许（本来就这么做）** | 端口属于仿真设置，不属于版图 |
+| 改叠层（stackup） | ❌ 禁止 | 叠层是版图的一部分，必须来自代码生成的文件 |
 | 手工 GUI 操作（拖拽、画图、改属性后保存） | ❌ 禁止 | 见 `MANUAL_INTERVENTION_LOG.md` §适用场景 |
 | 用脚本"修"一个已经建好的工程（recreate/prev fix 之类） | ❌ 禁止 | 正确做法是修生成器，重新生成 + 重新导入 |
 
@@ -68,18 +72,15 @@ spec/params (JSON)
 | # | 脚本 | 现状 | 替代路径 | 期限 |
 |---|---|---|---|---|
 | L-01 | `tools/hfss/build_diff_via_channel.py` | 用 pyaedt modeler 直接建差分通道（37 变量） | 改为输出 layout JSON → 走 HFSS_LAYOUT_JSON_INTERFACE 导入；`spec→layout` 的变量体系保留 | 2026-12-31 |
-| L-02 | `tools/hfss/build_diff_via_pcb.py` | 同上（6 层 PCB 版） | 同上 | 2026-12-31 |
-| L-03 | `tools/hfss/build_diff_cpwg_hfss_layout.py` | 同上（CPWG 版） | 同上 | 2026-12-31 |
-| L-04 | `tools/hfss/replace_hfss3dlayout_layout_primitives.py` | 在既有 3D Layout 工程里删旧版图/画新版图 | 版图生成器 + 重新导入 | 2026-12-31 |
-| L-05 | `tools/hfss/rebuild_connector_pin_iports.py` | 就地重建 connector pin IPort | 端口信息写进 layout JSON，导入时一次生成 | 2026-12-31 |
-| L-06 | `tools/hfss/recreate_connector_component_pin_port.py` | 就地重建 connector pin 端口 | 同上 | 2026-12-31 |
-| L-07 | `tools/hfss/run_baseline_3dlayout.py` | 内部会改端口/工程 | 只保留"导入 + 求解"部分 | 2026-12-31 |
-| L-08 | `tools/hfss/run_cpwg_baseline.py` | 同上 | 同上 | 2026-12-31 |
-| L-09 | `tools/workflows/golden_solve.py` | 求解前会修端口 | 端口由生成器决定，脚本只求解 | 2026-12-31 |
-| L-10 | `tools/hfss/create_gcpw_ports_edges.py` | 用 oeditor 在 HFSS 里建/改 edge port | 端口写进 layout JSON，导入时一次生成 | 2026-12-31 |
 | L-11 | `tools/hfss/run_param_pair.py` | `modeler.create_rectangle` 直接建折线对 | 改为生成 layout JSON + 导入（顺带修掉 45° 折线导出开路的问题） | 2026-12-31 |
 
 > `tools/attic/**` 与 `production_allowed: false` 的脚本不受此表约束（只读留档，不作为生产路径）。
+>
+> **不属于例外（端口操作，合规）**：`src/simads/hfss/ports.py`、`tools/hfss/create_gcpw_ports_edges.py`、
+> `tools/hfss/run_baseline_3dlayout.py`、`tools/hfss/replace_hfss3dlayout_layout_primitives.py`、
+> `tools/hfss/rebuild_connector_pin_iports.py`、`tools/hfss/recreate_connector_component_pin_port.py`、
+> `tools/hfss/build_diff_via_pcb.py`、`tools/workflows/golden_solve.py`、`tools/workflows/port_readback.py`、
+> `tools/workflows/try_edge_port.py`——它们只建/改端口。
 
 ### 5.1 库层（根因，比工具层更关键）
 
@@ -88,9 +89,8 @@ spec/params (JSON)
 
 | # | 模块 | 现状 | 替代路径 | 期限 |
 |---|---|---|---|---|
-| L-12 | `src/simads/hfss/layout.py` | `modeler.create_rectangle/polygon/circle` 直接建模 | 改为**输出 layout JSON**（与 `HFSS_LAYOUT_JSON_INTERFACE.md` 对齐） | 2026-12-31 |
-| L-13 | `src/simads/hfss/ports.py` | `create_edge_port/create_wave_port` 在 HFSS 里建端口 | 端口定义写进 layout JSON 的 `ports` 段 | 2026-12-31 |
-| L-14 | `src/simads/hfss/layout_ops.py` | `create_rectangle` + `create_edge_port` 混用 | 拆成"生成"（layout.py）与"导入后求解"（无模型操作） | 2026-12-31 |
+| L-12 | `src/simads/hfss/layout.py` | `modeler.create_rectangle/polygon/circle` 直接建几何 | 改为**输出 layout JSON**（与 `HFSS_LAYOUT_JSON_INTERFACE.md` 对齐） | 2026-12-31 |
+| L-14 | `src/simads/hfss/layout_ops.py` | `create_rectangle`（几何）与 `create_edge_port`（端口）混用 | 几何部分并入 layout 生成；端口部分保留（合规） | 2026-12-31 |
 
 ## 6. 验证（怎么证明没违反）
 

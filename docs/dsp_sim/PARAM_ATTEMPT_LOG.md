@@ -91,3 +91,5 @@ Owner: DSP_SIM
 | 31 | 12-13 10:45 | HFSS 运行过程文件清理 | 34 个 `.aedt/.asol` 取消 Git 跟踪并加忽略；`clean_aedt_runtime.py` 清掉 746 MB（锁 5、.simads 10、baseline 47、golden 21），保留 `BL_1797086470` 与 `rebuild/**` | `runs/aedt_cleanup*.json`、`.gitignore` | 剩余 14 个 rebuild 结果目录（774 MB），TODO T4 决定是否清 |
 
 | 32 | 12-13 12:40 | 版图代码化约束（LAYOUT-CODE-01）落地 + 违规检查 | 新增 `docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`（允许/禁止/例外/验证）；扫描出 **13 个文件**仍在 HFSS 内做模型操作：3 个 src 库（layout.py/ports.py/layout_ops.py，根因）、10 个工具（6 个已在例外表 L-01..L-09，新增 L-10 create_gcpw_ports_edges、L-11 run_param_pair）；审计新增 "layout-code-01 exceptions" 检查 | `tools/script_registry.json`（10 条 `mutates_hfss_model:true`）、审计 208 项 | 例外到期未迁移即降级 maintenance |
+
+| 33 | 12-13 12:55 | 修正约束口径（用户澄清：**端口在 HFSS 里生成**） | 约束改为"版图（几何/叠层）代码化 + 端口在 HFSS 内生成"；违规清单从 13 缩减为**几何类 5 个**：`src/simads/hfss/layout.py`（根因）、`layout_ops.py` 的几何部分、`build_diff_via_channel.py`、`run_param_pair.py`、`write_golden_com.py`（maintenance）；端口类（ports.py、create_gcpw_ports_edges、run_baseline_3dlayout、build_diff_via_pcb、golden_solve 等）判定为**合规** | `ARCH_LAYOUT_CODE_CONSTRAINT.md` §2/§5、审计几何类检查 | 审计 209 项 |

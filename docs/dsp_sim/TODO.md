@@ -23,7 +23,7 @@ Owner: DSP_SIM
 
 | # | 待办 | 现状 | 判据 | 状态 |
 |---|---|---|---|---|
-| **L-01** | **版图代码化改造（LAYOUT-CODE-01）**：把"在 HFSS 里建模"改成"代码生成 layout → 导入 → 求解" | 检查结果：13 个文件仍在 HFSS 里做模型操作，其中 **3 个 src 库模块**（`hfss/layout.py`、`hfss/ports.py`、`hfss/layout_ops.py`）是根因；工具层 10 个（6 个已登记例外，新增 L-10/L-11） | `src/simads/hfss/{layout,ports,layout_ops}.py` 不再调用 `modeler.create_*`/`create_*_port`；`build_*` 只输出 layout JSON；审计 "layout-code-01 exceptions" 例外表为空 | ☐ **最高优先** |
+| **L-01** | **版图代码化改造（LAYOUT-CODE-01）**：几何在代码里生成 layout → 导入 → HFSS 只建端口 + 求解 | 复核（按"端口在 HFSS 内生成"口径）：**几何违规只剩 5 个** —— `src/simads/hfss/layout.py`（根因）、`layout_ops.py` 的几何部分、`build_diff_via_channel.py`、`run_param_pair.py`、`write_golden_com.py`（maintenance）；端口类工具全部合规 | `src/simads/hfss/layout.py` 不再 `modeler.create_*`；`build_diff_via_channel` 输出 layout JSON 后导入；审计 "layout-code-01 exceptions" 例外表为空 | ☐ **最高优先** |
 | S1 | 11 个"round 时代"一次性脚本：折叠进工作流或删除 | `tools/workflows/` 下 `ablate_golden.py`、`build_golden_model.py`、`edb_ports_make.py`、`fix_ports_solve.py`、`port_readback.py`、`rebuild_ports_v2.py`、`rebuild_ports_validate.py`、`solve_golden_gui.py`、`solve_golden_wait.py`、`write_golden_com.py`、`try_edge_port.py`（登记表里已标 `production_allowed=false`） | 删除或改造成 W 系列入口；脚本登记表无 leftover | ☐ |
 | S2 | ~~`tools/` 根目录脚本分流~~ | 已从 113 降到 **70**：14 个项目专用脚本 → `tools/attic/`，29 个 round 时代候选生成器 → `tools/attic/round_candidates/`；地图见 `tools/README.md` | 剩余 70 个按域再分流（可选） | ☑ 部分完成 |
 | S3 | 脚本登记表的启发式分类需要人工复核（267 条里 `production_allowed=true` 的一批可能含一次性脚本） | 本轮用 `check_script_registry --emit` 生成 | 逐个目录复核后 `notes` 写清用途 | ☐ |
