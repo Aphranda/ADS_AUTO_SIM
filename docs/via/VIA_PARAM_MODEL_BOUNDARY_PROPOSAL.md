@@ -192,6 +192,24 @@ HFSS 3D Layout 导入（tools/hfss/run_*_3dlayout.py）
 1. 用**已知良好的简化结构**（例：同一 layout 契约下的 2 层 50 Ω 微带）跑通"导入→端口→求解→S 参数合理"，隔离问题在"导入链路"还是"我们的 6 层通道布局"；
 2. 若链路没问题，再查通道的过孔/焊盘连接（L1 焊盘 vs 过孔柱 vs L6 焊盘）。
 
+**阶段 B 进展（2026-12-13，第四轮）：隔离实验证明导入链路本身是好的**
+
+隔离件：`projects/Diff_Via_Sim/layout/iso2l_entry/layout.json` —— RO4003C 8 mil 双层、20 mm 单端 50 Ω 微带、2 个 edge-gap 端口（`input_feed`/`output_feed` 形状名 + `--p1-edge 1 --p2-edge 3`）。
+
+| 指标 | 值 | 判读 |
+|---|---|---|
+| S11 @0.05 GHz | **−60.8 dB** | 端口与参考连接正常 |
+| S11 @10 GHz | **−32.0 dB** | 回损良好 |
+| S21 @0.05 GHz | −0.007 dB | 传输正常 |
+| S21 @10 GHz | −0.78 dB | 20 mm 微带损耗合理 |
+| 求解 | `Setup_4to10G solved correctly`，1 m 23 s | 正常量级 |
+
+**结论**：`layout JSON → HFSS 3D Layout → edge-gap 端口 → 求解 → s2p` 这条**导入链路是通的**；
+6 层通道模型的开路问题出在**通道自身**（端口建法/参考层方向/过孔-焊盘连接），不是导入能力。
+
+**下一轮**：把通道布局改成与隔离件同一套"可用配方"——端口形状命名 + 显式 edge + 方向（L6 底面微带的参考平面在上方，
+`Layer Alignment` 可能需要 `Lower`），再逐端验证（先只建近端 2 端口，确认 S11 正常后再加远端）。
+
 ### 阶段 C：切换 W12 与角点表
 
 - W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；

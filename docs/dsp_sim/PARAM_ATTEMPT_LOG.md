@@ -115,3 +115,5 @@ Owner: DSP_SIM
 | 43 | 12-13 13:20 | 阶段 B 端口绑定成功 | 新增 `tools/hfss/bind_layout_ports_edb.py`（EDB 双绑定：走线 + 参考平面）；4 个端口 `created=true` 且网络从 `P1_T1…` 变为 **SIG_A/SIG_B**；几何 `--skip-ports` 建成 41 图元；求解 8 s 返回 solved，但导出 ExportNetworkData 失败 | `layout/quick/port_bind.json`、`solve_bound.log` | 审计的脚本登记检查改读全局 `tools/script_registry.json`（递归含 attic） |
 
 | 44 | 12-13 13:40 | 阶段 B 诊断：求解无效的根因 | 打开已建工程发现 `ports: []`（AEDT 无激励）；pyedb 建的"双绑定"端口**保存后消失**；`EdgeTerminal.net` 无 setter 无法重绑；仓库边编号约定 top0/left1/bottom2/right3，我们用的 1/3 正确 | `.simads/diag_solve.py` 输出、`dv_3dl_bound.aedb` 只读检查 | 下一步：用 2 层微带验证"导入→端口→求解"链路，再查通道过孔/焊盘 |
+
+| 45 | 12-13 13:55 | **隔离实验：导入链路本身正常** | 手写 2 层 50 Ω 微带夹具（`layout/iso2l_entry`，RO4003C 8 mil、20 mm、2 个 edge-gap 端口）：**S11 −60.8 dB @0.05 GHz、−32 dB @10 GHz；S21 −0.007 → −0.78 dB**，求解 1 m 23 s。证明 `layout JSON → 3D Layout → 端口 → 求解` 链路可用，开路问题在 6 层通道自身（端口建法/参考层方向/过孔-焊盘） | `layout/iso2l_entry/run/*_trace.csv` | 下一轮把通道改成同一套可用配方 |
