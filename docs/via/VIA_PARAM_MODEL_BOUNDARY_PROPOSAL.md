@@ -265,6 +265,21 @@ PyAEDT ERROR: 'nonetype' object is not iterable on create_via
 2. 或把 6 层通道拆成"无过孔直连（L1 全通）+ 过孔单独验证"两步，先证明多信号层求解，再补过孔；
 3. 每次崩溃后清理 `.simads/aedt_automation.lock`（残留锁会让下一次运行直接卡死 10 分钟）。
 
+### 阶段 B 隔离矩阵（2026-12-13，第八轮，最新）
+
+| 用例 | 叠层 | 过孔 | 端口 | 结果 | 判读 |
+|---|---|---|---|---|---|
+| 2 层 20 mm 微带 | RO4003C 8 mil | 无 | edge-gap ×2 | **S11 −60.8 dB / S21 −0.78 dB @10 GHz** | 链路可用 |
+| 6 层 L1 微带 | DIFF_VIA_6L | 无 | edge-gap ×2 | **S11 −49.3 dB / S21 −0.13 dB @4 GHz** | 顶面（参考在下）OK |
+| 6 层 L6 微带 | DIFF_VIA_6L | 无 | edge-gap ×2 | S11 −30 dB @0.05 GHz 但 **−4.2 dB @2.5 GHz、−5.1 dB @10 GHz**；S21 −0.009 → −2.2 dB | 底面（参考在上）**端口方向不对**，高频回损差 |
+| 6 层差分通道 | DIFF_VIA_6L | 有 | 4 × wave（双导体） | **AEDT 崩溃**（`create_via` → pyaedt 叠层查询 `None`） | 过孔+自建叠层组合触发 |
+
+**剩余两个明确问题**：
+
+1. **底面（L6）端口方向**：`edge-gap` 模板固定 `Orientation=Vertical, Layer Alignment=Upper`；
+   L6 的参考平面在**上方**，需要 `Lower`（模板里加一个按层选择 alignment 的参数）；
+2. **过孔建法**：绕开 pyaedt `create_via`，改用 EDB via API（或先"无孔 L1↔L6 直连"验证多信号层求解，再补孔）。
+
 ### 阶段 C：切换 W12 与角点表
 
 - W12 改为"生成 layout → 导入 → 求解 → 打分"，manifest 的 `artifacts` 必含 layout JSON；
