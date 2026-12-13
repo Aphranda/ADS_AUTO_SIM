@@ -27,6 +27,7 @@ REQUIRED_DOCS = [
     "docs/REFACTOR_PLAN.md",
     "docs/dsp_sim/PROJECT_SYSTEM.md",
     "docs/dsp_sim/PARAM_EXTRACTION.md",
+    "docs/dsp_sim/PARAM_ATTEMPT_LOG.md",
 ]
 REQUIRED_SKILLS = [
     "docs/skills/roi-next-step.md",
@@ -153,6 +154,23 @@ def main(argv=None) -> int:
               f"status={b.get('status')} variables={nvars}")
     else:
         check("workflows", "parametric model", False, "rebuild/build.json missing")
+
+    # 4f. script-class registry: every tools/hfss/*.py must be classified and the
+    # registry must not list files that no longer exist. Without this the gate
+    # tools/hfss/check_hfss_script_classes.py was never run and the registry
+    # drifted to 23 unclassified + 18 stale entries (script sprawl, 2026-12-13).
+    sc_path = REPO / "tools/hfss/script_classes.json"
+    if sc_path.exists():
+        reg = json.loads(sc_path.read_text(encoding="utf-8"))
+        listed = set((reg.get("scripts") or {}).keys())
+        on_disk = {p.relative_to(REPO).as_posix() for p in (REPO / "tools/hfss").glob("*.py")}
+        unclassified = sorted(on_disk - listed)
+        stale = sorted(listed - on_disk)
+        check("workflows", "script class registry", not unclassified and not stale,
+              f"unclassified={len(unclassified)} stale={len(stale)} "
+              f"{unclassified[:3] if unclassified else ''}{stale[:3] if stale else ''}")
+    else:
+        check("workflows", "script class registry", False, "script_classes.json missing")
 
     # 4c. evidence index coverage: every score.json must be listed in the index,
     # otherwise the "current conclusions" page silently drifts from the data.

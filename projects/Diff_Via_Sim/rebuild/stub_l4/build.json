@@ -152,12 +152,12 @@
       }
     ],
     "counts": {
-      "primitives": 49,
-      "booleans": 12,
+      "primitives": 51,
+      "booleans": 14,
       "copper": 34,
       "dielectric": 5,
       "drill": 6,
-      "antipad": 3
+      "antipad": 5
     },
     "findings": [
       {
@@ -338,7 +338,7 @@
         "check": "Z_solid_count",
         "ok": true,
         "severity": "info",
-        "detail": "49 primitives, 12 boolean operations, 2 ports"
+        "detail": "51 primitives, 14 boolean operations, 2 ports"
       }
     ],
     "failed_checks": [
@@ -396,7 +396,7 @@
     "z10": "z9-Die_h",
     "z11": "z10-Cu_t"
   },
-  "solid_count": 49,
+  "solid_count": 51,
   "booleans": [
     {
       "op": "subtract",
@@ -416,6 +416,16 @@
     {
       "op": "subtract",
       "target": "plane_L5",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "plane_L4",
+      "ok": true
+    },
+    {
+      "op": "subtract",
+      "target": "plane_L4",
       "ok": true
     },
     {
@@ -449,7 +459,8 @@
         "trace_L1_a",
         "trace_L6_a",
         "barrel_a",
-        "pad_L1_a"
+        "pad_L1_a",
+        "pad_L4_a"
       ],
       "ok": true
     },
@@ -459,7 +470,8 @@
         "trace_L1_b",
         "trace_L6_b",
         "barrel_b",
-        "pad_L1_b"
+        "pad_L1_b",
+        "pad_L4_b"
       ],
       "ok": true
     },
@@ -495,11 +507,11 @@
     },
     {
       "op": "delete_tools",
-      "count": 9,
+      "count": 11,
       "ok": true
     }
   ],
-  "radiation": "Rad__45VMGE",
+  "radiation": "Rad__LSVJIK",
   "ports": [
     {
       "name": "port1",
@@ -756,7 +768,7 @@
     {
       "name": "plane_L2",
       "material": "copper",
-      "volume_mm3": 16.981466,
+      "volume_mm3": 16.543979,
       "bbox_mm": [
         [
           0.0,
@@ -774,7 +786,7 @@
     {
       "name": "trace_L1_a",
       "material": "copper",
-      "volume_mm3": 0.412334,
+      "volume_mm3": 0.414352,
       "bbox_mm": [
         [
           0.0,
@@ -792,7 +804,7 @@
     {
       "name": "trace_L1_b",
       "material": "copper",
-      "volume_mm3": 0.412334,
+      "volume_mm3": 0.414352,
       "bbox_mm": [
         [
           0.0,
@@ -806,68 +818,6 @@
         ]
       ],
       "united": true
-    },
-    {
-      "name": "pad_L4_a",
-      "material": "copper",
-      "volume_mm3": 0.005838,
-      "bbox_mm": [
-        [
-          9.7714,
-          -0.60706,
-          -0.99568
-        ],
-        [
-          10.2286,
-          -0.14986,
-          -0.96012
-        ]
-      ],
-      "plan_bbox_mm": [
-        [
-          9.7714,
-          -0.60706,
-          -0.99568
-        ],
-        [
-          10.2286,
-          -0.14986,
-          -0.96012
-        ]
-      ],
-      "max_bbox_delta_mm": 0.0,
-      "bbox_match": true
-    },
-    {
-      "name": "pad_L4_b",
-      "material": "copper",
-      "volume_mm3": 0.005838,
-      "bbox_mm": [
-        [
-          9.7714,
-          0.14986,
-          -0.99568
-        ],
-        [
-          10.2286,
-          0.60706,
-          -0.96012
-        ]
-      ],
-      "plan_bbox_mm": [
-        [
-          9.7714,
-          0.14986,
-          -0.99568
-        ],
-        [
-          10.2286,
-          0.60706,
-          -0.96012
-        ]
-      ],
-      "max_bbox_delta_mm": 0.0,
-      "bbox_match": true
     },
     {
       "name": "air_box",
@@ -902,7 +852,7 @@
     }
   ],
   "readback": {
-    "count": 11,
+    "count": 9,
     "bbox_mismatch": [],
     "missing_plan": [
       "plane_L2",
@@ -916,204 +866,204 @@
   "lifecycle": {
     "label": "build_diff_via_channel",
     "status": "ok",
-    "started_epoch": 1797093430.984,
-    "elapsed_s": 13.031,
+    "started_epoch": 1797093783.804,
+    "elapsed_s": 12.985,
     "event_count": 26,
     "events": [
       {
         "label": "build_diff_via_channel",
         "operation": "lifecycle_start",
         "status": "running",
-        "timestamp_epoch": 1797093430.984,
+        "timestamp_epoch": 1797093783.804,
         "elapsed_s": 0.0
       },
       {
         "label": "build_diff_via_channel",
         "operation": "launch_hfss",
         "status": "running",
-        "timestamp_epoch": 1797093431.243,
-        "elapsed_s": 0.266
+        "timestamp_epoch": 1797093784.044,
+        "elapsed_s": 0.235
       },
       {
         "label": "build_diff_via_channel",
         "operation": "launch_hfss",
         "status": "ok",
-        "timestamp_epoch": 1797093441.399,
-        "elapsed_s": 10.422,
-        "duration_s": 10.156
+        "timestamp_epoch": 1797093794.077,
+        "elapsed_s": 10.266,
+        "duration_s": 10.031
       },
       {
         "label": "build_diff_via_channel",
         "operation": "materials",
         "status": "running",
-        "timestamp_epoch": 1797093441.414,
-        "elapsed_s": 10.438
+        "timestamp_epoch": 1797093794.09,
+        "elapsed_s": 10.282
       },
       {
         "label": "build_diff_via_channel",
         "operation": "materials",
         "status": "ok",
-        "timestamp_epoch": 1797093441.593,
-        "elapsed_s": 10.61,
-        "duration_s": 0.172
+        "timestamp_epoch": 1797093794.263,
+        "elapsed_s": 10.453,
+        "duration_s": 0.171
       },
       {
         "label": "build_diff_via_channel",
         "operation": "variables",
         "status": "running",
-        "timestamp_epoch": 1797093441.593,
-        "elapsed_s": 10.61
+        "timestamp_epoch": 1797093794.263,
+        "elapsed_s": 10.453
       },
       {
         "label": "build_diff_via_channel",
         "operation": "variables",
         "status": "ok",
-        "timestamp_epoch": 1797093441.948,
-        "elapsed_s": 10.969,
-        "duration_s": 0.359
+        "timestamp_epoch": 1797093794.602,
+        "elapsed_s": 10.797,
+        "duration_s": 0.344
       },
       {
         "label": "build_diff_via_channel",
         "operation": "geometry",
         "status": "running",
-        "timestamp_epoch": 1797093441.949,
-        "elapsed_s": 10.969
+        "timestamp_epoch": 1797093794.602,
+        "elapsed_s": 10.797
       },
       {
         "label": "build_diff_via_channel",
         "operation": "geometry",
         "status": "ok",
-        "timestamp_epoch": 1797093442.637,
-        "elapsed_s": 11.656,
-        "duration_s": 0.687
+        "timestamp_epoch": 1797093795.327,
+        "elapsed_s": 11.516,
+        "duration_s": 0.719
       },
       {
         "label": "build_diff_via_channel",
         "operation": "booleans",
         "status": "running",
-        "timestamp_epoch": 1797093442.637,
-        "elapsed_s": 11.656
+        "timestamp_epoch": 1797093795.327,
+        "elapsed_s": 11.516
       },
       {
         "label": "build_diff_via_channel",
         "operation": "booleans",
         "status": "ok",
-        "timestamp_epoch": 1797093442.872,
-        "elapsed_s": 11.891,
-        "duration_s": 0.235
+        "timestamp_epoch": 1797093795.578,
+        "elapsed_s": 11.766,
+        "duration_s": 0.25
       },
       {
         "label": "build_diff_via_channel",
         "operation": "radiation_boundary",
         "status": "running",
-        "timestamp_epoch": 1797093442.872,
-        "elapsed_s": 11.891
+        "timestamp_epoch": 1797093795.578,
+        "elapsed_s": 11.766
       },
       {
         "label": "build_diff_via_channel",
         "operation": "radiation_boundary",
         "status": "ok",
-        "timestamp_epoch": 1797093442.881,
-        "elapsed_s": 11.891,
-        "duration_s": 0.0
+        "timestamp_epoch": 1797093795.676,
+        "elapsed_s": 11.86,
+        "duration_s": 0.094
       },
       {
         "label": "build_diff_via_channel",
         "operation": "ports",
         "status": "running",
-        "timestamp_epoch": 1797093442.881,
-        "elapsed_s": 11.891
+        "timestamp_epoch": 1797093795.676,
+        "elapsed_s": 11.86
       },
       {
         "label": "build_diff_via_channel",
         "operation": "ports",
         "status": "ok",
-        "timestamp_epoch": 1797093443.385,
-        "elapsed_s": 12.406,
+        "timestamp_epoch": 1797093796.191,
+        "elapsed_s": 12.375,
         "duration_s": 0.515
       },
       {
         "label": "build_diff_via_channel",
         "operation": "differential_pairs",
         "status": "running",
-        "timestamp_epoch": 1797093443.386,
-        "elapsed_s": 12.406
+        "timestamp_epoch": 1797093796.191,
+        "elapsed_s": 12.375
       },
       {
         "label": "build_diff_via_channel",
         "operation": "differential_pairs",
         "status": "ok",
-        "timestamp_epoch": 1797093443.394,
-        "elapsed_s": 12.406,
-        "duration_s": 0.0
-      },
-      {
-        "label": "build_diff_via_channel",
-        "operation": "setup_and_sweep",
-        "status": "running",
-        "timestamp_epoch": 1797093443.394,
-        "elapsed_s": 12.406
-      },
-      {
-        "label": "build_diff_via_channel",
-        "operation": "setup_and_sweep",
-        "status": "ok",
-        "timestamp_epoch": 1797093443.548,
-        "elapsed_s": 12.563,
-        "duration_s": 0.157
-      },
-      {
-        "label": "build_diff_via_channel",
-        "operation": "validation_check",
-        "status": "running",
-        "timestamp_epoch": 1797093443.548,
-        "elapsed_s": 12.563
-      },
-      {
-        "label": "build_diff_via_channel",
-        "operation": "validation_check",
-        "status": "ok",
-        "timestamp_epoch": 1797093443.68,
-        "elapsed_s": 12.703,
-        "duration_s": 0.14
-      },
-      {
-        "label": "build_diff_via_channel",
-        "operation": "readback",
-        "status": "running",
-        "timestamp_epoch": 1797093443.68,
-        "elapsed_s": 12.703
-      },
-      {
-        "label": "build_diff_via_channel",
-        "operation": "readback",
-        "status": "ok",
-        "timestamp_epoch": 1797093443.707,
-        "elapsed_s": 12.719,
+        "timestamp_epoch": 1797093796.2,
+        "elapsed_s": 12.391,
         "duration_s": 0.016
       },
       {
         "label": "build_diff_via_channel",
+        "operation": "setup_and_sweep",
+        "status": "running",
+        "timestamp_epoch": 1797093796.2,
+        "elapsed_s": 12.391
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "setup_and_sweep",
+        "status": "ok",
+        "timestamp_epoch": 1797093796.348,
+        "elapsed_s": 12.532,
+        "duration_s": 0.141
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "validation_check",
+        "status": "running",
+        "timestamp_epoch": 1797093796.349,
+        "elapsed_s": 12.532
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "validation_check",
+        "status": "ok",
+        "timestamp_epoch": 1797093796.465,
+        "elapsed_s": 12.657,
+        "duration_s": 0.125
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "readback",
+        "status": "running",
+        "timestamp_epoch": 1797093796.465,
+        "elapsed_s": 12.657
+      },
+      {
+        "label": "build_diff_via_channel",
+        "operation": "readback",
+        "status": "ok",
+        "timestamp_epoch": 1797093796.492,
+        "elapsed_s": 12.688,
+        "duration_s": 0.031
+      },
+      {
+        "label": "build_diff_via_channel",
         "operation": "save_project",
         "status": "running",
-        "timestamp_epoch": 1797093443.707,
-        "elapsed_s": 12.719
+        "timestamp_epoch": 1797093796.492,
+        "elapsed_s": 12.688
       },
       {
         "label": "build_diff_via_channel",
         "operation": "save_project",
         "status": "ok",
-        "timestamp_epoch": 1797093444.013,
-        "elapsed_s": 13.031,
-        "duration_s": 0.312
+        "timestamp_epoch": 1797093796.796,
+        "elapsed_s": 12.985,
+        "duration_s": 0.297
       },
       {
         "label": "build_diff_via_channel",
         "operation": "lifecycle_finish",
         "status": "ok",
-        "timestamp_epoch": 1797093444.016,
-        "elapsed_s": 13.031,
-        "total_elapsed_s": 13.031
+        "timestamp_epoch": 1797093796.803,
+        "elapsed_s": 12.985,
+        "total_elapsed_s": 12.985
       }
     ],
     "event_log": "D:\\Work\\ADS_AUTO_SIM\\projects\\Diff_Via_Sim\\rebuild\\stub_l4\\diff_via_channel.events.jsonl"

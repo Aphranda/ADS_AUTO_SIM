@@ -1,0 +1,72 @@
+# 参数化通道：尝试与决策日志（Attempt Log）
+
+Status: Active
+Domain: DSP_SIM / PARAM
+Canonical: `docs/dsp_sim/PARAM_ATTEMPT_LOG.md`
+Related: `docs/dsp_sim/PARAM_MODELING.md`、`docs/dsp_sim/HANDOVER.md`、`docs/dsp_sim/OPEN_SOURCE_REFERENCES.md`
+
+> 规矩：**每一次探究/尝试都要留下"做了什么、结果、证据文件、结论"**，失败也要记录。
+> 结论进 `PARAM_MODELING.md`（可读的当前状态），过程进本文件（时间顺序，不删）。
+> 只写在 `.simads/` 里的一次性脚本不算记录——脚本会被删掉，记录必须留在仓库里。
+
+## 1. 时间线（2026-12-12 → 2026-12-13）
+
+| # | 时间 | 尝试 | 结果 | 证据 | 结论 / 处置 |
+|---|---|---|---|---|---|
+| 1 | 12-12 晚 | `diff-se` 端口方案（近端差分 + 远端 2×50 Ω 单端） | 构建 ok，3 端口 / 4 terminal，sheet_match 全 True | `rebuild/diff_se/build.json` | 保留（R88 关闭） |
+| 2 | 12-12 晚 | 差分对声明（R89） | 发现 builder 的 `_define_differential_pairs` 已声明 → 导出即混合模 | s4p 端口头 `Diff_port1/Comm_port1/...` | R89 关闭 |
+| 3 | 12-12 晚 | 8 条 lane 真实参数提取 | 全部单段直线、每 net 2 个连接器过孔 | `evidence/lane_*_params.json` | S2 输入就绪 |
+| 4 | 12-12 晚 | S2 连接器焊盘参数化 | 33→36 变量，构建 ok，焊盘 0.188×0.45 mm | `rebuild/s2_connector/build.json` | 保留 |
+| 5 | 12-12 晚 | 中心线提取（line+arc） | 合成线条自测 PASS；真实多边形残差 1.06 mm（被拉弯） | `evidence/lane_TX1_centerline.json` | R91 open（栅格化问题） |
+| 6 | 12-12 晚 | 60 mm / 0–38 GHz / 401 点求解 | 自适应 14 m 49 s 后**导出失败** | `rebuild/base/run.aedt.log` | 见 #7 |
+| 7 | 12-12 晚 | 根因排查：10 条 `Parts ... intersect` | 实体未做布尔合并（地孔穿平面、走线穿焊盘） | `rebuild/base/run.aedt.log` | 加 unite（按导体组）+ 端口参考面重映射 |
+| 8 | 12-13 00:0x | 20 mm 快跑闭环 | build ok → 求解 123 s → s4p 16.5 kB → 打分 | `rebuild/quick/{build,run,score}.json` | 闭环成立 |
+| 9 | 12-13 00:2x | 角点表 3 变体（base/anti32/pitch35） | 3/3 solved，469 s | `runs/param_channel_sweep.json` | 角点表交付 |
+| 10 | 12-13 00:3x | **发现打分口径错误**：把已混合模的 s4p 又做了一次 terminal→mixed 变换 | 修打分器（按端口名识别）；重算全部历史数据 | `PARAM_MODELING.md` §11 | R92 关闭；此前"G4/G5 不过"的判断作废 |
+| 11 | 12-13 00:3x | 50 mm 可引用基线 | 0.05–20 GHz、195 s，Zdiff 97.59 Ω / SDD11 -17.95 dB / SDD21 -0.99 dB / SCD21 -45.3 dB | `rebuild/baseline50/*` | 基线 PASS |
+| 12 | 12-13 00:2x | 60 mm 改 50 mm/41 点 | 查清慢因：MPI 分频 6×hf3d×4 GB ≈ 24 GB（本机 32 GB） | `PARAM_MODELING.md` §9.2 | 基线与角点改用 50 mm / 41 点 |
+| 13 | 12-13 00:2x | 清理残留 AEDT 会话 | 失败构建留下 5 个 ansysedt（各占许可+核） | `run_param_channel.py --preclean` | W12 起跑前 taskkill |
+| 14 | 12-13 00:5x | **弯折尝试 A：侧向 dogleg** | 几何短路：a/b 的 jog 落在同一 x 列且 y 区间重叠 | `PARAM_MODELING.md` §12 | 显式 `NotImplementedError`，不硬塞 |
+| 15 | 12-13 00:5x | **弯折尝试 B：现成 `run_param_pair.py` 45°** | 能建能解（94 s），但 SDD11≈0 dB、SDD21 -74 dB（端口没连上） | `rebuild/bend45/{run,score}.json` | 不能作为弯折证据 |
+| 16 | 12-13 00:4x | 残桩/背钻参数（`line.bottom_layer` + `via.backdrill_mm`） | L4 变体先 build 失败：与 `plane_L4` 同层相交 | `rebuild/stub_l4/build.json` | 加 `clear_L{layer}_{tag}` 开槽 |
+| 17 | 12-13 00:4x | 残桩 L4 求解 | 仍失败：`Terminal port2_T1 ... non-conducting edge` | `rebuild/stub064/run.aedt.log` | 端口面按层重建（与 R93 同源） |
+| 18 | 12-13 00:4x | 残桩/背钻两次求解结果一模一样 | 哈希不同但指标完全相同 → 表达式覆盖问题 | 对比 `stub064/backdrilled` build.json | 根因：`barrel_` 表达式写死 `height=Board_t` |
+| 19 | 12-13 00:5x | 修表达式（`Bd` 变量）+ 平面开槽 | 20 mm 0–30 GHz：stub 0.64 mm vs 背钻 0.04 mm | `runs/param_channel_stub_wide.json` | SCD21 **-27.2 → -41.3 dB**，R94 关闭 |
+| 20 | 12-13 09:1x | 参数化建模图（plan/side + 残桩对比曲线） | 首版用 AEDT 回读 bbox → 布尔合并后画成一整块红 | `.simads/figs/*` 对比 | 新增 `--plan-only` 出口径；y 范围只取铜 |
+| 21 | 12-13 09:2x | **脚本登记收敛** | `check_hfss_script_classes.py` 报 23 未分类 + 18 失效 | `tools/hfss/script_classes.json` | 补齐 56 条；审计新增 "script class registry" 检查 |
+| 22 | 12-13 09:2x | 审计接线 | 该 gate 从未进 check_all → 注册表才能漂移 | `audit_system.py` 4f | 门禁 193→194 项 |
+
+## 2. 失败与"别再做"清单（负面知识）
+
+| 不要做 | 为什么 | 记录位置 |
+|---|---|---|
+| 用侧向 dogleg 做弯折 | 两条平行线的竖直 jog 必然在同一 y 区间重叠 → 短路 | §12 |
+| 用 `run_param_pair.py` 做弯折证据 | 端口与走线未连接，导出是开路 | §12.1 / 本文件 #15 |
+| 对已混合模的 s4p 再套 terminal→mixed 公式 | 会把好模型算成 -11 dB 回损 | §11 |
+| 用 AEDT 回读 bbox 画几何图 | 布尔 unite 后一个实体跨全叠层，图会画成一整块 | §16 |
+| 只改数值不改表达式 | `drill_/barrel_` 的 expr 写死 height，backdrill 等于没改 | §14 / #18 |
+| 60 mm + 401 点在本机跑 | MPI 6×4 GB 超内存边界，慢且易在导出阶段失败 | §9.2 |
+| 把一次性脚本留在 `.simads/` 当"记录" | 不进仓库、不可复核，等于没记录 | 本文件标题栏 |
+
+## 3. 未入库的一次性脚本（已清理，用途留档）
+
+`.simads/` 下这些脚本是过程中写的探针/一次性生成器，按体系要求**不入库、已删除**，用途记录于此便于复现：
+
+| 脚本 | 用途 |
+|---|---|
+| `make_quick_spec.py` / `make_baseline50_spec.py` / `make_stub_specs.py` / `make_stub_wide_spec.py` / `make_s2_spec.py` / `make_diff_se_spec.py` | 生成各变体 spec（产物已提交为 `rebuild/*/spec.json`） |
+| `debug_axis.py` / `debug_cl.py` | 排查中心线主轴/直线度 |
+| `dump_solids.py` / `dump_sweep.py` | 打印 build.json 实体表 / 扫描表 |
+| `inspect_baseline50.py` / `inspect_mm_ports.py` | 检查混合模端口头与 S 参数 |
+| `rescore_corners.py` | 修正口径后重算 3 个角点变体 |
+| `selftest_centerline.py` | 中心线提取器的合成自测（结论已写入 §8.2） |
+| `extract_all_lanes.py` | 批量提取 8 条 lane 参数 |
+| `fix_param_doc.py` | 把错误数字批量替换进文档（一次性） |
+| `ascii_pair.py` / `measure_*.py` / `probe_*.py` / `try_*.py` / `validate_only.py` / `scan_edb.py` / `register_w12.py` | 早期 EDB/端口探针，结论已进 `OPEN_SOURCE_REFERENCES.md` |
+
+## 4. 以后怎么写日志
+
+1. 每次尝试（含失败）在本表加一行：`#`、时间、尝试、结果、证据路径、结论；
+2. 负面结论进 §2，避免重复踩坑；
+3. 一次性脚本要么立刻删、要么提升为 `tools/` 并登记（`script_classes.json` + `PYTHON_SCRIPT_MANAGEMENT.md`）；
+4. 结论变化时**改 `PARAM_MODELING.md` 并在本文件留"更正"行**（R92 就是这样处理的）。

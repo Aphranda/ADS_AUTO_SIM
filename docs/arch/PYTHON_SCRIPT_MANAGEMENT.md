@@ -195,3 +195,20 @@ ADS Python check_ads_python_env.py --profile home 通过，keysight.ads.de/ael/d
 ```
 
 
+
+### 3.2 2026-12-13 参数化通道新增脚本登记
+
+| 脚本 | Runtime | 状态 | 定位 | 可复用处理 |
+|---|---|---|---|---|
+| `tools/hfss/build_diff_via_channel.py` | host/pyaedt | production | 由 spec 生成差分过孔通道 HFSS 3D 模型（37 变量；`--plan-only` 只出几何计划） | 保持 CLI；几何逻辑在 `simads.hfss.via_channel` |
+| `tools/hfss/solve_param_channel.py` | host/pyaedt | production | 求解 + 导出 s4p + 写 run.json（变量快照） | 保持 CLI |
+| `tools/hfss/export_param_channel.py` | host/pyaedt | production | 对已求解工程只做 Touchstone 导出（不重解） | 保持 CLI |
+| `tools/workflows/run_param_channel.py` | host | production | W12：按变体重建→求解→导出→打分，出扫描表（含 `--preclean`） | 保持 CLI，内部调用上面三个 + 打分器 |
+| `tools/workflows/param_objective_status.py` | host | diagnostic | 从磁盘产物生成目标达成矩阵 | 只读，不产生新数据 |
+| `tools/score_channel_mixed_mode.py` | host | stable | 通道 s4p 打分：自动识别混合模导出（Diff/Comm）或单端端子 | 与 `analyze_sparams.py` 并列，后续可并入 `simads.scoring` |
+| `tools/plot_channel_svg.py` | host | diagnostic | 通道 plan/侧视/连接器放大 SVG（优先用 `plan_solids`） | 只读 |
+| `tools/plot_corner_table_svg.py` | host | diagnostic | 参数角点表 SVG（Zdiff/SDD11/SCD21 + 门限线） | 只读 |
+| `tools/plot_stub_compare_svg.py` | host | diagnostic | 两个混合模 s4p 的 SDD21/SCD21 对比 SVG | 只读 |
+| `tools/extract/extract_lane_params.py` | host | diagnostic | 从 lane golden JSON 提取真实参数（端口/路径/焊盘/过孔） | 供 S2 建模使用 |
+| `tools/extract/trace_centerline.py` | host | diagnostic | 走线中心线提取（line+arc 拟合，合成线条自测 PASS） | R91 未关，残差 1.06 mm |
+| `tools/hfss/check_port_placement.py` | host | diagnostic | 端口位置门禁（历史遗留，本轮登记） | 只读 |
