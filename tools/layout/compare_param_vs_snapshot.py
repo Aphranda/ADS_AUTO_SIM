@@ -88,8 +88,8 @@ def rail_deviation(gen, base, cl, width_mm: float, band_factor: float = 2.0) -> 
     def project(q):
         s = line.project(Point(float(q[0]), float(q[1])))
         c = line.interpolate(s)
-        d0 = max(s - 1e-3, 0.0)
-        d1 = min(s + 1e-3, total)
+        d0 = min(max(s - 0.02, 0.0), max(total - 0.04, 0.0))
+        d1 = min(d0 + 0.04, total)
         a = line.interpolate(d0)
         b = line.interpolate(d1)
         t = np.array([b.x - a.x, b.y - a.y])
@@ -275,7 +275,10 @@ def main(argv=None) -> int:
             trimmed = poly
 
         if args.metric == "rails":
-            dev = rail_deviation(trimmed, base_eff, seg["centerline"], float(seg["width_mm"]))
+            base_win = trim_polygon(base_eff, seg["centerline"], skip_eff)
+            if len(base_win) < 3:
+                base_win = base_eff
+            dev = rail_deviation(trimmed, base_win, seg["centerline"], float(seg["width_mm"]))
         elif args.metric == "base_to_gen":
             # reverse direction: only the snapshot points that belong to THIS trace
             # (within the rail band) are measured, against the full generated polygon.
