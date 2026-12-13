@@ -416,6 +416,103 @@ def max_deviation(gen: list[list[float]], base: list[list[float]], samples: int 
 # ---------------------------------------------------------------- snapshot ---
 
 
+
+
+
+
+def fillet_corners(centre: list[list[float]], radius: float, samples: int = 8):
+    """Replace each sharp corner with a tangent arc of the given radius (G1)."""
+    import math as _m
+    c = [list(map(float, q)) for q in centre]
+    if len(c) < 3 or radius <= 0:
+        return centre
+    out = [c[0]]
+    for i in range(1, len(c) - 1):
+        a, b, d = c[i - 1], c[i], c[i + 1]
+        v1 = (b[0] - a[0], b[1] - a[1])
+        v2 = (d[0] - b[0], d[1] - b[1])
+        n1 = _m.hypot(*v1)
+        n2 = _m.hypot(*v2)
+        if n1 < 1e-9 or n2 < 1e-9:
+            out.append(b)
+            continue
+        u1 = (v1[0] / n1, v1[1] / n1)
+        u2 = (v2[0] / n2, v2[1] / n2)
+        cross = u1[0] * u2[1] - u1[1] * u2[0]
+        dot = max(-1.0, min(1.0, u1[0] * u2[0] + u1[1] * u2[1]))
+        turn = _m.atan2(cross, dot)
+        if abs(turn) < 1e-6:
+            out.append(b)
+            continue
+        t = radius * _m.tan(abs(turn) / 2.0)
+        t = min(t, 0.45 * n1, 0.45 * n2)
+        p0 = (b[0] - u1[0] * t, b[1] - u1[1] * t)
+        p2 = (b[0] + u2[0] * t, b[1] + u2[1] * t)
+        bis = (u1[0] - u2[0], u1[1] - u2[1])
+        nb = _m.hypot(*bis)
+        if nb < 1e-9:
+            out.append(b)
+            continue
+        bis = (bis[0] / nb, bis[1] / nb)
+        r_eff = t / max(_m.tan(abs(turn) / 2.0), 1e-9)
+        cen = (b[0] - bis[0] * (r_eff / _m.cos(turn / 2.0)),
+               b[1] - bis[1] * (r_eff / _m.cos(turn / 2.0)))
+        a0 = _m.atan2(p0[1] - cen[1], p0[0] - cen[0])
+        a1 = _m.atan2(p2[1] - cen[1], p2[0] - cen[0])
+        da = a1 - a0
+        while da > _m.pi:
+            da -= 2 * _m.pi
+        while da < -_m.pi:
+            da += 2 * _m.pi
+        out.append(list(p0))
+        for k in range(1, samples):
+            ang = a0 + da * k / samples
+            out.append([cen[0] + r_eff * _m.cos(ang), cen[1] + r_eff * _m.sin(ang)])
+    out.append(c[-1])
+    return [[round(float(x), 6), round(float(y), 6)] for x, y in out]
+
+def allegro_corners(centre: list[list[float]], width: float,
+                    jog_turn_deg: float = 15.0, jog_len_mm: float = 0.10,
+                    real_turn_deg: float = 20.0) -> list[list[float]]:
+    """Allegro-style corner treatment (PM-16).
+
+    Allegro stores line+arc segments; a post-process pass (smooth / convert
+    corner to arc) leaves two kinds of feature on a routed net:
+
+    * short shallow zig-zags (Smooth nudges, < jog_len_mm long, < jog_turn_deg)
+      -> these are optimiser traces, not design intent: drop the vertex;
+    * real corners (>= real_turn_deg) -> keep the corner but round it with an arc
+      of radius w/2, which is what "convert corner to arc" produces.
+    """
+    import math as _m
+    c = [list(map(float, q)) for q in centre]
+    if len(c) < 3 or width <= 0:
+        return centre
+    kept = [c[0]]
+    for i in range(1, len(c) - 1):
+        a, b, d = c[i - 1], c[i], c[i + 1]
+        l1 = _m.dist(a, b)
+        l2 = _m.dist(b, d)
+        if l1 < 1e-9 or l2 < 1e-9:
+            continue
+        v1 = (b[0] - a[0], b[1] - a[1])
+        v2 = (d[0] - b[0], d[1] - b[1])
+        turn = _m.degrees(_m.atan2(v1[0] * v2[1] - v1[1] * v2[0],
+                                    v1[0] * v2[0] + v1[1] * v2[1]))
+        # perpendicular amplitude of the vertex w.r.t. the chord a-d: a kink that
+        # does not actually move the path (offset < 0.3*w) is a smooth trace
+        cx, cy = d[0] - a[0], d[1] - a[1]
+        ln = _m.hypot(cx, cy) or 1e-9
+        amp = abs(((b[0] - a[0]) * cy - (b[1] - a[1]) * cx) / ln)
+        if abs(turn) < jog_turn_deg and l1 < jog_len_mm and l2 < jog_len_mm:
+            continue
+        if amp < 0.3 * width and (l1 + l2) < 0.5:
+            continue
+        kept.append(b)
+    kept.append(c[-1])
+    # round the surviving real corners with R = w/2
+    return fillet_corners(kept, width / 2.0)
+
 def _other_net_cutouts(prims, net: str, bbox, own_poly):
     """Subtract copper that belongs to OTHER nets and overlaps this primitive.
 
@@ -665,7 +762,10 @@ def cmd_generate(args) -> int:
     shapes: list[dict[str, Any]] = []
     for seg in param["segments"]:
         w = seg["width_mm"] * scale
-        poly = offset_polygon(seg["centerline"], w, curve=args.curve)
+        cl_gen = seg["centerline"]
+        if args.corner_style == "allegro":
+            cl_gen = allegro_corners(cl_gen, w)
+        poly = offset_polygon(cl_gen, w, curve=args.curve)
         if len(poly) < 3:
             continue
         shapes.append({
@@ -775,7 +875,10 @@ def cmd_regress(args) -> int:
         base = seg.get("baseline_outline")
         if not base:
             continue
-        gen = offset_polygon(seg["centerline"], seg["width_mm"], curve=args.curve)
+        cl_ref = seg["centerline"]
+        if args.corner_style == "allegro":
+            cl_ref = allegro_corners(cl_ref, seg["width_mm"])
+        gen = offset_polygon(cl_ref, seg["width_mm"], curve=args.curve)
         if len(gen) < 3:
             continue
         dev = max_deviation(gen, base)
@@ -818,6 +921,9 @@ def main(argv=None) -> int:
     g.add_argument("--out-svg", type=Path, default=None)
     g.add_argument("--out-png", type=Path, default=None)
     g.add_argument("--width-scale", type=float, default=1.0)
+    g.add_argument("--corner-style", choices=["allegro", "smooth", "raw"], default="allegro",
+                   help="allegro: drop 20-30um smooth zig-zags and round real corners "
+                        "with R=w/2 (Allegro 'convert corner to arc'); smooth: spline")
     g.add_argument("--with-references", action="store_true",
                    help="add the reference planes (from param.reference_layers) to the layout")
     g.add_argument("--margin-mm", type=float, default=1.5,
