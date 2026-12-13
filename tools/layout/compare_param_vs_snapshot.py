@@ -70,6 +70,40 @@ def trim_polygon(poly: list[list[float]], centre: list[list[float]], skip: float
     return keep if len(keep) >= 3 else poly
 
 
+
+
+def rail_deviation(gen, base, cl) -> float:
+    """Like-for-like rail comparison: split both boundaries by side of the
+    centerline and compare only same-side points (drops copper merged from the
+    neighbouring net without breaking either boundary)."""
+    if not gen or not base or len(cl) < 2:
+        return float("inf")
+    c = np.asarray(cl, dtype=float)
+
+    def side(q):
+        d = c - np.asarray(q, dtype=float)
+        i = int(np.argmin((d * d).sum(axis=1)))
+        j = min(i + 1, len(c) - 1)
+        i0 = max(j - 1, 0)
+        t = c[j] - c[i0]
+        v = np.asarray(q, dtype=float) - c[i0]
+        return 1 if (t[0] * v[1] - t[1] * v[0]) >= 0 else -1
+
+    g = np.asarray(gen, dtype=float)
+    b = np.asarray(base, dtype=float)
+    gs = np.array([side(q) for q in g])
+    bs = np.array([side(q) for q in b])
+    worst = 0.0
+    for s_ in (1, -1):
+        gi = g[gs == s_]
+        bi = b[bs == s_]
+        if len(gi) == 0 or len(bi) == 0:
+            continue
+        for q in gi:
+            d = np.linalg.norm(bi - q, axis=1).min()
+            worst = max(worst, float(d))
+    return worst
+
 def weighted_percentile(values: list[float], weights: list[float], q: float) -> float:
     pairs = [(v, w) for v, w in zip(values, weights) if v is not None and np.isfinite(v)]
     if not pairs:
@@ -110,6 +144,7 @@ def main(argv=None) -> int:
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--curve", choices=["polyline", "spline"], default="spline")
     ap.add_argument("--join", choices=["round", "mitre"], default="round")
+    ap.add_argument("--metric", choices=["max", "rails"], default="max")
     ap.add_argument("--rail-factor", type=float, default=0.0,
                     help="keep only boundary within rail_factor*(w/2) of the centerline; "
                          "excludes copper merged from the neighbouring net")
@@ -223,7 +258,7 @@ def main(argv=None) -> int:
         if len(trimmed) < 3:
             trimmed = poly
 
-        dev = pm.max_deviation(trimmed, base_eff)
+        dev = rail_deviation(trimmed, base_eff, seg["centerline"]) if args.metric == "rails" else pm.max_deviation(trimmed, base_eff)
         a_base = pm.polygon_area(base)
         area_err = abs(pm.polygon_area(poly) - a_base) / a_base if a_base > 0 else float("inf")
         if not np.isfinite(area_err):
