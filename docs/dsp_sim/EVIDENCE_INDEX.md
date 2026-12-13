@@ -44,17 +44,17 @@ Owner: DSP_SIM
 | TX1_diffport_40g_score.json | TX1_diffport_40g | 99.57 | -24.79 | -1.94 | 0.598 | FAIL |
 | TX1_wave_40g_score.json | TX1_wave_40g | 72.47 | -0.12 | -30.17 | 10.064 | FAIL |
 
-## 3. 运行记录（runs/，共 326 个）
+## 3. 运行记录（runs/，共 582 个）
 
 只列最近 10 个；完整列表见目录。
 
 | 文件 | 状态 | solve_s |
 |---|---|---|
-| wf_w7_system_audit_20261213-123923.json | PASS | 1.8 |
-| wf_w7_system_audit_20261213-124020.json | PASS | 1.6 |
-| wf_w7_system_audit_20261213-124108.json | PASS | 1.5 |
-| wf_w7_system_audit_20261213-124458.json | PASS | 1.4 |
-| wf_w7_system_audit_20261213-125441.json | PASS | 1.6 |
+| wf_w7_system_audit_20261213-183128.json | PASS | 1.4 |
+| wf_w7_system_audit_20261213-183226.json | PASS | 1.4 |
+| wf_w7_system_audit_20261213-194121.json | PASS | 5.6 |
+| wf_w7_system_audit_20261213-203453.json | PASS | 1.4 |
+| wf_w7_system_audit_20261213-204805.json | PASS | 1.6 |
 | wf_w8_layout_build_20261212-091226.json | FAIL | 4.1 |
 | wf_w8_layout_build_20261212-091248.json | PASS | 4.2 |
 | wf_w9_core_pairs_20261212-122519.json | PASS | 5.7 |
@@ -101,6 +101,9 @@ Owner: DSP_SIM
 | w13_log_conventions | 日志规范门：五类日志存在、字段齐全、旧记录祖父级豁免 | tools/workflows/check_log_conventions.py | 2 | PASS |
 | w14_script_registry | 脚本登记门：tools/**/*.py 全部登记 class/runtime，且无失效条目 | tools/workflows/check_script_registry.py | 2 | PASS |
 | w15_workflow_registry | 工作流登记门：config/workflows.json 的字段/入口/产物/门禁自洽，无孤儿脚本 | tools/workflows/check_workflow_registry.py | 2 | PASS |
+| w16_param_semantics | 参数化/基线语义审查 | tools/workflows/audit_param_semantics.py | 1 | - |
+| w17_param_constraints | 参数化建模约束审查（PM-01…PM-14） | tools/workflows/check_param_model_constraints.py | 1 | - |
+| w18_metric_selftest | 参数化度量自检（合成用例） | tools/workflows/test_param_metrics.py | 1 | - |
 
 ## 5. 不再引用的数据
 

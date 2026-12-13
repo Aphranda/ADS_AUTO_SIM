@@ -2,8 +2,8 @@
   "schema_version": "0.1.0",
   "kind": "legacy_run_index",
   "note": "历史运行记录的规范化边车索引；原文件不改（D-LOG-01 祖父级）",
-  "generated_at": "2026-12-13T12:54:43",
-  "count": 169,
+  "generated_at": "2026-12-13T20:48:10",
+  "count": 174,
   "records": [
     {
       "path": "projects/dsp_cpwg_baseline/runs/ablate_novias.json",
@@ -226,8 +226,8 @@
       "schema_version": "0.1.0",
       "kind": "legacy_run_index",
       "status": "unknown",
-      "generated_at": "2026-12-13T12:30:59",
-      "sha256": "c5a58f961d51944b3303894fa080564ba3baec918ae50b1911a5aadf5c8d1f9a"
+      "generated_at": "2026-12-13T12:54:43",
+      "sha256": "17ec7e7ae1684705ad208a450fa61fc82cced328d7d0e869ae338d23170a17e8"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/loss_budget.json",
@@ -244,6 +244,46 @@
       "status": "exported",
       "generated_at": "2026-12-12T02:01:08",
       "sha256": "a1ac9cf9c6e17ff217720378a7116beb468aec5a40f6d4b2abbadf1cdc20852d"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/param_metric_selftest.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "param_metric_selftest",
+      "status": "FAIL",
+      "generated_at": "2026-12-13T20:34:52",
+      "sha256": "ba8a09d513c565dbf8381a709492be647ede1fb9b89596a95560dadfdf4a3fe4"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/param_regress_top.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "param_regression",
+      "status": "PASS",
+      "generated_at": "2026-12-13T17:36:03",
+      "sha256": "df93559bd466e45c961dc508d1c8f1f76d4fe9134e5ec16ffa4c739b62c0a99a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/param_vs_snapshot_l4.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "param_vs_snapshot",
+      "status": "FAIL",
+      "generated_at": "2026-12-13T18:20:25",
+      "sha256": "76bc81bf25adfb96850ff56bb097f999fb4f21ab05358a4c517faf47191cd6d5"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/param_vs_snapshot_l4_art_profile.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "param_vs_snapshot",
+      "status": "PASS",
+      "generated_at": "2026-12-13T20:34:31",
+      "sha256": "4bb70d9bdbf72a130d0304ccc1ab00570074ba6259a7df8938623c65113f152a"
+    },
+    {
+      "path": "projects/dsp_cpwg_baseline/runs/param_vs_snapshot_top_profile.json",
+      "schema_version": "0.0.0-legacy",
+      "kind": "param_vs_snapshot",
+      "status": "PASS",
+      "generated_at": "2026-12-13T20:32:05",
+      "sha256": "97fe188419bdc3e63e64fdbc64eaa6c99694986eb540542bdb88d288f94cf784"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/param_w7.4_s7.9_build.json",
@@ -362,8 +402,8 @@
       "schema_version": "0.1.0",
       "kind": "run_record",
       "status": "PASS",
-      "generated_at": "2026-12-13T12:54:43",
-      "sha256": "ada915f246d77a0b70d27478f8fd69b2eb30cf78514dc3e2b4f9f73fca24af3f"
+      "generated_at": "2026-12-13T20:48:07",
+      "sha256": "a4a6b3c02ae9c4b40805a82822f0f3aae7f156368cc8f08dc0bf7cc502286f20"
     },
     {
       "path": "projects/dsp_cpwg_baseline/runs/se_fix_005301.json",

@@ -1,0 +1,21 @@
+{
+  "kind": "param_vs_snapshot",
+  "metric": "profile",
+  "band": 1.0,
+  "step_mm": 0.1,
+  "skip_ends_mm": 1.0,
+  "param": "projects\\dsp_cpwg_baseline\\layout\\lanes_parametric\\dsp_l4_art_lanes_parametric.json",
+  "fitted_segments": 51,
+  "stats": {
+    "segments": 51,
+    "p50_dev_mm": 0.000553,
+    "p90_dev_mm": 0.001664,
+    "p99_dev_mm": 0.002482,
+    "max_dev_mm": 0.002744
+  },
+  "criteria": {
+    "p99_max_mm": 0.01,
+    "max_mm": 0.02
+  },
+  "verdict": "PASS"
+}

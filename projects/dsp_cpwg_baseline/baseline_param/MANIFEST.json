@@ -1,0 +1,77 @@
+{
+  "kind": "param_baseline",
+  "promoted": [
+    {
+      "file": "dsp_top_lanes_parametric.json",
+      "from": "layout/lanes_parametric/dsp_top_lanes_parametric.json",
+      "sha256": "3d3324db7cfab511"
+    },
+    {
+      "file": "dsp_l4_art_lanes_parametric.json",
+      "from": "layout/lanes_parametric/dsp_l4_art_lanes_parametric.json",
+      "sha256": "f5d3e9d4e7f0aded"
+    },
+    {
+      "file": "dsp_top_param_layout.json",
+      "from": "layout/lanes_parametric/dsp_top_param_layout.json",
+      "sha256": "9322a362fc982ad8"
+    },
+    {
+      "file": "dsp_l4_art_param_layout.json",
+      "from": "layout/lanes_parametric/dsp_l4_art_param_layout.json",
+      "sha256": "63a417a5e463a645"
+    },
+    {
+      "file": "board_diff_pairs_TOP_parametric.svg",
+      "from": "evidence/diff_pairs_by_layer/board_diff_pairs_TOP_parametric.svg",
+      "sha256": "61f732476225a3f3"
+    },
+    {
+      "file": "board_diff_pairs_TOP_parametric.png",
+      "from": "evidence/diff_pairs_by_layer/board_diff_pairs_TOP_parametric.png",
+      "sha256": "f3993de11b7df6e4"
+    },
+    {
+      "file": "board_diff_pairs_L4_parametric.svg",
+      "from": "evidence/diff_pairs_by_layer/board_diff_pairs_L4_parametric.svg",
+      "sha256": "6f36570d2e34d543"
+    },
+    {
+      "file": "board_diff_pairs_L4_parametric.png",
+      "from": "evidence/diff_pairs_by_layer/board_diff_pairs_L4_parametric.png",
+      "sha256": "34469f085ec29717"
+    },
+    {
+      "file": "report_top_profile.json",
+      "from": "runs/param_vs_snapshot_top_profile.json",
+      "sha256": "97fe188419bdc3e6"
+    },
+    {
+      "file": "report_l4_art_profile.json",
+      "from": "runs/param_vs_snapshot_l4_art_profile.json",
+      "sha256": "4bb70d9bdbf72a13"
+    }
+  ],
+  "metrics": {
+    "top": {
+      "stats": {
+        "segments": 80,
+        "p50_dev_mm": 0.000344,
+        "p90_dev_mm": 0.002278,
+        "p99_dev_mm": 0.003367,
+        "max_dev_mm": 0.003367
+      },
+      "verdict": "PASS"
+    },
+    "l4_art": {
+      "stats": {
+        "segments": 51,
+        "p50_dev_mm": 0.000553,
+        "p90_dev_mm": 0.001664,
+        "p99_dev_mm": 0.002482,
+        "max_dev_mm": 0.002744
+      },
+      "verdict": "PASS"
+    }
+  }
+}
