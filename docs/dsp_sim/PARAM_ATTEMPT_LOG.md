@@ -139,3 +139,5 @@ Owner: DSP_SIM
 | 55 | 12-13 16:50 | **多层制造图（含完整参考平面）** | 新增 `tools/layout/render_edb_layers_svg.py`：一张 SVG 八个面板（TOP/L2_GND/L3_GND/L4_ART/L5_GND/L6_SIG/L7_GND/BOTTOM），每层画参考平面（GND/电源，按图元范围填充）+ 该层核心差分对（P 实线/N 虚线，排除 4 个碎片）；48 对、8 层，输出 SVG（矢量）+PNG | `evidence/board_layers.{svg,png}` | 面板标题标注该层平面数与差分对数 |
 
 | 56 | 12-13 17:00 | **重建参考面（不再提取）** | 生成器 `generate_board_diff_layout.py` 改为按层自动确定参考：TOP→L2_GND、**L4_ART→L3_GND+L5_GND**（此前内层只给了 L2，是错的）、L6_SIG→L5_GND+L7_GND、BOTTOM→L7_GND；新增 `--ref-layers` 覆盖。重建两份 demo 布局（TOP 1 个参考、L4 2 个参考），新增 `render_layout_layers_svg.py` 出图 | `layout/core_pairs/DEMO_{TOP,L4}_rebuilt_layout.json`、`evidence/rebuilt_refs_demo.{svg,png}` | 内层现在有上下两侧参考平面 |
+
+| 58 | 12-13 17:20 | **线条 1:1 参数化** | 新增 `extract_lane_parameters.py`：按对提取**精确铜箔轮廓多边形** + `core.width` 实测线宽 + 最小间距 + 长度 + 参考层，输出 `layout/lanes_param/dsp_{top,l4_art}_lanes_param.json`（TOP 32 对/92 段/432 mm、L4_ART 16 对/69 段/521 mm，线宽实测 0.2362/0.2469/0.2540/0.2667 mm）；新增 `render_lane_params_svg.py` 从参数文件重绘，与 EDB 版逐像素同形 → 证明 1:1 可复现 | `layout/lanes_param/*.json`、`evidence/diff_pairs_by_layer/board_diff_pairs_{TOP,L4}_from_params.{svg,png}` | 参数化 = 轮廓 + 线宽 + 层 + 参考层，改参数即可重绘/重算 |

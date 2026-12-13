@@ -1770,6 +1770,20 @@
       "production_allowed": true,
       "creates_layout_geometry": true,
       "notes": "rebuild reference planes (per-layer rule) around the real extracted trace polygons and emit one layout JSON per signal layer"
+    },
+    "tools/layout/extract_lane_parameters.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": true,
+      "notes": "extract 1:1 parametric descriptions (exact copper outline + width/gap/length + reference layers) of the core differential lines"
+    },
+    "tools/layout/render_lane_params_svg.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "creates_layout_geometry": false,
+      "notes": "redraw the differential lines 1:1 from a lane parameter JSON (no EDB access)"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
