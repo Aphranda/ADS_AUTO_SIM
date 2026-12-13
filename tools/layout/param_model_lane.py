@@ -396,6 +396,49 @@ def max_deviation(gen: list[list[float]], base: list[list[float]], samples: int 
 
 
 # ---------------------------------------------------------------- snapshot ---
+
+
+def _other_net_cutouts(prims, net: str, bbox, own_poly):
+    """Subtract copper that belongs to OTHER nets and overlaps this primitive.
+
+    Extraction can return one polygon that already contains a neighbouring net's
+    copper (R38 conclusion). Taking own-minus-others keeps a baseline outline that
+    belongs to this net only.
+    """
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+
+    bx0, by0, bx1, by1 = bbox
+    pieces = []
+    for other in prims:
+        if other["net"] == net:
+            continue
+        ob = other["bbox"]
+        if ob[2] < bx0 - 0.02 or ob[0] > bx1 + 0.02 or ob[3] < by0 - 0.02 or ob[1] > by1 + 0.02:
+            continue
+        try:
+            poly = Polygon(other["points"])
+            if not poly.is_valid:
+                poly = poly.buffer(0)
+        except Exception:  # noqa: BLE001
+            continue
+        if poly.is_empty:
+            continue
+        pieces.append(poly)
+    if not pieces:
+        return None
+    cut = unary_union(pieces)
+    diff = own_poly.difference(cut)
+    if diff.is_empty:
+        return None
+    if diff.geom_type == "Polygon":
+        return diff
+    parts = [g for g in getattr(diff, "geoms", []) if g.geom_type == "Polygon"]
+    if not parts:
+        return None
+    best = max(parts, key=lambda g: g.area)
+    return best
+
 def _snapshot_from_edb(aedb: Path, pair_nets: dict[str, dict[str, str]],
                        deadline_s: float = 180.0) -> dict[str, list[dict[str, Any]]]:
     """Read centreline + width straight from the EDB path objects.
