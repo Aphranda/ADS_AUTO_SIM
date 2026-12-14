@@ -1,12 +1,12 @@
 {
   "schema_version": "0.1.0",
   "kind": "log_conventions",
-  "generated_at": "2026-12-13T22:11:36",
+  "generated_at": "2026-12-14T08:06:57",
   "checked": 27,
   "failed": 0,
   "verdict": "PASS",
   "warnings": [
-    "175 records predate the convention",
+    "176 records predate the convention",
     "130 legacy reports below ROUND_43"
   ],
   "results": [
@@ -92,7 +92,7 @@
       "check": "run records (legacy grandfathered)",
       "ok": true,
       "warn_only": true,
-      "detail": "175 records predate the convention"
+      "detail": "176 records predate the convention"
     },
     {
       "check": "legacy index coverage",
