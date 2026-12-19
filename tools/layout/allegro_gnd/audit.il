@@ -1,0 +1,46 @@
+procedure(simFind(kind)
+  let((objs)
+    axlClearSelSet()
+    axlSetFindFilter(?enabled list("NOALL" "INVISIBLE" kind) ?onButtons list("NOALL" kind))
+    axlAddSelectAll()
+    objs=axlGetSelSet()
+    axlClearSelSet()
+    objs
+  )
+)
+let((fp)
+ fp=outfile("readback.csv")
+ fprintf(fp "net,padstack,x_mm,y_mm,start,end,drill_mm\n")
+ foreach(o simFind("VIAS")
+   fprintf(fp "%s,%s,%.6f,%.6f,%s,%s,%.6f\n" o->net->name o->name xCoord(o->xy)*0.0254 yCoord(o->xy)*0.0254
+     car(o->startEnd) cadr(o->startEnd) o->definition->drillDiameter*0.0254)
+ )
+ close(fp)
+)
+let((fp)
+ fp=outfile("stackup.csv")
+ fprintf(fp "position,name,material,thickness_um,Dk,Df\n")
+ foreach(x axlXSectionGet(nil 'all)
+   when(x->thickness>0
+     fprintf(fp "%d,%s,%s,%.6f,%s,%s\n" x->position if(x->name then x->name else "Dielectric") x->material x->thickness*25.4 if(x->conductor then "" else x->dielectricConst) if(x->conductor then "" else x->lossTangent))
+   )
+ )
+ close(fp)
+)
+
+
+
+let((fp count)
+ fp=outfile("details.txt")
+ count=axlDRCUpdate(t)
+ fprintf(fp "count %L\n" count)
+ drain(fp)
+ foreach(d axlDBGetDesign()->drcs
+   fprintf(fp "%L|%L|%L|%L|%L" d->name d->layer d->xy d->expected d->actual)
+   foreach(o d->violations
+     fprintf(fp "|%L %L %L %L %L" o->objType o->net->name o->name o->xy o->startEnd)
+   )
+   fprintf(fp "\n")
+ )
+ close(fp)
+)

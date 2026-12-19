@@ -1,0 +1,10 @@
+{
+  "mode": "rect",
+  "run_id": "20261218_223702_584313",
+  "edits": [
+    {"net":"D1_TX1_IN-", "kind":"line", "layer":"ETCH/TOP", "xy":[1697.49,389.59,1697.49,371.97], "from_mil":9, "to_mil":9.72},
+    {"net":"D1_TX1_IN+", "kind":"line", "layer":"ETCH/TOP", "xy":[1721.11,389.59,1721.11,372], "from_mil":9, "to_mil":9.72},
+    {"net":"CL1_D_IN", "kind":"via", "padstack":"VIA_HDI-12D6-1-4", "start":"ETCH/TOP", "end":"ETCH/L4_ART", "xy":[1799.75,1638.08], "from_mil":6, "to_mil":6.1},
+    {"net":"CL1_D_IP", "kind":"via", "padstack":"VIA_HDI-12D6-1-4", "start":"ETCH/TOP", "end":"ETCH/L4_ART", "xy":[1819.44,1638.08], "from_mil":6, "to_mil":6.1}
+  ]
+}

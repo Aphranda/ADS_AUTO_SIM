@@ -1,0 +1,7 @@
+('All128', 128, 32, [True, False, 'Strict'], '26.5625GHz, 28GHz, 56GHz', ['Wideband'], 64, True, 4498)
+('sweep', [('Name', 'Wideband'), ('Enabled', 'True'), ('Type', 'Interpolating'), ('Start', '62.5MHz'), ('Stop', '56000MHz'), ('Step Size', '62.5MHz'), ('EnforcePassivity', 'True'), ('PassivityError', '0.0001'), ('S-Matrix Only Solve', 'Auto')])
+('Pair_01_J15_D1_RX1_OUT', 4, 156, [True, False, 'Strict'], '26.5625GHz, 28GHz, 56GHz', ['Wideband'], 2, True, 4498)
+('Pair_17_J20_CL0_I', 4, 156, [True, False, 'Strict'], '26.5625GHz, 28GHz, 56GHz', ['Wideband'], 2, True, 4498)
+('Pair_32_J21_CL7_O', 4, 156, [True, False, 'Strict'], '26.5625GHz, 28GHz, 56GHz', ['Wideband'], 2, True, 4498)
+('NEXT', 128, 32, [True, False, 'Strict'], '26.5625GHz, 28GHz, 56GHz', ['Wideband'], 64, True, 4498)
+('FEXT', 128, 32, [True, False, 'Strict'], '26.5625GHz, 28GHz, 56GHz', ['Wideband'], 64, True, 4498)

@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "workflow_run",
+  "workflow": "w17_param_constraints",
+  "title": "参数化建模约束审查（PM-01…PM-14）",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\check_param_model_constraints.py",
+    "--json",
+    "projects/dsp_cpwg_baseline/runs/param_model_constraints.json"
+  ],
+  "started_at": "2026-12-19T12:08:10+0800",
+  "params": {
+    "mode": "se",
+    "margin_mm": "10",
+    "rules": "config/allegro_params_example.json",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w17_param_constraints_20261219-120810.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w17_param_constraints_20261219-120810.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w17_param_constraints_20261219-120810_score.json",
+    "candidate": "w17_param_constraints"
+  },
+  "inputs": [
+    "docs/arch/PARAMETRIC_MODELING_CONSTRAINTS.md"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/param_model_constraints.json",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": true,
+      "detail": "verdict='PASS' == 'PASS'"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "{\"artifacts\": 18, \"failures\": 0, \"verdict\": \"PASS\"}\nwrote projects\\dsp_cpwg_baseline\\runs\\param_model_constraints.json\n",
+  "stderr_tail": "",
+  "wall_s": 0.3,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\param_model_constraints.json",
+      "exists": true,
+      "size": 1974
+    }
+  ],
+  "verdict": "PASS"
+}

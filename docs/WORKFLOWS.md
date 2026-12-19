@@ -189,8 +189,33 @@ docs/TOOL_REGISTRY + smoke  ─────────────────�
 ## W13 日志规范门（新增，2026-12-13）
 
 - **入口**：	ools/workflows/check_log_conventions.py（config/workflows.json 里 id 为 w13_log_conventions）
-- **输入**：docs/dsp_sim/LOG_CONVENTIONS.md、LOG_INDEX.md、PARAM_ATTEMPT_LOG.md、MANUAL_INTERVENTION_LOG.md、uns/*.json
+- **输入**：docs/dsp_sim/LOG_CONVENTIONS.md、LOG_INDEX.md、PARAM_ATTEMPT_LOG.md、MANUAL_INTERVENTION_LOG.md、
+uns/*.json
 - **产物**：projects/dsp_cpwg_baseline/runs/log_conventions.json
 - **门禁**：erdict == PASS 且 ailed == 0；已接进 check_all.py（--no-smoke 也会跑）
 - **检查项**：四份日志文档存在且头部 5 键齐全；新运行记录带 schema_version/kind/verdict；证据索引引用不失效；尝试日志列与"别再做"清单；介入日志字段；旧报告/旧记录按 D-LOG-01 祖父级 WARN
 - **失败处置**：缺文档或新记录缺字段直接 FAIL；旧档案只 WARN，不重写历史
+
+## W19–W21｜Allegro 核心走线 GND 重铺与 DRC 增量审核
+
+在仓库根目录运行。依赖 Windows、Allegro 24.1、Extracta 和 Shapely 2。
+
+```powershell
+python tools/workflows/run_workflow.py w19_gnd_rect
+python tools/workflows/run_workflow.py w20_gnd_conformal
+python tools/workflows/run_workflow.py w21_gnd_both --set margin_mm=10
+```
+
+- 输入为 [DSP 核心板](../projects/dsp_cpwg_baseline/allegro_core/README.md) 中的八层全地铜副本、原始信号清单、过孔表、叠层和原板颈缩 DRC 摘录。默认外扩 10 mm，三条命令均可用 margin_mm 指定其他正数。固定使用该板现有的六种圆形孔盘尺寸。
+- 过程为复制输入板、提取信号、计算外边界、筛选地孔、恢复原生网名、裁去 L6 至 L8 及下部三层介质、生成五层动态地铜、保存并重开、运行 Allegro DRC、检查信号图元、过孔、叠层和避让。随形外扩必须构成连续外框，内部围合空区填充为地。若外扩后分离则报错，请增大余量。
+- 产物在 allegro_core/workflows/时间戳 下。summary.json 指向本次运行，rect 和 conformal 各自含 model.brd、outline.geojson、readback.csv、stackup.csv、details.txt 及 audit.json。details.txt 坐标采用 mil，readback.csv 坐标采用 mm。
+- 调度器 PASS 仅表示生成完成且没有新增违规。逐板状态 PASS 表示 DRC 为零，REVIEW 表示存在原板遗留项，FAIL 表示出现新增 DRC 或生成、回读、几何校验失败。按规则、层、坐标、限值、实际值、网络和数量与原板 17 条 Minimum Neck Width 比较。失败时保留日志和副本，检查工作目录下的 audit.json、allegro.jrl 和 pour.log。
+- 输出保留 L1 至 L5，Allegro 的 BOTTOM 对应 L5_GND，叠层厚度 1.037 mm。工作流生成 HFSS 前处理用 BRD，不创建端口、求解域或运行求解器。
+
+## W22–W24｜HFSS 全板、服务器交付和两对端口核查
+
+[分步流程、脚本顺序和失败排查](HFSS_BOARD_WORKFLOW.md) 涵盖 W19–W21 后的装配与求解。W22 检查矩形基线和已导出的几何证据，W23 验证服务器 ZIP 内容与映射，W24 检查真实 RX1 S4P 和收敛文件。各步骤独立产生 runs 下的 JSON，缺证据或超限为 FAIL。前两项通过仍需单独运行求解和 W24。
+
+## W25–W26｜Allegro 原生参数化
+
+[使用方法、参数与实例](ALLEGRO_NATIVE.md) 说明如何精确选取直线、Neck、圆弧和过孔。W25 输出命中清单和 Neck 修正候选，W26 修改副本并重新执行 DRC、对象回读和 Extracta 铜层检查。失败时保留独立目录供排查。

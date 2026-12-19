@@ -837,20 +837,64 @@ def cmd_snapshot(args) -> int:
 
 
 # ---------------------------------------------------------------- generate ---
+def layer_vias(data, layer, nets):
+    """Select same-net vias crossing this copper layer, including blind vias."""
+    if data["units"] != "mm":
+        raise ValueError("Via coordinates must be in mm")
+    layers = data["signal_layers"]
+    index = layers.index(layer)
+    selected = []
+    for via in data["vias"]:
+        if via["net"] not in nets:
+            continue
+        lo, hi = sorted(layers.index(via[k]) for k in ("top_layer", "bottom_layer"))
+        if lo <= index <= hi:
+            pads = data["definitions"][via["padstack"]]["circle_pads_mm"]
+            selected.append({**via, "pad_mm": pads.get(layer)})
+    return selected
+
+
+def check_via_contacts(vias, shapes):
+    """Measure planar clearance to generated traces only, excluding pads and pours."""
+    from shapely.geometry import Point, Polygon
+
+    traces = {}
+    for shape in shapes:
+        if shape["kind"] == "polygon":
+            traces.setdefault(shape["metadata"]["net"], []).append(Polygon(shape["points"]))
+    for via in vias:
+        if not via["pad_mm"]:
+            via["trace_gap_mm"] = None
+            continue
+        point = Point(via["x_mm"], via["y_mm"])
+        distance = min(poly.distance(point) for poly in traces[via["net"]])
+        via["trace_gap_mm"] = round(max(0, distance - via["pad_mm"] / 2), 6)
+
+
 def cmd_generate(args) -> int:
     param = json.loads(args.param.read_text(encoding="utf-8"))
     scale = float(args.width_scale)
     shapes: list[dict[str, Any]] = []
     skipped_stub = 0
+    native = param.get("kind") == "allegro_routes"
+    if native:
+        if args.corner_style != "raw" or args.curve == "spline":
+            raise ValueError("Allegro routes already define the exact arcs; use raw polyline mode")
+        if __package__:
+            from .allegro_routes import centerline, width_changes
+        else:
+            from allegro_routes import centerline, width_changes
+        transitions = width_changes(param["segments"], scale)
     for seg in param["segments"]:
-        if args.min_length_mm > 0 and polyline_length(seg["centerline"]) < args.min_length_mm:
+        if not native and args.min_length_mm > 0 and polyline_length(seg["centerline"]) < args.min_length_mm:
             skipped_stub += 1
             continue
         w = seg["width_mm"] * scale
-        cl_gen = seg["centerline"]
+        cl_gen = centerline(seg["start_mm"], seg["route"]) if native else seg["centerline"]
         if args.corner_style == "allegro":
             cl_gen = allegro_corners(cl_gen, w, bend_radius_mm=args.bend_radius_mm, algo=args.smooth_algo)
-        poly = offset_polygon(cl_gen, w, curve=args.curve)
+        poly = offset_polygon(cl_gen, w, curve=args.curve or (
+            "spline" if args.corner_style == "smooth" else "polyline"))
         if len(poly) < 3:
             continue
         shapes.append({
@@ -887,6 +931,18 @@ def cmd_generate(args) -> int:
                      "reference_layers": param["reference_layers"],
                      "note": "copper generated from centerline + width (no baseline outline used)"},
     }
+    if native:
+        layout["width_changes"] = transitions
+        print(f"Allegro width transitions: {len(transitions)}")
+    if args.with_vias:
+        data = json.loads(args.with_vias.read_text(encoding="utf-8"))
+        nets = {s["metadata"]["net"] for s in shapes if s["kind"] == "polygon"}
+        layout["vias"] = layer_vias(data, param["signal_layer"], nets)
+        layout["metadata"]["via_source"] = str(args.with_vias)
+        check_via_contacts(layout["vias"], shapes)
+        gaps = [via["trace_gap_mm"] for via in layout["vias"]]
+        print(f"matching vias: {len(gaps)}, separated from traces: {sum(bool(g) for g in gaps)}, "
+              f"no circular pad: {gaps.count(None)}")
     args.out_layout.parent.mkdir(parents=True, exist_ok=True)
     args.out_layout.write_text(json.dumps(layout, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"wrote {args.out_layout}  ({len(shapes)} polygons, width x{scale})")
@@ -929,11 +985,26 @@ def render(layout: dict[str, Any], out_svg: Path, out_png: Path | None) -> None:
                                    edgecolor="#333333", lw=0.5, alpha=0.55, zorder=5))
         xs += [x0, x1]
         ys += [y0, y1]
+    for via in layout.get("vias", []):
+        x, y = via["x_mm"], via["y_mm"]
+        xs.append(x)
+        ys.append(y)
+        if via["trace_gap_mm"]:
+            ax.plot(x, y, marker="o", ms=6, mfc="none", mec="#b00065", mew=0.8, zorder=9)
+        for diameter, color, z in [(via["pad_mm"], "#d99a32", 6),
+                                   (via["drill_mm"], "white", 7)]:
+            if diameter:
+                ax.add_patch(plt.Circle((x, y), diameter / 2, facecolor=color,
+                                        edgecolor="#333333", lw=0.3, zorder=z))
+        if via["backdrill_diameter_mm"]:
+            ax.add_patch(plt.Circle((x, y), via["backdrill_diameter_mm"] / 2,
+                                    fill=False, edgecolor="#92278f", ls="--", zorder=8))
     if xs:
         pad = 0.05 * max(max(xs) - min(xs), max(ys) - min(ys), 1e-3)
         ax.set_xlim(min(xs) - pad, max(xs) + pad)
         ax.set_ylim(min(ys) - pad, max(ys) + pad)
     ax.set_aspect("equal")
+    ax.set_axisbelow(True)
     ax.grid(True, color="#efefef", lw=0.5)
     ax.set_title(f"parametric model | {layout['layout_id']}\n"
                  f"width scale x{layout.get('width_scale', 1)} | "
@@ -1003,6 +1074,7 @@ def main(argv=None) -> int:
     g = sub.add_parser("generate", help="parameters -> copper polygons")
     g.add_argument("--param", type=Path, required=True)
     g.add_argument("--out-layout", type=Path, required=True)
+    g.add_argument("--with-vias", type=Path, help="overlay same-net vias from extract_vias_parametric.py JSON")
     g.add_argument("--out-svg", type=Path, default=None)
     g.add_argument("--out-png", type=Path, default=None)
     g.add_argument("--width-scale", type=float, default=1.0)
@@ -1013,21 +1085,21 @@ def main(argv=None) -> int:
                    help="radius used to round real corners; 0 = w/2 (Allegro default)")
     g.add_argument("--min-length-mm", type=float, default=0.3,
                    help="skip lane fragments shorter than this (pad-transition stubs, PM-06)")
-    g.add_argument("--corner-style", choices=["allegro", "smooth", "raw"], default="allegro",
+    g.add_argument("--corner-style", choices=["allegro", "smooth", "raw"], default="raw",
                    help="allegro: drop 20-30um smooth zig-zags and round real corners "
                         "with R=w/2 (Allegro 'convert corner to arc'); smooth: spline")
     g.add_argument("--with-references", action="store_true",
                    help="add the reference planes (from param.reference_layers) to the layout")
     g.add_argument("--margin-mm", type=float, default=1.5,
                    help="plane extent = copper bbox + this margin")
-    g.add_argument("--curve", choices=["polyline", "spline"], default="spline",
-                   help="centerline representation used to build the copper")
+    g.add_argument("--curve", choices=["polyline", "spline"],
+                   help="default polyline except for smooth style; spline can overshoot long runs")
     g.set_defaults(func=cmd_generate)
 
     r = sub.add_parser("regress", help="generated vs baseline deviation")
     r.add_argument("--param", type=Path, required=True)
     r.add_argument("--tolerance-mm", type=float, default=0.002)
-    r.add_argument("--curve", choices=["polyline", "spline"], default="spline")
+    r.add_argument("--curve", choices=["polyline", "spline"], default="polyline")
     r.add_argument("--json", type=Path, default=None)
     r.set_defaults(func=cmd_regress)
 

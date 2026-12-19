@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "workflow_run",
+  "workflow": "w18_metric_selftest",
+  "title": "参数化度量自检（合成用例）",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\test_param_metrics.py",
+    "--json",
+    "projects/dsp_cpwg_baseline/runs/param_metric_selftest.json"
+  ],
+  "started_at": "2026-12-19T12:08:11+0800",
+  "params": {
+    "mode": "se",
+    "margin_mm": "10",
+    "rules": "config/allegro_params_example.json",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w18_metric_selftest_20261219-120811.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w18_metric_selftest_20261219-120811.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w18_metric_selftest_20261219-120811_score.json",
+    "candidate": "w18_metric_selftest"
+  },
+  "inputs": [
+    "tools/layout/compare_param_vs_snapshot.py",
+    "tools/layout/param_model_lane.py"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/param_metric_selftest.json",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": false,
+      "detail": "verdict='FAIL' == 'PASS'"
+    }
+  ],
+  "returncode": 1,
+  "stdout_tail": "case               expect           max         rails   base_to_gen   verdict\nA_identical        0.0000       0.00000       0.00000       0.00000\nB_wider_0p05       0.0250       0.02492       0.02500       0.02500\nC_shift_0p03       0.0300       0.03000       0.03000       0.03000\nD_neighbour        0.0000       0.00000       0.00000       0.30000\n\n  max            PASS  (4/4)\n  rails          PASS  (4/4)\n  base_to_gen    FAIL  (3/4)\nwrote projects\\dsp_cpwg_baseline\\runs\\param_metric_selftest.json\n",
+  "stderr_tail": "",
+  "wall_s": 0.8,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\param_metric_selftest.json",
+      "exists": true,
+      "size": 147
+    }
+  ],
+  "verdict": "FAIL"
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "workflow_run",
+  "workflow": "w21_gnd_both",
+  "title": "Allegro 矩形及随形 GND 铺铜与 DRC 增量检查",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\run_allegro_gnd.py",
+    "--mode",
+    "both",
+    "--margin-mm",
+    "10",
+    "--summary",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w21_gnd_both_20261218-223702.json"
+  ],
+  "started_at": "2026-12-18T22:37:02+0800",
+  "params": {
+    "mode": "se",
+    "margin_mm": "10",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w21_gnd_both_20261218-223702.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w21_gnd_both_20261218-223702.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w21_gnd_both_20261218-223702_score.json",
+    "candidate": "w21_gnd_both"
+  },
+  "inputs": [
+    "projects/dsp_cpwg_baseline/allegro_core/core_TU933P_1oz_GND.brd",
+    "projects/dsp_cpwg_baseline/allegro_core/all_vias.csv",
+    "projects/dsp_cpwg_baseline/allegro_core/routes.csv",
+    "projects/dsp_cpwg_baseline/allegro_core/stackup.csv",
+    "projects/dsp_cpwg_baseline/allegro_core/original_neck_drc.txt",
+    "tools/layout/allegro_gnd/*"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "no_regressions",
+        "op": "eq",
+        "value": true
+      },
+      "ok": true,
+      "detail": "no_regressions=True == True"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "rect REVIEW D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\allegro_core\\workflows\\20261218_223702_584313\\rect {'Minimum Neck Width': 17}\nconformal REVIEW D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\allegro_core\\workflows\\20261218_223702_584313\\conformal {'Minimum Neck Width': 17}\n",
+  "stderr_tail": "",
+  "wall_s": 46.6,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w21_gnd_both_20261218-223702.json",
+      "exists": true,
+      "size": 2638
+    }
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "score_profile_id": "diff_cpwg_launch_v1",
+  "candidate_id": "diff_67g_w8p5",
+  "s4p": "projects/dsp_cpwg_baseline/results/diff_67g_w8p5.s4p",
+  "engine": "scikit-rf 2.3.0",
+  "band_ghz": [
+    0.1,
+    40.0
+  ],
+  "metrics": {
+    "power_sum_max": 0.857,
+    "zdiff_mean_ohm": 100.62,
+    "zdiff_min_ohm": 99.61,
+    "sdd11_worst_db": -13.49,
+    "sdd21_min_db": -7.4,
+    "se_s11_worst_db": -15.32,
+    "scd21_worst_db": -28.99,
+    "skew_ps": null,
+    "loss_ratio": 0.933,
+    "loss_ref_ghz": 10.0,
+    "short_line_bias": false,
+    "tdr_window_ns": [
+      0.083,
+      0.25
+    ]
+  },
+  "gates": {
+    "G3": "pass",
+    "G4": "fail",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "pass"
+  },
+  "verdict": "FAIL",
+  "notes": [],
+  "generated_at": "2026-12-19T12:08:52+0800"
+}

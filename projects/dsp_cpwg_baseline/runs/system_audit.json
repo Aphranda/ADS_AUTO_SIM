@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "kind": "system_audit",
-  "checked": 218,
+  "checked": 234,
   "failed": 0,
   "sections": [
     "docs",
@@ -165,6 +165,118 @@
       "ok": true,
       "warn_only": false,
       "detail": "D:\\Work\\ADS_AUTO_SIM\\config\\workflows.json"
+    },
+    {
+      "system": "workflows",
+      "check": "w25_allegro_preview: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_allegro_native.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w25_allegro_preview: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w26_allegro_variant: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_allegro_native.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w26_allegro_variant: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w22_hfss_geometry: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/audit_hfss_board.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w22_hfss_geometry: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w23_hfss_archive: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/audit_hfss_board.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w23_hfss_archive: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w24_hfss_rx1: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/audit_hfss_board.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w24_hfss_rx1: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w19_gnd_rect: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_allegro_gnd.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w19_gnd_rect: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w20_gnd_conformal: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_allegro_gnd.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w20_gnd_conformal: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
+    },
+    {
+      "system": "workflows",
+      "check": "w21_gnd_both: entry exists",
+      "ok": true,
+      "warn_only": false,
+      "detail": "tools/workflows/run_allegro_gnd.py"
+    },
+    {
+      "system": "workflows",
+      "check": "w21_gnd_both: has machine checks",
+      "ok": true,
+      "warn_only": false,
+      "detail": "1 checks"
     },
     {
       "system": "workflows",

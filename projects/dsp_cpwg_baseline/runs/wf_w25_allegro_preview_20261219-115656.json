@@ -1,0 +1,65 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "workflow_run",
+  "workflow": "w25_allegro_preview",
+  "title": "Allegro 原生对象选取预览",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\run_allegro_native.py",
+    "config/allegro_params_example.json",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w25_allegro_preview_20261219-115656.json"
+  ],
+  "started_at": "2026-12-19T11:56:56+0800",
+  "params": {
+    "mode": "se",
+    "margin_mm": "10",
+    "rules": "config/allegro_params_example.json",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w25_allegro_preview_20261219-115656.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w25_allegro_preview_20261219-115656.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w25_allegro_preview_20261219-115656_score.json",
+    "candidate": "w25_allegro_preview"
+  },
+  "inputs": [
+    "{rules}",
+    "tools/layout/allegro_gnd/params.il",
+    "tools/layout/allegro_gnd/audit.il"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": true,
+      "detail": "verdict='PASS' == 'PASS'"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "{\n  \"schema_version\": \"1.0\",\n  \"kind\": \"allegro_native\",\n  \"verdict\": \"PASS\",\n  \"directory\": \"D:\\\\Work\\\\ADS_AUTO_SIM\\\\projects\\\\dsp_cpwg_baseline\\\\allegro_core\\\\param_runs\\\\20261219_115656_482048\",\n  \"source\": \"D:\\\\Work\\\\ADS_AUTO_SIM\\\\projects\\\\dsp_cpwg_baseline\\\\allegro_core\\\\workflows\\\\20261218_223702_584313\\\\rect\",\n  \"apply\": false,\n  \"neck_candidates\": 17,\n  \"unresolved_neck\": [],\n  \"counts\": {\n    \"via\": 3317,\n    \"line\": 553,\n    \"arc\": 270\n  },\n  \"before_drc\": 17,\n  \"hits\": [\n    {\n      \"net\": \"D1_TX1_IN-\",\n      \"layer\": \"ETCH/TOP\",\n      \"kind\": \"line\",\n      \"x1\": \"1697.490000\",\n      \"y1\": \"389.590000\",\n      \"x2\": \"1697.490000\",\n      \"y2\": \"371.970000\",\n      \"size_mil\": \"9.000000\",\n      \"padstack\": \"\",\n      \"start\": \"\",\n      \"end\": \"\",\n      \"to_mil\": 9.72\n    },\n    {\n      \"net\": \"D1_TX1_IN+\",\n      \"layer\": \"ETCH/TOP\",\n      \"kind\": \"line\",\n      \"x1\": \"1721.110000\",\n      \"y1\": \"389.590000\",\n      \"x2\": \"1721.110000\",\n      \"y2\": \"372.000000\",\n      \"size_mil\": \"9.000000\",\n      \"padstack\": \"\",\n      \"start\": \"\",\n      \"end\": \"\",\n      \"to_mil\": 9.72\n    },\n    {\n      \"net\": \"CL1_D_IN\",\n      \"layer\": \"\",\n      \"kind\": \"via\",\n      \"x1\": \"1799.750000\",\n      \"y1\": \"1638.080000\",\n      \"x2\": \"\",\n      \"y2\": \"\",\n      \"size_mil\": \"6.000000\",\n      \"padstack\": \"VIA_HDI-12D6-1-4\",\n      \"start\": \"ETCH/TOP\",\n      \"end\": \"ETCH/L4_ART\",\n      \"to_mil\": 6.1\n    },\n    {\n      \"net\": \"CL1_D_IP\",\n      \"layer\": \"\",\n      \"kind\": \"via\",\n      \"x1\": \"1819.440000\",\n      \"y1\": \"1638.080000\",\n      \"x2\": \"\",\n      \"y2\": \"\",\n      \"size_mil\": \"6.000000\",\n      \"padstack\": \"VIA_HDI-12D6-1-4\",\n      \"start\": \"ETCH/TOP\",\n      \"end\": \"ETCH/L4_ART\",\n      \"to_mil\": 6.1\n    }\n  ]\n}\n",
+  "stderr_tail": "",
+  "wall_s": 9.6,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w25_allegro_preview_20261219-115656.json",
+      "exists": true,
+      "size": 1787
+    }
+  ],
+  "verdict": "PASS"
+}

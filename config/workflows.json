@@ -9,6 +9,230 @@
     "ANSYSEM_ROOT261_FROM": "env"
   },
   "workflows": {
+    "w25_allegro_preview": {
+      "title": "Allegro 原生对象选取预览",
+      "entry": "tools/workflows/run_allegro_native.py",
+      "args": [
+        "{rules}",
+        "{run_json}"
+      ],
+      "inputs": [
+        "{rules}",
+        "tools/layout/allegro_gnd/params.il",
+        "tools/layout/allegro_gnd/audit.il"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 720
+    },
+    "w26_allegro_variant": {
+      "title": "Allegro 参数副本重开与 DRC 差异检查",
+      "entry": "tools/workflows/run_allegro_native.py",
+      "args": [
+        "{rules}",
+        "{run_json}",
+        "--apply"
+      ],
+      "inputs": [
+        "{rules}",
+        "tools/layout/allegro_gnd/params.il",
+        "tools/layout/allegro_gnd/audit.il"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 720
+    },
+    "w22_hfss_geometry": {
+      "title": "全板几何、焊球、端口回读记录复核",
+      "entry": "tools/workflows/audit_hfss_board.py",
+      "args": [
+        "geometry",
+        "{run_json}"
+      ],
+      "inputs": [
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/PCB.brd",
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/overlap.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/HFSS_paths.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/hfss_vias.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/board_ports.txt",
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/launch.json",
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/readbase.txt"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 900
+    },
+    "w23_hfss_archive": {
+      "title": "服务器工程清单、端口映射及压缩包校验",
+      "entry": "tools/workflows/audit_hfss_board.py",
+      "args": [
+        "archive",
+        "{run_json}"
+      ],
+      "inputs": [
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/HFSS_Server_35.zip",
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/RX1_1GHz_4port.zip"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 900
+    },
+    "w24_hfss_rx1": {
+      "title": "两对端口 1 GHz 收敛及传输核查",
+      "entry": "tools/workflows/audit_hfss_board.py",
+      "args": [
+        "result",
+        "{run_json}"
+      ],
+      "inputs": [
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/RX1_1GHz.s4p",
+        "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/RX1_1GHz.aedtresults"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 900
+    },
+    "w19_gnd_rect": {
+      "title": "Allegro 矩形 GND 铺铜与 DRC 增量检查",
+      "entry": "tools/workflows/run_allegro_gnd.py",
+      "args": [
+        "--mode",
+        "rect",
+        "--margin-mm",
+        "{margin_mm}",
+        "--summary",
+        "{run_json}"
+      ],
+      "inputs": [
+        "projects/dsp_cpwg_baseline/allegro_core/core_TU933P_1oz_GND.brd",
+        "projects/dsp_cpwg_baseline/allegro_core/all_vias.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/routes.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/stackup.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/original_neck_drc.txt",
+        "tools/layout/allegro_gnd/*"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "no_regressions",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "timeout_s": 1600
+    },
+    "w20_gnd_conformal": {
+      "title": "Allegro 随形 GND 铺铜与 DRC 增量检查",
+      "entry": "tools/workflows/run_allegro_gnd.py",
+      "args": [
+        "--mode",
+        "conformal",
+        "--margin-mm",
+        "{margin_mm}",
+        "--summary",
+        "{run_json}"
+      ],
+      "inputs": [
+        "projects/dsp_cpwg_baseline/allegro_core/core_TU933P_1oz_GND.brd",
+        "projects/dsp_cpwg_baseline/allegro_core/all_vias.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/routes.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/stackup.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/original_neck_drc.txt",
+        "tools/layout/allegro_gnd/*"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "no_regressions",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "timeout_s": 1600
+    },
+    "w21_gnd_both": {
+      "title": "Allegro 矩形及随形 GND 铺铜与 DRC 增量检查",
+      "entry": "tools/workflows/run_allegro_gnd.py",
+      "args": [
+        "--mode",
+        "both",
+        "--margin-mm",
+        "{margin_mm}",
+        "--summary",
+        "{run_json}"
+      ],
+      "inputs": [
+        "projects/dsp_cpwg_baseline/allegro_core/core_TU933P_1oz_GND.brd",
+        "projects/dsp_cpwg_baseline/allegro_core/all_vias.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/routes.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/stackup.csv",
+        "projects/dsp_cpwg_baseline/allegro_core/original_neck_drc.txt",
+        "tools/layout/allegro_gnd/*"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "no_regressions",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "timeout_s": 1600
+    },
     "w0_contracts": {
       "title": "输入契约检查（不需要 AEDT）",
       "entry": "tools/contracts/check_contracts.py",

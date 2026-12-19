@@ -1,0 +1,101 @@
+{
+  "margin_mm": 10.0,
+  "source": "core_TU933P_1oz_GND.brd",
+  "source_sha256": "681d65ac62fa8cf842890280091e29679cf1f13d734185d930396a62d2f84f32",
+  "results": {
+    "rect": {
+      "drc": {
+        "total": 17,
+        "inherited": 17,
+        "new": [],
+        "counts": {
+          "Minimum Neck Width": 17
+        }
+      },
+      "layers": {
+        "TOP": {
+          "voids": 60,
+          "ground_mm2": 7833.355844862497,
+          "gap_mm": 0.13110765934762855
+        },
+        "L2_GND": {
+          "voids": 44,
+          "ground_mm2": 8388.260310357313,
+          "gap_mm": 0.19507199999999614
+        },
+        "L3_GND": {
+          "voids": 40,
+          "ground_mm2": 8401.2148929827,
+          "gap_mm": 0.19507199999999614
+        },
+        "L4_ART": {
+          "voids": 16,
+          "ground_mm2": 7802.097716030255,
+          "gap_mm": 0.11718664342011788
+        },
+        "BOTTOM": {
+          "voids": 0,
+          "ground_mm2": 8431.610513519441,
+          "gap_mm": null
+        }
+      },
+      "copper_layers": 5,
+      "bottom_role": "L5_GND",
+      "thickness_um": 1037.0,
+      "signal_graphics": 823,
+      "native_nets": 96,
+      "area_mm2": 8431.610513519441,
+      "ground_vias": 3237,
+      "signal_vias": 80,
+      "status": "REVIEW"
+    },
+    "conformal": {
+      "drc": {
+        "total": 17,
+        "inherited": 17,
+        "new": [],
+        "counts": {
+          "Minimum Neck Width": 17
+        }
+      },
+      "layers": {
+        "TOP": {
+          "voids": 60,
+          "ground_mm2": 4411.895829763957,
+          "gap_mm": 0.13110765934762855
+        },
+        "L2_GND": {
+          "voids": 44,
+          "ground_mm2": 4966.8002952587985,
+          "gap_mm": 0.19507199999999614
+        },
+        "L3_GND": {
+          "voids": 40,
+          "ground_mm2": 4979.754877884188,
+          "gap_mm": 0.19507199999999614
+        },
+        "L4_ART": {
+          "voids": 16,
+          "ground_mm2": 4380.637700931715,
+          "gap_mm": 0.11718664342011788
+        },
+        "BOTTOM": {
+          "voids": 0,
+          "ground_mm2": 5010.150498420902,
+          "gap_mm": null
+        }
+      },
+      "copper_layers": 5,
+      "bottom_role": "L5_GND",
+      "thickness_um": 1037.0,
+      "signal_graphics": 823,
+      "native_nets": 96,
+      "area_mm2": 5010.15050819506,
+      "ground_vias": 2820,
+      "signal_vias": 80,
+      "status": "REVIEW"
+    }
+  },
+  "directory": "projects\\dsp_cpwg_baseline\\allegro_core\\workflows\\20261218_223702_584313",
+  "no_regressions": true
+}

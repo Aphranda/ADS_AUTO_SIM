@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "kind": "allegro_native",
+  "verdict": "PASS",
+  "directory": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\allegro_core\\param_runs\\20261219_115736_348325",
+  "source": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\allegro_core\\workflows\\20261218_223702_584313\\rect",
+  "apply": true,
+  "neck_candidates": 17,
+  "unresolved_neck": [],
+  "counts": {
+    "via": 3317,
+    "line": 553,
+    "arc": 270
+  },
+  "before_drc": 17,
+  "hits": [
+    {
+      "net": "D1_TX1_IN-",
+      "layer": "ETCH/TOP",
+      "kind": "line",
+      "x1": "1697.490000",
+      "y1": "389.590000",
+      "x2": "1697.490000",
+      "y2": "371.970000",
+      "size_mil": "9.000000",
+      "padstack": "",
+      "start": "",
+      "end": "",
+      "to_mil": 9.72
+    },
+    {
+      "net": "D1_TX1_IN+",
+      "layer": "ETCH/TOP",
+      "kind": "line",
+      "x1": "1721.110000",
+      "y1": "389.590000",
+      "x2": "1721.110000",
+      "y2": "372.000000",
+      "size_mil": "9.000000",
+      "padstack": "",
+      "start": "",
+      "end": "",
+      "to_mil": 9.72
+    },
+    {
+      "net": "CL1_D_IN",
+      "layer": "",
+      "kind": "via",
+      "x1": "1799.750000",
+      "y1": "1638.080000",
+      "x2": "",
+      "y2": "",
+      "size_mil": "6.000000",
+      "padstack": "VIA_HDI-12D6-1-4",
+      "start": "ETCH/TOP",
+      "end": "ETCH/L4_ART",
+      "to_mil": 6.1
+    },
+    {
+      "net": "CL1_D_IP",
+      "layer": "",
+      "kind": "via",
+      "x1": "1819.440000",
+      "y1": "1638.080000",
+      "x2": "",
+      "y2": "",
+      "size_mil": "6.000000",
+      "padstack": "VIA_HDI-12D6-1-4",
+      "start": "ETCH/TOP",
+      "end": "ETCH/L4_ART",
+      "to_mil": 6.1
+    }
+  ],
+  "drc": {
+    "total": 15,
+    "inherited": 15,
+    "new": [],
+    "counts": {
+      "Minimum Neck Width": 15
+    }
+  },
+  "readback_match": true
+}

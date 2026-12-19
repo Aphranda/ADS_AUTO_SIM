@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "workflow_run",
+  "workflow": "w26_allegro_variant",
+  "title": "Allegro 参数副本重开与 DRC 差异检查",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\run_allegro_native.py",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\allegro_core\\param_runs\\20261219_115656_482048/neck_candidates.json",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w26_allegro_variant_20261219-115705.json",
+    "--apply"
+  ],
+  "started_at": "2026-12-19T11:57:05+0800",
+  "params": {
+    "rules": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\allegro_core\\param_runs\\20261219_115656_482048/neck_candidates.json",
+    "mode": "se",
+    "margin_mm": "10",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w26_allegro_variant_20261219-115705.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w26_allegro_variant_20261219-115705.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w26_allegro_variant_20261219-115705_score.json",
+    "candidate": "w26_allegro_variant"
+  },
+  "inputs": [
+    "{rules}",
+    "tools/layout/allegro_gnd/params.il",
+    "tools/layout/allegro_gnd/audit.il"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": true,
+      "detail": "verdict='PASS' == 'PASS'"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "    \"start\": \"\",\n      \"end\": \"\",\n      \"to_mil\": 9.72\n    },\n    {\n      \"net\": \"D1_TX5_IN-\",\n      \"layer\": \"ETCH/TOP\",\n      \"kind\": \"line\",\n      \"x1\": \"1839.230000\",\n      \"y1\": \"371.880000\",\n      \"x2\": \"1839.230000\",\n      \"y2\": \"389.590000\",\n      \"size_mil\": \"9.000000\",\n      \"padstack\": \"\",\n      \"start\": \"\",\n      \"end\": \"\",\n      \"to_mil\": 9.72\n    },\n    {\n      \"net\": \"D1_TX7_IN+\",\n      \"layer\": \"ETCH/TOP\",\n      \"kind\": \"line\",\n      \"x1\": \"1933.710000\",\n      \"y1\": \"371.920000\",\n      \"x2\": \"1933.710000\",\n      \"y2\": \"389.590000\",\n      \"size_mil\": \"9.000000\",\n      \"padstack\": \"\",\n      \"start\": \"\",\n      \"end\": \"\",\n      \"to_mil\": 9.72\n    },\n    {\n      \"net\": \"D1_TX7_IN-\",\n      \"layer\": \"ETCH/TOP\",\n      \"kind\": \"line\",\n      \"x1\": \"1910.090000\",\n      \"y1\": \"371.920000\",\n      \"x2\": \"1910.090000\",\n      \"y2\": \"389.590000\",\n      \"size_mil\": \"9.000000\",\n      \"padstack\": \"\",\n      \"start\": \"\",\n      \"end\": \"\",\n      \"to_mil\": 9.72\n    },\n    {\n      \"net\": \"D1_RX3_OUT+\",\n      \"layer\": \"ETCH/TOP\",\n      \"kind\": \"line\",\n      \"x1\": \"2240.800000\",\n      \"y1\": \"389.590000\",\n      \"x2\": \"2240.800000\",\n      \"y2\": \"371.920000\",\n      \"size_mil\": \"9.000000\",\n      \"padstack\": \"\",\n      \"start\": \"\",\n      \"end\": \"\",\n      \"to_mil\": 9.3\n    },\n    {\n      \"net\": \"D1_RX5_OUT+\",\n      \"layer\": \"ETCH/TOP\",\n      \"kind\": \"line\",\n      \"x1\": \"2169.930000\",\n      \"y1\": \"371.970000\",\n      \"x2\": \"2169.930000\",\n      \"y2\": \"389.590000\",\n      \"size_mil\": \"9.000000\",\n      \"padstack\": \"\",\n      \"start\": \"\",\n      \"end\": \"\",\n      \"to_mil\": 9.3\n    },\n    {\n      \"net\": \"CL0_D_IN\",\n      \"layer\": \"ETCH/TOP\",\n      \"kind\": \"line\",\n      \"x1\": \"1800.100000\",\n      \"y1\": \"1757.790000\",\n      \"x2\": \"1799.760000\",\n      \"y2\": \"1757.450000\",\n      \"size_mil\": \"9.000000\",\n      \"padstack\": \"\",\n      \"start\": \"\",\n      \"end\": \"\",\n      \"to_mil\": 9.3\n    }\n  ],\n  \"drc\": {\n    \"total\": 0,\n    \"inherited\": 0,\n    \"new\": [],\n    \"counts\": {}\n  },\n  \"readback_match\": true\n}\n",
+  "stderr_tail": "",
+  "wall_s": 30.0,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w26_allegro_variant_20261219-115705.json",
+      "exists": true,
+      "size": 6030
+    }
+  ],
+  "verdict": "PASS"
+}

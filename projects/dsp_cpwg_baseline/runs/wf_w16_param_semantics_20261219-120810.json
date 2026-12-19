@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "workflow_run",
+  "workflow": "w16_param_semantics",
+  "title": "参数化/基线语义审查",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\audit_param_semantics.py",
+    "--json",
+    "projects/dsp_cpwg_baseline/runs/param_semantics.json"
+  ],
+  "started_at": "2026-12-19T12:08:10+0800",
+  "params": {
+    "mode": "se",
+    "margin_mm": "10",
+    "rules": "config/allegro_params_example.json",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w16_param_semantics_20261219-120810.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w16_param_semantics_20261219-120810.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w16_param_semantics_20261219-120810_score.json",
+    "candidate": "w16_param_semantics"
+  },
+  "inputs": [
+    "docs/arch/PARAM_VS_BASELINE_SEMANTICS.md"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "projects/dsp_cpwg_baseline/runs/param_semantics.json",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": false,
+      "detail": "verdict='FAIL' == 'PASS'"
+    }
+  ],
+  "returncode": 1,
+  "stdout_tail": "{\"counts\": {\"unknown\": 10, \"parametric_generate\": 11, \"mixed\": 2, \"render_only\": 15, \"baseline_extract\": 13}, \"violations\": 1}\n  FAIL tools/layout/param_model_lane.py: classified mixed (reads EDB and takes generation parameters in one tool) [P-04]\nwrote projects\\dsp_cpwg_baseline\\runs\\param_semantics.json\n",
+  "stderr_tail": "",
+  "wall_s": 0.1,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\param_semantics.json",
+      "exists": true,
+      "size": 10424
+    }
+  ],
+  "verdict": "FAIL"
+}

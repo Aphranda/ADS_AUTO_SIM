@@ -58,24 +58,56 @@ python tools/layout/fit_widths_profile.py `
 
 `../archive/` 收存了被本基准取代的历史产物（非参数化出图、旧度量报告、实验布局），清单见 `../archive/MANIFEST.json`。
 
-## 7. 背钻（back-drill）默认策略
+## 6. 从原板核对过孔与走线
 
-按需求：**默认这些信号线的过孔都要背钻**。
+在仓库根目录用 PowerShell 执行。需要本地 PyEDB、Shapely 和 Matplotlib。
 
-`json
-"backdrill": {
-  "enabled": true,
-  "policy": "by default every signal via is back-drilled (stub removed at both ends)",
-  "applies_to_lanes": false,
-  "reason": "these parametric lanes are point-to-point traces with 0 vias; ..."
+```powershell
+$env:PYTHONPATH=".deps;src;."
+$base="projects/dsp_cpwg_baseline/baseline_param"
+$board=(Get-Content "$base/dsp_top_lanes_parametric.json" -Raw | ConvertFrom-Json).source
+python tools/layout/extract_vias_parametric.py --aedb $board --all-vias --out .simads/board_vias_check.json
+foreach($l in 'top','l4_art'){python tools/layout/param_model_lane.py generate --param "$base/dsp_${l}_lanes_parametric.json" --with-vias .simads/board_vias_check.json --out-layout ".simads/${l}_vias.json" --out-svg ".simads/${l}_vias.svg" --out-png ".simads/${l}_vias.png" --bend-radius-mm 0.5}
+```
+
+原板 7032 个实例包括 5092 个跨层、有圆钻孔的非引脚实例和 1940 个器件引脚。仅前者进入 vias。EDB 未报告已启用的背钻。参数里的默认背钻策略仅用于设计讨论，出图保留原板记录。
+
+叠图按同网和层跨筛选。金色表示圆盘，白色表示钻孔，紫色虚线表示背钻直径投影。洋红圈表示圆盘与本层生成的同网走线存在间距。trace_gap_mm 为圆盘到走线多边形的最小非负间距，缺少圆盘时为 null。该检查不含器件焊盘、铺铜及其他层，不能判定电气通断。
+
+以上命令的 TOP 结果为 44 个过孔中 26 个有间距，L4_ART 为 64 个中 2 个有间距。两层按网络分别统计，可能包含同一物理过孔。未指定 --with-vias 时保留原生成流程。
+
+## 7. 走线面积审核
+
+生成器默认保留原始中心线并按折线扩宽。旧版全局样条会使长直段过冲，复现旧图需显式指定 --corner-style allegro --curve spline。第 6 节默认 raw 模式下弯曲半径不生效。
+
+```powershell
+foreach ($l in 'top','l4_art') {
+    python tools/layout/audit_lane_area.py --snapshot "$base/dsp_${l}_lanes_parametric.json" --layout ".simads/${l}_vias.json" --out ".simads/${l}_audit.json" --min-iou 0.95
 }
-`
+```
 
-**事实核对**：本基准的 52 条差分 lane 在 oard_param_layout.json 里 **ias 全部为 0**（统计：52 objects / total vias 0）——也就是说 **lane 本体没有任何过孔**，背钻对 lane 铜箔不适用。
+以原始分段的 baseline_outline 为参考，审核实际导出的走线多边形。按层和网络合并同网铜箔，逐网计算交集、并集、缺铜、多铜面积。全层 IoU 为交集之和除以并集之和。保留端点和短桩差异，不纳入独立的焊盘、参考面和过孔。异网相交按网络对列出范围，面积取全部交叠区域的并集。
 
-背钻真正作用于**板上把网络贯通各层的过孔**（该板 7032 个 padstack）。因此当前参数化模型记录"默认启用背钻"这一策略，但**没有可背钻的对象**。
+异网接触、整网无重合或逐网 IoU 低于指定阈值时写报告并返回 1。0.95 是试验阈值，省略 --min-iou 时不检查非零重合率的下限。结果不证明电气连通。
 
-若要参数化背钻本身，需要把建模对象从"lane 铜箔"扩展到"via + stub"：
-1. 从 EDB 取这些 net 的 via 及其上下连接层；
-2. 每个 via 记录 used_layers = [top, bottom]，stub = 未用层段长度；
-3. 背钻参数 = stub_removed_mm（默认=全部 stub），在几何上表现为把 via 孔从背钻面延伸到最后一层后**不再有铜**。
+### 局部线宽筛查
+
+报告 necks 按同网截面宽度的第 75 百分位作参考。沿原始中心线每隔至多 0.02 mm 取法向截面，连续至少 0.10 mm 收窄 4% 以上列为候选。4% 用于覆盖本板 7.54 mil 到 7.2 mil 的变宽区。按同位置生成宽度中位数与快照中位数比较，偏差在 ±5% 内记为 matched。无铜截面单列。该筛查只提示复核，不改变面积门禁。长距离线宽切换、弯道离散误差也可能触发，不能直接认定是焊盘 neck。未收录中心线的区域无法筛查。
+
+## 8. 从 Allegro 原板重建走线（推荐）
+
+使用第 6 节的环境变量、原板路径和过孔文件。需在 PATH 中提供 Cadence Extracta。程序在临时目录读取 BRD 副本，模板仅指定网络、差分关系和层信息。生成阶段不读取快照轮廓。
+
+```powershell
+$out = ".simads/cadence_neck"
+python tools/layout/allegro_routes.py --board ($board -replace '\.aedb$','.brd') --template "$base/dsp_top_lanes_parametric.json" --template "$base/dsp_l4_art_lanes_parametric.json" --out-dir $out
+if ($LASTEXITCODE) { throw "Extracta import failed" }
+foreach ($l in 'top','l4_art') {
+    python tools/layout/param_model_lane.py generate --param "$out/${l}_routes.json" --with-vias .simads/board_vias_check.json --out-layout "$out/${l}_native.json" --out-svg "$out/${l}_native.svg" --out-png "$out/${l}_native.png"
+    if ($LASTEXITCODE) { throw "Generation failed for $l" }
+    python tools/layout/audit_lane_area.py --snapshot "$base/dsp_${l}_lanes_parametric.json" --layout "$out/${l}_native.json" --out "$out/${l}_audit.json" --min-iou 0.98
+    if ($LASTEXITCODE) { throw "Area audit failed for $l" }
+}
+```
+
+每个 path_id 按实际线宽切分，编辑 routes 文件中的 width_mm 可以独立调整各区间。圆弧保留圆心、半径、方向及端点，导出多边形时以 0.2 µm 弦高目标离散。原生模式保留所有短段，不应用最短长度筛选。导出文件的 width_changes 记录变宽坐标和前后线宽。TOP 有 17 处、L4_ART 有 20 处。它们与审核中的扫描区间不一一对应。走线面积通过不代表焊盘或过孔连接通过。

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "kind": "hfss_audit",
+  "stage": "geometry",
+  "verdict": "PASS",
+  "source": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\allegro_core\\workflows\\20261218_223702_584313\\rect\\model.brd",
+  "sha256": "4b4979b44992917f6487cc2cc85362267c7e951b3b958fedd16007d385fa4829",
+  "drc": {
+    "total": 17,
+    "inherited": 17,
+    "new": [],
+    "counts": {
+      "Minimum Neck Width": 17
+    }
+  },
+  "min_overlap_mm2": 0.007853193127331796,
+  "min_gap_mm": 0.1583098911770317,
+  "flags": {
+    "MaterialOverride": true,
+    "EntityChecks": "Strict",
+    "SkipIntersection": false,
+    "IgnoreUnclassified": false,
+    "DesignValidations": "Standard Port"
+  },
+  "balls": 384,
+  "dsp_ports": 64,
+  "paths": 96,
+  "vias": 80,
+  "scope": "Recorded geometry checks only. No electrical sign-off."
+}

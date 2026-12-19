@@ -129,6 +129,8 @@ def main(argv=None) -> int:
     wf = wfs[args.workflow]
     values = dict(item.split("=", 1) for item in args.set if "=" in item)
     values.setdefault("mode", "se")
+    values.setdefault("margin_mm", "10")
+    values.setdefault("rules", "config/allegro_params_example.json")
     values.setdefault("length", "50")
     values.setdefault("w", "10")
     values.setdefault("s", "10.5")

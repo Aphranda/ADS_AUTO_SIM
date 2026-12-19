@@ -4,10 +4,31 @@
   "semantics": "docs/arch/PARAM_VS_BASELINE_SEMANTICS.md",
   "scripts": [
     {
+      "script": "tools/layout/allegro_routes.py",
+      "kind": "unknown",
+      "reads_edb": false,
+      "generation_params": false,
+      "writes_json": true
+    },
+    {
+      "script": "tools/layout/audit_lane_area.py",
+      "kind": "unknown",
+      "reads_edb": false,
+      "generation_params": false,
+      "writes_json": true
+    },
+    {
       "script": "tools/layout/check_layout_constraints.py",
       "kind": "unknown",
       "reads_edb": false,
       "generation_params": false,
+      "writes_json": true
+    },
+    {
+      "script": "tools/layout/compare_param_vs_snapshot.py",
+      "kind": "parametric_generate",
+      "reads_edb": false,
+      "generation_params": true,
       "writes_json": true
     },
     {
@@ -29,6 +50,34 @@
       "kind": "baseline_extract",
       "reads_edb": true,
       "generation_params": false,
+      "writes_json": true
+    },
+    {
+      "script": "tools/layout/extract_vias_parametric.py",
+      "kind": "baseline_extract",
+      "reads_edb": true,
+      "generation_params": false,
+      "writes_json": true
+    },
+    {
+      "script": "tools/layout/fit_lane_geometry.py",
+      "kind": "parametric_generate",
+      "reads_edb": false,
+      "generation_params": true,
+      "writes_json": true
+    },
+    {
+      "script": "tools/layout/fit_lane_widths.py",
+      "kind": "unknown",
+      "reads_edb": false,
+      "generation_params": false,
+      "writes_json": true
+    },
+    {
+      "script": "tools/layout/fit_widths_profile.py",
+      "kind": "parametric_generate",
+      "reads_edb": false,
+      "generation_params": true,
       "writes_json": true
     },
     {
@@ -130,6 +179,34 @@
       "writes_json": true
     },
     {
+      "script": "tools/layout/lane_necks.py",
+      "kind": "render_only",
+      "reads_edb": false,
+      "generation_params": false,
+      "writes_json": false
+    },
+    {
+      "script": "tools/layout/merge_lane_segments.py",
+      "kind": "unknown",
+      "reads_edb": false,
+      "generation_params": false,
+      "writes_json": true
+    },
+    {
+      "script": "tools/layout/param_model_lane.py",
+      "kind": "mixed",
+      "reads_edb": true,
+      "generation_params": true,
+      "writes_json": true
+    },
+    {
+      "script": "tools/layout/plot_param_vs_snapshot_diff.py",
+      "kind": "render_only",
+      "reads_edb": false,
+      "generation_params": false,
+      "writes_json": false
+    },
+    {
       "script": "tools/layout/rebuild_lane_reference_layout.py",
       "kind": "baseline_extract",
       "reads_edb": true,
@@ -197,6 +274,13 @@
       "kind": "render_only",
       "reads_edb": false,
       "generation_params": true,
+      "writes_json": false
+    },
+    {
+      "script": "tools/layout/render_reference_review_svg.py",
+      "kind": "render_only",
+      "reads_edb": false,
+      "generation_params": false,
       "writes_json": false
     },
     {
@@ -278,13 +362,15 @@
     }
   ],
   "counts": {
-    "unknown": 6,
-    "mixed": 1,
-    "render_only": 12,
-    "baseline_extract": 12,
-    "parametric_generate": 8
+    "unknown": 10,
+    "parametric_generate": 11,
+    "mixed": 2,
+    "render_only": 15,
+    "baseline_extract": 13
   },
-  "violations": [],
+  "violations": [
+    "tools/layout/param_model_lane.py: classified mixed (reads EDB and takes generation parameters in one tool) [P-04]"
+  ],
   "warnings": [],
-  "verdict": "PASS"
+  "verdict": "FAIL"
 }

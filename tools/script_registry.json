@@ -8,6 +8,42 @@
     "legacy_text_unsafe": "Legacy text-editing scripts; kept for audit only."
   },
   "scripts": {
+    "tools/workflows/run_allegro_native.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Native Allegro parametric copy and replay audit"
+    },
+    "tools/workflows/audit_hfss_board.py": {
+      "class": "diagnostic",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "Read-only DSP HFSS geometry, archive and RX1 result checks"
+    },
+    "tools/workflows/run_allegro_gnd.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "run allegro gnd"
+    },
+    "tools/layout/allegro_routes.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "allegro routes"
+    },
+    "tools/layout/lane_necks.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "lane necks"
+    },
+    "tools/layout/audit_lane_area.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "audit lane area"
+    },
     "tools/ads/ads_apply_secondary_port_reference.py": {
       "class": "production",
       "runtime": "ads",

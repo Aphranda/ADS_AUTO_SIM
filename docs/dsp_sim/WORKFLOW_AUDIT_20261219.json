@@ -1,0 +1,590 @@
+{
+  "kind": "workflow_qualification_review",
+  "schema_version": "1.0",
+  "as_of": "2026-12-19T12:11:33+08:00",
+  "inputs": {
+    "config/workflows.json": "74da50434c7f8443614fc6c884f2140787a2a2c7aa35140e66e987ff0a4d28c8",
+    "tools/workflows/run_workflow.py": "1efbcdd7023f849476c89f9e6332d2e9b00299f294590703c54d4984f2465ac4",
+    "docs/WORKFLOWS.md": "64693cb82d1aae57549c7d9b022f0baa41835b01fb246edadf3bc26235600f3c",
+    "docs/dsp_sim/ACCEPTANCE.md": "2d53092d51080c49ad5200da6e369560cf3297990c547ea2ba0ce002c0c736ff",
+    "docs/dsp_sim/EVIDENCE_INDEX.md": "1582cff9eddeb2a1c1c01fdcc831fa8bb88c31579f96097da5c71cf81aab3600",
+    "docs/standards/STANDARDS_PROJECT_MANAGEMENT_SYSTEM_ARCHITECTURE.docx": "dc336f0ed14c76d736b457181f37ab32efbc01e61f4eaab89315c49957164237"
+  },
+  "latest_counts": {
+    "PASS": 19,
+    "FAIL": 4,
+    "无回执": 4
+  },
+  "items": [
+    {
+      "id": "w0_contracts",
+      "name": "契约检查",
+      "role": "验收工具",
+      "entry": "tools/contracts/check_contracts.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w0_contracts_20261219-120749.json",
+      "run_sha256": "c9fbaf302145b48d820fabfac1ff131e0b5003809e10ba1a87e32c6cabe03460",
+      "latest": "PASS",
+      "entry_sha256": "ffbe64f5202ddb7215f0e1cd1c6405b88dd5441bc32986b670a3515d6cfcbc46",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "本轮离线复测通过。能检查约定，不能验证当前 AEDT 许可或模型求解。"
+    },
+    {
+      "id": "w1_smoke",
+      "name": "HFSS 冒烟",
+      "role": "工具冒烟",
+      "entry": "tools/hfss/smoke_hfss3dlayout.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w1_smoke_20261212-083923.json",
+      "run_sha256": "aee75f63b1bdc225a1c0be71a296014e2d8c48e47ece07ae91d4a47884ed280a",
+      "latest": "PASS",
+      "entry_sha256": "3e468529cb71a4832269e8627cc3ef11c303b59b69fec6fe3e4954687ea11fd5",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "12 月 12 日有成功记录。本轮跳过 AEDT 冒烟。目录中的 W1 写的是建模，注册项实际为冒烟，两者须拆开。"
+    },
+    {
+      "id": "w2_build_solve_export",
+      "name": "建模求解导出",
+      "role": "主流程",
+      "entry": "tools/hfss/run_baseline_auto.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w2_build_solve_export_20261212-021930.json",
+      "run_sha256": "f6a46a982b715253166eba1ec1876f0d1855501e1b4954294556d5a0ea5cb718",
+      "latest": "FAIL",
+      "entry_sha256": "2c628cd4e807a1f4121b9fe1a650c17e4ef8932ae5460359ca7126a7ba43775e",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "旧判据未接纳 exported。现行 6 项重放通过，但 2 个端口却使用 .s4p 后缀。要解析矩阵、频点和真实收敛记录。",
+      "current_replay": [
+        [
+          true,
+          "status='exported' in ['built', 'solved', 'exported']"
+        ],
+        [
+          true,
+          "len(port_list)=2 == 2"
+        ],
+        [
+          true,
+          "solve_s=58.9 >= 30"
+        ],
+        [
+          true,
+          "projects/dsp_cpwg_baseline/results/w2_e2e_021930.s4p size>1000"
+        ],
+        [
+          true,
+          "delta_s=0.005 <= 0.005"
+        ],
+        [
+          true,
+          "fmax=5 GHz, port=pin (limit 30 GHz)"
+        ]
+      ],
+      "headers": [
+        "! Port[1] = P0_1",
+        "! Port[2] = P1_1"
+      ]
+    },
+    {
+      "id": "w3_score",
+      "name": "混合模评分",
+      "role": "验收工具",
+      "entry": "tools/score_diff_cpwg_skrf.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w3_score_20261219-120851.json",
+      "run_sha256": "2ab5c86701cc947d87962f571f41ca04cf9d2529d1915d128d52752c6c7d7fbd",
+      "latest": "FAIL",
+      "entry_sha256": "91fd61715cb9be69bf497b8a176094cfdd739031d7dd9d11500568e5f62510ed",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "对 diff_67g_w8p5 的复评分正确拒收。G4 最差 Sdd21 为 −7.40 dB，限值 −3 dB。评分器返回 4，配置却允许两种判定，需拆分运行和样本结论。"
+    },
+    {
+      "id": "w4_candidates",
+      "name": "候选扫描",
+      "role": "批处理",
+      "entry": "tools/workflows/run_candidates.py",
+      "indexed": true,
+      "run": null,
+      "run_sha256": null,
+      "latest": "无回执",
+      "entry_sha256": "c3043d02e85aa9dbd65cfe0d7e0aaae7cd15d60bec69abffabcb86e46fd8b265",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "未见调度回执。清单仅要求至少 1 行，子脚本接受 PASS 或 FAIL 作为已评分。须对齐候选清单并记录逐项进度。"
+    },
+    {
+      "id": "w5_board_intake",
+      "name": "板卡导入",
+      "role": "主流程",
+      "entry": "tools/workflows/run_board_intake.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w5_board_intake_20261212-111637.json",
+      "run_sha256": "b5dcf99030f976b179bddbe4f0439a390c540ba314420c2101876eb7372eed53",
+      "latest": "PASS",
+      "entry_sha256": "0caa015dc552f9d79d8cc533b2e8140c702498fdc3b4eaa8f7c6ba654beb6ef5",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "历史报告含 52 对，门槛只要求至少 10 对。应对照目标网表，绑定实际 AEDB 版本。"
+    },
+    {
+      "id": "w6_receipt",
+      "name": "凭证汇总",
+      "role": "证据工具",
+      "entry": "tools/workflows/make_receipt.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w6_receipt_20261212-003139.json",
+      "run_sha256": "e83a2d74290562bc408d1d9948ed1b33d230cab56393f3779ec56c0246332256",
+      "latest": "PASS",
+      "entry_sha256": "c4dd7a6f031cd3ee0763e727905b553ac214feb57f66264558fb1e5756abff4c",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "既有 receipt 对应评分 FAIL，凭证完整性 PASS。已记录文件哈希，仍需将复核身份、输入及正式资格分开。"
+    },
+    {
+      "id": "w7_system_audit",
+      "name": "体系自检",
+      "role": "验收工具",
+      "entry": "tools/workflows/audit_system.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w7_system_audit_20261219-120759.json",
+      "run_sha256": "9ff1baa406ca4b92b58e9a4bd3f437eaec239f978251e15e9774cdae076d7999",
+      "latest": "PASS",
+      "entry_sha256": "52c940100b8c431f9c54a88e5ff11081ff082b3efc6e454a27ab3b7305824079",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "本轮 234 项检查通过。索引中只有 19 个工作流，当前检查未拦截新增条目漏登。"
+    },
+    {
+      "id": "w8_layout_build",
+      "name": "布局生成",
+      "role": "主流程",
+      "entry": "tools/workflows/run_layout_build.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w8_layout_build_20261212-091248.json",
+      "run_sha256": "8d2bc310cbf852213b23e3c2ec4baa4acb31841c115774003bb0c9e04c13c069",
+      "latest": "PASS",
+      "entry_sha256": "b3f45a0cfefc9fbc38dbf12d57638f54b0ee9b213400b53946bed82e1d3d99e4",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "有步骤记录和布局、DXF 检查。清单只声明汇总 JSON，须把布局和 DXF 纳入产物核查。"
+    },
+    {
+      "id": "w9_core_pairs",
+      "name": "核心对建模",
+      "role": "批处理",
+      "entry": "tools/workflows/run_core_pair_models.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w9_core_pairs_20261212-125252.json",
+      "run_sha256": "1fb0a2f24c323962d64d09de72b0a467e83942e813ad5cc31bfb79a461a3673a",
+      "latest": "PASS",
+      "entry_sha256": "438329513df96801e578bc547ae8c990b0ecc77a3eb23a6b67577c336820d501",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "既有结果选择 8 对，参数 top=12 是上限。缺逐对恢复点及完整目标网清单比对。"
+    },
+    {
+      "id": "w10_lane_goldens",
+      "name": "八通道参考模型",
+      "role": "批处理",
+      "entry": "tools/workflows/run_lane_goldens.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w10_lane_goldens_20261212-132901.json",
+      "run_sha256": "4bdfb15110739cb5fcc80e1eecf75d46b1f18f114544757f294696d01d88db3d",
+      "latest": "PASS",
+      "entry_sha256": "ed16162348abe461d6b1ac4773a5c91cc1666018e9ab5ecb4db0bde78af7d847",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "原记录 8/8。需要绑定每通道源板、输出指纹和逐通道恢复位置。"
+    },
+    {
+      "id": "w11_golden_solve",
+      "name": "参考模型求解",
+      "role": "主流程",
+      "entry": "tools/workflows/golden_solve.py",
+      "indexed": true,
+      "run": null,
+      "run_sha256": null,
+      "latest": "无回执",
+      "entry_sha256": "4115ca14f28ef7a0b9c0bc3b7c08a6f0a9789e419a7d3706ad31ef273aab2e8f",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "缺 golden_solve.json，入口以非空 S4P 判成功。需检查来源、矩阵维数、频点、收敛和旧结果污染。"
+    },
+    {
+      "id": "w12_param_channel",
+      "name": "参数通道扫描",
+      "role": "批处理",
+      "entry": "tools/workflows/run_param_channel.py",
+      "indexed": true,
+      "run": null,
+      "run_sha256": null,
+      "latest": "无回执",
+      "entry_sha256": "c235467b8dc0c714554b8a9324e1cf7a73ac611e715b6d9f26ed4996f907c917",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "独立汇总记录显示 3/3 solved，未找到对应调度回执。不可据此认定当前默认 base 执行成功。"
+    },
+    {
+      "id": "w13_log_conventions",
+      "name": "日志检查",
+      "role": "验收工具",
+      "entry": "tools/workflows/check_log_conventions.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w13_log_conventions_20261219-120749.json",
+      "run_sha256": "dd53eb244806f3a9ef8c9dfde75b73597650149669cf249a4f2269cb8ed0cab4",
+      "latest": "PASS",
+      "entry_sha256": "6ed6864a092d14040e89471a4361ba825af1385884f78a373945eb6b4780fa47",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "离线复测通过。格式合规无法证明每步保留原始响应、输入指纹和版本。"
+    },
+    {
+      "id": "w14_script_registry",
+      "name": "脚本登记",
+      "role": "验收工具",
+      "entry": "tools/workflows/check_script_registry.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w14_script_registry_20261219-120749.json",
+      "run_sha256": "3b626233c2904951b0fade63e180dd2bc6fa732d9486601dd4ac7bf19489685b",
+      "latest": "PASS",
+      "entry_sha256": "59b946473cba0b7c3b0fcc49154dfc06dfaa2ccea8b3581c03a8390f8271fd8d",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "本轮登记通过。run_workflow.py 仍归类 maintenance 且 production_allowed=false，与体系对入口判型要求有差距。"
+    },
+    {
+      "id": "w15_workflow_registry",
+      "name": "工作流登记",
+      "role": "验收工具",
+      "entry": "tools/workflows/check_workflow_registry.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w15_workflow_registry_20261219-120749.json",
+      "run_sha256": "52fba3530b7a4c89a5a2e639ce5b75e9afe712b1adf0dcb6333f8524a3184c72",
+      "latest": "PASS",
+      "entry_sha256": "fede2e7ffa8fa5aec7e44357210fec6f3339b8acd4cda481fc80dc3e9519ebff",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "本轮 27 条结构检查通过，W11 产物缺失只报警。没有检查管理体系第 6.10 节的恢复、安全、版本等条件。"
+    },
+    {
+      "id": "w16_param_semantics",
+      "name": "基线与参数语义",
+      "role": "验收工具",
+      "entry": "tools/workflows/audit_param_semantics.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w16_param_semantics_20261219-120810.json",
+      "run_sha256": "e19ee8464b1318ce5075fde9628db62a0c7a0cd5d98d1e8a4e1c79092118a2e1",
+      "latest": "FAIL",
+      "entry_sha256": "eaa6ae6333d957bf4edd26ba7f8e1b9a37e11ce37333d5f1f8e4d2965e9cd224",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "本轮触发 P-04。param_model_lane.py 被识别为同时读 EDB 和接收生成参数，需核实混用边界，不能据此直接认定几何失真。"
+    },
+    {
+      "id": "w17_param_constraints",
+      "name": "建模约束",
+      "role": "验收工具",
+      "entry": "tools/workflows/check_param_model_constraints.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w17_param_constraints_20261219-120810.json",
+      "run_sha256": "2a8031ec980f70645570f903e4e0cf13d9fd67eff87e9cf6f872b899c2b9f71c",
+      "latest": "PASS",
+      "entry_sha256": "b5f8fa3f079652ab29dd153f89d7a6370cd595d8d6e1b30e74bb963cecd9228a",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "本轮静态检查通过。不能替代具体板的原生 DRC 或传输验证。"
+    },
+    {
+      "id": "w18_metric_selftest",
+      "name": "度量自测",
+      "role": "测试工具",
+      "entry": "tools/workflows/test_param_metrics.py",
+      "indexed": true,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w18_metric_selftest_20261219-120811.json",
+      "run_sha256": "ac0e410d5eb3f4685ae462b4049d9e5125ef08b17302ffbfa5361e9e0145c28a",
+      "latest": "FAIL",
+      "entry_sha256": "cd00874fa524d3da1c26554869b30ca29e1c8f8970970fd1a3610463383e95a3",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "D_neighbour 下 base_to_gen 为 0.30000 mm，期望 0。另两项 4/4 通过。需先明确邻线是否属于比较集合。"
+    },
+    {
+      "id": "w19_gnd_rect",
+      "name": "矩形铺地",
+      "role": "主流程",
+      "entry": "tools/workflows/run_allegro_gnd.py",
+      "indexed": false,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w19_gnd_rect_20261219-120853.json",
+      "run_sha256": "92f3c9a1368dd9fb10af96958db4068a04c64e6dba5022bd1870e3ea0e3b91ed",
+      "latest": "PASS",
+      "entry_sha256": "922afebb0ed2b612079e5dbd6ab5d7479aa125cf26c1e798dfc5dc5e1614306a",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "本轮独立运行通过。板级 REVIEW，遗留 17 条，新增 0。应登记 BRD 和重开审查报告。"
+    },
+    {
+      "id": "w20_gnd_conformal",
+      "name": "随形铺地",
+      "role": "主流程",
+      "entry": "tools/workflows/run_allegro_gnd.py",
+      "indexed": false,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w20_gnd_conformal_20261219-120919.json",
+      "run_sha256": "d658b2b4822b3e0a6910dd3f6de4f00b6466bf0324301546a18bd312edaa144f",
+      "latest": "PASS",
+      "entry_sha256": "922afebb0ed2b612079e5dbd6ab5d7479aa125cf26c1e798dfc5dc5e1614306a",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "本轮独立运行通过。板级 REVIEW，遗留 17 条，新增 0。需绑定轮廓与孔位清单。"
+    },
+    {
+      "id": "w21_gnd_both",
+      "name": "双模式铺地",
+      "role": "批处理",
+      "entry": "tools/workflows/run_allegro_gnd.py",
+      "indexed": false,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w21_gnd_both_20261218-223702.json",
+      "run_sha256": "776de6ff411459201fd0cb34120a2bd8d01fc2d2a661603de188e6fae010b201",
+      "latest": "PASS",
+      "entry_sha256": "922afebb0ed2b612079e5dbd6ab5d7479aa125cf26c1e798dfc5dc5e1614306a",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "12 月 18 日两种边界均无新增违规。两分支需分别记录输入指纹、恢复点与完成凭证。"
+    },
+    {
+      "id": "w22_hfss_geometry",
+      "name": "HFSS 几何回读",
+      "role": "验收工具",
+      "entry": "tools/workflows/audit_hfss_board.py",
+      "indexed": false,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w22_hfss_geometry_20261219-113819.json",
+      "run_sha256": "16c91acc1cfb5eafc4a0b25e2604609a8a4db425a84116feec01dbaf37206baa",
+      "latest": "PASS",
+      "entry_sha256": "ce566bf6b0fba42ac2d97574ab107b9e5f7999159a823cb4d118a39456389234",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "读取历史回读文件，核对 80 孔、96 段和 384 球。未重新打开 HFSS，缺回读记录与当前 AEDT 文件的同版证明。"
+    },
+    {
+      "id": "w23_hfss_archive",
+      "name": "服务器包",
+      "role": "验收工具",
+      "entry": "tools/workflows/audit_hfss_board.py",
+      "indexed": false,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w23_hfss_archive_20261219-113819.json",
+      "run_sha256": "ad21ffede38f5fb00aa3e5ba6111b2087154a946ff82f08709380d4ce982360c",
+      "latest": "PASS",
+      "entry_sha256": "ce566bf6b0fba42ac2d97574ab107b9e5f7999159a823cb4d118a39456389234",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "35 个工程、43 个哈希通过。verified=false，逐工程重开待办不阻止压缩包通过。迁移验收应另列。"
+    },
+    {
+      "id": "w24_hfss_rx1",
+      "name": "RX1 结果",
+      "role": "验收工具",
+      "entry": "tools/workflows/audit_hfss_board.py",
+      "indexed": false,
+      "run": null,
+      "run_sha256": null,
+      "latest": "无回执",
+      "entry_sha256": "ce566bf6b0fba42ac2d97574ab107b9e5f7999159a823cb4d118a39456389234",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "未有真实 S4P 和收敛数据的调度回执。临时测试样例仅验证检查逻辑。不能宣告整板已打通。"
+    },
+    {
+      "id": "w25_allegro_preview",
+      "name": "Allegro 预览",
+      "role": "查询步骤",
+      "entry": "tools/workflows/run_allegro_native.py",
+      "indexed": false,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w25_allegro_preview_20261219-115656.json",
+      "run_sha256": "388be16282c6e3928d2368fba3a00f408522c38e94454090ea8028b4793963a1",
+      "latest": "PASS",
+      "entry_sha256": "e193cad8c4e604c3fa2cfabc84d6b25a1d80f2452abd99380d2b5a519d228ed0",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "本轮原生读取 4140 个对象，定位 17 处 Neck。适合作为 W26 前置步骤，应把源板及选取清单的哈希传给修改阶段。"
+    },
+    {
+      "id": "w26_allegro_variant",
+      "name": "Allegro 副本",
+      "role": "主流程",
+      "entry": "tools/workflows/run_allegro_native.py",
+      "indexed": false,
+      "run": "projects/dsp_cpwg_baseline/runs/wf_w26_allegro_variant_20261219-120107.json",
+      "run_sha256": "ab65dd6377c8bef304c1284171d73ec0cf4e39f7efda6525ffbf09d7709c1171",
+      "latest": "PASS",
+      "entry_sha256": "e193cad8c4e604c3fa2cfabc84d6b25a1d80f2452abd99380d2b5a519d228ed0",
+      "missing_spec": [
+        "version",
+        "preconditions",
+        "steps",
+        "transport",
+        "receipt_schema"
+      ],
+      "qualified": false,
+      "finding": "矩形和随形副本均已重开、DRC 清零、Extracta 复核。需将规则、源板、输出和独立复核绑定，并可从修改后继续审查。"
+    }
+  ]
+}

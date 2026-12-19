@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "workflow_run",
+  "workflow": "w22_hfss_geometry",
+  "title": "全板几何、焊球、端口回读记录复核",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\workflows\\audit_hfss_board.py",
+    "geometry",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w22_hfss_geometry_20261219-113819.json"
+  ],
+  "started_at": "2026-12-19T11:38:19+0800",
+  "params": {
+    "mode": "se",
+    "margin_mm": "10",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "s4p": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w22_hfss_geometry_20261219-113819.s4p",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w22_hfss_geometry_20261219-113819.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w22_hfss_geometry_20261219-113819_score.json",
+    "candidate": "w22_hfss_geometry"
+  },
+  "inputs": [
+    "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/PCB.brd",
+    "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/overlap.csv",
+    "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/HFSS_paths.csv",
+    "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/hfss_vias.csv",
+    "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/board_ports.txt",
+    "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/launch.json",
+    "projects/dsp_cpwg_baseline/allegro_core/hfss_connectors/readbase.txt"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "{run_json}",
+        "path": "verdict",
+        "op": "eq",
+        "value": "PASS"
+      },
+      "ok": true,
+      "detail": "verdict='PASS' == 'PASS'"
+    }
+  ],
+  "returncode": 0,
+  "stdout_tail": "{'schema_version': '1.0', 'kind': 'hfss_audit', 'stage': 'geometry', 'verdict': 'PASS', 'source': 'D:\\\\Work\\\\ADS_AUTO_SIM\\\\projects\\\\dsp_cpwg_baseline\\\\allegro_core\\\\workflows\\\\20261218_223702_584313\\\\rect\\\\model.brd', 'sha256': '4b4979b44992917f6487cc2cc85362267c7e951b3b958fedd16007d385fa4829', 'drc': {'total': 17, 'inherited': 17, 'new': [], 'counts': {'Minimum Neck Width': 17}}, 'min_overlap_mm2': 0.007853193127331796, 'min_gap_mm': 0.1583098911770317, 'flags': {'MaterialOverride': True, 'EntityChecks': 'Strict', 'SkipIntersection': False, 'IgnoreUnclassified': False, 'DesignValidations': 'Standard Port'}, 'balls': 384, 'dsp_ports': 64, 'paths': 96, 'vias': 80, 'scope': 'Recorded geometry checks only. No electrical sign-off.'}\n",
+  "stderr_tail": "",
+  "wall_s": 0.1,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w22_hfss_geometry_20261219-113819.json",
+      "exists": true,
+      "size": 856
+    }
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "workflow_run",
+  "workflow": "w3_score",
+  "title": "评分：混合模 + TDR + 门禁",
+  "tool": {
+    "python": "3.11.9"
+  },
+  "argv": [
+    "D:\\Aphranda\\Python\\python.exe",
+    "D:\\Work\\ADS_AUTO_SIM\\tools\\score_diff_cpwg_skrf.py",
+    "--s4p",
+    "projects/dsp_cpwg_baseline/results/diff_67g_w8p5.s4p",
+    "--candidate",
+    "diff_67g_w8p5",
+    "--out",
+    "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w3_score_20261219-120851_score.json"
+  ],
+  "started_at": "2026-12-19T12:08:51+0800",
+  "params": {
+    "s4p": "projects/dsp_cpwg_baseline/results/diff_67g_w8p5.s4p",
+    "candidate": "diff_67g_w8p5",
+    "mode": "se",
+    "margin_mm": "10",
+    "rules": "config/allegro_params_example.json",
+    "length": "50",
+    "w": "10",
+    "s": "10.5",
+    "g": "10",
+    "fmax": "20",
+    "points": "21",
+    "widths": "8.5,9.0,10.0",
+    "reviewer": "unassigned",
+    "delta_s": "0.005",
+    "solve_timeout_s": "600",
+    "ports": "2",
+    "run_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\runs\\w3_score_20261219-120851.json",
+    "score_json": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w3_score_20261219-120851_score.json"
+  },
+  "inputs": [
+    "config/scoring/diff_cpwg/diff_cpwg_launch_v1.json",
+    "{s4p}"
+  ],
+  "checks": [
+    {
+      "check": {
+        "file": "{score_json}",
+        "path": "verdict",
+        "op": "in",
+        "value": [
+          "PASS",
+          "FAIL"
+        ]
+      },
+      "ok": true,
+      "detail": "verdict='FAIL' in ['PASS', 'FAIL']"
+    },
+    {
+      "check": {
+        "file": "{score_json}",
+        "path": "metrics.zdiff_mean_ohm",
+        "op": "gt",
+        "value": 1
+      },
+      "ok": true,
+      "detail": "metrics.zdiff_mean_ohm=100.62 > 1"
+    }
+  ],
+  "returncode": 4,
+  "stdout_tail": "{\n  \"power_sum_max\": 0.857,\n  \"zdiff_mean_ohm\": 100.62,\n  \"zdiff_min_ohm\": 99.61,\n  \"sdd11_worst_db\": -13.49,\n  \"sdd21_min_db\": -7.4,\n  \"se_s11_worst_db\": -15.32,\n  \"scd21_worst_db\": -28.99,\n  \"skew_ps\": null,\n  \"loss_ratio\": 0.933,\n  \"loss_ref_ghz\": 10.0,\n  \"short_line_bias\": false,\n  \"tdr_window_ns\": [\n    0.083,\n    0.25\n  ]\n}\ngates: {'G3': 'pass', 'G4': 'fail', 'G5': 'pass', 'G6': 'pass', 'G7': 'pass'} -> FAIL\nwrote D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w3_score_20261219-120851_score.json\n",
+  "stderr_tail": "",
+  "wall_s": 1.2,
+  "artifacts": [
+    {
+      "path": "D:\\Work\\ADS_AUTO_SIM\\projects\\dsp_cpwg_baseline\\results\\w3_score_20261219-120851_score.json",
+      "exists": true,
+      "size": 850
+    }
+  ],
+  "verdict": "FAIL"
+}
