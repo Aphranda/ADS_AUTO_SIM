@@ -7,6 +7,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor
 from PIL import Image
 H=Path(__file__).resolve().parent
+import sys
+sys.path.insert(0,str(H.parents[3]/'src'))
+from simads.reports.footer import draw_pdf_footer
 V=H/'Views'
 out=H.parents[3]/'docs'/'dsp_sim'/'BCM87803_HFSS_Models.pdf'
 out.parent.mkdir(exist_ok=True)
@@ -40,13 +43,12 @@ def top(stem,x,y,a,b):
  pic(stem,x,y,a,b,(554,420,2025,1814))
 def page(num,tag,title,sub):
  rect(38,25,25,4,blue)
- tx(73,32,'BCM87803    /    HFSS 2026 R1',10,blue,True)
+ tx(73,32,'BCM87803    /    HFSS 2026 R1    /    2026.12.19',10,blue,True)
  tx(922,32,tag,11,gray,True,'right')
  tx(38,78,title,28,ink,True)
  tx(39,106,sub,13,gray)
  ln(38,557,922,557)
- tx(38,580,'高速互连模型   /   2026.12.19',10,gray)
- tx(922,580,'%02d   /   06'%num,10,gray,True,'right')
+ draw_pdf_footer(c,w,num,6,font="CN")
 def block(x,y,t,ss):
  tx(x,y,t,15,blue,True)
  for i,s in enumerate(ss):tx(x,y+24+i*21,s,12.6)
@@ -64,7 +66,7 @@ iso={'FullView':(255,555,2300,1795),'SlimView':(255,555,2300,1795)}
 cut={'FullView':(0,400,2490,2010),'SlimView':(0,500,2530,2100)}
 focus={'OSFP_close':(108,95,2510,1925),'OSFP_side':(565,657,2030,1535),'RFView_iso':(444,756,2150,1420),'RF_single':(924,540,1680,1610),'RF_top':(520,329,2060,1890)}
 page(1,'模型总览','BCM87803 高速互连仿真模型','两版共用 J15 厂商加密连接器和 DSP 球顶参考面。精简版只保留 J15 到 U5 的一对差分线，图中粉色区域为原铜层开窗。')
-for x,stem,title,desc,spec in [(38,'FullView','全量版  ·  J15 + J20 + J21','32 对差分线，覆盖光模块和两组射频接口。','4,498 个实体     /     3,317 个过孔     /     384 颗锡球'),(500,'SlimView','精简版  ·  J15 RX1','4 个单端口，检查连接器至 DSP 的单对传输。','625 个实体     /     378 个过孔     /     51 颗锡球')]:
+for x,stem,title,desc,spec in [(38,'FullView','全量版  ·  J15 + J20 + J21','32 对差分线，覆盖光模块和两组射频接口。','4,498 个实体     /     3,317 个过孔     /     384 颗锡球'),(500,'SlimView','精简版  ·  J15 RX1','4 个单端口，提供 1 GHz 单点及 56 GHz 宽带工程。','625 个实体     /     378 个过孔     /     51 颗锡球')]:
  heading(x,147,title)
  pic(stem+'_iso',x,154,415,257,iso[stem])
  tx(x,440,desc,13,ink,True)
@@ -72,7 +74,7 @@ for x,stem,title,desc,spec in [(38,'FullView','全量版  ·  J15 + J20 + J21','
 ln(478,137,478,479)
 rect(38,497,884,40,pale)
 tx(52,522,'验证状态',12,blue,True)
-tx(129,522,'独立 J20 已有 28 GHz 单点结果。两份板级模型均设有 1 GHz 验证工程，整板传输和宽带串扰尚无确认结果。',12)
+tx(129,522,'独立 J20 已有 28 GHz 单点结果。全量版和精简版均提供 1 GHz 与宽带工程，板级传输和串扰仍待求解确认。',12)
 finish()
 page(2,'全量版   /   板级结构','三只连接器如何接入 DSP','J15 连接 16 对差分线，J20 和 J21 各连接 8 对。所有线路以 U5 为端点，DSP 内部有源通路不在模型中。')
 top('FullView_top',52,138,410,388)
@@ -97,9 +99,10 @@ tx(40,537,'另有 RX1 全板验证工程，采用相同几何与 4 个单端口�
 finish()
 page(4,'精简版   /   单对验证','RX1 保留了哪些回流路径','保留 J15、原五层地铜和介质。移除两只射频连接器、其余信号通道和负载，便于定位单对端口与连接问题。')
 pic('SlimView_cut',33,144,310,213,cut['SlimView'])
-tx(47,406,'移除其他 31 对差分通道后，',12,gray)
-tx(47,428,'仅保留 J15 的 RX1 信号和附近回流结构。',12,gray)
-tx(47,450,'原地平面的避让开窗仍然保留。',12,gray)
+tx(47,405,'RX1_Slim_56GHz.aedt',13,blue,True)
+tx(47,429,'62.5 MHz 至 56 GHz，步长 62.5 MHz。',12,gray)
+tx(47,451,'26.5625、28、56 GHz 多频自适应。',12,gray)
+tx(47,473,'内置 Sdd 与 Scd 报告，检查传输与模式转换。',12,gray)
 cap(184,359,'J15 与 RX1  ·  隐藏介质和地平面')
 vias=rows('SlimRX1/via_selection.csv')
 def point(x,y):return (368+(x-42)*8.8,472-y*8.8)
@@ -120,9 +123,9 @@ for v in vias:
 tx(476,152,'U5',11,ink,True);tx(378,417,'J15 地脚区域',10,ink,True)
 ruler(377,466,44,'5 mm')
 cap(450,502,'橙色为 RX1，青色为保留的地孔')
-block(600,156,'4 个单端口  /  1 GHz',['J15 端为 MCB_TX1N、MCB_TX1P。','DSP 端为 D2、D1，参考地球为 D3、C1。','每端两根线，单端 50 Ω，差分 100 Ω。'])
+block(600,156,'4 个单端口  /  两个频段共用',['J15 端为 MCB_TX1N、MCB_TX1P。','DSP 端为 D2、D1，参考地球为 D3、C1。','每端两根线，单端 50 Ω，差分 100 Ω。'])
 block(600,282,'4 个信号孔 + 374 个地孔',['保留距走线和端口 3 mm 内的地孔，','另保留距 J15 地脚 1.5 mm 内的地孔。','DSP 端含 2 颗信号球和 49 颗地球。'])
-block(600,407,'适合检查单对反射与传输',['RX1 路径没有串联 AC 电容。','相邻通道和端接已移除，串扰分析及','最终插损判断应使用全量版。'])
+block(600,407,'RX1_Slim.aedt  /  1 GHz 单点',['RX1 路径没有串联 AC 电容。','相邻通道和端接已移除，串扰分析及','最终插损判断应使用全量版。'])
 finish()
 page(5,'接口细节   /   OSFP 与 BGA','从 J15 的模块侧到 DSP 球顶焊盘','RX1 信号通过加密连接器、PCB 走线与过孔，穿过焊球后到达封装侧端口。保留了 PCB 焊盘和焊球过渡。')
 pic('OSFP_close',37,137,401,206,focus['OSFP_close'])

@@ -4,10 +4,25 @@ Status: Active v1.0
 Domain: REPORT
 Canonical: `docs/REPORT_TEMPLATE.md`
 Related: `docs/WORKFLOWS.md`、`docs/TOOL_REGISTRY.md`、`docs/dsp_sim/PROJECT_SYSTEM.md`
-Last updated: 2026-12-11
+Last updated: 2026-12-19
 
 > 用于**每一轮**交付：作者按此模板写，复核人按此模板查。
 > 模板要求“每条结论可追到文件”，因此正文里禁止出现没有路径的断言。
+
+## 项目统一页脚
+
+适用于 ADS_AUTO_SIM 后续全部报告，包括封面、正文、整页插图及附录。独立模型说明可按交付目的组织内容，沿用本页脚。连续滚动的 HTML 或 Markdown 在文末保留同款署名，打印或导出时每页重复页脚。
+
+| 位置 | 内容与样式 |
+|---|---|
+| 左侧 | 项目名 `ADS_AUTO_SIM`，链接到 [项目仓库](https://github.com/Aphranda/ADS_AUTO_SIM) |
+| 中央 | 显示完整的 [https://github.com/Aphranda](https://github.com/Aphranda)，可直接点击 |
+| 右侧 | 当前页 / 总页数，示例为 `01 / 06` |
+| 底部白色留白 | 单独放置一个纯白色 `Aphranda` 文本标签，建议 7 pt。正常阅读时不可见，PDF 中可检索。 |
+
+可见页脚统一采用浅灰色 `#B4B9BE`，建议 9–10 pt，链接不加彩色下划线或边框。白色标签是个人署名，可通过文本提取读取。正文、图例和工程数值保持清晰对比度。
+
+ReportLab 使用 [draw_pdf_footer](../src/simads/reports/footer.py)。其他排版工具沿用相同内容与位置。交付前逐页核查文字、两处链接、白色标签、页码连续性与图文遮挡，校验交付包中的 PDF 与最终报告一致。参考[模型报告](dsp_sim/BCM87803_HFSS_Models.pdf)。
 
 ## 0. 上轮“下一步”复议（必填，首轮写“无”）
 

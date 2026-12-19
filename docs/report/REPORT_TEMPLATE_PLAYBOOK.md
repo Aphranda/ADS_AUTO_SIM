@@ -4,10 +4,12 @@ Status: Active
 Domain: REPORT
 Canonical: `docs/report/REPORT_TEMPLATE_PLAYBOOK.md`
 Related: `docs/result/RESULT_BASELINE_FREEZE_POLICY.md`, `docs/mfg/MFG_TOLERANCE_ROBUSTNESS_PLAN.md`, `docs/data/DATA_RUN_MANIFEST_SCHEMA.md`, `docs/layout/LAYOUT_RECONSTRUCTION_CHECKLIST.md`, `docs/arch/ARCH_REFACTOR_TODO.md`
-Last updated: 2026-08-01
+Last updated: 2026-12-19
 Owner: ADS Automation
 
 本文档定义 ADS 滤波器报告的 HTML/PDF 模板、发布 gate、导出检查和冻结规则。报告是工程结论的表达层，不是原始数据源；报告中的结论、图、表、版图和参数必须能追溯到 run manifest、artifact manifest、score、target profile 和 baseline。
+
+所有报告沿用[项目统一页脚](../REPORT_TEMPLATE.md#项目统一页脚)。每页显示浅灰色项目名、GitHub 个人主页和页码，并在白色留白处保留纯白色 Aphranda 标签。
 
 ## 1. 报告类型
 
@@ -85,7 +87,7 @@ owner:
 | REPORT-GATE-07 | 制造 gate | release candidate 必须说明 DRC 和 tolerance sweep 状态。 |
 | REPORT-GATE-08 | 人工介入 | 有 GUI 操作时引用 manual intervention log。 |
 | REPORT-GATE-09 | 资产存在 | 图片、logo、CSS、字体和脚本均可访问或已内嵌。 |
-| REPORT-GATE-10 | PDF 导出 | PDF 页面、页眉页脚、logo、图表、分页和中文字体正常。 |
+| REPORT-GATE-10 | PDF 导出 | PDF 页面、页眉页脚、logo、图表、分页和中文字体正常。逐页核对统一署名、链接、白色标签与页码。 |
 | REPORT-GATE-11 | 分支隔离 | 不混用不同材料、阶数、拓扑或目标约束的结论。 |
 | REPORT-GATE-12 | 冻结规则 | 发布后状态可转 Frozen，后续只补勘误。 |
 

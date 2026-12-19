@@ -26,9 +26,13 @@ nn = [
 reports = [
   "matplotlib",
   "pandas",
+  "reportlab",
+  "pypdf>=5",
+  "pillow",
 ]
 test = [
   "pytest",
+  "pypdf>=5",
 ]
 dev = [
   "pytest",
