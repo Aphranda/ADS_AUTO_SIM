@@ -4,7 +4,7 @@ Status: Active
 Domain: DOCS
 Canonical: `docs/README.md`
 Related: `docs/via/README.md`, `docs/DOCS_REGISTRY.md`, `docs/arch/ADS版图自动仿真项目框架设计.md`, `docs/arch/ARCH_FRAMEWORK_REVIEW_GAP_ANALYSIS.md`, `docs/arch/ARCH_REFACTOR_TODO.md`, `docs/arch/ARCH_REFACTOR_TASK_PROGRESS.md`, `docs/arch/ARCH_ADS_ASSET_MIGRATION_20260801.md`
-Last updated: 2026-11-29
+Last updated: 2026-12-19
 Owner: ADS Automation
 
 本文档是 `E:\OneDrive\4.Code\SIM\docs` 的总入口。当前项目已经从旧 `ADS/` 混合目录迁移到新项目边界：
@@ -14,6 +14,19 @@ projects/bfp_6_8g_i7_fr4/
 ```
 
 旧 `ADS/` 只保留迁移说明，不再作为新 plan、layout、result、report 的写入根目录。
+
+## 架构评审稿
+
+下列文件用于方案评审，现行架构及契约继续有效。
+
+1. [九域顶层架构](arch/reviews/ARCH_SIM_PLATFORM_ARCHITECTURE.md) — 平台约束、主域协作图、对象身份、失效和验证映射。
+2. [九大主域与子域职责](arch/reviews/ARCH_SIM_DOMAIN_DESIGN.md) — 逐域查询决定权、域内交接及 41 个子域的输入输出。
+3. [域间契约与拒收规则](arch/reviews/ARCH_SIM_DOMAIN_CONTRACT_DESIGN.md) — C01–C40 的发出方、接收方、最小内容与验收反例。
+4. [治理与验收边界](arch/reviews/ARCH_SIM_GOVERNANCE_DESIGN.md) — 契约生效、证据范围、失败恢复和偏差处理。
+5. [CLI、MCP、Skill 接入](arch/reviews/ARCH_SIM_INTERFACE_DESIGN.md) — 每项入口的责任域与调用边界。
+6. [九域职责与跨域契约依赖审查](arch/reviews/ARCH_SIM_CONTRACT_GRAPH_ANALYSIS.md) — 对照 HDRT100，逐项检查 C01–C40 的职责、反馈回路和验收缺口。
+
+技术与历史依据：[三平台路线方案](arch/ARCH_CADENCE_ADS_ANSYS_PROPOSAL.md)、[八域快照](arch/reviews/ARCH_SIM_EIGHT_DOMAIN_DESIGN.md)、[边界审查与反例](arch/reviews/ARCH_SIM_DOMAIN_BOUNDARY_ANALYSIS.md)。快照仅供追溯。
 
 ## Canonical 主文档
 

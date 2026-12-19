@@ -11,6 +11,8 @@ Owner: ADS Automation
 
 独立评审和缺口清单见 `docs/arch/ARCH_FRAMEWORK_REVIEW_GAP_ANALYSIS.md`。后续平台化、目录迁移和脚本模块化前，应优先完成该评审文档中的 P0 gate。
 
+三平台演进见 [Cadence、ADS 与 Ansys 仿真自动化架构方案](ARCH_CADENCE_ADS_ANSYS_PROPOSAL.md)。该评审稿保留现行 ADS 项目边界，新增板级原生重建和跨平台交接设计。
+
 当前项目根目录：
 
 ```text
