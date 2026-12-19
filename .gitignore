@@ -370,3 +370,35 @@ projects/Diff_Via_Sim/rebuild/**/*.log
 *.asol
 *.aedt.log
 *.events.jsonl
+
+# Confidential Allegro / OrCAD designs, projects and backups (local only)
+*.[bB][rR][dD]
+*.[bB][rR][dD].*
+*.[bB][rR][dD]~
+*.[dD][sS][nN]
+*.[dD][sS][nN].*
+*.[dD][sS][nN]~
+*.[oO][pP][jJ]
+*.[oO][pP][jJ].*
+*.[sS][iI][pP]
+*.[mM][cC][mM]
+
+# Confidential ADS workspaces, project archives and AEDT backups
+*_[wW][rR][kK]/
+*.[zZ][aA][pP]
+*.[tT][gG][zZ]
+*.[aA][eE][dD][tT]
+*.[aA][eE][dD][tT].*
+*.[aA][eE][dD][bB]/
+*.[aA][eE][dD][tT][zZ]
+
+# Confidential STEP models, compressed variants and backups
+*.[sS][tT][eE][pP]
+*.[sS][tT][eE][pP].*
+*.[sS][tT][eE][pP]~
+*.[sS][tT][pP]
+*.[sS][tT][pP].*
+*.[sS][tT][pP]~
+*.[sS][tT][pP][zZ]
+*.[sS][tT][pP][xX]
+*.[sS][tT][pP][xX][zZ]
