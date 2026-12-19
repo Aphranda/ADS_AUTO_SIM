@@ -25,6 +25,12 @@ Last updated: 2026-12-19
 
 同一传递重试应关联原请求。相同幂等键配不同请求必须拒绝。构建、求解、评分每一步都应核对当前尝试与产物摘要，不能仅凭命令退出或文件存在推进。
 
+### 请求、终态与采用
+
+- 请求发出前记录用途、前置引用、截止条件、允许重试次数及责任方。RU2 按请求和输入摘要登记。重复投递同一请求返回已有状态，只有明确批准的重试才增加尝试号。恢复前核对版本、授权、输入与已执行凭证。
+- C21 按请求类型回复。准入拒绝可无执行事实，执行后须关联同代次 C20。超时未确认停止时保持隔离待核，禁止重发有副作用的动作。确认停止或隔离旧执行者后才能接管。成功、失败、取消和拒绝均说明原因与允许消费的产物范围。
+- 几何准入、重评、首次分级、退件与撤销的适用条件见[五组交接判例](ARCH_SIM_HANDOFF_CASES.md)。送审与回告沿既有申请关联返回，C30 只承载已批准的基线。无权限的申请方只能收到允许披露的状态。
+
 ## 2. 子域交接矩阵
 
 ### 研究与候选
@@ -32,7 +38,7 @@ Last updated: 2026-12-19
 | 条款与对象 | 发出 → 接收 | 除共同约束外必须交付 | 拒收或限制使用 |
 |---|---|---|---|
 | **C01** 项目授权 | [ST1](ARCH_SIM_DOMAIN_DESIGN.md#study) → [RU5](ARCH_SIM_DOMAIN_DESIGN.md#runtime)、[DA5](ARCH_SIM_DOMAIN_DESIGN.md#data)、[RV3](ARCH_SIM_DOMAIN_DESIGN.md#review) | 项目、角色、用途、数据分级、允许的操作及出口 | 无授权、跨项目或触及禁推资产即拒绝，退项目负责人核对 |
-| **C02** 目标基准 | [ST2](ARCH_SIM_DOMAIN_DESIGN.md#study) → [DE3](ARCH_SIM_DOMAIN_DESIGN.md#design)、[AN4](ARCH_SIM_DOMAIN_DESIGN.md#analysis)、[AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS4](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS5](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[RV3](ARCH_SIM_DOMAIN_DESIGN.md#review) | 目标修订、适用对象、频带、硬约束、限值、方向、必需声明 | 目标缺项或不同配置定义同一阈值且值冲突时停止，不选默认值 |
+| **C02** 目标基准 | [ST2](ARCH_SIM_DOMAIN_DESIGN.md#study) → [DE3](ARCH_SIM_DOMAIN_DESIGN.md#design)、[AN4](ARCH_SIM_DOMAIN_DESIGN.md#analysis)、[AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS4](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS5](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[RV3](ARCH_SIM_DOMAIN_DESIGN.md#review)、[RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) | 目标修订、适用对象、频带、硬约束、限值、方向、必需声明 | 目标缺项或不同配置定义同一阈值且值冲突时停止，不选默认值 |
 | **C03** 试验矩阵 | [ST3](ARCH_SIM_DOMAIN_DESIGN.md#study) → [MO2](ARCH_SIM_DOMAIN_DESIGN.md#model)、[AN1](ARCH_SIM_DOMAIN_DESIGN.md#analysis)、[AS2](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS5](ARCH_SIM_DOMAIN_DESIGN.md#assessment) | 试验点、配对角色、工况、样本单位、重复策略、权重、必跑角点 | 矩阵缺少对照组或独立样本定义时退回，未跑点保留缺口 |
 | **C04** 候选建议 | [ST4](ARCH_SIM_DOMAIN_DESIGN.md#study) → [DE4](ARCH_SIM_DOMAIN_DESIGN.md#design) | 父候选、参数差量、策略版本、允许变更范围、预算 | 父版本失效或超出自由度时拒绝建议，不直接修改工程 |
 | **C05** 代理模型引用 | [ST5](ARCH_SIM_DOMAIN_DESIGN.md#study) → [MO3](ARCH_SIM_DOMAIN_DESIGN.md#model) | 训练样本及划分、误差、有效域、批准用途、模型版本 | 超出训练有效域或用筛选模型替代精算时拒收 |
@@ -52,7 +58,7 @@ Last updated: 2026-12-19
 | **C14** 独立回读 | [MO5](ARCH_SIM_DOMAIN_DESIGN.md#model) → [AN4](ARCH_SIM_DOMAIN_DESIGN.md#analysis)、[AS4](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) | 比较双方、范围、对象计数、未匹配项、最大差异位置、DRC 差集 | 空样本、模板遗留目标图元或未解释的缺失阻断复现声明 |
 | **C15** 激励与参考面 | [AN2](ARCH_SIM_DOMAIN_DESIGN.md#analysis) → [RU4](ARCH_SIM_DOMAIN_DESIGN.md#runtime)、[DA3](ARCH_SIM_DOMAIN_DESIGN.md#data)、[AS2](ARCH_SIM_DOMAIN_DESIGN.md#assessment) | 端点到激励映射、回流导体、方向、参考阻抗与去嵌面 | 实际端口未核实则阻止正式评价，不得假定文件顺序 |
 | **C16** 数值验收条件 | [AN3](ARCH_SIM_DOMAIN_DESIGN.md#analysis) → [AS1](ARCH_SIM_DOMAIN_DESIGN.md#assessment) | 方法、收敛标准、网格及精度要求、必需日志 | 条件缺失或实际未达到时记录无效或不足，不判性能差 |
-| **C17** 分析计划 | [AN4](ARCH_SIM_DOMAIN_DESIGN.md#analysis) → [RU1](ARCH_SIM_DOMAIN_DESIGN.md#runtime)、[RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime)、[DA3](ARCH_SIM_DOMAIN_DESIGN.md#data)、[AS1](ARCH_SIM_DOMAIN_DESIGN.md#assessment) | 试验点、模型及交付引用、工况、方法、采样、预期结果、计划版本 | 输入未冻结、工具能力不符或覆盖不足时阻断执行 |
+| **C17** 分析计划 | [AN4](ARCH_SIM_DOMAIN_DESIGN.md#analysis) → [RU1](ARCH_SIM_DOMAIN_DESIGN.md#runtime)、[RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime)、[DA3](ARCH_SIM_DOMAIN_DESIGN.md#data)、[AS1](ARCH_SIM_DOMAIN_DESIGN.md#assessment) | 试验点、模型及交付引用、按用途必需的几何 C27 引用、工况、方法、采样、预期结果、计划版本 | 输入未冻结、工具能力不符或覆盖不足时阻断执行 |
 | **C18** 建模执行请求 | [MO2](ARCH_SIM_DOMAIN_DESIGN.md#model) → [RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime) | 生成配方、候选、资源、模板策略、隔离范围、预计产物 | 独立重建时模板残留目标或依赖目标快照即拒绝 |
 
 ### 运行、资源与数据
@@ -61,7 +67,7 @@ Last updated: 2026-12-19
 |---|---|---|---|
 | **C19** 能力反馈 | [RU1](ARCH_SIM_DOMAIN_DESIGN.md#runtime) → [AN4](ARCH_SIM_DOMAIN_DESIGN.md#analysis)、[MO4](ARCH_SIM_DOMAIN_DESIGN.md#model) | 已核验版本组合、支持的计划及表示、限制、回读能力 | 不满足需求时返回缺口。改方法或物理简化必须修订计划或模型 |
 | **C20** 执行事实 | [RU4](ARCH_SIM_DOMAIN_DESIGN.md#runtime) → [MO1](ARCH_SIM_DOMAIN_DESIGN.md#model)、[MO2](ARCH_SIM_DOMAIN_DESIGN.md#model)、[MO4](ARCH_SIM_DOMAIN_DESIGN.md#model)、[MO5](ARCH_SIM_DOMAIN_DESIGN.md#model)、[DA2](ARCH_SIM_DOMAIN_DESIGN.md#data)、[AS1](ARCH_SIM_DOMAIN_DESIGN.md#assessment) | 运行与尝试、执行代次、实际工程配置、端口、退出与收敛记录 | 未确认执行代次、文件属于旧运行或求解器崩溃时只留诊断记录 |
-| **C21** 执行交接 | [RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime) → [MO1](ARCH_SIM_DOMAIN_DESIGN.md#model)、[MO2](ARCH_SIM_DOMAIN_DESIGN.md#model)、[MO4](ARCH_SIM_DOMAIN_DESIGN.md#model)、[MO5](ARCH_SIM_DOMAIN_DESIGN.md#model)、[DA2](ARCH_SIM_DOMAIN_DESIGN.md#data)、[ST3](ARCH_SIM_DOMAIN_DESIGN.md#study)、[RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) | 运行、步骤、尝试、有效代次、输入摘要、产物清单及摘要、失败原因 | 本次未产出或交接失败时拒用残留文件，试验矩阵保留失败点 |
+| **C21** 执行交接 | [RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime) → [MO1](ARCH_SIM_DOMAIN_DESIGN.md#model)、[MO2](ARCH_SIM_DOMAIN_DESIGN.md#model)、[MO4](ARCH_SIM_DOMAIN_DESIGN.md#model)、[MO5](ARCH_SIM_DOMAIN_DESIGN.md#model)、[DA2](ARCH_SIM_DOMAIN_DESIGN.md#data)、[ST3](ARCH_SIM_DOMAIN_DESIGN.md#study)、[RV1](ARCH_SIM_DOMAIN_DESIGN.md#review)、[AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment) | 请求引用、终态、运行、步骤、尝试、有效代次、输入摘要、产物清单及摘要、失败原因 | 本次未产出或交接失败时拒用残留文件，试验矩阵保留失败点 |
 | **C22** 访问结果 | [RU5](ARCH_SIM_DOMAIN_DESIGN.md#runtime) → [DA5](ARCH_SIM_DOMAIN_DESIGN.md#data)、[RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) | 申请身份、用途、数据类别、允许字段、拒绝原因、有效期 | 结果过期或只获读取权却申请导出时拒绝，不返回原始路径 |
 | **C23** 观测身份 | [DA1](ARCH_SIM_DOMAIN_DESIGN.md#data) → [AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[ST3](ARCH_SIM_DOMAIN_DESIGN.md#study) | 物理样本、采集批次、重复号、频点、仪器与校准引用 | 独立样本数不能由行数推算，身份不明时阻断按板统计 |
 | **C24** 有效数据集 | [DA3](ARCH_SIM_DOMAIN_DESIGN.md#data) → [AS1](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS2](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[MO3](ARCH_SIM_DOMAIN_DESIGN.md#model) | 来源、文件摘要、单位、端口、频率覆盖、质量标记和缺测 | 解析失败或缺来源则隔离；部分频带不能自动扩大成全带 |
@@ -72,11 +78,11 @@ Last updated: 2026-12-19
 | 条款与对象 | 发出 → 接收 | 除共同约束外必须交付 | 拒收或限制使用 |
 |---|---|---|---|
 | **C26** 配对结论 | [AS2](ARCH_SIM_DOMAIN_DESIGN.md#assessment) → [RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) | 比较类型、左右对象和角色、相容条件、缺项、实际交集 | 不同候选未预先声明对照关系时拒绝，不能汇总为第三个候选 |
-| **C27** 等效性结论 | [AS4](ARCH_SIM_DOMAIN_DESIGN.md#assessment) → [RV1](ARCH_SIM_DOMAIN_DESIGN.md#review)、[ST4](ARCH_SIM_DOMAIN_DESIGN.md#study) | 几何或电气类型、双方版本、容差来源、实际差异、未验证项 | 仅有两份单独 PASS 或只做了几何校验时拒绝电气等效声明 |
+| **C27** 等效性结论 | [AS4](ARCH_SIM_DOMAIN_DESIGN.md#assessment) → [RV1](ARCH_SIM_DOMAIN_DESIGN.md#review)、[ST4](ARCH_SIM_DOMAIN_DESIGN.md#study)、[AN4](ARCH_SIM_DOMAIN_DESIGN.md#analysis) | 几何或电气类型、双方版本、交付摘要、用途、容差来源、实际差异、未验证项 | 仅有两份单独 PASS 或只做了几何校验时拒绝电气等效声明 |
 | **C28** 性能评价 | [AS5](ARCH_SIM_DOMAIN_DESIGN.md#assessment) → [ST4](ARCH_SIM_DOMAIN_DESIGN.md#study)、[ST5](ARCH_SIM_DOMAIN_DESIGN.md#study)、[RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) | 目标与算法版本、标称指标、有效性、应跑和实跑点、最坏工况 | 无效运行不能训练为负样本，缺角点时不得签发完整鲁棒结论 |
-| **C29** 复核缺项 | [RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) → [MO5](ARCH_SIM_DOMAIN_DESIGN.md#model)、[RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime)、[AS4](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS5](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[DA5](ARCH_SIM_DOMAIN_DESIGN.md#data) | 声明、缺失证据、关联版本、责任方、复核条件 | 缺项按原责任修订后重新提交，复核人不能代写原始事实 |
+| **C29** 复核缺项 | [RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) → [MO5](ARCH_SIM_DOMAIN_DESIGN.md#model)、[RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime)、[AS4](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS5](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[DA5](ARCH_SIM_DOMAIN_DESIGN.md#data)、[AS1](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS2](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment) | 申请修订、声明、缺失证据、关联版本、原写者、补证期限与次数、关闭条件 | 缺项按原责任修订后重新提交，复核人不能代写原始事实 |
 | **C30** 批准的基线 | [RV3](ARCH_SIM_DOMAIN_DESIGN.md#review) → [ST2](ARCH_SIM_DOMAIN_DESIGN.md#study)、[DE4](ARCH_SIM_DOMAIN_DESIGN.md#design)、[AS2](ARCH_SIM_DOMAIN_DESIGN.md#assessment) | 决定 ID、适用用途、被批准对象及版本、限制、有效期 | 用途不符、引用失效或未获批准时禁止作为正式基准 |
-| **C31** 撤销或替换 | [RV4](ARCH_SIM_DOMAIN_DESIGN.md#review) → [ST1](ARCH_SIM_DOMAIN_DESIGN.md#study)、[ST2](ARCH_SIM_DOMAIN_DESIGN.md#study)、[AS2](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[DA5](ARCH_SIM_DOMAIN_DESIGN.md#data)、[RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime) | 原决定、受影响范围、原因、生效条件、继任引用 | 暂停依赖旧资格的新采用，标记受影响结果，禁止自动改用继任版本 |
+| **C31** 撤销或替换 | [RV4](ARCH_SIM_DOMAIN_DESIGN.md#review) → [ST1](ARCH_SIM_DOMAIN_DESIGN.md#study)、[ST2](ARCH_SIM_DOMAIN_DESIGN.md#study)、[AS2](ARCH_SIM_DOMAIN_DESIGN.md#assessment)、[DA5](ARCH_SIM_DOMAIN_DESIGN.md#data)、[RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime)、[DE4](ARCH_SIM_DOMAIN_DESIGN.md#design) | 原决定、受影响用途与依赖、原因、生效条件、可选继任引用 | 暂停依赖旧资格的新采用，标记受影响结果，禁止自动改用继任版本 |
 | **C32** 指标明细 | [AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment) → [ST4](ARCH_SIM_DOMAIN_DESIGN.md#study)、[ST5](ARCH_SIM_DOMAIN_DESIGN.md#study)、[RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) | 方法版本、样本与聚合规则、单位、有效频带、不确定度、输入摘要 | 指标缺少计算口径时退评价域，不能从报告截图补数 |
 
 ### 专项请求与受控例外
@@ -88,8 +94,8 @@ Last updated: 2026-12-19
 | **C35** 分析有效性 | [AS1](ARCH_SIM_DOMAIN_DESIGN.md#assessment) → [ST3](ARCH_SIM_DOMAIN_DESIGN.md#study)、[RV1](ARCH_SIM_DOMAIN_DESIGN.md#review) | 计划与执行映射、覆盖记录、有效性、缺失原因 | 执行完毕但不收敛时要求补充分析，不产生合格性能标签 |
 | **C36** 搜索范围 | [DE3](ARCH_SIM_DOMAIN_DESIGN.md#design) → [ST3](ARCH_SIM_DOMAIN_DESIGN.md#study)、[ST4](ARCH_SIM_DOMAIN_DESIGN.md#study) | 参数类型、单位、上下界、派生约束、锚点和冻结项 | 可行域为空或依赖冲突时退设计域，优化器不得自行放宽 |
 | **C37** 转换请求 | [MO4](ARCH_SIM_DOMAIN_DESIGN.md#model) → [RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime) | 已冻结模型、转换器版本、容许损失、输出隔离要求 | 转换影响原模型或引入新简化时拒收，退回装配方 |
-| **C38** 离线计算请求 | [AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment) → [RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime) | 评价方法、冻结数据引用、目标版本、输出及依赖 | 只重评任务不得打开工程或启动商业求解器，缺数据退回分析 |
-| **C39** 数据访问约束 | [DA5](ARCH_SIM_DOMAIN_DESIGN.md#data) → [RU5](ARCH_SIM_DOMAIN_DESIGN.md#runtime) | 当前产物及祖先的敏感性、保留状态、请求用途和出口类别 | 缺少来源标记或下游要求放宽继承级别时拒绝，不得由客户端自行脱敏放行 |
+| **C38** 离线计算请求 | [AS3](ARCH_SIM_DOMAIN_DESIGN.md#assessment) → [RU2](ARCH_SIM_DOMAIN_DESIGN.md#runtime) | 重算或复用、历史输入及方法修订、目标版本、评价运行、预期产物或复用依据 | 只重评任务不得打开工程或启动商业求解器，缺数据退回分析 |
+| **C39** 数据访问约束 | [DA5](ARCH_SIM_DOMAIN_DESIGN.md#data) → [RU5](ARCH_SIM_DOMAIN_DESIGN.md#runtime) | 受限元数据查询依据、当前产物及祖先的敏感性、保留状态、请求用途和出口类别 | 缺少来源标记或下游要求放宽继承级别时拒绝，不得由客户端自行脱敏放行 |
 | **C40** 指定资源请求 | [DE3](ARCH_SIM_DOMAIN_DESIGN.md#design) → [TE4](ARCH_SIM_DOMAIN_DESIGN.md#technology) | 设计要求、材料与库标识、指定修订、使用条件、请求范围 | 按 C06 返回精确资源包。缺失、版本不符或超出适用范围时暂停绑定，不以最新库或默认材料代替 |
 
 ## 3. 容易引起循环或双写的边界
