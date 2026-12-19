@@ -3,8 +3,10 @@
 Status: Frozen
 Domain: ARCH
 Canonical: `docs/arch/reviews/ARCH_SIM_EIGHT_DOMAIN_DESIGN.md`
-Related: [后继九域稿](ARCH_SIM_DOMAIN_DESIGN.md) · [平台架构](ARCH_SIM_PLATFORM_ARCHITECTURE.md) · [治理与验收](ARCH_SIM_GOVERNANCE_DESIGN.md) · [接入设计](ARCH_SIM_INTERFACE_DESIGN.md) · [现有公共对象](../../../src/simads/domain/specs.py)
+Related: [后继九域稿](ARCH_SIM_DOMAIN_DESIGN.md) · [平台架构](ARCH_SIM_PLATFORM_ARCHITECTURE.md) · [治理与验收](ARCH_SIM_GOVERNANCE_DESIGN.md) · [接入设计](ARCH_SIM_INTERFACE_DESIGN.md) · 现有公共对象（`63a9e1e:src/simads/domain/specs.py`）
 Last updated: 2026-12-19
+
+> [九域分支说明](../../../README.md)　文中 `63a9e1e` 标识原项目的历史依据，不代表本分支已引入相应实现。
 
 ## 1. 怎样确定一个域
 

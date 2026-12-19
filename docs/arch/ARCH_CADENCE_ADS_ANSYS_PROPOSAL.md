@@ -3,9 +3,11 @@
 Status: Draft v0.1
 Domain: ARCH
 Canonical: `docs/arch/ARCH_CADENCE_ADS_ANSYS_PROPOSAL.md`
-Related: [顶层框架](ADS版图自动仿真项目框架设计.md) · [工作流目录](../WORKFLOWS.md) · [DSP 项目体系](../dsp_sim/PROJECT_SYSTEM.md) · [六体系管理规范](../standards/STANDARDS_PROJECT_MANAGEMENT_SYSTEM_ARCHITECTURE.docx)
+Related: 顶层框架（`63a9e1e:docs/arch/ADS版图自动仿真项目框架设计.md`） · 工作流目录（`63a9e1e:docs/WORKFLOWS.md`） · DSP 项目体系（`63a9e1e:docs/dsp_sim/PROJECT_SYSTEM.md`） · [通用管理体系第二版](../standards/STANDARDS_PROJECT_MANAGEMENT_SYSTEM_ARCHITECTURE.docx)
 Last updated: 2026-12-19
 Owner: 仿真架构维护者（方案） / 各平台负责人（实现） / 独立复核人（验收）
+
+> [九域分支说明](../../README.md)　文中 `63a9e1e` 标识原项目的历史依据，不代表本分支已引入相应实现。
 
 > **评审结论待定。** 建议把原板几何的解释权交给 Allegro，把电磁通道的最终求解交给 Ansys，把电路和系统验证交给 ADS。Python 负责组织任务和核对证据。先用一对差分线证明可以复现原板，再决定是否扩大范围。本文不改变现行契约、程序入口或平台默认值。
 
@@ -15,13 +17,13 @@ Owner: 仿真架构维护者（方案） / 各平台负责人（实现） / 独�
 
 | 当前依据 | 识别的问题 | 架构决定 |
 |---|---|---|
-| [W5、W8 及原生迁移决策](../WORKFLOWS.md) 与 [旧提取器](../../tools/layout/param_model_lane.py) | 目前可由铜皮反推中心线，转角样式也能改变几何 | 原生线段、弧段及连接关系作为重建输入。旧提取器保留作历史对照 |
-| [参数语义 P-01～P-05](PARAM_VS_BASELINE_SEMANTICS.md) 与 [PM-01～PM-14](PARAMETRIC_MODELING_CONSTRAINTS.md) | 读取基线轮廓参与生成，会让自我比较看起来正确 | 提取、生成、回读、比较分开，重建进程只接触参数和批准的资源 |
-| [版图代码化约束](ARCH_LAYOUT_CODE_CONSTRAINT.md) | 在 HFSS 修铜皮或叠层会产生第二份设计 | 所有板级几何改动回到 Allegro。求解前冻结导入件 |
-| [ADS 顶层框架](ADS版图自动仿真项目框架设计.md) 与 [SIM 分层草案](ARCH_SIM_AUTOMATION_FRAMEWORK.md) | 独立射频项目和板级项目有不同的设计入口 | 共用任务清单、求解接口与评分接口。ADS 独立项目保持原入口 |
-| [DSP 状态与契约](../dsp_sim/PROJECT_SYSTEM.md) | 几何通过、求解成功、性能达标容易混为一个 PASS | 分别记录执行结果、证据完整性、几何等效、电气等效和设计达标情况 |
+| W5、W8 及原生迁移决策（`63a9e1e:docs/WORKFLOWS.md`） 与 旧提取器（`63a9e1e:tools/layout/param_model_lane.py`） | 目前可由铜皮反推中心线，转角样式也能改变几何 | 原生线段、弧段及连接关系作为重建输入。旧提取器保留作历史对照 |
+| 参数语义 P-01～P-05（`63a9e1e:docs/arch/PARAM_VS_BASELINE_SEMANTICS.md`） 与 PM-01～PM-14（`63a9e1e:docs/arch/PARAMETRIC_MODELING_CONSTRAINTS.md`） | 读取基线轮廓参与生成，会让自我比较看起来正确 | 提取、生成、回读、比较分开，重建进程只接触参数和批准的资源 |
+| 版图代码化约束（`63a9e1e:docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`） | 在 HFSS 修铜皮或叠层会产生第二份设计 | 所有板级几何改动回到 Allegro。求解前冻结导入件 |
+| ADS 顶层框架（`63a9e1e:docs/arch/ADS版图自动仿真项目框架设计.md`） 与 SIM 分层草案（`63a9e1e:docs/arch/ARCH_SIM_AUTOMATION_FRAMEWORK.md`） | 独立射频项目和板级项目有不同的设计入口 | 共用任务清单、求解接口与评分接口。ADS 独立项目保持原入口 |
+| DSP 状态与契约（`63a9e1e:docs/dsp_sim/PROJECT_SYSTEM.md`） | 几何通过、求解成功、性能达标容易混为一个 PASS | 分别记录执行结果、证据完整性、几何等效、电气等效和设计达标情况 |
 
-规划假设三大平台具备所需模块。软件安装、许可证、可批处理性和本机版本兼容性均须分别实测。本文中的接口名、路由名和新增字段均为提议，实施前按[缺口评审](ARCH_FRAMEWORK_REVIEW_GAP_ANALYSIS.md)复核 P0 项。
+规划假设三大平台具备所需模块。软件安装、许可证、可批处理性和本机版本兼容性均须分别实测。本文中的接口名、路由名和新增字段均为提议，实施前按缺口评审（`63a9e1e:docs/arch/ARCH_FRAMEWORK_REVIEW_GAP_ANALYSIS.md`）复核 P0 项。
 
 ## 1. 目标架构与数据方向
 
@@ -114,16 +116,16 @@ flowchart TB
 
 | 位置 | 职责 |
 |---|---|
-| [domain/specs.py](../../src/simads/domain/specs.py) | 复用 StackupSpec、PortSpec、SweepSpec、SimulationResultSpec。新增板级参数契约另行评审，不向公共对象注入厂商会话句柄 |
+| domain/specs.py（`63a9e1e:src/simads/domain/specs.py`） | 复用 StackupSpec、PortSpec、SweepSpec、SimulationResultSpec。新增板级参数契约另行评审，不向公共对象注入厂商会话句柄 |
 | `src/simads/cadence/`、`tools/cadence/`（拟增） | 前者处理参数映射、命令计划和回读，后者放薄入口及受版本控制的 SKILL 源码。读、写、检查分别运行 |
-| [hfss](../../src/simads/hfss/) | 经 `simads.hfss.session` 管理会话。按 LAYOUT-CODE-01 执行导入、端口、边界、求解、导出。几何缺陷退回上游重建 |
-| [ads](../../src/simads/ads/) | 克隆只读模板，按运行隔离候选单元，导入网络或生成独立射频设计，回读数据集 |
-| [runtime](../../src/simads/runtime/) 与 [workflows](../../src/simads/workflows/) | 运行标识、状态、锁、超时、依赖和恢复。保留 [现有调度入口](../../tools/workflows/run_workflow.py)，厂商运行时分进程调用 |
-| [scoring](../../src/simads/scoring/) | 校验频带、端口顺序、参考阻抗与单位，统一计算混合模、TDR、损耗及项目目标。独立检查器不修改被检对象 |
+| hfss（`63a9e1e:src/simads/hfss`） | 经 `simads.hfss.session` 管理会话。按 LAYOUT-CODE-01 执行导入、端口、边界、求解、导出。几何缺陷退回上游重建 |
+| ads（`63a9e1e:src/simads/ads`） | 克隆只读模板，按运行隔离候选单元，导入网络或生成独立射频设计，回读数据集 |
+| runtime（`63a9e1e:src/simads/runtime`） 与 workflows（`63a9e1e:src/simads/workflows`） | 运行标识、状态、锁、超时、依赖和恢复。保留 现有调度入口（`63a9e1e:tools/workflows/run_workflow.py`），厂商运行时分进程调用 |
+| scoring（`63a9e1e:src/simads/scoring`） | 校验频带、端口顺序、参考阻抗与单位，统一计算混合模、TDR、损耗及项目目标。独立检查器不修改被检对象 |
 
 ### 3.2 交接所需最小信息
 
-以下是待评审的语义清单。优先映射已有字段，新增字段先评审版本与兼容性，再写入[数据登记表](../data/DATA_SCHEMA_REGISTRY.md)。
+以下是待评审的语义清单。优先映射已有字段，新增字段先评审版本与兼容性，再写入数据登记表（`63a9e1e:docs/data/DATA_SCHEMA_REGISTRY.md`）。
 
 | 交接 | 必备信息 | 拒收条件 |
 |---|---|---|
@@ -134,7 +136,7 @@ flowchart TB
 
 ### 3.3 运行与恢复
 
-沿用 [Run / Artifact Manifest](../data/DATA_RUN_MANIFEST_SCHEMA.md)、[运行状态机](../flow/FLOW_RUN_STATE_MACHINE.md) 和 [ADS 写入规则](../flow/FLOW_ADS_WORKSPACE_WRITE_POLICY.md)。每次执行先分配 run_id，再进入隔离目录。以 `state.json` 为状态源，区分 stage 与 status。Cadence 子步骤先作为运行证据记录，不能直接写入 ADS v1 枚举。
+沿用 Run / Artifact Manifest（`63a9e1e:docs/data/DATA_RUN_MANIFEST_SCHEMA.md`）、运行状态机（`63a9e1e:docs/flow/FLOW_RUN_STATE_MACHINE.md`） 和 ADS 写入规则（`63a9e1e:docs/flow/FLOW_ADS_WORKSPACE_WRITE_POLICY.md`）。每次执行先分配 run_id，再进入隔离目录。以 `state.json` 为状态源，区分 stage 与 status。Cadence 子步骤先作为运行证据记录，不能直接写入 ADS v1 枚举。
 
 - **依赖复用**。仅当输入、生成器、工具配置、材料、端口、求解设置和上游文件摘要均符合本阶段依赖时才能复用，记录来源 run_id。只改评分阈值可重评，改叠层须重新导入和求解。
 - **异常恢复**。许可证不足或接口失败时停止该分支，保存退出码和日志。只处理当前任务拥有的进程。恢复前重查最后一个合格产物，禁止把旧目录残留当作本次输出。
@@ -144,11 +146,11 @@ flowchart TB
 
 原始 BRD、STEP、各类工程、库副本、真实网络映射、可还原设计的参数、DXF、SVG、截图和原始日志都保存在仓库外的本地受控目录。由机器配置解析路径，仓库内只保留通用代码、合成样本、规则及经审核的脱敏摘要。未知敏感性的产物先留在本地。
 
-按[日志规范](../dsp_sim/LOG_CONVENTIONS.md)保留完整本地证据。若现行检查器要求仓库内路径，先用合成数据验收，再评审支持外部证据根和脱敏索引的兼容方案。现有已跟踪数据另行盘点，不自动上传、删除或改写历史。计划在暂存、推送及可用的服务端规则三处检查，覆盖改名、归档和强制添加场景。仅有忽略规则不能视为保密验收通过。
+按日志规范（`63a9e1e:docs/dsp_sim/LOG_CONVENTIONS.md`）保留完整本地证据。若现行检查器要求仓库内路径，先用合成数据验收，再评审支持外部证据根和脱敏索引的兼容方案。现有已跟踪数据另行盘点，不自动上传、删除或改写历史。计划在暂存、推送及可用的服务端规则三处检查，覆盖改名、归档和强制添加场景。仅有忽略规则不能视为保密验收通过。
 
 ## 4. 现有工作流如何迁移
 
-保留 [W0–W18 注册表](../../config/workflows.json) 的现有入口。优先给现有工作流增加可选路线，旧命令和历史报告继续可读。下表按实际编号列出目标职责，未注册 W19 及以后的编号。
+保留 W0–W18 注册表（`63a9e1e:config/workflows.json`） 的现有入口。优先给现有工作流增加可选路线，旧命令和历史报告继续可读。下表按实际编号列出目标职责，未注册 W19 及以后的编号。
 
 | 现有工作流 | 迁移内容 | 关键放行条件 |
 |---|---|---|
@@ -165,12 +167,12 @@ flowchart TB
 
 | 体系 | 正式落点 | 进入实施阶段前应完成 |
 |---|---|---|
-| 文档 | [文档入口](../README.md)、项目状态账本 | 架构保留决策与边界，实测进度仅写项目账本 |
-| 契约 | [契约登记表](../DOCS_REGISTRY.md)、数据登记表 | 提取、导入、评分分别指定字段版本、检查器和独立审核者，未实施条款不登记为 active |
-| 工具 | [工具登记](../TOOL_REGISTRY.md)、[脚本治理](PYTHON_SCRIPT_MANAGEMENT.md) | 登记软件组合、原生脚本、解释器、输入和副作用。版本变化重跑受影响冒烟 |
-| 技能 | [BRD 转 EDB 手册](../skills/brd-to-edb.md)及拟增的原生读写手册 | 给出副本操作、异常排查、停止条件和恢复步骤。区分操作手册与 Cadence SKILL 程序 |
+| 文档 | [项目索引](../../README.md)、项目状态账本 | 架构保留决策与边界，实测进度仅写项目账本 |
+| 契约 | 契约登记表（`63a9e1e:docs/DOCS_REGISTRY.md`）、数据登记表 | 提取、导入、评分分别指定字段版本、检查器和独立审核者，未实施条款不登记为 active |
+| 工具 | 工具登记（`63a9e1e:docs/TOOL_REGISTRY.md`）、脚本治理（`63a9e1e:docs/arch/PYTHON_SCRIPT_MANAGEMENT.md`） | 登记软件组合、原生脚本、解释器、输入和副作用。版本变化重跑受影响冒烟 |
+| 技能 | BRD 转 EDB 手册（`63a9e1e:docs/skills/brd-to-edb.md`）及拟增的原生读写手册 | 给出副本操作、异常排查、停止条件和恢复步骤。区分操作手册与 Cadence SKILL 程序 |
 | 工作流 | 工作流目录、注册表及调度入口 | 同步更新定义和实现，验证输入、产物、checks、timeout 与失败路径 |
-| 证据 | [证据索引](../dsp_sim/EVIDENCE_INDEX.md)、W6、[轮次报告](../REPORT_TEMPLATE.md) | 记录版本、运行依赖、人工介入及独立复跑结论。真实明细本地保存 |
+| 证据 | 证据索引（`63a9e1e:docs/dsp_sim/EVIDENCE_INDEX.md`）、W6、轮次报告（`63a9e1e:docs/REPORT_TEMPLATE.md`） | 记录版本、运行依赖、人工介入及独立复跑结论。真实明细本地保存 |
 
 ## 5. 验收设计
 
@@ -190,7 +192,7 @@ flowchart TB
 
 | 人为注入 | 期望行为 |
 |---|---|
-| 0.2 mm 等宽直线的一侧局部内缩 50 µm，其他截面不变 | 报告局部最大偏差及位置。旧 [profile 比较器](../../tools/layout/compare_param_vs_snapshot.py) 曾返回 0，须保留该回归用例 |
+| 0.2 mm 等宽直线的一侧局部内缩 50 µm，其他截面不变 | 报告局部最大偏差及位置。旧 profile 比较器（`63a9e1e:tools/layout/compare_param_vs_snapshot.py`） 曾返回 0，须保留该回归用例 |
 | 去掉一小段颈缩、反转弧向或将过孔停止层改动一层 | 指定几何对象或拓扑检查失败，即使全局 P99 仍达标 |
 | 生成器未写入任何走线，模板却残留原走线 | 模板预检或生成对象来源检查失败 |
 | 参数提取中断、空结果、某层全部被过滤 | 输出原始数、有效数、排除数及失败原因，阻止下游生成 |

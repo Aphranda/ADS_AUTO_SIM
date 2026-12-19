@@ -6,6 +6,8 @@ Canonical: `docs/arch/reviews/ARCH_SIM_DOMAIN_BOUNDARY_ANALYSIS.md`
 Related: [九域后继稿](ARCH_SIM_DOMAIN_DESIGN.md) · [主域与子域原稿](ARCH_SIM_EIGHT_DOMAIN_DESIGN.md) · [顶层架构](ARCH_SIM_PLATFORM_ARCHITECTURE.md) · [治理与验收](ARCH_SIM_GOVERNANCE_DESIGN.md) · [接入设计](ARCH_SIM_INTERFACE_DESIGN.md)
 Last updated: 2026-12-19
 
+> [九域分支说明](../../../README.md)　文中 `63a9e1e` 标识原项目的历史依据，不代表本分支已引入相应实现。
+
 **评审意见：保留按工程职责分域的方向，暂缓冻结现有八域边界。** 建议把 MODEL 从 DESIGN 中独立出来，先把 D04 的接口和身份分开，代码仍可同进程部署。其余空缺优先补在现有主域、子域和跨域契约中。最迫切的风险是候选、运行、结果与决定可能关联错误。
 
 本次为架构作者自查，使用仓库现有实现和合成反例。三项复现结果见 §2。未验证商业软件、真实测量和生产数据，未获得独立复核。下文的主域与子域调整均为提议，原稿与现行契约保持不变。
@@ -48,9 +50,9 @@ Last updated: 2026-12-19
 
 | 编号 | 复现条件与观察 | 暴露的边界问题 | 重构后的拒绝条件 |
 |---|---|---|---|
-| F1 | [候选扫描](../../../tools/workflows/run_candidates.py#L49)中保持 W、S 不变，在候选目录预置旧 PASS。模拟构建成功、评分返回 4 且未写新文件。汇总读入旧 PASS，进程返回 0 | 目录名只包含 W、S。运行成功、评分执行状态、候选性能被压缩成同一结果 | 评分进程未完成有效交接时不得登记新评分。旧文件只能作为旧运行的证据，不得参加本轮排序 |
-| F2 | [双后端汇总](../../../src/simads/workflows/verdict_summary.py#L63)收到候选 A 与 B 的两份 PASS，汇总参数指定 C。合成对比表的 S21 平均绝对差为 20 dB，仍返回 C 的 `release_candidate` | 两份单独达标记录没有先证明同一对象或允许的配对关系。对比值被展示但未参与该分类 | 身份不符先拒绝。合法跨候选比较需显式声明左右对象。两个 PASS 最多证明各自达标。跨后端一致性另按冻结判据评价 |
-| F3 | [实测对比](../../../src/simads/scoring/filter_measurement_compare.py#L53)在同一频点输入板 A 两次、板 B 一次，分别为 −1、−3、−5 dB。现有输出为 3 块板，均值 −3 dB | 测量条数充当独立板数。若研究要求各板等权，正确板数为 2，板内先平均再按板平均为 −3.5 dB | DATA 返回板数 2、采集次数 3 和各自身份。STUDY 明确按板或按观测加权，ASSESSMENT 执行并记录统计规则 |
+| F1 | 候选扫描（`63a9e1e:tools/workflows/run_candidates.py#L49`）中保持 W、S 不变，在候选目录预置旧 PASS。模拟构建成功、评分返回 4 且未写新文件。汇总读入旧 PASS，进程返回 0 | 目录名只包含 W、S。运行成功、评分执行状态、候选性能被压缩成同一结果 | 评分进程未完成有效交接时不得登记新评分。旧文件只能作为旧运行的证据，不得参加本轮排序 |
+| F2 | 双后端汇总（`63a9e1e:src/simads/workflows/verdict_summary.py#L63`）收到候选 A 与 B 的两份 PASS，汇总参数指定 C。合成对比表的 S21 平均绝对差为 20 dB，仍返回 C 的 `release_candidate` | 两份单独达标记录没有先证明同一对象或允许的配对关系。对比值被展示但未参与该分类 | 身份不符先拒绝。合法跨候选比较需显式声明左右对象。两个 PASS 最多证明各自达标。跨后端一致性另按冻结判据评价 |
+| F3 | 实测对比（`63a9e1e:src/simads/scoring/filter_measurement_compare.py#L53`）在同一频点输入板 A 两次、板 B 一次，分别为 −1、−3、−5 dB。现有输出为 3 块板，均值 −3 dB | 测量条数充当独立板数。若研究要求各板等权，正确板数为 2，板内先平均再按板平均为 −3.5 dB | DATA 返回板数 2、采集次数 3 和各自身份。STUDY 明确按板或按观测加权，ASSESSMENT 执行并记录统计规则 |
 
 F2 的 20 dB 是故意放大的测试输入，并非建议验收阈值。`release_candidate` 是现有代码标签，不代表已正式发布。F3 中按观测平均也有适用场景，问题在于独立样本数和加权方式未分别表达。
 
@@ -62,18 +64,18 @@ F2 的 20 dB 是故意放大的测试输入，并非建议验收阈值。`releas
 
 | 优先级 | 易冲突或遗漏的事实 | 建议的唯一写入方及交接方式 | 对照依据 |
 |---|---|---|---|
-| P0 | 需求阈值、评分公式和优化权重都可被称为“目标” | D01 定限值和目标方向，D08 定公式与缺测处理，D09 定搜索偏好。禁止搜索权重放宽硬约束 | [目标配置](../../../config/targets/fr4_25db_rl6.json)与[评分配置](../../../config/scoring/filters/fr4_25db_rl6.json)出现同一业务阈值的两套字段。不能据此断定数值已漂移 |
-| P0 | 研究、批次、候选、工况、运行和尝试的身份不完整 | D01 拥有试验矩阵及每个试验点的预期组合。D03 标识候选，D05 标识工况与计划，D06 为实际执行编号。缺跑点必须可见 | [扫描配置](../../../src/simads/config/pipelines.py#L193)、[扫描执行](../../../tools/workflows/run_candidates.py#L46) |
-| P0 | 几何自检与独立等效结论 | D04 记录几何有效性、覆盖和差异事实。D08 对照事先声明的容差判断等效。D10 只决定能否作为指定用途的基线 | [领域原稿 §3.3](ARCH_SIM_EIGHT_DOMAIN_DESIGN.md#L105)、[参数化约束](../PARAMETRIC_MODELING_CONSTRAINTS.md) |
-| P0 | 物理端点、激励、参考导体、文件端口顺序 | D03 定电气端点与极性，D04 定几何落点，D05 定激励与参考面，D06 回读实例，D07 保存映射，D08 判是否可比。每次转换保留上下游标识 | [公共端口对象](../../../src/simads/domain/specs.py#L67)、[ADS 端口](../../../src/simads/ads/ports.py#L37)、[HFSS 回读](../../../src/simads/hfss/port_plans.py#L179) |
-| P0 | 模型近似、分析误差及联合模型重复计算 | D04 保存简化清单、物理覆盖和转换误差。D05 声明组合方式、误差预算与数值收敛规则。D08 核实是否足以支持声明 | [架构 I3、I4](ARCH_SIM_PLATFORM_ARCHITECTURE.md)、[仿真比较](../../../src/simads/workflows/sparam_compare.py#L88) |
-| P0 | 结果格式正确、计算收敛与设计达标 | D06 报执行事实，D07 核数据完整性，D05 提供收敛要求，D08 给出分析有效性及性能判断。无效结果不能作为低性能样本训练 | [现有结果对象](../../../src/simads/domain/specs.py#L84)、[运行状态](../../../src/simads/runtime/state_machine.py) |
-| P0 | 基线冻结与用途批准 | D07 保证文件不可变，D10 批准指定用途、范围和有效期。项目选择时引用批准记录。撤销只阻止新采用，旧结论保留并标明影响 | [冻结索引](../../../src/simads/runtime/baseline.py#L127)、[收口](../../../tools/workflows/make_receipt.py#L70) |
-| P0 | 访问权限、机密等级、导出审查缺少明确责任 | 项目负责人通过 D01 指定受限范围与授权角色，D07 维护产物敏感标识与来源继承，D06 对每个出口执行策略。D10 的技术批准不授予外发权 | [治理及凭证设计](ARCH_SIM_GOVERNANCE_DESIGN.md)、[报告资产清单](../../../src/simads/reports/manifest_report.py#L176) |
-| P1 | 工艺扰动、标称设计与制造鲁棒性 | D02 定工艺能力和分布，D01 定试验覆盖，D03 定标称值，D04 展开样本，D08 评价最坏情况、有效样本率及缺口 | [制造与鲁棒性方案](../../mfg/MFG_TOLERANCE_ROBUSTNESS_PLAN.md#L191) |
-| P1 | 工作流定义、工具登记、机器可用性混管 | 治理登记维护发布版本与允许用途，D06 只核验运行时组合、锁和真实许可。CLI、MCP 和 Skill 消费同一用例 | [工具登记](../../TOOL_REGISTRY.md)、[工作流注册表](../../../config/workflows.json)、[会话实现](../../../src/simads/hfss/session.py) |
-| P1 | 预测模型、物理模型及训练集谱系 | D09 训练并记录预测适用域，D07 固化样本及划分版本。预测用于筛选。若要参与正式联合分析，先由 D04 生成受控模型修订并标明代理来源 | [代理模型](../../../src/simads/nn/interdigital_surrogate.py)、[候选变更](../../../src/simads/optimizer/variants.py#L167) |
-| P1 | 报告生成、技术采用与外部交付 | 报告器只生成视图，D07 保存交付件与来源，D10 记录技术复核。对外交付另由授权人决定，机密工程禁止推送 | [报告清单](../../../src/simads/reports/manifest_report.py#L226)、[项目报告规范](../../REPORT_TEMPLATE.md) |
+| P0 | 需求阈值、评分公式和优化权重都可被称为“目标” | D01 定限值和目标方向，D08 定公式与缺测处理，D09 定搜索偏好。禁止搜索权重放宽硬约束 | 目标配置（`63a9e1e:config/targets/fr4_25db_rl6.json`）与评分配置（`63a9e1e:config/scoring/filters/fr4_25db_rl6.json`）出现同一业务阈值的两套字段。不能据此断定数值已漂移 |
+| P0 | 研究、批次、候选、工况、运行和尝试的身份不完整 | D01 拥有试验矩阵及每个试验点的预期组合。D03 标识候选，D05 标识工况与计划，D06 为实际执行编号。缺跑点必须可见 | 扫描配置（`63a9e1e:src/simads/config/pipelines.py#L193`）、扫描执行（`63a9e1e:tools/workflows/run_candidates.py#L46`） |
+| P0 | 几何自检与独立等效结论 | D04 记录几何有效性、覆盖和差异事实。D08 对照事先声明的容差判断等效。D10 只决定能否作为指定用途的基线 | [领域原稿 §3.3](ARCH_SIM_EIGHT_DOMAIN_DESIGN.md)、参数化约束（`63a9e1e:docs/arch/PARAMETRIC_MODELING_CONSTRAINTS.md`） |
+| P0 | 物理端点、激励、参考导体、文件端口顺序 | D03 定电气端点与极性，D04 定几何落点，D05 定激励与参考面，D06 回读实例，D07 保存映射，D08 判是否可比。每次转换保留上下游标识 | 公共端口对象（`63a9e1e:src/simads/domain/specs.py#L67`）、ADS 端口（`63a9e1e:src/simads/ads/ports.py#L37`）、HFSS 回读（`63a9e1e:src/simads/hfss/port_plans.py#L179`） |
+| P0 | 模型近似、分析误差及联合模型重复计算 | D04 保存简化清单、物理覆盖和转换误差。D05 声明组合方式、误差预算与数值收敛规则。D08 核实是否足以支持声明 | [架构 I3、I4](ARCH_SIM_PLATFORM_ARCHITECTURE.md)、仿真比较（`63a9e1e:src/simads/workflows/sparam_compare.py#L88`） |
+| P0 | 结果格式正确、计算收敛与设计达标 | D06 报执行事实，D07 核数据完整性，D05 提供收敛要求，D08 给出分析有效性及性能判断。无效结果不能作为低性能样本训练 | 现有结果对象（`63a9e1e:src/simads/domain/specs.py#L84`）、运行状态（`63a9e1e:src/simads/runtime/state_machine.py`） |
+| P0 | 基线冻结与用途批准 | D07 保证文件不可变，D10 批准指定用途、范围和有效期。项目选择时引用批准记录。撤销只阻止新采用，旧结论保留并标明影响 | 冻结索引（`63a9e1e:src/simads/runtime/baseline.py#L127`）、收口（`63a9e1e:tools/workflows/make_receipt.py#L70`） |
+| P0 | 访问权限、机密等级、导出审查缺少明确责任 | 项目负责人通过 D01 指定受限范围与授权角色，D07 维护产物敏感标识与来源继承，D06 对每个出口执行策略。D10 的技术批准不授予外发权 | [治理及凭证设计](ARCH_SIM_GOVERNANCE_DESIGN.md)、报告资产清单（`63a9e1e:src/simads/reports/manifest_report.py#L176`） |
+| P1 | 工艺扰动、标称设计与制造鲁棒性 | D02 定工艺能力和分布，D01 定试验覆盖，D03 定标称值，D04 展开样本，D08 评价最坏情况、有效样本率及缺口 | 制造与鲁棒性方案（`63a9e1e:docs/mfg/MFG_TOLERANCE_ROBUSTNESS_PLAN.md#L191`） |
+| P1 | 工作流定义、工具登记、机器可用性混管 | 治理登记维护发布版本与允许用途，D06 只核验运行时组合、锁和真实许可。CLI、MCP 和 Skill 消费同一用例 | 工具登记（`63a9e1e:docs/TOOL_REGISTRY.md`）、工作流注册表（`63a9e1e:config/workflows.json`）、会话实现（`63a9e1e:src/simads/hfss/session.py`） |
+| P1 | 预测模型、物理模型及训练集谱系 | D09 训练并记录预测适用域，D07 固化样本及划分版本。预测用于筛选。若要参与正式联合分析，先由 D04 生成受控模型修订并标明代理来源 | 代理模型（`63a9e1e:src/simads/nn/interdigital_surrogate.py`）、候选变更（`63a9e1e:src/simads/optimizer/variants.py#L167`） |
+| P1 | 报告生成、技术采用与外部交付 | 报告器只生成视图，D07 保存交付件与来源，D10 记录技术复核。对外交付另由授权人决定，机密工程禁止推送 | 报告清单（`63a9e1e:src/simads/reports/manifest_report.py#L226`）、项目报告规范（`63a9e1e:docs/REPORT_TEMPLATE.md`） |
 
 ## 4. 建议的主域与子域清单
 

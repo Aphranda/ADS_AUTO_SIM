@@ -3,8 +3,10 @@
 Status: Draft
 Domain: ARCH
 Canonical: `docs/arch/reviews/ARCH_SIM_INTERFACE_DESIGN.md`
-Related: [平台架构](ARCH_SIM_PLATFORM_ARCHITECTURE.md) · [领域定义](ARCH_SIM_DOMAIN_DESIGN.md) · [治理与验收](ARCH_SIM_GOVERNANCE_DESIGN.md) · [现有工作流](../../WORKFLOWS.md)
+Related: [平台架构](ARCH_SIM_PLATFORM_ARCHITECTURE.md) · [领域定义](ARCH_SIM_DOMAIN_DESIGN.md) · [治理与验收](ARCH_SIM_GOVERNANCE_DESIGN.md) · 现有工作流（`63a9e1e:docs/WORKFLOWS.md`）
 Last updated: 2026-12-19
+
+> [九域分支说明](../../../README.md)　文中 `63a9e1e` 标识原项目的历史依据，不代表本分支已引入相应实现。
 
 ## 1. 选型结论
 
@@ -43,7 +45,7 @@ flowchart TB
 
 以能力命名，如“验证重建”“查询运行”“比较结果”。同一任务的输入契约、权限检查和结论只有一份实现。MCP 的工具描述和 CLI 参数可以从同一输入定义派生，Skill 只解释如何使用。厂商底层 API、任意脚本执行、任意文件读取和许可证环境不暴露为通用 AI 工具。
 
-**区分两个 SKILL**：Cadence SKILL 是 Allegro 数据库操作语言，属于受控工具实现。Agent Skill 是给智能体使用的任务指引，使用 `SKILL.md` 描述。仓库已有的[操作手册](../../skills/hfss-3dlayout-baseline.md)可以被引用，不能仅凭文件标题认定它已作为 Agent Skill 安装。
+**区分两个 SKILL**：Cadence SKILL 是 Allegro 数据库操作语言，属于受控工具实现。Agent Skill 是给智能体使用的任务指引，使用 `SKILL.md` 描述。仓库已有的操作手册（`63a9e1e:docs/skills/hfss-3dlayout-baseline.md`）可以被引用，不能仅凭文件标题认定它已作为 Agent Skill 安装。
 
 ### 从任务入口追到写入方
 

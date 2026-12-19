@@ -3,8 +3,10 @@
 Status: Draft
 Domain: ARCH
 Canonical: `docs/arch/reviews/ARCH_SIM_PLATFORM_ARCHITECTURE.md`
-Related: [九域职责](ARCH_SIM_DOMAIN_DESIGN.md) · [域间契约](ARCH_SIM_DOMAIN_CONTRACT_DESIGN.md) · [治理与验收设计](ARCH_SIM_GOVERNANCE_DESIGN.md) · [自动化接入](ARCH_SIM_INTERFACE_DESIGN.md) · [现行顶层框架](../ADS版图自动仿真项目框架设计.md)
+Related: [九域职责](ARCH_SIM_DOMAIN_DESIGN.md) · [域间契约](ARCH_SIM_DOMAIN_CONTRACT_DESIGN.md) · [治理与验收设计](ARCH_SIM_GOVERNANCE_DESIGN.md) · [自动化接入](ARCH_SIM_INTERFACE_DESIGN.md) · 现行顶层框架（`63a9e1e:docs/arch/ADS版图自动仿真项目框架设计.md`）
 Last updated: 2026-12-19
+
+> [九域分支说明](../../../README.md)　文中 `63a9e1e` 标识原项目的历史依据，不代表本分支已引入相应实现。
 
 > 本版按九个逻辑主域设计。MODEL 独立承担模型表示和交付，DESIGN 保留设计意图及候选权。本文是下一版架构评审依据，现行代码、已生效契约和项目基线未随文档切换。
 
@@ -18,9 +20,9 @@ Last updated: 2026-12-19
 | 某一子域能发出什么，谁能接受，哪些情况必须拒收 | [域间契约与验收反例](ARCH_SIM_DOMAIN_CONTRACT_DESIGN.md)，按 C 编号和子域标识定位 |
 | 谁能让规则生效、什么变更需要重新验证、什么凭证可以支持何种声明 | [治理与验收设计](ARCH_SIM_GOVERNANCE_DESIGN.md)。治理规则本身也要有版本和反例 |
 | 如何表达架构，如何通过 CLI、MCP 和 Skill 使用能力 | [接入设计](ARCH_SIM_INTERFACE_DESIGN.md)。厂商选择及原板试点见[三平台技术方案](../ARCH_CADENCE_ADS_ANSYS_PROPOSAL.md) |
-| 哪项承诺已生效，字段如何解释 | [契约登记表](../../DOCS_REGISTRY.md)、[数据登记表](../../data/DATA_SCHEMA_REGISTRY.md)及其指向的正文 |
-| 工具是否可用、任务如何执行 | [工具登记](../../TOOL_REGISTRY.md)、[工作流目录](../../WORKFLOWS.md)及[执行定义](../../../config/workflows.json) |
-| 工作安排、已验证内容和失败记录 | [重构待办](../ARCH_REFACTOR_TODO.md)、[重构进度](../ARCH_REFACTOR_TASK_PROGRESS.md)及各项目自己的状态账本 |
+| 哪项承诺已生效，字段如何解释 | 契约登记表（`63a9e1e:docs/DOCS_REGISTRY.md`）、数据登记表（`63a9e1e:docs/data/DATA_SCHEMA_REGISTRY.md`）及其指向的正文 |
+| 工具是否可用、任务如何执行 | 工具登记（`63a9e1e:docs/TOOL_REGISTRY.md`）、工作流目录（`63a9e1e:docs/WORKFLOWS.md`）及执行定义（`63a9e1e:config/workflows.json`） |
+| 工作安排、已验证内容和失败记录 | 重构待办（`63a9e1e:docs/arch/ARCH_REFACTOR_TODO.md`）、重构进度（`63a9e1e:docs/arch/ARCH_REFACTOR_TASK_PROGRESS.md`）及各项目自己的状态账本 |
 
 现行框架中的项目、器件、候选、仿真、评分和优化语义延续到本设计。原 ADS 自动化层扩展为多平台接入边界。历史运行按其声明的状态机版本解释。正式切换需明确继承与废止条款、完成契约审核并更新总索引，避免两个顶层事实源并存。
 
@@ -132,7 +134,7 @@ flowchart TB
 | I1 | 同一对象的一个修订只有一个权威写入方。原板、规范、实现、求解工程分开标识，变更产生新修订 | DESIGN、MODEL |
 | I2 | 复现范围必须显式声明。声称可独立重建时，生成器不能读取被比较的目标几何或从模板继承它 | MODEL |
 | I3 | 每个物理区段在一次联合分析中只计入一次。单位、层、参考面、极性和去嵌边界可核对 | MODEL、ANALYSIS |
-| I4 | 分析只消费冻结输入。求解器不得反向改写设计。PCB 的铜、孔、平面及叠层遵守 [LAYOUT-CODE-01](../ARCH_LAYOUT_CODE_CONSTRAINT.md) | ANALYSIS、RUNTIME |
+| I4 | 分析只消费冻结输入。求解器不得反向改写设计。PCB 的铜、孔、平面及叠层遵守 LAYOUT-CODE-01（`63a9e1e:docs/arch/ARCH_LAYOUT_CODE_CONSTRAINT.md`） | ANALYSIS、RUNTIME |
 | I5 | 运行、原始结果、派生数据、评分和验收有独立身份。重评不得覆盖历史结果 | RUNTIME、DATA、ASSESSMENT |
 | I6 | 执行完成、证据完整、模型等效、性能达标、独立批准分别判定。缺测或未执行不能视为通过 | ASSESSMENT、REVIEW |
 | I7 | 搜索器只能提出参数变更建议，不能写工程、变更目标或批准自己的候选 | STUDY、DESIGN |
@@ -199,11 +201,11 @@ flowchart LR
 
 | 交接 | 接收方必须能确定 | 依据与待补范围 |
 |---|---|---|
-| 目标 → 评价 | 适用对象、单位、目标版本、判据与硬约束 | [现行框架 §3.3、§4.7](../ADS版图自动仿真项目框架设计.md)，补齐多物理量与不同网络的适用性 |
-| 设计 → 建模 | 设计候选的稳定身份、坐标、拓扑、可改范围、试验条件与资源版本 | [P-01～P-05](../PARAM_VS_BASELINE_SEMANTICS.md)、[建模约束](../PARAMETRIC_MODELING_CONSTRAINTS.md)，对照 C06、C08–C10 |
-| 模型 → 分析 | 分析范围、保真度、交付件摘要、端口意图及转换损失 | [HFSS 布局接口](../HFSS_LAYOUT_JSON_INTERFACE.md)，需区分物理连接点与仿真激励 |
-| 分析 → 运行 → 数据 | 计划、运行环境、输入输出及依赖摘要能闭合 | [清单规范](../../data/DATA_RUN_MANIFEST_SCHEMA.md)、[现行运行状态机](../../flow/FLOW_RUN_STATE_MACHINE.md)，另行评审非 ADS 状态映射 |
-| 数据 → 评价 → 复核 | 指标可重算、评价版本可定位、证据归属无歧义 | [数据规范](../../data/DATA_SCHEMA_REGISTRY.md)、[项目验收规则](../../dsp_sim/PROJECT_SYSTEM.md)，项目约束仅限适用范围 |
+| 目标 → 评价 | 适用对象、单位、目标版本、判据与硬约束 | 现行框架 §3.3、§4.7（`63a9e1e:docs/arch/ADS版图自动仿真项目框架设计.md`），补齐多物理量与不同网络的适用性 |
+| 设计 → 建模 | 设计候选的稳定身份、坐标、拓扑、可改范围、试验条件与资源版本 | P-01～P-05（`63a9e1e:docs/arch/PARAM_VS_BASELINE_SEMANTICS.md`）、建模约束（`63a9e1e:docs/arch/PARAMETRIC_MODELING_CONSTRAINTS.md`），对照 C06、C08–C10 |
+| 模型 → 分析 | 分析范围、保真度、交付件摘要、端口意图及转换损失 | HFSS 布局接口（`63a9e1e:docs/arch/HFSS_LAYOUT_JSON_INTERFACE.md`），需区分物理连接点与仿真激励 |
+| 分析 → 运行 → 数据 | 计划、运行环境、输入输出及依赖摘要能闭合 | 清单规范（`63a9e1e:docs/data/DATA_RUN_MANIFEST_SCHEMA.md`）、现行运行状态机（`63a9e1e:docs/flow/FLOW_RUN_STATE_MACHINE.md`），另行评审非 ADS 状态映射 |
+| 数据 → 评价 → 复核 | 指标可重算、评价版本可定位、证据归属无歧义 | 数据规范（`63a9e1e:docs/data/DATA_SCHEMA_REGISTRY.md`）、项目验收规则（`63a9e1e:docs/dsp_sim/PROJECT_SYSTEM.md`），项目约束仅限适用范围 |
 
 ## 6. 失败与恢复
 

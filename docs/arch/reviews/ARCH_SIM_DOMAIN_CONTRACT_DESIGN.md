@@ -3,10 +3,12 @@
 Status: Draft
 Domain: ARCH
 Canonical: `docs/arch/reviews/ARCH_SIM_DOMAIN_CONTRACT_DESIGN.md`
-Related: [子域授权表](ARCH_SIM_DOMAIN_DESIGN.md) · [平台不变量](ARCH_SIM_PLATFORM_ARCHITECTURE.md) · [契约生效流程](ARCH_SIM_GOVERNANCE_DESIGN.md) · [正式登记表](../../DOCS_REGISTRY.md)
+Related: [子域授权表](ARCH_SIM_DOMAIN_DESIGN.md) · [平台不变量](ARCH_SIM_PLATFORM_ARCHITECTURE.md) · [契约生效流程](ARCH_SIM_GOVERNANCE_DESIGN.md) · 正式登记表（`63a9e1e:docs/DOCS_REGISTRY.md`）
 Last updated: 2026-12-19
 
-**用途**：沿一次设计变更查清输入从哪里来，在哪个边界检查，失败后谁负责修正。C01–C40 是草案内部引用，未登记为已生效条款。子域链接指向所属主域。对象和字段是拟议的语义要求，具体序列化遵守[数据登记表](../../data/DATA_SCHEMA_REGISTRY.md)。
+> [九域分支说明](../../../README.md)　文中 `63a9e1e` 标识原项目的历史依据，不代表本分支已引入相应实现。
+
+**用途**：沿一次设计变更查清输入从哪里来，在哪个边界检查，失败后谁负责修正。C01–C40 是草案内部引用，未登记为已生效条款。子域链接指向所属主域。对象和字段是拟议的语义要求，具体序列化遵守数据登记表（`63a9e1e:docs/data/DATA_SCHEMA_REGISTRY.md`）。
 
 ## 1. 共同约束
 

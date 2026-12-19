@@ -3,8 +3,10 @@
 Status: Draft
 Domain: ARCH
 Canonical: `docs/arch/reviews/ARCH_SIM_GOVERNANCE_DESIGN.md`
-Related: [顶层架构](ARCH_SIM_PLATFORM_ARCHITECTURE.md) · [主域与子域](ARCH_SIM_DOMAIN_DESIGN.md) · [接入设计](ARCH_SIM_INTERFACE_DESIGN.md) · [通用管理规范](../../standards/STANDARDS_PROJECT_MANAGEMENT_SYSTEM_ARCHITECTURE.docx)
+Related: [顶层架构](ARCH_SIM_PLATFORM_ARCHITECTURE.md) · [主域与子域](ARCH_SIM_DOMAIN_DESIGN.md) · [接入设计](ARCH_SIM_INTERFACE_DESIGN.md) · [通用管理体系第二版](../../standards/STANDARDS_PROJECT_MANAGEMENT_SYSTEM_ARCHITECTURE.docx)
 Last updated: 2026-12-19
+
+> [九域分支说明](../../../README.md)　本文保留平台职责与验收边界的设计讨论，通用管理方法见[第二版体系文件](../../standards/STANDARDS_PROJECT_MANAGEMENT_SYSTEM_ARCHITECTURE.docx)。文中 `63a9e1e` 标识原项目的历史依据，不代表本分支已引入相应实现。
 
 **决策目标**：同一个变更由工程师、脚本或 AI 提交，都能确定它影响哪些结论、谁能批准、最少需要哪些证据，以及失败后如何安全恢复。本文给出拟议治理规则，不代表门禁已启用或任何现有契约已升格。
 
@@ -14,12 +16,12 @@ Last updated: 2026-12-19
 
 | 治理体系 | 唯一维护位置与责任 | 禁止越界 |
 |---|---|---|
-| 文档 | [总索引](../../README.md)路由，父域维护稳定边界，子域维护被授权的局部事实 | 不把评审意见、工作进度或单次测量提升为稳定规则 |
-| 契约 | 域正文解释条款，[登记表](../../DOCS_REGISTRY.md)管理跨域承诺及生效状态，[数据登记表](../../data/DATA_SCHEMA_REGISTRY.md)管理字段 | 不在技能、界面和命令中复制三套阈值 |
-| 工具 | [工具版本登记](../../TOOL_REGISTRY.md)与[脚本登记](../../../tools/script_registry.json)分别管理工具组合和实现入口 | 发现程序、能够启动、通过专项验证是不同事实 |
-| 技能 | [操作手册](../../skills/)和任务技能描述入口、前置条件、停止与解释方式 | 技能不能批准自有产物或代替权限检查 |
-| 工作流 | [工作流定义](../../WORKFLOWS.md)及[注册表](../../../config/workflows.json)维护步骤和失败策略，RUNTIME 保存每次运行的事实 | 入口只传意图，不能各自维护另一份状态机 |
-| 证据与验收 | DATA 保管原始记录，REVIEW 保管采用决定与依据，项目[证据索引](../../dsp_sim/EVIDENCE_INDEX.md)只负责定位 | 凭证内容完整不等于设计达标，工程计算通过也不能代替独立复核 |
+| 文档 | [项目索引](../../../README.md)路由，父域维护稳定边界，子域维护被授权的局部事实 | 不把评审意见、工作进度或单次测量提升为稳定规则 |
+| 契约 | 域正文解释条款，登记表（`63a9e1e:docs/DOCS_REGISTRY.md`）管理跨域承诺及生效状态，数据登记表（`63a9e1e:docs/data/DATA_SCHEMA_REGISTRY.md`）管理字段 | 不在技能、界面和命令中复制三套阈值 |
+| 工具 | 工具版本登记（`63a9e1e:docs/TOOL_REGISTRY.md`）与脚本登记（`63a9e1e:tools/script_registry.json`）分别管理工具组合和实现入口 | 发现程序、能够启动、通过专项验证是不同事实 |
+| 技能 | 操作手册（`63a9e1e:docs/skills`）和任务技能描述入口、前置条件、停止与解释方式 | 技能不能批准自有产物或代替权限检查 |
+| 工作流 | 工作流定义（`63a9e1e:docs/WORKFLOWS.md`）及注册表（`63a9e1e:config/workflows.json`）维护步骤和失败策略，RUNTIME 保存每次运行的事实 | 入口只传意图，不能各自维护另一份状态机 |
+| 证据与验收 | DATA 保管原始记录，REVIEW 保管采用决定与依据，项目证据索引（`63a9e1e:docs/dsp_sim/EVIDENCE_INDEX.md`）只负责定位 | 凭证内容完整不等于设计达标，工程计算通过也不能代替独立复核 |
 
 ### 通用治理机制的适用边界
 
@@ -100,9 +102,9 @@ Last updated: 2026-12-19
 
 | 当前锚点 | 后续设计必须解释的差异 | 可判定的反例 |
 |---|---|---|
-| [状态机文档](../../flow/FLOW_RUN_STATE_MACHINE.md)与[运行时代码](../../../src/simads/runtime/state_machine.py) | 文档使用 ADS v1，代码声明 SIM v2。须有显式版本读取与兼容规则 | 未知版本不得自动恢复。不能按最新枚举解释全部历史运行 |
-| [调度策略](../../flow/FLOW_JOB_SCHEDULING_POLICY.md)与[HFSS 会话](../../../src/simads/hfss/session.py) | 统一资源归属，保留各平台不同的隔离和释放方法 | 旧尝试请求释放新任务工作区时应被拒绝 |
-| [工作流执行](../../../tools/workflows/run_workflow.py)与[收口程序](../../../tools/workflows/make_receipt.py) | 产物存在、文件名一致、填写复核人均不足以证明来源与独立性 | 替换同名结果、遗留旧产物、由作者填写自己的名字均不得获得独立验收资格 |
-| [文档检查器](../../../tools/docs/check_docs_gate.py)与[目录治理](../ARCH_DIRECTORY_GOVERNANCE.md) | 规范、检查范围和允许的文档类型应同步 | 新架构稿缺失正文链接时应被查出，不能凭其他目录的门禁推断本目录合格 |
+| 状态机文档（`63a9e1e:docs/flow/FLOW_RUN_STATE_MACHINE.md`）与运行时代码（`63a9e1e:src/simads/runtime/state_machine.py`） | 文档使用 ADS v1，代码声明 SIM v2。须有显式版本读取与兼容规则 | 未知版本不得自动恢复。不能按最新枚举解释全部历史运行 |
+| 调度策略（`63a9e1e:docs/flow/FLOW_JOB_SCHEDULING_POLICY.md`）与HFSS 会话（`63a9e1e:src/simads/hfss/session.py`） | 统一资源归属，保留各平台不同的隔离和释放方法 | 旧尝试请求释放新任务工作区时应被拒绝 |
+| 工作流执行（`63a9e1e:tools/workflows/run_workflow.py`）与收口程序（`63a9e1e:tools/workflows/make_receipt.py`） | 产物存在、文件名一致、填写复核人均不足以证明来源与独立性 | 替换同名结果、遗留旧产物、由作者填写自己的名字均不得获得独立验收资格 |
+| 文档检查器（`63a9e1e:tools/docs/check_docs_gate.py`）与目录治理（`63a9e1e:docs/arch/ARCH_DIRECTORY_GOVERNANCE.md`） | 规范、检查范围和允许的文档类型应同步 | 新架构稿缺失正文链接时应被查出，不能凭其他目录的门禁推断本目录合格 |
 
 **裁剪原则**。优先维护一个完整示例，再按风险扩大范围。低风险查询不建立繁重流程。已有检查能覆盖的规则只增加引用。若多处复制清单、要求无关求解、或靠人工反复修正同一冲突，应收敛事实源和检查入口。
