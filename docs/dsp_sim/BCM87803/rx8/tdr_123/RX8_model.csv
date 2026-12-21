@@ -1,0 +1,103 @@
+﻿分类,参数,数值,单位,依据
+模型,设计名,J15_RX8_TOP,,J15_RX8_TOP.aedt
+模型,本地交付版 SHA256,ed8387c32ed22414cd32fea56c605afe322bf2ba1a4a2ea599864abe6af61818,,J15_RX8_TOP.aedt
+数据,服务器快照 SHA256,8ead5b2a2a60ffa4618b4caf2b67b97ccceabbee2b0253dcb442da971fde64b6,,J15_RX8_TOP_DV19839_SOL19617_M0_V19880_20261221_0811.sd
+层叠标称,TOP COPPER,35.0,μm,stackup.csv
+层叠标称,Dielectric TU933P_PP_2116,127.0,μm,stackup.csv
+层叠标称,L2_GND COPPER,35.0,μm,stackup.csv
+层叠标称,Dk,3.070000,,stackup.csv
+层叠标称,Df,0.003,,stackup.csv
+PCB 差分线,主直段及圆弧线宽,9.3,mil,model.out
+PCB 差分线,主直段中心距,19,mil,model.out
+PCB 差分线,主直段铜边净距,9.7,mil,model.out
+PCB 差分线,J15 端短直段中心距,23.62,mil,model.out
+PCB 差分线,J15 端短直段铜边净距,14.32,mil,model.out
+PCB 差分线,+ 中心线含弧长,17.67126,mm,model.out
+PCB 差分线,- 中心线含弧长,17.67126,mm,model.out
+端口,PCB P,A11 (B11) -> Pin42 RX8n (KEEP_137),,Cut_Ports.csv
+端口,PCB N,A10 (B10) -> Pin41 RX8p (KEEP_137),,Cut_Ports.csv
+端口,单端参考阻抗,50,Ω,Cut_Ports.csv
+端口,差分参考阻抗,100,Ω,Cut_Ports.csv
+裁剪,SideMargin,10,mm,Crop_Checks.csv
+裁剪,介质投影,921.641,mm²,Crop_Checks.csv
+裁剪,过孔总数,107,,Crop_Checks.csv
+裁剪,信号孔,0,,Crop_Checks.csv
+裁剪,锡球,4,,Crop_Checks.csv
+裁剪,实体数,247,,Crop_Checks.csv
+求解,Setup,BCM87803,,libcut.py
+求解,多频自适应,26.5625 / 28 / 56,GHz,libcut.py
+求解,最大 ΔS 目标,0.015,,libcut.py
+求解,最少轮数,3,,libcut.py
+求解,最多轮数,12,,libcut.py
+求解,连续达标轮数,2,,libcut.py
+求解,每轮加密比例,20,%,libcut.py
+求解,基函数阶数,1,,libcut.py
+求解,扫频类型,Wideband / Interpolating,,libcut.py
+求解,输出步长,62.5,MHz,libcut.py
+求解,无源性约束,True,,libcut.py
+求解,外推直流,False,,libcut.py
+扫频,起始频率,62.5,MHz,J15_RX8_TOP_DV19839_SOL19617_M0_V19880_20261221_0811.sd
+扫频,终止频率,56,GHz,J15_RX8_TOP_DV19839_SOL19617_M0_V19880_20261221_0811.sd
+扫频,目标插值误差,0.25,%,J15_RX8_TOP_DV19839_SOL19617_M0_V19880_20261221_0811.sd
+扫频,MaxBasisSize,301,,J15_RX8_TOP_DV19839_SOL19617_M0_V19880_20261221_0811.sd
+扫频,NumSamples,896,,J15_RX8_TOP_DV19839_SOL19617_M0_V19880_20261221_0811.sd
+扫频,已存复数矩阵数,123,,J15_RX8_TOP_DV19839_SOL19617_M0_V19880_20261221_0811.sd
+TDR,10%–90% 上升时间,20,ps,RX8_TDR_20ps.csv
+TDR,差分参考,100,Ω,RX8_TDR_20ps.csv
+TDR,余弦渐消窗,45–56,GHz,RX8_TDR_20ps.csv
+TDR,直流补点方法,最低频反射实部，虚部置零,,RX8_TDR_20ps.csv
+TDR,单程延时,184.351,ps,RX8_TDR_20ps.csv
+TOP 直段截面 14.2 mm,P 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 14.2 mm,N 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 14.2 mm,S 线间净距,14.32,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 14.2 mm,G_P 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 14.2 mm,G_N 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 15 mm,P 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 15 mm,N 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 15 mm,S 线间净距,9.7,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 15 mm,G_P 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 15 mm,G_N 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 16 mm,P 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 16 mm,N 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 16 mm,S 线间净距,9.7,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 16 mm,G_P 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 16 mm,G_N 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 18 mm,P 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 18 mm,N 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 18 mm,S 线间净距,9.7,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 18 mm,G_P 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 18 mm,G_N 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 20 mm,P 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 20 mm,N 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 20 mm,S 线间净距,9.7,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 20 mm,G_P 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 20 mm,G_N 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 22 mm,P 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 22 mm,N 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 22 mm,S 线间净距,9.7,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 22 mm,G_P 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 22 mm,G_N 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 24 mm,P 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 24 mm,N 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 24 mm,S 线间净距,9.7,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 24 mm,G_P 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 24 mm,G_N 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 29 mm,P 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 29 mm,N 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 29 mm,S 线间净距,9.7,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 29 mm,G_P 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 29 mm,G_N 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 30 mm,P 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 30 mm,N 宽,9.3,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 30 mm,S 线间净距,9.7,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 30 mm,G_P 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+TOP 直段截面 30 mm,G_N 至同层地,10.02,mil,PCB.aedb / TOP 铜轮廓
+HFSS 回读,结构,差分 CPWG,,J15_RX8_TOP.aedt
+HFSS 回读,铜电导率,59590000,S/m,J15_RX8_TOP.aedt
+HFSS 回读,TOP_t_fill,AIR,,J15_RX8_TOP.aedt
+HFSS 回读,TOP_t_fill 相对介电常数,4.3,,J15_RX8_TOP.aedt
+HFSS 回读,TOP_t_fill 损耗角正切,0,,J15_RX8_TOP.aedt
+HFSS 回读,L2_GND_t_fill 相对介电常数,4.3,,J15_RX8_TOP.aedt
+HFSS 回读,外部 Region,vacuum,,J15_RX8_TOP.aedt
+HFSS 回读,外部 Region 相对介电常数,1,,J15_RX8_TOP.aedt
+HFSS 回读,材料复核,待确认板面实际为空气或阻焊填充，未改动工程,,J15_RX8_TOP.aedt
