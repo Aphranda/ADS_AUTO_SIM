@@ -2,6 +2,19 @@
 
 先看[单对裁剪合订本](cuts/Single_Diff_Cut_View.pdf)、[联合裁剪合订本](cuts/ALL_DIFF_Cut_View.pdf)和[RX8 最新混合模 S 参数与双端 TDR](rx8/tdr_123/RX8_0811.pdf)。工程名用于与服务器任务核对。原始设计、求解工程和厂商模型留在本地。
 
+## 0201 100 nF 电容过渡
+
+[六页反射与 TDR 诊断报告](transitions/Cap100nF/Cap_Diagnosis.pdf)对比了端头、焊锡、端口和参考层挖空。下表的 S11 取 28 GHz 独立求解值，TDR 取 50 MHz 至 56 GHz 扫频、20 ps 高斯上升沿下的双端最高值。
+
+| 结构 | 原尺寸单页 | 调整后单页 | S11 变化 | TDR 峰值变化 |
+|---|---|---|---|---|
+| L1 表层，L2 矩形挖空宽度 | [14 mil](transitions/Cap100nF/TinFlat14.pdf) | [11.5 mil](transitions/Cap100nF/TinFlat115.pdf) | −28.67 → −44.75 dB | 51.47 → 50.42 Ω |
+| L1 至 L4 换层，L2 过孔挖空半径 | [16 mil](transitions/Cap100nF/TinVia.pdf) | [12 mil](transitions/Cap100nF/TinVia12.pdf) | −23.36 → −32.90 dB | 53.33 → 51.99 Ω |
+
+四个模型使用铜端头、30 μm 无铅焊锡和 100 nF 集总电容。焊锡形貌待切片确认。L4 端口有额外模式提示，52 GHz 附近的波动尚未确认为物理谐振。候选尺寸用于进一步验证。
+
+[28 组对照数据](transitions/Cap100nF/metrics.csv) · [TDR 算法复核](transitions/Cap100nF/TDR_checks.csv) · [几何检查](transitions/Cap100nF/shape_checks.csv) · [材料、收敛与工程摘要](transitions/Cap100nF/audit.csv)
+
 ## RX8 五层裁剪工程
 
 ### M2 · 间隙略厚的绿油
