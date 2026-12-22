@@ -598,6 +598,36 @@
         }
       ],
       "timeout_s": 120
+    },
+    "w19_remote_hfss_longrun": {
+      "title": "远程 HFSS 长跑后检：solve.json / profile / EMConvData / s4p 一致性、回滚与门限审计",
+      "entry": "tools/workflows/remote_hfss_longrun.py",
+      "args": [
+        "--out",
+        "{out_dir}",
+        "--results",
+        "{results_dir}",
+        "--json",
+        "{run_json}"
+      ],
+      "inputs": [
+        "{out_dir}/solve.json",
+        "{out_dir}/solve.log",
+        "{results_dir}/*.profile",
+        "{results_dir}/*.EMConvData"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        }
+      ],
+      "timeout_s": 300
     }
   },
   "w4_candidates": {

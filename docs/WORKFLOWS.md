@@ -194,3 +194,50 @@ docs/TOOL_REGISTRY + smoke  ─────────────────�
 - **门禁**：erdict == PASS 且 ailed == 0；已接进 check_all.py（--no-smoke 也会跑）
 - **检查项**：四份日志文档存在且头部 5 键齐全；新运行记录带 schema_version/kind/verdict；证据索引引用不失效；尝试日志列与"别再做"清单；介入日志字段；旧报告/旧记录按 D-LOG-01 祖父级 WARN
 - **失败处置**：缺文档或新记录缺字段直接 FAIL；旧档案只 WARN，不重写历史
+
+## W19 远程 HFSS 长跑：只读监视、重启续跑、完成后检（新增，2026-12-22）
+
+**含义**：HFSS 求解在另一台 Windows 仿真机上跑数小时~数天。控制机与仿真机分离时，最危险的不是慢，而是把「还在跑 / 被重启打断 / 重跑回退」误判成进度。用 2026-12-21→22 J15_RX8_TOP 的 44 h 实际长跑（两轮、重启一次、最后 301 basis 上限结束）把这套经验固化成状态机 + 机读后检。
+
+**入口**：`tools/workflows/remote_hfss_longrun.py`
+
+**调用**：`python tools/workflows/run_workflow.py w19_remote_hfss_longrun --set out_dir=<out_dir> --set results_dir=<*.aedtresults\<design>.results>`；或直接 `python tools/workflows/remote_hfss_longrun.py --out <out_dir> [--results <results_dir>] [--s4p <s4p>] [--json <audit.json>]`。
+
+**输入**
+
+- `out` 目录：`solve.json`（远端 runner 写的契约）、`solve.log`、`raw/*.s4p`；
+- 工程结果目录 `*.aedtresults\<design>.results`：`*.profile`（Basis Element / S Matrix Error）、`*.EMConvData`（自适应 IsConverged / PassNo）、`*_SU.txt`（采样数）。
+
+**步骤**
+
+1. **启动**：经 WMI `Win32_Process.Create` 在仿真机会话里跑 pyAEDT 无 GUI `analyze_setup(setup, cores=16, tasks=1, use_auto_settings=False)`；脚本只追加 `solve.log`，结束才写 `solve.json`。
+2. **监视**（只读）：进程只读 `solve.log` / `solve.json` / `profile` / `EMConvData` / `ansysedt` 进程 / 锁文件；
+   - 网格细化（adaptive）阶段：`EMConvData` 的 `PassNo`、`IsConverged`、overall `MaxMagDeltaS`、`SolvedElements`；
+   - 插值扫频阶段：`profile` 的 `Basis Element #`，进度 = 当前 Basis / `InterpMaxSolns`（这里是 301）。
+3. **快照**：只读复制 `.sd`（可含未完成态）为带时间戳的 zip + README（源、mtime、大小、SHA256、端口序），不动结果目录。
+4. **异常处置**：重启/异常退出后先确认进程、读 Windows 事件、看 `solve.json` 是否缺；不拿 SU 文件数猜进度。
+5. **完成后检**：`python tools/workflows/remote_hfss_longrun.py --out <out_dir> --results <results_dir> [--json <audit.json>]`，读 `solve.json` + `profile` + `EMConvData` + `s4p`，写审计 JSON。
+
+**状态机**：`preflight → launched → adaptive → sweeping → exported → verified`
+
+- 打断分支：`sweeping → interrupted`（无 solve.json、进程全无）→ `relicensed` → `resumed`。重启后 HFSS 只保证**已收敛的 adaptive 网格**还在；插值扫频回退到更早检查点（本次 #182 → #169），用「profile 中同一 Basis # 出现第二段」识别回滚。
+- `exported` 后才是 `verified`；`solve.json.status == solved` 不等于 `target_met`：本次 #301 停在 **0.329%**（门限 0.25%），`completion=max_basis`。
+
+**产物**：审计 `<run.json>`（`schema_version/kind/verdict/state/problems`；`run` / `s4p` / `profile` / `adaptive` 四块）。
+
+**门禁（机读）**：`verdict == PASS` 当且仅当 `solve.json.status=solved`、`analyze_ok=true`、`s4p` 存在且 >1 kB、Touchstone 头为 `# GHz S MA`、端口数 = `--expect-ports`（默认 4）、≥2 个严格递增频点、`profile` 至少有一条 Basis 记录。点数（本次 896）、均匀性、频段端点与 `target_met`（末点 ≤0.25%，默认只报告；`--require-target` 才作为门禁）都写入审计 JSON。
+
+**失败处置（踩过的坑）**
+
+| 现象 | 根因 | 处置 |
+|---|---|---|
+| 重启后 pyAEDT 打不开/许可失败 | 1055 端口被旧 v231 `lmgrd` 占了（`switch_ansys_license.ps1 -Target 2026` 后才是 2026 PLE） | 切回 2026 许可再启动；重启后先查端口属主 |
+| 重启后报锁/工程占用 | 上次残留 `*.aedt.lock`（进程已死） | 先查无 ansysedt/hf3d/python solve 进程，把锁移到 `stale/` 再启动 |
+| 重启后 basis 误差从 1.2% 跳回 9.8% | 插值扫频进度回退 | 看 `profile` 是否出现重复 Basis # 段（`rollbacks`）；以最后一段为准，不能拿重启前高水位当进度 |
+| `ExportNetworkData` gRPC 报 Failed | pyAEDT 2026 gRPC 接口失败 | 等 `export_touchstone` 回退（本次 626,383 B，896 点，成功） |
+| 跑满 301 点仍 0.329% | `InterpTolerance=0.25%` 极严 + 高频谐振难拟合，达到 `InterpMaxSolns=301` 上限 | `solved` 但 `target_met=false`/`completion=max_basis`；要 0.25% 只能加 basis 预算或放宽门限，不要误报“达标” |
+| 进度窗口/解析把重启前后混在一起 | profile 在重启后追加第二段（旧高水位仍在） | 分段：索引非递增即开新分支；SU 文件数 ≠ s4p 输出点数（896 是插值输出网格） |
+
+**只读监视的约束**：求解中不另开 AEDT / 不再 pyAEDT 连接做 CPU 重活；状态全部来自 SMB 拷贝的文本（`solve.json`/`profile`/`EMConvData`/`*.sd`）与 `Get-Process` 只读查询。每 10 s 刷新不会影响求解。
+
+**证据样例（2026-12-22）**：`J15_RX8_TOP`：12-20 13:21 启动，自适应 8 轮 16:10:30 收敛；扫频从 16:10:30 开始；12-21 16:14 机器意外重启（Event 41）→ 17:35 许可切回 2026 后重启求解；`profile` 出现重复 Basis # 段（rollbacks=1），以最后一段为准；12-22 09:36:40 `solved`，301 basis，0.329%，s4p 896 点。W19 后检 PASS（target_met=false，completion=max_basis）。

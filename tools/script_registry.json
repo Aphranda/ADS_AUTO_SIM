@@ -1868,6 +1868,12 @@
       "production_allowed": true,
       "creates_layout_geometry": true,
       "notes": "extract 1:1 parametric via records (position, padstack, layer range, backdrill fields) from the EDB"
+    },
+    "tools/workflows/remote_hfss_longrun.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "W19 远程 HFSS 长跑后检（只读审计 solve.json/profile/EMConvData/s4p；不启动 AEDT）"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
