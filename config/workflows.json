@@ -628,6 +628,38 @@
         }
       ],
       "timeout_s": 300
+    },
+    "w20_remote_hfss_launch": {
+      "title": "远程 HFSS 长跑启动：preflight（无 solve.json/无运行进程/无锁/2026 许可）→ WMI 启动 → 启动回执",
+      "entry": "tools/workflows/remote_hfss_launch.py",
+      "args": [
+        "--spec",
+        "{launch_spec}",
+        "--json",
+        "{run_json}"
+      ],
+      "inputs": [
+        "{launch_spec}",
+        "tools/workflows/remote_hfss_launch.py"
+      ],
+      "artifacts": [
+        "{run_json}"
+      ],
+      "checks": [
+        {
+          "file": "{run_json}",
+          "path": "verdict",
+          "op": "eq",
+          "value": "PASS"
+        },
+        {
+          "file": "{run_json}",
+          "path": "state",
+          "op": "eq",
+          "value": "launched"
+        }
+      ],
+      "timeout_s": 240
     }
   },
   "w4_candidates": {

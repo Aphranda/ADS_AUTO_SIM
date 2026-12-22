@@ -241,3 +241,27 @@ docs/TOOL_REGISTRY + smoke  ─────────────────�
 **只读监视的约束**：求解中不另开 AEDT / 不再 pyAEDT 连接做 CPU 重活；状态全部来自 SMB 拷贝的文本（`solve.json`/`profile`/`EMConvData`/`*.sd`）与 `Get-Process` 只读查询。每 10 s 刷新不会影响求解。
 
 **证据样例（2026-12-22）**：`J15_RX8_TOP`：12-20 13:21 启动，自适应 8 轮 16:10:30 收敛；扫频从 16:10:30 开始；12-21 16:14 机器意外重启（Event 41）→ 17:35 许可切回 2026 后重启求解；`profile` 出现重复 Basis # 段（rollbacks=1），以最后一段为准；12-22 09:36:40 `solved`，301 basis，0.329%，s4p 896 点。W19 后检 PASS（target_met=false，completion=max_basis）。
+
+## W20 远程 HFSS 长跑启动：preflight → WMI 启动 → 回执（新增，2026-12-22）
+
+**含义**：把 W19 状态机的 `preflight → launched` 段做成可执行入口，不再靠人工 SSH 拼命令。它只做启动前体检和创建已通过验证的 solve 脚本进程，不打开 AEDT，不做求解。
+
+**入口**：`tools/workflows/remote_hfss_launch.py`
+
+**调用**：`python tools/workflows/run_workflow.py w20_remote_hfss_launch --set launch_spec=<launch_spec.json>`；或直接 `python tools/workflows/remote_hfss_launch.py --spec <launch_spec.json> --json <launch_receipt.json>`（加 `--dry-run` 只做 preflight，不创建进程）。
+
+**输入**：launch spec JSON 字段 `host / user / identity_file / remote_script / remote_python / remote_out / remote_results / remote_lock / expected_design`。
+
+**步骤**
+
+1. **preflight（只读，经 SSH → PowerShell）**：remote_script 与 remote_out 存在；`solve.json` 不存在（否则已完成或中断）；同名 solve python 进程不存在；`ansysedt` / `hf3d` / `HFSSCOMENGINE` 不存在；`*.aedt.lock` 不存在；1055 端口属主 lmgrd 路径含 `2026`（`license_owner_ok`）。
+2. **launch**：`Invoke-CimMethod Win32_Process.Create` 执行 `"<remote_python>" "<remote_script>"`，3 s 后检查 PID 仍存活，返回 `pid / alive / return_code`。
+3. **回执**：写 `launch_receipt.json`（`preflight / launch / verdict / state / problems`）；随后由 W19 从 `launched → adaptive → sweeping → exported → verified` 接手。
+
+**状态机**：`preflight → preflight_ok`（dry-run，verdict PASS / state `preflight_ok`）；`preflight → preflight_failed`（verdict FAIL）；`preflight → launched`（verdict PASS）；`preflight → launch_failed`（verdict FAIL）。
+
+**产物**：`{run_json}`（launch receipt，含 preflight 原始探针结果与 pid）。
+
+**门禁（机读）**：`verdict == PASS` 且 `state == launched`（dry-run 的 `preflight_ok` 不通过该门禁）。
+
+**失败处置**：preflight 报 solve.json 已存在 → 查 W19 后检/是否中断；lock 存在 → 确认无进程后移 `stale/`；有 ansysedt/hf3d/同名 python → 不重复启动；1055 不是 2026 PLE → 先跑 `switch_ansys_license.ps1 -Target 2026`；ssh/powershell 无 JSON → 查 SSH 密钥 / 连通性。**状态说明**：`remote_hfss_launch.py` 已 py_compile，未做实机启动验证（按 2026-12-22 指令暂不实测）；首次使用请先 `--dry-run`。

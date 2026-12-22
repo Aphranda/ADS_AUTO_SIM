@@ -1874,6 +1874,12 @@
       "runtime": "host",
       "production_allowed": true,
       "notes": "W19 远程 HFSS 长跑后检（只读审计 solve.json/profile/EMConvData/s4p；不启动 AEDT）"
+    },
+    "tools/workflows/remote_hfss_launch.py": {
+      "class": "production",
+      "runtime": "host",
+      "production_allowed": true,
+      "notes": "W20 远程 HFSS 长跑启动：preflight + WMI Win32_Process.Create；不打开 AEDT、不做仿真实测"
     }
   },
   "notes": "全仓唯一脚本登记表（tools/**/*.py）。hfss 部分沿用 2026-12-13 的策展分类。"
