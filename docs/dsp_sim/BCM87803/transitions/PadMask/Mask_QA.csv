@@ -1,0 +1,13 @@
+project,setup,deltaS_target,passes,adaptive_converged,basis_count,sweep_converged,material_override,intersection_check,calibrated_lumped_ports,sha256
+CapFlat115,Spot28,0.005,6,True,,,True,True,0,fe3d212a11608a45612fbf889b292c24e1594005fa8d8fa5f9edd415be61f32b
+CapFlat115,Broad56,0.008,4,True,16,True,True,True,0,fe3d212a11608a45612fbf889b292c24e1594005fa8d8fa5f9edd415be61f32b
+CapVia12,Broad56,0.008,6,True,16,True,True,True,0,24569f37e3e1bec2293e370f553ce7285efcf5c6f066339c5cb06c88632574b8
+CapVia12,Spot28,0.005,8,True,,,True,True,0,24569f37e3e1bec2293e370f553ce7285efcf5c6f066339c5cb06c88632574b8
+BallPad,Spot28,0.005,6,True,,,True,True,4,c7e69237a025fd214f08774f231457d514be6b1730fbd85a520c5180fc45797a
+BallPad,Broad56,0.008,4,True,16,True,True,True,4,c7e69237a025fd214f08774f231457d514be6b1730fbd85a520c5180fc45797a
+BallVia,Spot28,0.005,5,True,,,True,True,4,5f86503fcf268732dbb29efbe8e5f67362dddb95b41c0397f896f3265fc8937c
+BallVia,Broad56,0.008,6,True,32,True,True,True,4,5f86503fcf268732dbb29efbe8e5f67362dddb95b41c0397f896f3265fc8937c
+OpenFlat115,Spot28,0.005,6,True,,,True,True,0,ecf99226b0872772f8b266ce4e5e3d78eb637cd20ffbd9330a57ec2c193913e1
+OpenFlat115,Broad56,0.008,4,True,16,True,True,True,0,ecf99226b0872772f8b266ce4e5e3d78eb637cd20ffbd9330a57ec2c193913e1
+OpenVia12,Broad56,0.008,5,True,16,True,True,True,0,e4e8f0963ef62201edd7cf164bbdb38b6fb9c4587a415a6d08eea949d042955c
+OpenVia12,Spot28,0.005,7,True,,,True,True,0,e4e8f0963ef62201edd7cf164bbdb38b6fb9c4587a415a6d08eea949d042955c

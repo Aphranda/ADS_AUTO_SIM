@@ -2,6 +2,25 @@
 
 先看[单对裁剪合订本](cuts/Single_Diff_Cut_View.pdf)、[联合裁剪合订本](cuts/ALL_DIFF_Cut_View.pdf)和[RX8 最新混合模 S 参数与双端 TDR](rx8/tdr_123/RX8_0811.pdf)。工程名用于与服务器任务核对。原始设计、求解工程和厂商模型留在本地。
 
+## 电容与 U5 BGA 独立开窗
+
+[四页对照报告](transitions/PadMask/Pad_Mask.pdf)沿用 J20 的覆油截面。顶铜 38.1 μm，内铜 35 μm，层间介质依次为 122、200、122、397 μm。铜上绿油厚 15.24 μm，铜间从基材起高 17.78 μm，Dk 3.50、Df 0.025。开窗按焊盘估算，电容两处约 0.330 × 0.300 mm，BGA 四处直径 0.320 mm。均为独立过渡试板。
+
+| 新模型 | 28 GHz 反射（dB） | 28 GHz 传输（dB） | P1 或 DSP 端 TDR（Ω） |
+|---|---:|---:|---:|
+| [电容表层](transitions/PadMask/CapFlat115.pdf) | −44.70 | −0.145 | 48.85–50.14 |
+| [电容换层](transitions/PadMask/CapVia12.pdf) | −25.03 | −0.179 | 49.51–51.04 |
+| [BGA 表层](transitions/PadMask/BallPad.pdf) | −27.08 | −0.097 | 92.72–94.55 |
+| [BGA 换层](transitions/PadMask/BallVia.pdf) | −27.61 | −0.105 | 91.01–93.49 |
+
+电容按 50 Ω 单端 S11、S21 读数，保留铜端头、焊锡及 100 nF 集总电容。OpenFlat115、OpenVia12 为相同新层叠上的共用大窗对照，TinFlat115、TinVia12 为原 35 μm 顶铜旧层叠。独立开窗后 28 GHz 的 S11 比共用大窗分别降低 11.60、1.00 dB。表层深谷处直算与扫频相差 4.18 dB，以直算为准。换层 P2 有额外模式提示，扫频最大奇异值约 1.000023，高频仅供诊断。
+
+BGA 按 93 Ω 差模 Sdd11、Sdd21 读数，共模 25 Ω，按 A11−A10、LINE_P−LINE_N 配对。四个单端端口开启寄生电感校准。BGA_Pad 与 BGA_Via13 对照取自 BGA122 版，同介质厚度、35 μm 顶铜，已有覆油。铜厚和开窗同时变化，不能单独归因于绿油。电容 PP 的 Df 沿用 0.0025，BGA 的 PP 2116、1078 分别为 0.0022、0.0020。
+
+表中 S 参数取自 28 GHz 独立求解，TDR 从 50 MHz 至 56 GHz 复数扫频重建，采用 20 ps 高斯沿。橙色虚线取自 H036 图表，标签遮挡区插值，端序和参考面仍待核。
+
+[关键读数](transitions/PadMask/Mask_metrics.csv) · [复数 S 参数](transitions/PadMask/Mask_S.csv) · [双端 TDR](transitions/PadMask/Mask_TDR.csv) · [PPT 曲线](transitions/PadMask/PPT_curves.csv) · [收敛与设置](transitions/PadMask/Mask_QA.csv) · [焊锡检查](transitions/PadMask/shape_checks.csv) · [锡球检查](transitions/PadMask/geometry.csv)
+
 ## J20 射频连接器与新版 L1–L5 试板
 
 [壳下走线覆油与整段开窗的三页对照](transitions/J20/J20_Coating.pdf)采用相同的新版层叠和 9 → 10 mil 线宽。照片用于确定覆油形状，信号圆窗直径暂按焊盘直径 0.30 mm 试算。外壳接地范围保持裸铜。Coat_ 表示圆窗覆油，J20_ 表示原整段开窗。表中 S22 为 28 GHz 独立求解，峰值为射频端 20 ps TDR，箭头由整段开窗指向圆窗覆油。
