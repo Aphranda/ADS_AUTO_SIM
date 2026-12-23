@@ -4,6 +4,12 @@
 
 ## J20 射频连接器与新版 L1–L5 试板
 
+[连接器与板上走线独立仿真，两页](transitions/J20/J20_Standalone.pdf)的第一页对照 TH50J-16 V1.0 第 1.3 条。橙色虚线为换算后的反射上限。手册没有实测曲线，也未注明测试参考面。底面波端口模型的射频端回波损耗在 22.5、28、50 GHz 分别为 17.12、16.42、11.45 dB，手册下限分别为 20、14、14 dB。弹针底面端口和材料近似都会影响结果，单体模型仅供诊断。[分段限值与单频余量](transitions/J20/TH50J_RL.csv)
+
+第二页的[缩颈开窗线](transitions/J20/CPWG381.pdf)由 1.83 mm 长的 9 mil 裸铜和 1.74 mm 长的 10 mil 覆油线组成。[等宽线](transitions/J20/Uniform381.pdf)全长 3.57 mm、宽 10 mil、连续覆油。两者均去除连接器和焊盘。新旧指层叠，顶铜分别为 38.1 和 35 μm。数据中 CPWG381、Uniform381 为新版，CPWG_Only、CPWG_Uniform 为旧版。PinWave 和 PinRing 分别为弹针底面波端口和集总端口，P2 为 3.50 mm 射频端。另存的 TH50J_Only 是早期截短同轴段，射频端为 P1。
+
+[独立仿真读数](transitions/J20/Standalone_metrics.csv) · [S 参数](transitions/J20/Standalone_S.csv) · [双端 TDR](transitions/J20/Standalone_TDR.csv) · [求解核验](transitions/J20/Standalone_QA.csv)
+
 [六页仿真报告](transitions/J20/J20_Review.pdf)对照 H036 第 7 至 9 页。顶铜 38.1 μm，内铜 35 μm，四段介质自上而下为 122、200、122、397 μm。沿用上一版连接器的 PP 与芯板 Df 0.0025。表中 S 参数取 28 GHz 独立求解，TDR 采用 0–56 GHz 复数扫频和 20 ps 高斯上升沿。P1 为板端，P2 为射频端，均归一化至 50 Ω。
 
 | 射频参考面 | S11 | S22 | S21 | 射频端 TDR |
