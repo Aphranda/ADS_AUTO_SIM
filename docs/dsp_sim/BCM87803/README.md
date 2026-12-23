@@ -2,6 +2,23 @@
 
 先看[单对裁剪合订本](cuts/Single_Diff_Cut_View.pdf)、[联合裁剪合订本](cuts/ALL_DIFF_Cut_View.pdf)和[RX8 最新混合模 S 参数与双端 TDR](rx8/tdr_123/RX8_0811.pdf)。工程名用于与服务器任务核对。原始设计、求解工程和厂商模型留在本地。
 
+## 560Z104 实测双端口联算与 U5 BGA 复算
+
+[五页报告](transitions/AVX560Z/AVX_Review.pdf)沿用下节覆油与独立开窗。候选电容为 [京瓷 AVX 560Z104](https://www.kyocera-avx.com/download/rfs-design-tools/560Z-UBBC_S2P.zip)（0201、100 nF），实际 BOM 待确认。Modelithics 在 25 °C 下测得 10 MHz 至 67 GHz 的 678 个点。目标板的 HFSS 独立求解点为 28 GHz，插值扫频输出 50 MHz 至 56 GHz、步进 50 MHz。表中采用独立点，TDR 用扫频数据和 20 ps 高斯沿。
+
+| 独立试板 | 28 GHz 输入反射（dB） | 28 GHz 正向传输（dB） | 输入端 TDR（Ω） |
+|---|---:|---:|---:|
+| [电容表层联算](transitions/AVX560Z/PortFlat115.pdf) | −24.63 | −0.369 | 49.86–52.92 |
+| [电容换层联算](transitions/AVX560Z/PortVia12.pdf) | −20.31 | −0.395 | 49.92–54.70 |
+| [BGA 表层](transitions/AVX560Z/BallPad.pdf) | −27.08 | −0.097 | 92.72–94.55 |
+| [BGA 换层](transitions/AVX560Z/BallVia.pdf) | −27.61 | −0.105 | 91.01–93.49 |
+
+电容试板按 50 Ω 单端计算。HFSS 在两个焊锡端头间保留第三端口，厂商双端口在导出后接入。厂商测试板为 5 mil RO3003G2，焊盘长 8 mil、宽 13.5 mil、间隔 5 mil。暂取焊盘外缘为参考面，用 HFSS 重建安装段并对称拆分，扣除估计的安装段后接入 TU-933+ 试板。换层的输入段借用表层模型。相对理想电容，28 GHz 插损分别增加 0.223 和 0.216 dB。实际校准面和焊脚待核实，装板估计有轻微无源偏差，换层 P2 有额外模式提示，高频结果仅用于诊断。BGA 是不含电容的独立过渡，取 93 Ω 差模，25 Ω 共模。
+
+[关键指标](transitions/AVX560Z/AVX_metrics.csv) · [复数 S 参数](transitions/AVX560Z/AVX_S.csv) · [双端 TDR](transitions/AVX560Z/AVX_TDR.csv) · [参考面偏移](transitions/AVX560Z/AVX_reference_plane.csv) · [BGA 重跑偏差](transitions/AVX560Z/BGA_repeat.csv) · [工程校验](transitions/AVX560Z/AVX_QA.csv)
+
+Flat 和 Via 对应电容表层及换层。`_series` 为单串联支路交叉检查，`_ideal` 为原理想电容，`Old_` 为上轮 BGA。BGA 的 S 参数列记录差模子矩阵。仓库仅保留厂商安装件与夹具拟合的汇总指标。
+
 ## 电容与 U5 BGA 独立开窗
 
 [四页对照报告](transitions/PadMask/Pad_Mask.pdf)沿用 J20 的覆油截面。顶铜 38.1 μm，内铜 35 μm，层间介质依次为 122、200、122、397 μm。铜上绿油厚 15.24 μm，铜间从基材起高 17.78 μm，Dk 3.50、Df 0.025。开窗按焊盘估算，电容两处约 0.330 × 0.300 mm，BGA 四处直径 0.320 mm。均为独立过渡试板。
