@@ -4,6 +4,18 @@
 
 ## J20 射频连接器与新版 L1–L5 试板
 
+[壳下走线覆油与整段开窗的三页对照](transitions/J20/J20_Coating.pdf)采用相同的新版层叠和 9 → 10 mil 线宽。照片用于确定覆油形状，信号圆窗直径暂按焊盘直径 0.30 mm 试算。外壳接地范围保持裸铜。Coat_ 表示圆窗覆油，J20_ 表示原整段开窗。表中 S22 为 28 GHz 独立求解，峰值为射频端 20 ps TDR，箭头由整段开窗指向圆窗覆油。
+
+| 模型 | S22（dB） | TDR 峰值（Ω） |
+|---|---:|---:|
+| [3.50 mm 主模型](transitions/J20/Coat_350.pdf) | −28.43 → −23.82 | 52.02 → 51.11 |
+| [1.30 mm 局部针座](transitions/J20/Coat_130.pdf) | −38.33 → −28.25 | 51.86 → 51.19 |
+| [4.40 mm 对接假设](transitions/J20/Coat_Mate.pdf) | −23.83 → −21.04 | 52.11 → 51.19 |
+
+主模型的 S22 在 8.55 GHz 从 −29.72 降至 −40.73 dB，24 GHz 从 −27.54 升至 −24.42 dB。覆油未同时复现原图两处深谷。TH50J-16 手册限值仅用于对照，装板端口包含试板影响。
+
+[独立频点对照](transitions/J20/Coating_spots.csv) · [宽带曲线](transitions/J20/Coating_S.csv) · [双端 TDR](transitions/J20/Coating_TDR.csv) · [峰值与时间](transitions/J20/Coating_peaks.csv) · [求解核验](transitions/J20/Coating_QA.csv)
+
 [连接器与板上走线独立仿真，两页](transitions/J20/J20_Standalone.pdf)的第一页对照 TH50J-16 V1.0 第 1.3 条。橙色虚线为换算后的反射上限。手册没有实测曲线，也未注明测试参考面。底面波端口模型的射频端回波损耗在 22.5、28、50 GHz 分别为 17.12、16.42、11.45 dB，手册下限分别为 20、14、14 dB。弹针底面端口和材料近似都会影响结果，单体模型仅供诊断。[分段限值与单频余量](transitions/J20/TH50J_RL.csv)
 
 第二页的[缩颈开窗线](transitions/J20/CPWG381.pdf)由 1.83 mm 长的 9 mil 裸铜和 1.74 mm 长的 10 mil 覆油线组成。[等宽线](transitions/J20/Uniform381.pdf)全长 3.57 mm、宽 10 mil、连续覆油。两者均去除连接器和焊盘。新旧指层叠，顶铜分别为 38.1 和 35 μm。数据中 CPWG381、Uniform381 为新版，CPWG_Only、CPWG_Uniform 为旧版。PinWave 和 PinRing 分别为弹针底面波端口和集总端口，P2 为 3.50 mm 射频端。另存的 TH50J_Only 是早期截短同轴段，射频端为 P1。
