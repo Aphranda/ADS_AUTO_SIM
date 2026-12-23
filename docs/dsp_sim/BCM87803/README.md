@@ -4,6 +4,8 @@
 
 ## 560Z104 实测双端口联算与 U5 BGA 复算
 
+[封装与焊脚截面](transitions/AVX560Z/AVX_Dimensions.pdf)按[京瓷尺寸表第 2 页](https://datasheets.kyocera-avx.com/ubc-series.pdf#page=2)绘制 560Z104 标称外形，长 0.60 mm、宽 0.30 mm、厚度上限 0.22 mm，单端长 0.15 ± 0.05 mm。右图为本次曲线对应的 HFSS 几何，铜端头长 0.18 mm、高 0.30 mm，底锡厚 30 μm，侧面三角焊脚外伸 85 μm、沿端头爬升 120 μm。焊脚形状为建模假设。补图未改动已求解工程。
+
 [五页报告](transitions/AVX560Z/AVX_Review.pdf)沿用下节覆油与独立开窗。候选电容为 [京瓷 AVX 560Z104](https://www.kyocera-avx.com/download/rfs-design-tools/560Z-UBBC_S2P.zip)（0201、100 nF），实际 BOM 待确认。Modelithics 在 25 °C 下测得 10 MHz 至 67 GHz 的 678 个点。目标板的 HFSS 独立求解点为 28 GHz，插值扫频输出 50 MHz 至 56 GHz、步进 50 MHz。表中采用独立点，TDR 用扫频数据和 20 ps 高斯沿。
 
 | 独立试板 | 28 GHz 输入反射（dB） | 28 GHz 正向传输（dB） | 输入端 TDR（Ω） |
