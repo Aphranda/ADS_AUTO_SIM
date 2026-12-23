@@ -2,6 +2,19 @@
 
 先看[单对裁剪合订本](cuts/Single_Diff_Cut_View.pdf)、[联合裁剪合订本](cuts/ALL_DIFF_Cut_View.pdf)和[RX8 最新混合模 S 参数与双端 TDR](rx8/tdr_123/RX8_0811.pdf)。工程名用于与服务器任务核对。原始设计、求解工程和厂商模型留在本地。
 
+## U5 BGA 焊盘与换层过渡
+
+[四页诊断报告](transitions/BGA/BGA_Review.pdf)对照 H036 第 17 至 23 页。四个 50 Ω 集总端口均开启寄生电感校准，按 A11−A10、LINE_P−LINE_N 转换为差模。93 Ω 差分参考由 PPT 的 TDR 尾部估计，共模保持 25 Ω。表中 S 参数为 28 GHz 单频直算，TDR 采用 50 MHz 至 56 GHz 的复数扫频数据和 20 ps 高斯上升沿。
+
+| 模型 | Sdd11 | Sdd21 | DSP 端 TDR |
+|---|---:|---:|---:|
+| [表层直出，L2 双圆 R11 mil](transitions/BGA/BGA_Pad.pdf) | −23.79 dB | −0.106 dB | 93.08–96.76 Ω |
+| [L1 至 L4 换层，长圆端部 R13.5 mil](transitions/BGA/BGA_Via13.pdf) | −26.55 dB | −0.105 dB | 91.25–94.81 Ω |
+
+表层取自 RX8 五层 M2 裁片。换层试板沿用相同球位并重建 L4 局部地铜，以铜柱等效信号微孔。表层的高阻峰与 PPT 的低阻谷方向相反，换层的 28 GHz 直算与扫频 Sdd11 相差 1.65 dB。原端口参考面、叠孔结构和时域设置仍需核对。
+
+[单频、扫频和校准对照](transitions/BGA/metrics.csv) · [55.45 GHz 复算](transitions/BGA/spot55.csv) · [几何检查](transitions/BGA/geometry.csv) · [求解与工程核验](transitions/BGA/validation.csv)
+
 ## 0201 100 nF 电容过渡
 
 [六页反射与 TDR 诊断报告](transitions/Cap100nF/Cap_Diagnosis.pdf)对比了端头、焊锡、端口和参考层挖空。下表的 S11 取 28 GHz 独立求解值，TDR 取 50 MHz 至 56 GHz 扫频、20 ps 高斯上升沿下的双端最高值。
