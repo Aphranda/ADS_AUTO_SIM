@@ -13,6 +13,8 @@
 
 表层取自 RX8 五层 M2 裁片。换层试板沿用相同球位并重建 L4 局部地铜，以铜柱等效信号微孔。表层的高阻峰与 PPT 的低阻谷方向相反，换层的 28 GHz 直算与扫频 Sdd11 相差 1.65 dB。原端口参考面、叠孔结构和时域设置仍需核对。
 
+报告第 2、3 页以橙色虚线叠加 [PPT 参考曲线](transitions/BGA/PPT_reference.csv)。原图双端反射几乎重合，虚线表示共同走势，28 GHz 取两端标注均值。标签遮挡处按标注值插值。TDR 沿用原图的 Diff1、Diff2 和时间轴，未对齐峰谷。参考曲线仅供读图比较。
+
 [单频、扫频和校准对照](transitions/BGA/metrics.csv) · [55.45 GHz 复算](transitions/BGA/spot55.csv) · [几何检查](transitions/BGA/geometry.csv) · [求解与工程核验](transitions/BGA/validation.csv)
 
 ## 0201 100 nF 电容过渡
