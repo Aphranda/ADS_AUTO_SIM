@@ -2,6 +2,22 @@
 
 先看[单对裁剪合订本](cuts/Single_Diff_Cut_View.pdf)、[联合裁剪合订本](cuts/ALL_DIFF_Cut_View.pdf)和[RX8 最新混合模 S 参数与双端 TDR](rx8/tdr_123/RX8_0811.pdf)。工程名用于与服务器任务核对。原始设计、求解工程和厂商模型留在本地。
 
+## J20 射频连接器与新版 L1–L5 试板
+
+[六页仿真报告](transitions/J20/J20_Review.pdf)对照 H036 第 7 至 9 页。顶铜 38.1 μm，内铜 35 μm，四段介质自上而下为 122、200、122、397 μm。沿用上一版连接器的 PP 与芯板 Df 0.0025。表中 S 参数取 28 GHz 独立求解，TDR 采用 0–56 GHz 复数扫频和 20 ps 高斯上升沿。P1 为板端，P2 为射频端，均归一化至 50 Ω。
+
+| 射频参考面 | S11 | S22 | S21 | 射频端 TDR |
+|---|---:|---:|---:|---:|
+| [3.50 mm 装板主模型](transitions/J20/J20_350.pdf) | −27.19 dB | −28.43 dB | −0.199 dB | 49.21–52.02 Ω |
+| [1.30 mm 局部针座](transitions/J20/J20_130.pdf) | −36.16 dB | −38.33 dB | −0.163 dB | 49.71–51.86 Ω |
+| [4.40 mm 上部补齐 PEEK](transitions/J20/J20_Mate.pdf) | −23.18 dB | −23.83 dB | −0.223 dB | 49.36–52.11 Ω |
+
+主模型的射频端 TDR 峰值较旧板低 0.84 Ω。53.55 GHz 的 S11 扫频值为 −15.45 dB，独立求解为 −18.23 dB，暂不能据此确认谐振。短针座截去了部分结构，对接模型保留芯针台阶与下部气隙，均用于诊断。PPT 虚线按原图数字化，原端口顺序和 TDR 边沿未确认。
+
+数据中的 `main`、`short`、`mate` 依次对应上表三行。`base` 和 `oldmate` 对应旧板的 3.50 和 4.40 mm 模型。`wave`、`ring` 为历史无板单体的弹针底面波端口和集总端口。
+
+[层叠回读](transitions/J20/Stackup.csv) · [收敛与重叠设置](transitions/J20/Validation.csv) · [扫频](transitions/J20/S_parameters.csv) · [独立频点](transitions/J20/Spots.csv) · [双端 TDR](transitions/J20/TDR_20ps.csv) · [PPT 读图值](transitions/J20/PPT_reference.csv)
+
 ## U5 BGA 焊盘与换层过渡
 
 [四页诊断报告](transitions/BGA/BGA_Review.pdf)对照 H036 第 17 至 23 页。四个 50 Ω 集总端口均开启寄生电感校准，按 A11−A10、LINE_P−LINE_N 转换为差模。93 Ω 差分参考由 PPT 的 TDR 尾部估计，共模保持 25 Ω。表中 S 参数为 28 GHz 单频直算，TDR 采用 50 MHz 至 56 GHz 的复数扫频数据和 20 ps 高斯上升沿。
