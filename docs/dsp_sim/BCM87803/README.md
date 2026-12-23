@@ -2,6 +2,14 @@
 
 先看[单对裁剪合订本](cuts/Single_Diff_Cut_View.pdf)、[联合裁剪合订本](cuts/ALL_DIFF_Cut_View.pdf)和[RX8 最新混合模 S 参数与双端 TDR](rx8/tdr_123/RX8_0811.pdf)。工程名用于与服务器任务核对。原始设计、求解工程和厂商模型留在本地。
 
+## 0201 自建 100 nF 等效器件
+
+[结构与两块试板验证](transitions/MLCC100/MLCC100.pdf)采用 [560Z104 手册](https://datasheets.kyocera-avx.com/ubc-series.pdf#page=2)的标称长宽与厚度上限，参考[村田 HFSS 组件](https://www.murata.com/en-global/tool/data/caedata/cae-hfss-capacitor)可见的包覆式端头。自建件用铜壳、陶瓷替代体和可编辑的 100 nF 集总电容表示，未重建内部电极。两套试板使用独立的板上焊锡和两端口激励。
+
+L1 覆油试板 28 GHz 独立点 S11 为 −28.81 dB、S21 为 −0.148 dB。参考试板按焊盘外缘去除估计馈线，28 和 56 GHz 的插损分别比京瓷安装件实测低 0.208 和 0.722 dB。参考板去馈线后最大奇异值为 1.0096，存在轻微无源偏差。仅用于几何、连通和过渡趋势检查，绝对损耗需校准。
+
+[指标](transitions/MLCC100/MLCC_metrics.csv) · [复数 S 参数](transitions/MLCC100/MLCC_S.csv) · [双端 TDR](transitions/MLCC100/MLCC_TDR.csv)
+
 ## 560Z104 实测双端口联算与 U5 BGA 复算
 
 [封装与焊脚截面](transitions/AVX560Z/AVX_Dimensions.pdf)按[京瓷尺寸表第 2 页](https://datasheets.kyocera-avx.com/ubc-series.pdf#page=2)绘制 560Z104 标称外形，长 0.60 mm、宽 0.30 mm、厚度上限 0.22 mm，单端长 0.15 ± 0.05 mm。右图为本次曲线对应的 HFSS 几何，铜端头长 0.18 mm、高 0.30 mm，底锡厚 30 μm，侧面三角焊脚外伸 85 μm、沿端头爬升 120 μm。焊脚形状为建模假设。补图未改动已求解工程。
