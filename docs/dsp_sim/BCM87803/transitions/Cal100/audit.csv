@@ -1,0 +1,7 @@
+design,components,ports,converged_adaptives,converged_sweep,material_override,intersection_checks,deembedded_ports,note
+CalRef,1,2,2,True,True,True,0,HFSS recommends causal dielectric setting
+CalFlat,1,2,2,True,True,True,0,HFSS recommends causal dielectric setting
+CalVia,1,2,2,True,True,True,0,P2 extra mode HFSS recommends causal dielectric setting
+U5_L1_AC,2,4,2,True,True,True,4,
+U5_L4_AC,2,4,2,True,True,True,4,
+Check5475,2,4,1,n/a,True,True,4,

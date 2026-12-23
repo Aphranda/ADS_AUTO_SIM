@@ -2,6 +2,23 @@
 
 先看[单对裁剪合订本](cuts/Single_Diff_Cut_View.pdf)、[联合裁剪合订本](cuts/ALL_DIFF_Cut_View.pdf)和[RX8 最新混合模 S 参数与双端 TDR](rx8/tdr_123/RX8_0811.pdf)。工程名用于与服务器任务核对。原始设计、求解工程和厂商模型留在本地。
 
+## 100 nF 实体等效器件校准与 U5 锡球复算
+
+[三页校准及装板报告](transitions/Cal100/Cal100.pdf)使用[京瓷 AVX 560Z104 的安装件实测 S 参数](https://www.kyocera-avx.com/download/rfs-design-tools/560Z-UBBC_S2P.zip)。实际 BOM 待确认。两端铜壳之间的矩形面沿长轴画电流线，分配[串联 Lumped RLC 边界](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/HFSS/Content/HFSS/AssigningLumpedRLCBoundaries.htm)。三个参数均为[频率相关表达式](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/HFSS/Content/HFSS/FrequencyDependentBoundariesandExcitations.htm)，装板保留独立焊锡，无额外器件端口。
+
+参考板假定参考面在焊盘外缘，各去除 0.90 mm 馈线。565 个带内厂商频点交错取 283 点拟合、282 点留出。留出组 S21 幅度均方根误差由 0.3888 降至 0.0285 dB，相位误差由 1.849° 增至 2.034°。S11 幅度误差仍为 4.20 dB。去馈线后最大奇异值 1.0096。夹具、材料与内部结构均有近似，适合局部趋势分析。
+
+| 工程单页 | 28 GHz 独立解 S21 或 Sdd21 | 56 GHz 扫频端点 | 备注 |
+|---|---:|---:|---|
+| [CalFlat](transitions/Cal100/CalFlat.pdf) | −0.387 dB | −0.934 dB | L1 单端 50 Ω |
+| [CalVia](transitions/Cal100/CalVia.pdf) | −0.403 dB | −1.176 dB | L1 至 L4，P2 有额外模式提示 |
+| [U5_L1_AC](transitions/Cal100/U5_L1_AC.pdf) | −0.369 dB | −1.190 dB | P、N 各一颗电容，差模 93 Ω |
+| [U5_L4_AC](transitions/Cal100/U5_L4_AC.pdf) | −0.370 dB | −1.329 dB | 经过 L4 后加两根铜柱回顶层电容 |
+
+U5 按 A11、A10、LINE_P、LINE_N 端序转换，差模 93 Ω、共模 25 Ω。复数表的 U5 行为差模二端口。TDR 采用 20 ps 高斯沿。L4 试板在 54.75 GHz 的独立解与宽带点 Sdd21 相差 0.101 dB，Sdd22 相差 1.281 dB，尚不能确认局部谐振。
+
+[求解检查](transitions/Cal100/audit.csv) · [拟合误差](transitions/Cal100/validation.csv) · [支路阻抗](transitions/Cal100/fitted_Z.csv) · [指标](transitions/Cal100/metrics.csv) · [复数 S 参数](transitions/Cal100/complex_S.csv) · [双端 TDR](transitions/Cal100/TDR.csv) · [54.75 GHz 复核](transitions/Cal100/check5475.csv)
+
 ## 0201 自建 100 nF 等效器件
 
 [结构与两块试板验证](transitions/MLCC100/MLCC100.pdf)采用 [560Z104 手册](https://datasheets.kyocera-avx.com/ubc-series.pdf#page=2)的标称长宽与厚度上限，参考[村田 HFSS 组件](https://www.murata.com/en-global/tool/data/caedata/cae-hfss-capacitor)可见的包覆式端头。自建件用铜壳、陶瓷替代体和可编辑的 100 nF 集总电容表示，未重建内部电极。两套试板使用独立的板上焊锡和两端口激励。
