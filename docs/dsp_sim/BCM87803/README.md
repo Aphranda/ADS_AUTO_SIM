@@ -19,6 +19,19 @@
 
 HFSS 对两个历史验证件均报告自适应收敛和插值扫频收敛。[直出件](transitions/H036_Review/BGA_Pad_Convergence.csv)末轮整体 ΔS 为 0.00356。[换层件](transitions/H036_Review/BGA_Via13_Convergence.csv)末轮整体 ΔS 为 0.00632，56 GHz 单项为 0.01230，高于整体目标 0.008。带边精度仍需独立复核。各频点的网格变化量与扫频插值误差分别记录。
 
+### 端口去嵌与旧样件复核
+
+[U5 及双路 100 nF 电容的两页对照](transitions/H036_Review/U5_AC_Port_Review.pdf)复用 L1 直出和 L4 换层的既有解。每组固定网格与端口积分线，分别导出原始、仅 DSP 端去嵌和双端去嵌的结果。恢复原设置后，两份 28 GHz 独立解及两份 1,120 点宽带数据的复数 S 均与原导出完全一致。
+
+| 试板 | 28 GHz 独立解 Sdd11，按上述顺序 | 50 MHz 至 56 GHz | 20 ps 双端表观阻抗 |
+|---|---|---|---|
+| L1 直出 | [−7.64 / −20.29 / −25.70 dB](transitions/H036_Review/U5_L1_AC_Points.csv) | [S 参数](transitions/H036_Review/U5_L1_AC_S.csv) | [TDR](transitions/H036_Review/U5_L1_AC_TDR.csv) |
+| L4 换层 | [−9.80 / −20.65 / −26.07 dB](transitions/H036_Review/U5_L4_AC_Points.csv) | [S 参数](transitions/H036_Review/U5_L4_AC_S.csv) | [TDR](transitions/H036_Review/U5_L4_AC_TDR.csv) |
+
+两组均无射频连接器。原始与去嵌的反射差异来自端口设置。L4 的 4 个信号孔共有 8 个功能端盘，8 个中间层的外圈采样未发现额外铜。两组均由 HFSS 判定收敛，56 GHz 的末轮单项 ΔS 仍高于 0.008，带边保留复核。
+
+[15 组原生直出核对](transitions/H036_Review/DirectExport_QC.csv)逐个按端口名对齐，用原生复阻抗按行波定义换算到 50 Ω，复数 S 最大绝对差小于 9 × 10⁻¹⁵。另将[四组去嵌差异](transitions/H036_Review/ReferencePlane_QC.csv)单列。原生解的处理标志无法单独证明导出时集总端口的去嵌状态。对照时还需核对工程端口和导出设置。
+
 ### 新版射频单对
 
 五份射频工程均采用 38.1 μm 顶铜，L2–L5 各为 35 μm。介质净距为 122 / 200 / 122 / 397 μm。连接器保留两路共壁近似。每条链路包含两颗 100 nF 物理模型及焊锡、U5 信号和参考焊球。每个通道只做了[独立 62.5 MHz 连通性验证](transitions/H036_Review/RF_62MHz.csv)。宽带待解，不能从这一点推断 56 GHz 损耗、串扰或 TDR。
