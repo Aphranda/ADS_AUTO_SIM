@@ -2,6 +2,33 @@
 
 先看[单对裁剪合订本](cuts/Single_Diff_Cut_View.pdf)、[联合裁剪合订本](cuts/ALL_DIFF_Cut_View.pdf)和[RX8 最新混合模 S 参数与双端 TDR](rx8/tdr_123/RX8_0811.pdf)。工程名用于与服务器任务核对。原始设计、求解工程和厂商模型留在本地。
 
+## H036 过孔、材料与端口复查
+
+[五页复查报告](transitions/H036_Review/Via_Review.pdf)覆盖 11 份单项和 22 份含换层信号的裁剪工程。按工程分别计数，共 178 个信号孔实例，保留 356 个端盘。292 个中间层的 21,024 个外圈样点未检出多余铜，无法排除采样点之间的局部残铜。其中 256 个中间层的内圈采样与六棱柱顶点吻合。三个独立 HFSS 反测样件分别检出零点、整盘和部分残铜，样件不计入工程统计。
+
+22 份旧裁剪的顶层填料名均为 `air`，回读 Dk 4.3、Df 0。旧层间 PP 和芯板 Df 均为 0.003。比较新版结果应先统一层叠、孔形和材料。另核对 12,771 个地孔实例的位置、横向孔径和孔跨，包含按设计裁至 L3 的 1,726 个地孔。地孔逐层回流接触仍须单独确认。
+
+[逐工程统计](transitions/H036_Review/Via_Summary.csv) · [材料回读](transitions/H036_Review/legacy_materials.csv) · [回流孔统计](transitions/H036_Review/return_check.csv)
+
+[两页 BGA 端口复查](transitions/H036_Review/BGA_Port_Review.pdf)采用顶铜 35 μm、层间 122 / 200 / 122 / 397 μm 的历史验证件。每页给出 93 Ω 差模 S 参数、双端 20 ps 表观 TDR 及过程报告虚线。换层样件在 28 GHz 的扫频 Sdd11 从原始 −9.15 dB 变为双端去嵌后的 −26.29 dB。独立 28 GHz 求解得到 −28.16 dB。参考面和激励设置未统一前，不能将差异直接归因于过孔。
+
+| 历史验证件 | 复数矩阵换算的幅值 | 双端表观阻抗 |
+|---|---|---|
+| L1 直出 | [S 参数](transitions/H036_Review/BGA_Pad_S.csv) | [TDR](transitions/H036_Review/BGA_Pad_TDR.csv) |
+| L1 至 L4 | [S 参数](transitions/H036_Review/BGA_Via13_S.csv) | [TDR](transitions/H036_Review/BGA_Via13_TDR.csv) |
+
+### 新版射频单对
+
+五份射频工程均采用 38.1 μm 顶铜，L2–L5 各为 35 μm。介质净距为 122 / 200 / 122 / 397 μm。连接器保留两路共壁近似。每条链路包含两颗 100 nF 物理模型及焊锡、U5 信号和参考焊球。每个通道只做了[独立 62.5 MHz 连通性验证](transitions/H036_Review/RF_62MHz.csv)。宽带待解，不能从这一点推断 56 GHz 损耗、串扰或 TDR。
+
+| 过程报告页 | 裁剪单页 | 差模阻抗 | 线路 |
+|---|---|---|---|
+| 26–28 | [CL7 输出](transitions/H036_Review/CL7_OP_93.pdf) | 93 Ω | L1 |
+| 29–31 | [CL1 输出](transitions/H036_Review/CL1_OP_93.pdf) | 93 Ω | 经 L2 |
+| 33–35 | [CL6 输入](transitions/H036_Review/CL6_IP_95.pdf) | 95 Ω | L1 |
+| 36–38 | [CL0 输入](transitions/H036_Review/CL0_IP_95.pdf) | 95 Ω | 经 L2 |
+| 39–41 | [CL7 输入](transitions/H036_Review/CL7_IP_95.pdf) | 95 Ω | 经 L4 |
+
 ## 100 nF 实体等效器件校准与 U5 锡球复算
 
 [三页校准及装板报告](transitions/Cal100/Cal100.pdf)使用[京瓷 AVX 560Z104 的安装件实测 S 参数](https://www.kyocera-avx.com/download/rfs-design-tools/560Z-UBBC_S2P.zip)。实际 BOM 待确认。两端铜壳之间的矩形面沿长轴画电流线，分配[串联 Lumped RLC 边界](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/HFSS/Content/HFSS/AssigningLumpedRLCBoundaries.htm)。三个参数均为[频率相关表达式](https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/HFSS/Content/HFSS/FrequencyDependentBoundariesandExcitations.htm)，装板保留独立焊锡，无额外器件端口。
