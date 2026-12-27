@@ -17,6 +17,8 @@
 | L1 直出 | [S 参数](transitions/H036_Review/BGA_Pad_S.csv) | [TDR](transitions/H036_Review/BGA_Pad_TDR.csv) |
 | L1 至 L4 | [S 参数](transitions/H036_Review/BGA_Via13_S.csv) | [TDR](transitions/H036_Review/BGA_Via13_TDR.csv) |
 
+HFSS 对两个历史验证件均报告自适应收敛和插值扫频收敛。[直出件](transitions/H036_Review/BGA_Pad_Convergence.csv)末轮整体 ΔS 为 0.00356。[换层件](transitions/H036_Review/BGA_Via13_Convergence.csv)末轮整体 ΔS 为 0.00632，56 GHz 单项为 0.01230，高于整体目标 0.008。带边精度仍需独立复核。各频点的网格变化量与扫频插值误差分别记录。
+
 ### 新版射频单对
 
 五份射频工程均采用 38.1 μm 顶铜，L2–L5 各为 35 μm。介质净距为 122 / 200 / 122 / 397 μm。连接器保留两路共壁近似。每条链路包含两颗 100 nF 物理模型及焊锡、U5 信号和参考焊球。每个通道只做了[独立 62.5 MHz 连通性验证](transitions/H036_Review/RF_62MHz.csv)。宽带待解，不能从这一点推断 56 GHz 损耗、串扰或 TDR。
@@ -28,6 +30,19 @@
 | 33–35 | [CL6 输入](transitions/H036_Review/CL6_IP_95.pdf) | 95 Ω | L1 |
 | 36–38 | [CL0 输入](transitions/H036_Review/CL0_IP_95.pdf) | 95 Ω | 经 L2 |
 | 39–41 | [CL7 输入](transitions/H036_Review/CL7_IP_95.pdf) | 95 Ω | 经 L4 |
+
+### 新版 J15 光模块单对
+
+两个五层副本均保留厂商 OSFP 组件、两颗信号焊球、两颗接地焊球和 404 个地孔。两条差分路径均在 L1 直出，没有串联电容或信号换层孔。未给闲置针脚添加外部负载。RX4 的两根线因梯形扫掠失败按原底面轮廓重建，底面采样交并比均超过 99.99%。每侧内收 0.5 mil 是几何假设。
+
+| 过程报告页 | 裁剪单页 | PCB 正极至模块 | PCB 负极至模块 | 62.5 MHz 差分传输 | 末轮 ΔS |
+|---|---|---|---|---|---|
+| 43–45 | [TX4 输入，93 Ω](transitions/H036_Review/J15_D1_TX4_IN_93.pdf) | A19 → 55 / TX3n | A20 → 56 / TX3p | −0.01767 dB | 0.00889 |
+| 47–49 | [RX4 输出，95 Ω](transitions/H036_Review/J15_D1_RX4_OUT_95.pdf) | A5 → 36 / RX4n | A4 → 35 / RX4p | −0.01760 dB | 0.00824 |
+
+[七组单频结果与工程摘要](transitions/H036_Review/H036_7Pairs_62MHz.csv)和[单频导出端口索引](transitions/H036_Review/H036_7Pairs_PortOrder.csv)按 PCB 正负极及其实际远端排序。五份射频和两份光模块副本中有五份导出顺序与物理配对顺序不一致。索引从 1 起算，仅适用于对应摘要的单频导出。服务器宽带输出需重新读取端口名，不能套用该索引或把模块 n、p 后缀当作 PCB 极性。
+
+服务器工程只保留 BCM87803 / Wideband。自适应频率 26.5625、28、56 GHz，目标 ΔS 为 0.015。扫频 62.5 MHz 至 56 GHz，步长 62.5 MHz，共 896 个输出点。宽带 S 参数和双端 TDR 留待服务器完成求解后核对。
 
 ## 100 nF 实体等效器件校准与 U5 锡球复算
 
